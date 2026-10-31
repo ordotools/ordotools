@@ -100,13 +100,15 @@ class LiturgicalCalendar:
                 )
                 for s_data in sanctoral_data_list:
                     s_feast = self._hydrate_feast(date, s_data)
-                    if prev_date is not None and date != prev_date + days(1):
-                        while transfers:
-                            transferred = transfers[0]
-                            transfers.remove(transferred)
-                            transferred.date = prev_date + days(1)
-                            prev_date = date
-                            yield [transferred, transferred.date]
+                    if prev_date is not None:
+                        # offer pending transfers to each day skipped since prev_date;
+                        # rank() re-queues the feast if that day impedes it too
+                        gap = prev_date + days(1)
+                        while gap < date and transfers:
+                            transferred = transfers.pop(0)
+                            transferred.date = gap
+                            yield [transferred, gap]
+                            gap += days(1)
                     prev_date = date
                     yield [s_feast, date]
         for sanctoral, date in cal_merger():

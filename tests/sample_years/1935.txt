@@ -1,0 +1,365 @@
+01-01 In Circumcisione Domini
+01-02 Sanctissimi Nominis Jesu
+01-03 In Octava S. Joannis Apostoli et Evangelistæ
+01-04 In Octava Ss. Innocentium
+01-05 In Vigilia Epiphaniæ
+01-06 In Epiphania Domini
+01-07 Secunda die infra Octavam Epiphaniæ
+01-08 Tertia die infra Octavam Epiphaniæ
+01-09 Quarta die infra Octavam Epiphaniæ
+01-10 Quinta die infra Octavam Epiphaniæ
+01-11 Sexta die infra Octavam Epiphaniæ
+01-12 Sanctæ Familiæ Jesu Mariæ Joseph
+01-13 In Octava Epiphaniæ
+01-14 S. Hilarii Episcopi Confessoris Ecclesiæ Doctoris
+01-15 S. Pauli Primi Eremitæ et Confessoris
+01-16 S. Marcelli Papæ et Martyris
+01-17 S. Antonii Abbatis
+01-18 Cathedræ S. Petri Romæ
+01-19 Sanctæ Mariæ Sabbato
+01-20 Dominica II post Epiphaniam
+01-21 S. Agnetis Virginis et Martyris
+01-22 Ss. Vincentii et Anastasii Martyrum
+01-23 S. Raymundi de Peñafort Confessoris
+01-24 S. Timothei Episcopi et Martyris
+01-25 In Conversione S. Pauli Apostoli
+01-26 S. Polycarpi Episcopi et Martyris
+01-27 Dominica III Post Epiphaniam
+01-28 S. Petri Nolasci Confessoris
+01-29 S. Francisci Salesii Episcopi Confessoris et Ecclesiæ Doctoris
+01-30 S. Martinæ Virginis et Martyris
+01-31 S. Joannis Bosco Confessoris
+02-01 S. Ignatii Episcopi et Martyris
+02-02 In Purificatione Beatæ Mariæ Virginis
+02-03 Dominica IV Post Epiphaniam
+02-04 S. Andreæ Corsini Episcopi et Confessoris
+02-05 S. Agathæ Virginis et Martyris
+02-06 S. Titi Episcopi et Confessoris
+02-07 S. Romualdi Abbatis
+02-08 S. Joannis de Matha Confessoris
+02-09 S. Cyrilli Episc. Alexandrini Confessoris et Ecclesiæ Doctoris
+02-10 Dominica V Post Epiphaniam
+02-11 In Apparitione Beatæ Mariæ Virginis Immaculatæ
+02-12 Ss. Septem Fundatorum Ordinis Servorum B. M. V.
+02-13 Feria IV infra Hebd V post Epiphaniam
+02-14 S. Valentini Presbyteri et Martyris
+02-15 SS. Faustini et Jovitæ
+02-16 Dominica VI Post Epiphaniam
+02-17 Dominica in Septuagesima
+02-18 S. Simeonis Episcopi et Martyris
+02-19 Feria III infra Hebd Septuagesimæ
+02-20 Feria IV infra Hebd Septuagesimæ
+02-21 Feria V infra Hebd Septuagesimæ
+02-22 In Cathedra S. Petri Apostoli Antiochiæ
+02-23 S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris
+02-24 Dominica in Sexagesima
+02-25 S. Matthiæ Apostoli
+02-26 Feria III infra Hebd Sexagesimæ
+02-27 S. Gabrielis a Virgine Perdolente Confessoris
+02-28 Feria V infra Hebd Sexagesimæ
+03-01 Feria VI infra Hebd Sexagesimæ
+03-02 Sanctæ Mariæ Sabbato
+03-03 Dominica in Quinquagesima
+03-04 S. Casimiri Confessoris
+03-05 Feria III infra Hebd Quinquagesimæ
+03-06 Feria IV Cinerum
+03-07 S. Thomæ de Aquino Confessoris et Ecclesiæ Doctoris
+03-08 S. Joannis de Deo Confessoris
+03-09 S. Franciscæ Romanæ Viduæ
+03-10 Dominica I in Quadr
+03-11 Feria Secunda infra Hebd I in Quadr
+03-12 S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris
+03-13 Feria Quarta Quattuor Temporum Quadragesimæ
+03-14 Feria Quinta infra Hebd I in Quadr
+03-15 Feria Sexta Quattuor Temporum Quadragesimæ
+03-16 Sabbato Quattuor Temporum Quadragesimæ
+03-17 Dominica II in Quadr
+03-18 S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris
+03-19 S. Joseph Sponsi B.M.V. Confessoris
+03-20 Feria Quarta infra Hebd II in Quadr
+03-21 S. Benedicti Abbatis
+03-22 Feria Sexta infra Hebd II in Quadr
+03-23 Sabbato infra Hebd II in Quadr
+03-24 Dominica III in Quadr
+03-25 In Annuntiatione Beatæ Mariæ Virginis
+03-26 Feria Tertia infra Hebd III in Quadr
+03-27 S. Joannis Damasceni Confessoris et Ecclesiæ Doctoris
+03-28 S. Joannis a Capistrano Confessoris
+03-29 Feria Sexta infra Hebd III in Quadr
+03-30 Sabbato infra Hebd III in Quadr
+03-31 Dominica IV in Quadr
+04-01 Feria Secunda infra Hebd IV in Quadr
+04-02 S. Francisci de Paula Confessoris
+04-03 Feria Quarta infra Hebd IV in Quadr
+04-04 S. Isidori Episcopi Confessoris et Ecclesiæ Doctoris
+04-05 S. Vincentii Ferrerii Confessoris
+04-06 Sabbato infra Hebd IV in Quadr
+04-07 Dominica de Passione
+04-08 Feria Secunda infra Hebd Passionis
+04-09 Feria Tertia infra Hebd Passionis
+04-10 Feria Quarta infra Hebd Passionis
+04-11 S. Leonis I Papæ Confessoris et Ecclesiæ Doctoris
+04-12 Septem Dolorum Beatæ Mariæ Virginis
+04-13 S. Hermenegildi Martyris
+04-14 Dominica in Palmis
+04-15 Feria Secunda Majoris Hebdomadæ
+04-16 Feria Tertia Majoris Hebdomadæ
+04-17 Feria Quarta Majoris Hebdomadæ
+04-18 Feria Quinta in Cena Domini
+04-19 Feria Sexta in Parasceve
+04-20 Sabbato Sancto
+04-21 Dominica Resurrectionis
+04-22 Die II infra octavam Paschæ
+04-23 Die III infra octavam Paschæ
+04-24 Die IV infra octavam Paschæ
+04-25 Die V infra octavam Paschæ
+04-26 Die VI infra octavam Paschæ
+04-27 Sabbato in Albis
+04-28 Dominica in Albis in Octava Paschæ
+04-29 S. Marci Evangelistæ
+04-30 S. Catharinæ Senensis Virginis
+05-01 Ss. Philippi et Jacobi Apostolorum
+05-02 S. Athanasii Episcopi Confessoris et Ecclesiæ Doctoris
+05-03 Inventione Sanctæ Crucis
+05-04 S. Monicæ Viduæ
+05-05 Dominica II Post Pascha
+05-06 S. Joannis Apostoli ante Portam Latinam
+05-07 S. Stanislai Episcopi et Martyris
+05-08 Patrocinii St. Joseph Confessoris Sponsi B.M.V. Confessoris
+05-09 S. Gregorii Nazianzeni Episcopi Confessoris et Ecclesiæ Doctoris
+05-10 S. Antonini Episcopi et Confessoris
+05-11 De IV die infra Octavam S. Joseph
+05-12 Dominica III Post Pascha
+05-13 S. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris
+05-14 De VII die infra Octavam S. Joseph
+05-15 In Octava Patrocinii S. Joseph
+05-16 S. Ubaldi Episcopi et Confessoris
+05-17 S. Paschalis Baylon Confessoris
+05-18 S. Venantii Martyris
+05-19 Dominica IV Post Pascha
+05-20 S. Bernardini Senensis Confessoris
+05-21 Feria Tertia infra Hebd IV post Octavam Paschæ
+05-22 Feria Quarta infra Hebd IV post Octavam Paschæ
+05-23 Feria Quinta infra Hebd IV post Octavam Paschæ
+05-24 Feria Sexta infra Hebd IV post Octavam Paschæ
+05-25 S. Gregorii VII Papæ et Confessoris
+05-26 Dominica V Post Pascha
+05-27 S. Bedæ Venerabilis Confessoris et Ecclesiæ Doctoris
+05-28 S. Augustini Episcopi et Confessoris
+05-29 S. Mariæ Magdalenæ de Pazzis Virginis
+05-30 In Ascensione Domini
+05-31 Beatæ Mariæ Virginis Reginæ
+06-01 S. Angelæ Mericiæ Virginis
+06-02 Dominica infra Octavam Ascensionis
+06-03 Feria II infra Octavam Ascensionis
+06-04 S. Francisci Caracciolo Confessoris
+06-05 S. Bonifatii Episcopi et Martyris
+06-06 In Octava Ascensionis
+06-07 Feria VI post Octavam Ascensionis
+06-08 Sabbato in Vigilia Pentecostes
+06-09 Dominica Pentecostes
+06-10 Die II infra octavam Pentecostes
+06-11 Die III infra octavam Pentecostes
+06-12 Feria Quarta Quattuor Temporum Pentecostes
+06-13 Feria Quinta infra octavam Pentecostes
+06-14 Feria Sexta Quattuor Temporum Pentecostes
+06-15 Sabbato Quattuor Temporum Pentecostes
+06-16 Dominica Sanctissimæ Trinitatis
+06-17 Feria Secunda infra Hebd I post Octavam Pentecostes
+06-18 S. Ephræm Syri Confessoris et Ecclesiæ Doctoris
+06-19 S. Julianæ de Falconeriis Virginis
+06-20 Festum Sanctissimi Corporis Christi
+06-21 Feria Sexta infra octavam Corporis Christi
+06-22 Sabbato infra octavam Corporis Christi
+06-23 Dominica II Post Pentecosten infra Octavam Corporis Christi
+06-24 In Nativitate S. Joannis Baptistæ
+06-25 Feria Tertia infra Octavam Corporis Christi
+06-26 Feria Quarta infra Octavam Corporis Christi
+06-27 In Octava Sanctissimi Corporis Christi
+06-28 Sacratissimi Cordis Domini Nostri Jesu Christi
+06-29 SS. Apostolorum Petri et Pauli
+06-30 Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C
+07-01 Pretiosissimi Sanguinis Domini Nostri Jesu Christi
+07-02 In Visitatione Beatæ Mariæ Virginis
+07-03 S. Leonis Papæ et Confessoris
+07-04 Die VII infra Octavam SSmi Cordis Jesu
+07-05 In Octava SSmi Cordis Jesu
+07-06 In Octava Ss. Apostolorum Petri et Pauli
+07-07 Dominica IV Post Pentecosten
+07-08 S. Elisabeth Reg. Portugaliæ Viduæ
+07-09 Feria tertia infra Hebd IV post Octavam Pentecostes
+07-10 Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum
+07-11 S. Pii I Papæ et Martyris
+07-12 S. Joannis Gualberti Abbatis
+07-13 S. Anacleti Papæ et Martyris
+07-14 Dominica V Post Pentecosten
+07-15 S. Henrici Imperatoris Confessoris
+07-16 In Commemoratione Beatæ Mariæ Virginis de Monte Carmelo
+07-17 S. Alexii Confessoris
+07-18 S. Camilli de Lellis Confessoris
+07-19 S. Vincentii a Paulo Confessoris
+07-20 S. Hieronymi Æmiliani Confessoris
+07-21 Dominica VI Post Pentecosten
+07-22 S. Mariæ Magdalenæ Pœnitentis
+07-23 S. Apollinaris Episcopi et Martyris
+07-24 In Vigilia S. Jacobi Ap.
+07-25 S. Jacobi Apostoli
+07-26 S. Annæ Matris B.M.V.
+07-27 Sanctæ Mariæ Sabbato
+07-28 Dominica VII Post Pentecosten
+07-29 S. Marthæ Virginis
+07-30 S. Abdon et Sennen Martyrum
+07-31 S. Ignatii Confessoris
+08-01 S. Petri ad Vincula
+08-02 S. Alfonsi Mariæ de Ligorio Episcopi Confessoris et Ecclesiæ Doctoris
+08-03 De Inventione S. Stephani Protomartyris
+08-04 Dominica VIII Post Pentecosten I. Augusti
+08-05 Sanctæ Mariæ Virginis ad Nives
+08-06 In Transfiguratione Domini Nostri Jesu Christi
+08-07 S. Cajetani Confessoris
+08-08 Ss. Cyriaci, Largi et Smaragdi Martyrum
+08-09 S. Joannis Mariæ Vianney Confessoris
+08-10 S. Laurentii Martyris
+08-11 Dominica IX Post Pentecosten II. Augusti
+08-12 S. Claræ Virginis
+08-13 Ss. Hippolyti et Cassiani Martyrum
+08-14 In Vigilia Assumptionis B.M.V.
+08-15 In Assumptione Beatæ Mariæ Virginis
+08-16 S. Joachim Confessoris, Patris B. M. V.
+08-17 S. Hyacinthi Confessoris
+08-18 Dominica X Post Pentecosten III. Augusti
+08-19 S. Joannis Eudes Confessoris
+08-20 S. Bernardi Abbatis et Ecclesiæ Doctoris
+08-21 S. Joannæ Franciscæ Frémiot de Chantal Viduæ
+08-22 Immaculati Cordis Beatæ Mariæ Virginis
+08-23 S. Philippi Benitii Confessoris
+08-24 S. Bartholomæi Apostoli
+08-25 Dominica XI Post Pentecosten IV. Augusti
+08-26 S. Zephyrini Papæ et Martyris
+08-27 S. Josephi Calasanctii Confessoris
+08-28 S. Augustini Episcopi et Confessoris et Ecclesiæ Doctoris
+08-29 In Decollatione S. Joannis Baptistæ
+08-30 S. Rosæ a Sancta Maria Limanæ Virginis
+08-31 S. Raymundi Nonnati Confessoris
+09-01 Dominica XII Post Pentecosten I. Septembris
+09-02 S. Stephani Hungariæ Regis Confessoris
+09-03 S. Pii X Papæ Confessoris
+09-04 Feria Quarta infra Hebd XII post Octavam Pentecostes I. Septembris
+09-05 S. Laurentii Justiniani Episcopi et Confessoris
+09-06 Feria Sexta infra Hebd XII post Octavam Pentecostes I. Septembris
+09-07 Sanctæ Mariæ Sabbato
+09-08 In Nativitate Beatæ Mariæ Virginis
+09-09 S. Gorgonii Martyris
+09-10 S. Nicolai de Tolentino Confessoris
+09-11 Ss. Proti et Hyacinthi Martyrum
+09-12 S. Nominis Beatæ Mariæ Virginis
+09-13 Feria Sexta infra Hebd XIII post Octavam Pentecostes II. Septembris
+09-14 In Exaltatione Sanctæ Crucis
+09-15 Septem Dolorum Beatæ Mariæ Virginis
+09-16 Ss. Cornelii Papæ et Cypriani Episcopi, Martyrum
+09-17 Impressionis Stigmatum S. Francisci
+09-18 S. Josephi de Cupertino Confessoris
+09-19 S. Januarii Episcopi et Sociorum Martyrum
+09-20 Ss. Eustachii et Sociorum Martyrum
+09-21 S. Matthæi Apostoli et Evangelistæ
+09-22 Dominica XV Post Pentecosten IV. Septembris
+09-23 S. Lini Papæ et Martyris
+09-24 Beatæ Mariæ Virginis de Mercede
+09-25 Feria Quarta infra Hebd XV post Octavam Pentecostes IV. Septembris
+09-26 Ss. Cypriani et Justinæ Virginis, Martyrum
+09-27 Ss. Cosmæ et Damiani Martyrum
+09-28 S. Wenceslai Ducis et Martyris
+09-29 In Dedicatione S. Michaëlis Archangelis
+09-30 S. Hieronymi Presbyteris Confessoris et Ecclesiæ Doctoris
+10-01 S. Remigii Episcopi et Confessoris
+10-02 Ss. Angelorum Custodum
+10-03 S. Theresiæ a Jesu Infante Virginis
+10-04 S. Francisci Confessoris
+10-05 Sanctæ Mariæ Sabbato
+10-06 Dominica XVII Post Pentecosten II. Octobris
+10-07 Sacratissimi Rosarii Beatæ Mariæ Virginis
+10-08 S. Birgittæ Viduæ
+10-09 S. Joannis Leonardi Confessoris
+10-10 S. Francisci Borgiæ Confessoris
+10-11 Maternitatis Beatæ Mariæ Virginis
+10-12 Sanctæ Mariæ Sabbato
+10-13 Dominica XVIII Post Pentecosten III. Octobris
+10-14 S. Callisti Papæ et Martyris
+10-15 S. Teresiæ Virginis
+10-16 S. Hedwigis Viduæ
+10-17 S. Margaritæ Mariæ Alacoque Virginis
+10-18 S. Lucæ Evangelistæ
+10-19 S. Petri de Alcantara Confessoris
+10-20 Dominica XIX Post Pentecosten IV. Octobris
+10-21 S. Hilarionis Abbatis
+10-22 Feria Tertia infra Hebd XIX post Octavam Pentecostes IV. Octobris
+10-23 Feria Quarta infra Hebd XIX post Octavam Pentecostes IV. Octobris
+10-24 S. Raphaëlis Archangeli
+10-25 Ss. Chrysanthi et Dariæ Martyrum
+10-26 In Vigilia Ss. Simonis et Judæ Ap.
+10-27 Domini Nostri Jesu Christi Regis
+10-28 Ss. Simonis et Judæ Apostolorum
+10-29 Feria Tertia infra Hebd XX post Octavam Pentecostes V. Octobris
+10-30 Feria Quarta infra Hebd XX post Octavam Pentecostes V. Octobris
+10-31 In Vigilia Omnium Sanctorum
+11-01 Omnium Sanctorum
+11-02 In Commemoratione Omnium Fidelium Defunctorum
+11-03 Dominica XXI Post Pentecosten I. Novembris
+11-04 S. Caroli Episcopi et Confessoris
+11-05 Quinta die infra Octavam Omnium Sanctorum
+11-06 Sexta die infra Octavam Omnium Sanctorum
+11-07 Septima die infra Octavam Omnium Sanctorum
+11-08 In Octava Omnium Sanctorum
+11-09 In Dedicatione Archibasilicæ Ss. Salvatoris
+11-10 Dominica XXII Post Pentecosten III. Novembris
+11-11 S. Martini Episcopi et Confessoris
+11-12 S. Martini Papæ et Martyris
+11-13 S. Didaci Confessoris
+11-14 S. Josaphat Episcopi et Martyris
+11-15 S. Alberti Magni Episcopi Confessoris et Ecclesiæ Doctoris
+11-16 S. Gertrudis Virginis
+11-17 Dominica XXIII Post Pentecosten IV. Novembris
+11-18 In Dedicatione Basilicarum Ss. Apostolorum Petri et Pauli
+11-19 S. Elisabeth Viduæ
+11-20 S. Felicis de Valois Confessoris
+11-21 In Præsentatione Beatæ Mariæ Virginis
+11-22 S. Cæciliæ Virginis et Martyris
+11-23 S. Clementis Papæ et Martyris
+11-24 Dominica XXIV et Ultima Post Pentecosten V. Novembris
+11-25 S. Catharinæ Virginis et Martyris
+11-26 S. Silvestri Abbatis
+11-27 Feria Quarta infra Hebd XXIV post Octavam Pentecostes V. Novembris
+11-28 Feria Quinta infra Hebd XXIV post Octavam Pentecostes V. Novembris
+11-29 In Vigilia S. Andreæ Apostoli
+11-30 S. Andreæ Apostoli
+12-01 Dominica I Adventus
+12-02 S. Bibianæ Virginis et Martyris
+12-03 S. Francisci Xaverii Confessoris
+12-04 S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris
+12-05 Feria V infra Hebd I Adventus
+12-06 S. Nicolai Episcopi et Confessoris
+12-07 S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris
+12-08 In Conceptione Immaculata Beatæ Mariæ Virginis
+12-09 De II die infra Octavam Concept. Immac. Beatæ Mariæ Virginis
+12-10 De III die infra Octavam Conceptionis Immaculatæ Beatæ Mariæ Virginis
+12-11 S. Damasi Papæ et Confessoris
+12-12 De V die infra Octavam Concept. Immac. Beatæ Mariæ Virginis
+12-13 S. Luciæ Virginis et Martyris
+12-14 De VII die infra Octavam Concept. Immac. Beatæ Mariæ Virginis
+12-15 Dominica III Adventus
+12-16 S. Eusebii Episcopi et Martyris
+12-17 Feria III infra Hebd III Adventus
+12-18 Feria IV Quattuor Temporum in Adventu
+12-19 Feria V infra Hebd III Adventus
+12-20 Feria VI Quattuor Temporum in Adventu
+12-21 S. Thomæ Apostoli
+12-22 Dominica IV Adventus
+12-23 Feria II infra Hebd IV Adventus
+12-24 In Vigilia Nativitatis Domini
+12-25 In Nativitate Domini
+12-26 S. Stephani Protomartyris
+12-27 S. Joannis Apostoli et Evangelistæ
+12-28 Ss. Innocentium
+12-29 Dominica Infra Octavam Nativitatis
+12-30 Diei VI infra Octavam Nativitatis
+12-31 S. Silvestri Papæ et Confessoris
