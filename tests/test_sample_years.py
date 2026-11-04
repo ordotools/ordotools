@@ -69,6 +69,15 @@ def same_feast(ours, theirs):
     wa, wb = words(ours), words(theirs)
     if wa == ["de", "ea"]:  # ordotools' generic name for a feria
         return bool(wb) and wb[0] in FERIA
+    if "ultima" in wa or "ultima" in wb:
+        # Last Sunday after Pentecost: ordotools counts on (XXV, XXVI...), the samples
+        # number it XXIII/XXIV. "Ultima" is the word both sides share.
+        return "ultima" in wa and "ultima" in wb
+    m = re.search(r",\s*([IVXL]+)\s+Epiphani", ours)
+    if m and wa[:1] == ["dominica"]:
+        # Resumed Sunday after Epiphany: "Dominica XXIV post Pentecosten, V Epiphania".
+        # The sample names it by the Epiphany Sunday, so compare that part.
+        return same_feast(f"Dominica {m.group(1)} post Epiphaniam", theirs)
     a, b = {w for w in wa if w not in STOP}, {w for w in wb if w not in STOP}
     if wa[:1] == ["de"] and "die" in wa and "infra" in wb:
         # Day within an octave: ordotools counts "De III die", the samples may name the weekday.
@@ -88,36 +97,51 @@ def load_sample(path):
     return days
 
 
-def check_year(path):
-    """Return a list of problem strings for one sample year."""
+def compare_year(path):
+    """Days where ordotools and the sample disagree: [(mm-dd, ours or None, expected or None)]."""
     year = int(path.stem)
     expected = load_sample(path)
     got = {f.date.strftime("%m-%d"): f.name for f in LiturgicalCalendar(year, "roman", "la").build()}
-    problems = []
-    for date in sorted(expected.keys() | got.keys()):
-        if date not in got:
-            problems.append(f"{date}  missing from ordotools  (expected: {expected[date]})")
-        elif date not in expected:
-            problems.append(f"{date}  not in sample  (ordotools: {got[date]})")
-        elif not same_feast(got[date], expected[date]):
-            problems.append(f"{date}  ordotools: {got[date]!r}\n         expected:  {expected[date]!r}")
-    return problems
+    return [(date, got.get(date), expected.get(date))
+            for date in sorted(expected.keys() | got.keys())
+            if date not in got or date not in expected or not same_feast(got[date], expected[date])]
+
+
+def describe(date, ours, expected):
+    """One problem as display lines."""
+    if ours is None:
+        return [f"{date}  missing from ordotools  (expected: {expected})"]
+    if expected is None:
+        return [f"{date}  not in sample  (ordotools: {ours})"]
+    return [f"{date}  ordotools: {ours!r}", f"         expected:  {expected!r}"]
+
+
+def check_year(path):
+    """Return a list of problem strings for one sample year."""
+    return ["\n".join(describe(*row)) for row in compare_year(path)]
+
+
+def check_year_safe(path):
+    """check_year with the per-year timeout. Returns (problems, traceback text or None)."""
+    # ponytail: SIGALRM is Unix/main-thread only; use multiprocessing if this must run on Windows
+    signal.signal(signal.SIGALRM, _timeout)
+    signal.alarm(YEAR_TIMEOUT)
+    try:
+        return check_year(path), None
+    except Exception:
+        return [], traceback.format_exc()
+    finally:
+        signal.alarm(0)
 
 
 def run_all():
     crashed, mismatched, total_days = {}, {}, 0
-    # ponytail: SIGALRM is Unix/main-thread only; use multiprocessing if this must run on Windows
-    signal.signal(signal.SIGALRM, _timeout)
     for path in sorted(SAMPLE_DIR.glob("*.txt")):
-        signal.alarm(YEAR_TIMEOUT)
-        try:
-            problems = check_year(path)
-        except Exception:
-            crashed[path.stem] = traceback.format_exc()
-            print(f"\n💥 {path.stem}: crashed\n{crashed[path.stem]}")
+        problems, error = check_year_safe(path)
+        if error:
+            crashed[path.stem] = error
+            print(f"\n💥 {path.stem}: crashed\n{error}")
             continue
-        finally:
-            signal.alarm(0)
         total_days += len(problems)
         if problems:
             mismatched[path.stem] = len(problems)
@@ -154,6 +178,10 @@ def test_same_feast():
     assert same_feast("Feria II Majoris Hebd", "Feria Secunda Majoris Hebdomadæ")
     assert same_feast("In Festo DNJC Regis", "Domini Nostri Jesu Christi Regis")
     assert not same_feast("S Silvestri I PC", "Dominica Infra Octavam Nativitatis")
+    assert same_feast("Dominica XXIV post Pentecosten, V Epiphania", "Dominica V Post Epiphaniam III. Novembris")
+    assert not same_feast("Dominica XXIV post Pentecosten, V Epiphania", "Dominica VI Post Epiphaniam IV. Novembris")
+    assert same_feast("Dominica XXVI et ultima post Pentecosten", "Dominica XXIV et Ultima Post Pentecosten V. Novembris")
+    assert not same_feast("Dominica XXIV post Pentecosten", "Dominica XXIV et Ultima Post Pentecosten")
 
 
 def test_annunciation_transferred_out_of_holy_week():

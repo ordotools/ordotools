@@ -71,17 +71,24 @@ class Temporal:
 
         feasts = [
             "Christmas", "StStephan", "StJohn", "StsInnocents",
-            "StThomas", "StSylvester", "8_Chritmas_f6",
+            "StThomas",  "8_Chritmas_f6", "StSylvester"
         ]
 
-        for x, feast in enumerate(feasts):  # TODO: add special keys for 1-3 if they fall on a Sunday
+        # FIX: we are missing Christmas Eve
+
+        for x, feast in enumerate(feasts):
+            # TODO: add special keys for 1-3 if they fall on a Sunday
+            # This might just be the sunday within with a commemoration...
             date = christmas_days[x]
             if weekday(date) == "Sun" and x != 0:
                 if x in [4, 5]:
                     feast = f"D_{feast}"
                 elif x > 5:
                     feast = "D_Christmas"
+                # FIX: we are missing Dominica infra octavam Nativitatis reposita
             y |= {date: feast}
+            # NOTE: just a little hack, might break
+            y |= {self.christmas-days(1): "V_Christmas"}
         return y
 
     @cached_property
@@ -111,25 +118,34 @@ class Temporal:
     @cached_property
     def epiphany_octave(self) -> dict:
         """ Epiphany and its Sundays """
+
+        # Anticipation of the Vigil of the Epiphany
+        # - we have to add this as a commemoration of the Holy Innocents?
+        if weekday(self.epiphany-days(1)) == "Sun":
+            vigil_epiphany_date = self.epiphany-days(2)
+            feast_vigil_epiphany = "8_Innocents_Vig_Epiph"
+        else:
+            vigil_epiphany_date = self.epiphany-days(1)
+            feast_vigil_epiphany = "V_Epiphany"
+
         y = {
-            self.epiphany-days(1): "V_Epiphany",
+            vigil_epiphany_date: feast_vigil_epiphany,
             self.epiphany: "Epiphany",
             self.epiphany+days(7): "8_Epiphany",
         }
 
         # Pre-calculate epiphany dates
         epiphany_dates = [self.epiphany+days(x) for x in range(1, 7)]
-
         octave_counter = 1
         for x in range(6):
             the_date = epiphany_dates[x]
             date_weekday = weekday(the_date)
 
             if date_weekday != "Sun":
-                if date_weekday == "Sat":
-                    y |= {the_date: "8_Epiph_fs"}
-                else:
-                    y |= {the_date: f"8_Epiph_f{octave_counter+1}"}
+                # if date_weekday == "Sat":
+                #     y |= {the_date: "8_Epiph_fs"}
+                # else:
+                y |= {the_date: f"8_Epiph_f{octave_counter+1}"}
             else:
                 y |= {the_date: "D_Epiphany"}
 

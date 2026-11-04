@@ -32,6 +32,7 @@ show_help() {
     echo -e "  ${GREEN}run${NC}          Generate a calendar (default command)"
     echo -e "  ${GREEN}sweep${NC}        Build every year in a range and report failures"
     echo -e "  ${GREEN}test${NC}         Run tests"
+    echo -e "  ${GREEN}samples${NC}      Browse sample-year comparison results (TUI)"
     echo -e "  ${GREEN}benchmark${NC}    Run performance benchmarks"
     echo -e "  ${GREEN}setup${NC}        Setup development environment"
     echo -e "  ${GREEN}help${NC}         Display this help message"
@@ -312,6 +313,9 @@ main() {
             ;;
         test)
             run_tests "$@"
+            ;;
+        samples)
+            python "$SCRIPT_DIR/sample_years_tui.py"
             ;;
         benchmark)
             run_benchmark "$@"

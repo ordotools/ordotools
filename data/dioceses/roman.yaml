@@ -2330,7 +2330,7 @@ feasts:
 
 - id: margaritaer
   name_translations:
-    la: S Margaritæ R V
+    la: S Margaritæ Reginæ Viduæ
     en: St. Margaret, Queen V
   date: 06-10
   rank_verbose: sd
@@ -4461,9 +4461,9 @@ feasts:
   - 0
   - 0
 
-- id: mbvmerdece
+- id: mbvmercede
   name_translations:
-    la: BMV de Merdece
+    la: BMV de Mercede
   date: 09-24
   rank_verbose: dm
   rank_numeric: 14
@@ -5452,7 +5452,7 @@ feasts:
     la: In Dedicatione Basilicarum Ss Petri et Pauli App
   date: 11-18
   rank_verbose: dm
-  rank_numeric: 14
+  rank_numeric: 11
   color: white
   office_type: false
   mass_properties:
@@ -5770,11 +5770,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
-  - 2
-  - 6
-  - 8
-  - 3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
 
 - id: nicolai

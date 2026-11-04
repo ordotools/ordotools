@@ -93,6 +93,30 @@ feasts:
   - 0
   - 0
 
+- id: 8_Innocents_Vig_Epiph
+  name_translations:
+    la: Octava Ss Innocentium Mm.
+    en: Octave day of the Holy Innocents, Mm
+  date: 00-00
+  rank_verbose: s
+  rank_numeric: 20
+  color: red
+  office_type: false
+  mass_properties:
+    introit: Ex ore infantium
+    gloria: true
+    credo: true
+    preface: Communis
+  commemorations: 
+    - id: V_Epiphany
+  nobility:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+
 - id: SNameJesus
   name_translations:
     la: Ssmi Nominis Jesu
@@ -963,7 +987,7 @@ feasts:
     la: Dominica infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 12
   color: white
   office_type: false
   mass_properties:
@@ -1642,8 +1666,8 @@ feasts:
 
 - id: 8_Chritmas_f6
   name_translations:
-    la: Feria VI infra Octavam Nativitatis
-    en: Firday within the Octave of the Nativity
+    la: Diei VI infra Octavam Nativitatis
+    en: Friday within the Octave of the Nativity
   date: 00-00
   rank_verbose: sd
   rank_numeric: 16
@@ -9653,7 +9677,7 @@ feasts:
 - id: D_Epiph_5_22
   name_translations:
     la: Dominica XXII post Pentecosten, V Epiphania
-    en: 22th Sunday after Pentecost, 5th after Epiphany
+    en: 22nd Sunday after Pentecost, 5th after Epiphany
   date: 00-00
   rank_verbose: sd
   rank_numeric: 12
@@ -15753,7 +15777,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15775,7 +15799,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15797,7 +15821,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15819,7 +15843,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15841,7 +15865,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15863,7 +15887,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15907,7 +15931,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15929,7 +15953,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15951,7 +15975,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15973,7 +15997,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -15995,7 +16019,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16017,7 +16041,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16061,7 +16085,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16083,7 +16107,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16105,7 +16129,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16127,7 +16151,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16149,7 +16173,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16171,7 +16195,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16215,7 +16239,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16237,7 +16261,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16259,7 +16283,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16281,7 +16305,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16303,7 +16327,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -16325,7 +16349,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
