@@ -581,7 +581,7 @@ feasts:
     en: Maundy Thursday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 2
+  rank_numeric: 1
   color: white
   office_type: false
   mass_properties:
@@ -604,7 +604,7 @@ feasts:
     en: Good Friday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 2
+  rank_numeric: 1
   color: black
   office_type: false
   mass_properties:
@@ -627,7 +627,7 @@ feasts:
     en: Holy Saturday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 2
+  rank_numeric: 1
   color: purple
   office_type: false
   mass_properties:
@@ -672,7 +672,7 @@ feasts:
     la: Feria II infra Oct. Paschæ
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 2
+  rank_numeric: 1
   color: white
   office_type: false
   mass_properties:
@@ -695,7 +695,7 @@ feasts:
     la: Feria III infra Oct. Paschæ
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 2
+  rank_numeric: 1
   color: white
   office_type: false
   mass_properties:
@@ -2801,28 +2801,28 @@ feasts:
   - 3
   - 0
 
-- id: 8_Epiph_fs
-  name_translations:
-    la: Sabbato infra Oct Epiphaniæ
-    en: Saturday within the Octave of the Epiphany
-  date: 00-00
-  rank_verbose: feria
-  rank_numeric: 9
-  color: white
-  office_type: feria
-  mass_properties:
-    introit: Ecce advenit
-    gloria: true
-    credo: true
-    preface: Communis
-  commemorations: []
-  nobility:
-  - 8
-  - 2
-  - 6
-  - 13
-  - 3
-  - 0
+# - id: 8_Epiph_fs
+#   name_translations:
+#     la: Sabbato infra Oct Epiphaniæ
+#     en: Saturday within the Octave of the Epiphany
+#   date: 00-00
+#   rank_verbose: feria
+#   rank_numeric: 9
+#   color: white
+#   office_type: feria
+#   mass_properties:
+#     introit: Ecce advenit
+#     gloria: true
+#     credo: true
+#     preface: Communis
+#   commemorations: []
+#   nobility:
+#   - 8
+#   - 2
+#   - 6
+#   - 13
+#   - 3
+#   - 0
 
 - id: 8_Epiph_f2
   name_translations:
@@ -3595,7 +3595,7 @@ feasts:
     la: Dominica infra Hebd III in Quadragesima
   date: 00-00
   rank_verbose: sd I cl
-  rank_numeric: 8
+  rank_numeric: 1
   color: purple
   office_type: false
   mass_properties:
@@ -3639,7 +3639,7 @@ feasts:
     la: Dominica Passione
   date: 00-00
   rank_verbose: sd I cl
-  rank_numeric: 8
+  rank_numeric: 1
   color: purple
   office_type: false
   mass_properties:
@@ -3799,7 +3799,7 @@ feasts:
     la: Dominica Palmis
   date: 00-00
   rank_verbose: sd I cl
-  rank_numeric: 8
+  rank_numeric: 1
   color: purple
   office_type: false
   mass_properties:
@@ -15909,7 +15909,7 @@ feasts:
     la: Dominica II Adventus
   date: 00-00
   rank_verbose: sd II cl
-  rank_numeric: 12
+  rank_numeric: 8
   color: purple
   office_type: dominica
   mass_properties:
@@ -16063,7 +16063,7 @@ feasts:
     la: Dominica III Adventus
   date: 00-00
   rank_verbose: sd II cl
-  rank_numeric: 12
+  rank_numeric: 8
   color: pink
   office_type: dominica
   mass_properties:
@@ -16217,7 +16217,7 @@ feasts:
     la: Dominica IV Adventus
   date: 00-00
   rank_verbose: sd II cl
-  rank_numeric: 12
+  rank_numeric: 8
   color: purple
   office_type: dominica
   mass_properties:

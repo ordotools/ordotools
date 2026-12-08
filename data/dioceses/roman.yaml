@@ -5650,7 +5650,7 @@ feasts:
     la: In Vigilia S Andreæ Ap
   date: 11-29
   rank_verbose: v
-  rank_numeric: 22
+  rank_numeric: 19
   color: purple
   office_type: false
   mass_properties:
@@ -5940,7 +5940,7 @@ feasts:
     la: In Vigilia S Thomæ Ap
   date: 12-20
   rank_verbose: v
-  rank_numeric: 22
+  rank_numeric: 19
   color: purple
   office_type: false
   mass_properties:
