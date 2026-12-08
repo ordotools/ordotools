@@ -99,24 +99,24 @@ class LiturgicalCalendar:
                 lookup = date
                 if leap_year(self.year) and date.month == 2 and date.day >= 24:
                     lookup = date - days(1) if date.day > 24 else None
-                sanctoral_data_list = lookup and repo.get_feasts_for_date(
+                sanctoral_data_list = repo.get_feasts_for_date(
                     lookup.month, lookup.day, self.diocese
-                )
-                if not sanctoral_data_list and transfers:
-                    # a day with no feast of its own: offer it to the oldest
-                    # pending transfer; rank() re-queues it if the day impedes it
-                    transferred = transfers.pop(0)
-                    transferred.date = date
-                    yield [transferred, date]
+                ) if lookup else []
                 for s_data in sanctoral_data_list:
                     s_feast = self._hydrate_feast(date, s_data)
                     # a vigil falling on a Sunday is anticipated to the Saturday
                     if (s_feast.rank_numeric == 19
                             and "v" in s_feast.rank_verbose.lower()
                             and date.weekday() == 6):
-                        date -= days(1)
-                        s_feast.date = date
-                    yield [s_feast, date]
+                        s_feast.date = date - days(1)
+                    yield [s_feast, s_feast.date]
+                if transfers:
+                    # offer the oldest pending transfer to this day; rank()
+                    # re-queues it if the day impedes it
+                    transfers.sort(key=lambda f: (f.rank_numeric, f.nobility))
+                    transferred = transfers.pop(0)
+                    transferred.date = date
+                    yield [transferred, date]
         for sanctoral, date in cal_merger():
             # print(f"\r[Processing] {date}".ljust(10), end="", flush=True)
             winner = rank(dynamic=sanctoral, static=full_calendar_map[date])

@@ -1095,11 +1095,11 @@ feasts:
     preface: De Sancto Ioseph
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 2
+  - 2
+  - 4
+  - 4
+  - 1
   - 0
 
 - id: benedicti
@@ -2220,8 +2220,8 @@ feasts:
   name_translations:
     la: Ss Marcellini, Petri atque Erasmi E Mm
   date: 06-02
-  rank_verbose: d
-  rank_numeric: 15
+  rank_verbose: s
+  rank_numeric: 22
   color: red
   office_type: false
   mass_properties:
@@ -4250,8 +4250,8 @@ feasts:
   name_translations:
     la: In Exaltatione S Crucis
   date: 09-14
-  rank_verbose: dm
-  rank_numeric: 14
+  rank_verbose: d II cl
+  rank_numeric: 10
   color: red
   office_type: false
   mass_properties:
@@ -5451,8 +5451,8 @@ feasts:
   name_translations:
     la: In Dedicatione Basilicarum Ss Petri et Pauli App
   date: 11-18
-  rank_verbose: dm
-  rank_numeric: 11
+  rank_verbose: d II cl
+  rank_numeric: 10
   color: white
   office_type: false
   mass_properties:

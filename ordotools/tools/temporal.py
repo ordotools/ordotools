@@ -483,6 +483,11 @@ class Temporal:
 
             x += 1
 
+        # With only 23 Sundays the missing XXIII is anticipated on the Saturday
+        # before the last one
+        if x - 1 == 23:
+            y[last_pent - days(1)] = "D_Pent_23"
+
         return y
 
     @cached_property
