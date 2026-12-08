@@ -1,7 +1,7 @@
 from ordotools.tools.commemorations import seasonal_commemorations
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
-from ordotools.tools.helpers import days
+from ordotools.tools.helpers import days, leap_year
 from ordotools.tools.rank import rank
 from ordotools.tools.rank import transferred_feasts as transfers
 from ordotools.tools.temporal import Temporal
@@ -93,24 +93,30 @@ class LiturgicalCalendar:
                 full_calendar_map[date] = self._hydrate_feast(date, data)
 
         def cal_merger():
-            prev_date = None
-            for date, existing_feast in list(full_calendar_map.items()):
+            for date in sorted(full_calendar_map):
+                # in a leap year the bissextile day is Feb 24, so the fixed
+                # feasts of Feb 24-28 are kept one day later (Matthias on 25th)
+                lookup = date
+                if leap_year(self.year) and date.month == 2 and date.day >= 24:
+                    lookup = date - days(1) if date.day > 24 else None
                 sanctoral_data_list = repo.get_feasts_for_date(
-                    date.month, date.day, self.diocese
-                )
+                    lookup.month, lookup.day, self.diocese
+                ) if lookup else []
                 for s_data in sanctoral_data_list:
                     s_feast = self._hydrate_feast(date, s_data)
-                    if prev_date is not None:
-                        # offer pending transfers to each day skipped since prev_date;
-                        # rank() re-queues the feast if that day impedes it too
-                        gap = prev_date + days(1)
-                        while gap < date and transfers:
-                            transferred = transfers.pop(0)
-                            transferred.date = gap
-                            yield [transferred, gap]
-                            gap += days(1)
-                    prev_date = date
-                    yield [s_feast, date]
+                    # a vigil falling on a Sunday is anticipated to the Saturday
+                    if (s_feast.rank_numeric == 19
+                            and "v" in s_feast.rank_verbose.lower()
+                            and date.weekday() == 6):
+                        s_feast.date = date - days(1)
+                    yield [s_feast, s_feast.date]
+                if transfers:
+                    # offer the oldest pending transfer to this day; rank()
+                    # re-queues it if the day impedes it
+                    transfers.sort(key=lambda f: (f.rank_numeric, f.nobility))
+                    transferred = transfers.pop(0)
+                    transferred.date = date
+                    yield [transferred, date]
         for sanctoral, date in cal_merger():
             # print(f"\r[Processing] {date}".ljust(10), end="", flush=True)
             winner = rank(dynamic=sanctoral, static=full_calendar_map[date])

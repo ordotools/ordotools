@@ -40,6 +40,7 @@ def commemorate(feast: Feast, commemoration: Feast) -> Feast:
 
 
 transferred_feasts = []
+ALL_SOULS = "commemorationeomniumfideliumdefunctorum"
 
 
 def transfer(feast: Feast, transferred: Feast) -> Feast:
@@ -92,8 +93,16 @@ def rank(dynamic: Feast, static: Feast):
         else:
             pass
 
+    # All Souls is never commemorated: it gives way to a Sunday and is transferred
+    for a, b in ((dynamic, static), (static, dynamic)):
+        if a.id == ALL_SOULS and b.rank_numeric in (1, 8, 12) and b.date.weekday() == 6:
+            ranked = transfer(b, a)
+            break
+
     # Major ferias and vigils
-    if d == 19 or s == 19:
+    if ranked is not None:
+        pass
+    elif d == 19 or s == 19:
         if d == 19:
             if "v" in dynamic.rank_verbose.lower():
                 if s == 22:

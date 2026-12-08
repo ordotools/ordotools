@@ -35,7 +35,8 @@ class Temporal:
         self.septuagesima = self._easter_date - weeks(9)
         self.christmas = self._christmas_date
         self.epiphany = self._epiphany_date
-        self.lastadvent = self._christmas_date - findsunday(self._christmas_date)
+        # Advent IV is the Sunday strictly before Christmas (a Sunday Christmas gives offset 0, so use 7)
+        self.lastadvent = self._christmas_date - (findsunday(self._christmas_date) or weeks(1))
 
     @cached_property
     def advent(self) -> dict:
@@ -76,16 +77,18 @@ class Temporal:
 
         # FIX: we are missing Christmas Eve
 
+        # The Sunday within the octave: on Dec 29-31 it takes the day over
+        # (Thomas / Sylvester are commemorated); on Dec 26-28 the feast of
+        # Stephen/John/Innocents wins and the Sunday is "reposita" on Dec 30.
+        sunday_in_octave = any(
+            weekday(d) == "Sun" for d in christmas_days[4:]
+        )
         for x, feast in enumerate(feasts):
-            # TODO: add special keys for 1-3 if they fall on a Sunday
-            # This might just be the sunday within with a commemoration...
             date = christmas_days[x]
-            if weekday(date) == "Sun" and x != 0:
-                if x in [4, 5]:
-                    feast = f"D_{feast}"
-                elif x > 5:
-                    feast = "D_Christmas"
-                # FIX: we are missing Dominica infra octavam Nativitatis reposita
+            if x >= 4 and weekday(date) == "Sun":
+                feast = "D_Christmas"
+            elif x == 5 and not sunday_in_octave:
+                feast = "D_Christmas_r"
             y |= {date: feast}
             # NOTE: just a little hack, might break
             y |= {self.christmas-days(1): "V_Christmas"}
@@ -166,12 +169,19 @@ class Temporal:
 
         i = 0
         # TODO: add D_HolyFamily as an option
-        y = {sunday_after_epiphany: "HolyFamily"}
+        if weekday(self.epiphany) == "Sun":
+            # no Sunday within the octave: Holy Family is held on the Saturday
+            # (Jan 12) and the following Sunday is the Octave Day itself
+            y = {self.epiphany+days(6): "HolyFamily"}
+        else:
+            y = {sunday_after_epiphany: "HolyFamily"}
 
         while calc_date(i, 0) != self.septuagesima and i+1 < 7:
             sunday_date = calc_date(i, 0)
             if sunday_date != sunday_after_epiphany:
                 y |= {sunday_date: f"D_Epiph_{i+1}"}
+            elif weekday(self.epiphany) == "Sun":
+                pass  # the Octave Day keeps this Sunday
 
             for j in range(6):
                 feria_date = calc_date(i, j+1)
@@ -188,6 +198,11 @@ class Temporal:
                             f"de_Epiph_{i+1}_{j+2}"
                         }
             i += 1
+
+        # A Sunday after Epiphany crowded out by Septuagesima is anticipated
+        # on the Saturday before it
+        if i+1 <= 6:
+            y |= {self.septuagesima-days(1): f"D_Epiph_{i+1}"}
 
         return [y, i+1]
 
@@ -375,7 +390,7 @@ class Temporal:
         and octaves of Corpus Christi and the Sacred Heart.
         """
         pentecost_date = self.easter + weeks(7)
-        last_pent = self.christmas - findsunday(self.christmas) - weeks(4)
+        last_pent = self.lastadvent - weeks(4)
         y = {pentecost_date: 'Pentecost'}
 
         # Pre-calculate pentecost week dates
@@ -389,13 +404,20 @@ class Temporal:
                 y[date] = f"8Pent_f{fer if fer != 7 else 's'}"
 
         # Process remaining Sundays after Pentecost
-        x, e = 1, 0
-        september_count = 0
+        x = 1
+        # September Ember days: the Wednesday after the Exaltation of the Cross
+        # (Sept 14), with the Friday and Saturday following
+        sept_14 = day(self.year, 9, 14)
+        ember_wed = sept_14 + days((2 - sept_14.weekday()) % 7 or 7)
+        ember_sept = {ember_wed: 3, ember_wed+days(2): 5, ember_wed+days(3): 6}
         corpuschristi_count = 1
         sacredheart_count = 1
 
-        # Get leftovers from post-epiphany once to avoid repeated calculations
-        leftovers = self.post_epiphany[1]
+        # The last Sunday is always the 24th after Pentecost; any Sundays beyond
+        # that are filled by the *last* Sundays after Epiphany (VI, then V, ...)
+        # on the Sundays just before it.
+        extras = max(0, (last_pent - pentecost_date).days // 7 - 24)
+        resumed = {last_pent - weeks(extras-k): 7-extras+k for k in range(extras)}
 
         while pentecost_date + weeks(x) != last_pent + weeks(1):  # i.e., until Advent 1
             sunday_date = pentecost_date + weeks(x)
@@ -410,15 +432,10 @@ class Temporal:
                 sunday = f'Pent_{x}'
             elif sunday_date == last_pent:
                 sunday = f"UltPent_{x}"  # TODO: if the final 23rd, 24th anti.
-            elif sunday_date + weeks(1) == last_pent - weeks(6-leftovers) + weeks(e):
-                sunday = f'Epiph_{leftovers+e}_{x}'
-                e += 1
+            elif sunday_date in resumed:
+                sunday = f'Epiph_{resumed[sunday_date]}_{x}'
             else:
                 sunday = f'Pent_{x}'
-
-            # Track September for Ember days
-            if sunday_date.strftime('%B') == "September":
-                september_count += 1
 
             # Pre-calculate weekday dates
             week_dates = [sunday_date + days(d) for d in range(7)]
@@ -451,7 +468,7 @@ class Temporal:
                     else:
                         y[date] = "8_SacredHeart"
                     sacredheart_count += 1
-                elif september_count == 3 and d in [3, 5, 6]:
+                elif ember_sept.get(date) == d:
                     y[date] = f"Ember_Sept_{d+1 if d != 6 else 's'}"
                 elif chK != "" and d == 0:
                     y[date] = "ChristKing"
@@ -465,6 +482,11 @@ class Temporal:
                         y[date] = f"{prefix}_{sunday}{suffix}"
 
             x += 1
+
+        # With only 23 Sundays the missing XXIII is anticipated on the Saturday
+        # before the last one
+        if x - 1 == 23:
+            y[last_pent - days(1)] = "D_Pent_23"
 
         return y
 

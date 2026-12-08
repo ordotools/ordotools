@@ -40,7 +40,7 @@ STOP = set("""
 """.replace("j", "i").split())  # j/i are interchangeable in Latin, see words()
 ORDINALS = {"prima": "i", "secunda": "ii", "tertia": "iii", "quarta": "iv",
             "quinta": "v", "sexta": "vi", "septima": "vii"}
-SYNONYMS = {"resurrectionis": "pascha", "solemnitas": "patrocinii", "solemnitatis": "patrocinii"}
+SYNONYMS = {"felicis": "felix", "resurrectionis": "pascha", "solemnitas": "patrocinii", "solemnitatis": "patrocinii"}
 FERIA = {"feria", "sabbato", "sabbatum"}
 ROMAN = re.compile(r"^[ivxl]+$")
 
