@@ -1,0 +1,102 @@
+"""Every occurrence and transfer decision is recorded with an honest basis."""
+import re
+from datetime import datetime
+
+from ordotools import LiturgicalCalendar
+from ordotools.tools.feast import Feast
+from ordotools.tools.rank import rank, transferred_feasts
+from ordotools.tools.trace import DAGGER, PENDING, TRACE
+from tests.test_citations import DOCS, citation_exists
+
+ALL_SOULS = "commemorationeomniumfideliumdefunctorum"
+
+
+def built(year):
+    cal = LiturgicalCalendar(year, "Roman", "la")
+    feasts = cal.build()
+    return cal, feasts
+
+
+def everything(cal):
+    return [(date, d) for date, ds in cal.decisions.items() for d in ds]
+
+
+def test_every_commemoration_has_a_record():
+    cal, feasts = built(2026)
+    for f in feasts:
+        for c in f.commemorations:
+            if not str(c.id).startswith("999"):  # Mass orations, not Office
+                assert any(d.outcome == "commemorated" and d.loser == c.id
+                           for d in cal.decisions.get(f.date, [])), (f.date, c.id)
+
+
+def test_all_souls_on_sunday():
+    cal, _ = built(2025)
+    moved = [d for _, d in everything(cal)
+             if d.loser == ALL_SOULS and d.outcome == "transferred"]
+    assert moved and "DA.4.6" in moved[0].citations
+
+
+def test_basis_and_citations_are_honest():
+    for year in range(1900, 2101):
+        cal, _ = built(year)
+        for date, d in everything(cal):
+            assert date.year == year
+            assert all(citation_exists(c) for c in d.citations), d.citations
+            if d.basis == "undecided":
+                assert not d.citations
+            if d.citations:
+                assert d.basis != "undecided"
+
+
+def test_every_transfer_ends_somewhere():
+    for year in range(1900, 2101):
+        cal, _ = built(year)
+        records = [d for _, d in everything(cal)]
+        sent = [d.loser for d in records if d.outcome == "transferred"]
+        ended = {d.winner if d.winner in sent else d.loser
+                 for d in records if d.outcome in ("placed", "unplaced")}
+        assert set(sent) == ended, (year, set(sent) ^ ended)
+        assert len(sent) == len(set(sent)), (year, sent)  # once per transfer
+
+
+def test_rank_outside_the_table_is_undecided():
+    TRACE.clear()
+    PENDING.clear()
+    transferred_feasts.clear()
+    date = datetime(2026, 1, 15)
+    a = Feast(id="a", date=date, rank_numeric=99, rank_verbose="?", color="white")
+    b = Feast(id="b", date=date, rank_numeric=22, rank_verbose="s", color="white")
+    rank(a, b)
+    assert [d.basis for d in TRACE[date]] == ["undecided"]
+
+
+def test_dagger_matches_editorial_notes():
+    notes = (DOCS / "editorial_notes.md").read_text(encoding="utf-8")
+    assert DAGGER == set(re.findall(r"^- `((?:DA|RG)\.\d+\.\d+)`", notes, re.M))
+
+
+def records_for(year, loser):
+    cal, _ = built(year)
+    return [(date, d) for date, d in everything(cal) if d.loser == loser]
+
+
+def test_ordinary_weekday_yields_to_a_feast_under_rg_5_1():
+    # labelled "sd" in the data, but it is a per annum feria all the same
+    [(_, d)] = [r for r in records_for(1900, "de_Pent_4_f5")]
+    assert d.citations == ("RG.5.1",)
+
+
+def test_rg_5_1_is_not_cited_for_dropping_rogation_wednesday():
+    # RG.5.1 asks for a commemoration of such days; it cannot justify omission
+    [(_, d)] = records_for(2026, "Rogation_3")
+    assert d.citations == () and d.basis == "undecided"
+
+
+def test_nine_lesson_office_excludes_our_lady_on_saturday():
+    for _, d in records_for(1900, "lady_saturday"):
+        if d.winner == "fabianisebastiani":
+            assert d.citations == ("RG.8.1",)
+            break
+    else:
+        raise AssertionError("no record for Ss Fabian and Sebastian")

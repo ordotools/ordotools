@@ -5,6 +5,7 @@ from ordotools.tools.helpers import days, leap_year
 from ordotools.tools.rank import rank
 from ordotools.tools.rank import transferred_feasts as transfers
 from ordotools.tools.temporal import Temporal
+from ordotools.tools import trace
 from ordotools.tools.repositories.feasts_repo import FeastsRepository
 from ordotools.tools.repositories.translations_repo import TranslationsRepository
 
@@ -16,6 +17,8 @@ class LiturgicalCalendar:
         self.diocese = diocese
         self.language = language
         self.temporal_map = Temporal(self.year).get_temporal_calendar
+        # date -> [trace.Decision], filled by build()
+        self.decisions = {}
 
     def _hydrate_feast(self, date, feast_data: dict) -> Feast:
         commemorations = []
@@ -84,16 +87,37 @@ class LiturgicalCalendar:
                         calendar_map[oct_day.date] = oct_day
         return sorted(calendar_map.values(), key=lambda x: x.date)
 
+    def _trace_leftovers(self, calendar: list, stored: set) -> None:
+        """Record what no rank() decision accounts for."""
+        for feast in transfers:  # transferred but never given a day
+            moved_from = trace.PENDING.pop(feast.id, None)
+            if moved_from:
+                trace.record(moved_from, "transfer", "unplaced", None, feast.id)
+        for feast in calendar:
+            done = {d.loser for d in trace.TRACE.get(feast.date, ())
+                    if d.outcome == "commemorated"}
+            for com in feast.commemorations:
+                cid = str(com.id)
+                if cid.startswith("999") or cid in done:  # 999xx: Mass orations
+                    continue
+                # "supplied": it came with the calendar data. Otherwise it was
+                # carried here with a transferred office, and no rule says so.
+                trace.record(feast.date, "occurrence", "commemorated", feast.id,
+                             cid, basis="supplied" if cid in stored else None)
+
     def build(self) -> list:
         # ponytail: module globals reset per build; not thread-safe, move onto
         # the instance if builds ever run concurrently
         transfers.clear()
         MONTH.clear()
+        trace.reset()
+        stored = set()  # commemorations that come with a feast's own data
         repo = FeastsRepository()
         full_calendar_map = {}
         for date, feast_id in self.temporal_map.items():
             data = repo.get_feast(feast_id)
             if data:
+                stored.update(str(c["id"]) for c in data["commemorations"] or ())
                 full_calendar_map[date] = self._hydrate_feast(date, data)
 
         def cal_merger():
@@ -107,6 +131,7 @@ class LiturgicalCalendar:
                     lookup.month, lookup.day, self.diocese
                 ) if lookup else []
                 for s_data in sanctoral_data_list:
+                    stored.update(str(c["id"]) for c in s_data["commemorations"] or ())
                     s_feast = self._hydrate_feast(date, s_data)
                     # a vigil falling on a Sunday is anticipated to the Saturday
                     if (s_feast.rank_numeric == 19
@@ -143,6 +168,9 @@ class LiturgicalCalendar:
         calendar_list = self.find_octave(calendar_list)
         calendar_list = seasonal_commemorations(calendar_list, self.year)
         names = TranslationsRepository().get_translations(self.language)
+
+        self._trace_leftovers(calendar_list, stored)
+        self.decisions = {d: list(records) for d, records in trace.TRACE.items()}
 
         # TODO: add the translations for the commemorations
         for feast in calendar_list:

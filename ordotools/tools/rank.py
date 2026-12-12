@@ -1,6 +1,7 @@
 from ordotools.tools.feast import Feast
 from ordotools.tools.feast import Commemoration
-from ordotools.tools.tables import OCCURRENCE
+from ordotools.tools.tables import OCCURRENCE, OCC_COLUMNS, OCC_ROWS
+from ordotools.tools.trace import PENDING, record
 import logging
 
 
@@ -55,26 +56,125 @@ def transfer(feast: Feast, transferred: Feast) -> Feast:
     return feast
 
 
-def nobility(one: Feast, two: Feast, handler: int) -> Feast:
+def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
+    """Table codes 7 and 8: the office of the nobler. `cell` is the citation."""
     logging.debug(f"Ranking by nobility between {one.id} and {two.id}")
+
+    def decided(winner, loser):
+        # The rubric for "nobler" is DA.2.1, but what the six numbers mean is
+        # undocumented, so only the table cell is cited. All zeros means the
+        # feast has no data at all, and then nothing was really decided.
+        known = any(one.nobility) and any(two.nobility)
+        record(winner.date, "occurrence",
+               "commemorated" if handler == 7 else "transferred",
+               winner.id, loser.id, cell if known else ())
     length = min(len(one.nobility), len(two.nobility))
     for i in range(length):
         if one.nobility[i] < two.nobility[i]:
             if handler == 7:
+                decided(one, two)
                 return commemorate(one, two)
             else:
-                return transfer(one, two)
+                return move(one, two, decided)
         elif one.nobility[i] > two.nobility[i]:
             if handler == 7:
+                decided(two, one)
                 return commemorate(two, one)
             else:
-                return transfer(two, one)
+                return move(two, one, decided)
     else:
-        # Fallback if identical
+        # Fallback if identical: no rule picks between them
+        record(one.date, "occurrence", "commemorated", one.id, two.id)
         return commemorate(one, two)
 
 
+def move(feast: Feast, transferred: Feast, decided) -> Feast:
+    """transfer(), recording it only the first time the office is moved."""
+    if transferred.id not in PENDING:
+        PENDING[transferred.id] = transferred.date
+        decided(feast, transferred)
+    return transfer(feast, transferred)
+
+
+def is_sunday(feast: Feast) -> bool:
+    return feast.id.startswith("D_") and feast.date.weekday() == 6
+
+
+def is_double_i_or_ii(feast: Feast) -> bool:
+    return feast.rank_verbose.startswith("d") and "I cl" in feast.rank_verbose
+
+
+def yields_as_ordinary_feria(feria: Feast, winner: Feast) -> bool:
+    """RG.5.1: a per annum feria is said only when no Double, Semidouble,
+    Simple, octave or Our Lady's Saturday Office falls on it. The ferias of
+    Advent and the Rogations are excluded: the same paragraph requires their
+    commemoration, so it cannot justify dropping them. (Lent, Ember and vigil
+    days do not have rank 23.) Some weekdays are labelled "sd" in the data,
+    so the test is on the id, not the label.
+    """
+    return (feria.id.startswith("de_") and not feria.id.startswith("de_Advent")
+            and winner.rank_numeric not in (19, 23))
+
+
+def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
+    """Paragraphs that say what the table cell just did, and nothing else.
+
+    A paragraph is added only when the text agrees with the outcome; the table
+    remains the deciding source.
+    """
+    winner, loser = (one, two) if code in (1, 3, 5) else (two, one)
+    cited = []
+    if is_sunday(two):  # the column office really is a Sunday
+        column = two.rank_numeric
+        # DA.4.1: a I class Sunday is always kept; a II class Sunday yields
+        # only to a Double of the I class (row 0).
+        if column == 1 and winner is two:
+            cited.append("DA.4.1")
+        if column == 8 and (winner is two) == (row != 0):
+            cited.append("DA.4.1")
+        # DA.4.2: a minor Sunday is kept unless a Double of the I or II class
+        # (rows 0 and 1) occurs.
+        if column == 12 and (winner is two) == (row > 1):
+            cited.append("DA.4.2")
+    # DA.4.3: impeded Doubles of the I and II class are transferred
+    if code in (5, 6) and is_double_i_or_ii(loser):
+        cited.append("DA.4.3")
+    # DA.4.4: impeded Greater and Lesser Doubles and Semidoubles are not
+    # transferred but commemorated or omitted
+    if (code in (3, 4) and loser.rank_verbose.startswith(("d", "sd"))
+            and "cl" not in loser.rank_verbose and not is_sunday(loser)):
+        cited.append("DA.4.4")
+    # NOT.13: the Circumcision is preferred to any occurring feast
+    if winner.id == "Circumcision":
+        cited.append("NOT.13")
+    return tuple(cited)
+
+
 def rank(dynamic: Feast, static: Feast):
+    """Which of two occurring offices is kept, recording why (see trace.py)."""
+    queued = {f.id for f in transferred_feasts}
+    offered = [f for f in (dynamic, static)
+               if f.id in PENDING and f.id not in queued]
+    result = _rank(dynamic, static)
+    for f in offered:
+        if f.id in PENDING and f.id not in {q.id for q in transferred_feasts}:
+            placed(f, result)
+    return result
+
+
+def placed(feast: Feast, result: Feast) -> None:
+    kept = result is not None and result.id == feast.id
+    cited = ()
+    if kept and feast.id == ALL_SOULS:
+        cited = ("DA.4.6",)  # All Souls has the 3rd as its proper seat
+    elif kept and is_double_i_or_ii(feast):
+        cited = ("DA.4.3",)  # moved to the next free day
+    record(feast.date, "transfer", "placed",
+           feast.id if kept else None, None if kept else feast.id,
+           cited, moved_from=PENDING.pop(feast.id))
+
+
+def _rank(dynamic: Feast, static: Feast):
     group_one = (2, 5, 6, 7, 10, 13, 11, 14, 15, 16, 18, 19, 20, 22)
     group_two = (1, 8, 12, 3, 2, 5, 6, 7, 10, 4, 13, 11, 14, 15, 16, 9, 17, 18, 19, 20, 21)
 
@@ -97,7 +197,9 @@ def rank(dynamic: Feast, static: Feast):
     # All Souls is never commemorated: it gives way to a Sunday and is transferred
     for a, b in ((dynamic, static), (static, dynamic)):
         if a.id == ALL_SOULS and b.rank_numeric in (1, 8, 12) and b.date.weekday() == 6:
-            ranked = transfer(b, a)
+            # DA.4.6: All Souls on a Sunday gives way and goes to the 3rd
+            ranked = move(b, a, lambda w, x: record(
+                w.date, "occurrence", "transferred", w.id, x.id, ("DA.4.6",)))
             break
 
     # Major ferias and vigils
@@ -121,10 +223,19 @@ def rank(dynamic: Feast, static: Feast):
     elif d == 21:  # Our Lady Saturday
         if s < 22:
             ranked = static
+            # RG.8.1: not said when a vigil or an office of nine lessons occurs
+            record(static.date, "occurrence", "omitted", static.id, dynamic.id,
+                   ("RG.8.1",) if s <= 19 else ())
     elif d == 23:  # Feria
         ranked = static
+        # RG.5.1: an ordinary feria gives way to any feast in the Calendar
+        record(static.date, "occurrence", "omitted", static.id, dynamic.id,
+               ("RG.5.1",) if yields_as_ordinary_feria(dynamic, static) else ())
     elif s == 23:
         ranked = dynamic
+        # RG.5.1, as above, from the other side
+        record(dynamic.date, "occurrence", "omitted", dynamic.id, static.id,
+               ("RG.5.1",) if yields_as_ordinary_feria(static, dynamic) else ())
     elif d in group_one and s in group_two:
         one, two = dynamic, static
     else:
@@ -156,7 +267,7 @@ def rank(dynamic: Feast, static: Feast):
                 if one.rank_numeric in group:
                     return count
             else:
-                return 0
+                return None
 
         def position_two() -> int:
             group_two_grouped = (
@@ -182,28 +293,52 @@ def rank(dynamic: Feast, static: Feast):
                 if two.rank_numeric in group:
                     return 16 - count
             else:
-                return 0
+                return None
 
-        ranking_result = OCCURRENCE[position_one()][position_two()]
+        row, column = position_one(), position_two()
+        # an unlisted rank has always been read as row or column 0; keep that
+        # result, but do not pretend a cell of the table decided it
+        known = row is not None and column is not None
+        row, column = row or 0, column or 0
+        ranking_result = OCCURRENCE[row][column]
+        cell = ((f"OCC[{OCC_ROWS[row]}, {OCC_COLUMNS[column]}]",)
+                if known and ranking_result else ())
 
-        if ranking_result == 1:
+        def decided(outcome, winner, loser):
+            cited = (cell + supporting(ranking_result, one, two, row)
+                     if cell else ())
+            # RG.8.1: no Office of Our Lady on Saturday when an office of nine
+            # lessons or a vigil occurs. The table shows this as an empty cell
+            # (code 0), so the paragraph alone is cited.
+            if (ranking_result == 0 and loser.id == "lady_saturday"
+                    and (winner.rank_verbose.startswith(("d", "sd"))
+                         or "v" in winner.rank_verbose.split())):
+                cited = ("RG.8.1",)
+            record(winner.date, "occurrence", outcome, winner.id, loser.id, cited)
+
+        def transferred(winner, loser):
+            decided("transferred", winner, loser)
+
+        if ranking_result == 1:  # office of the first, nothing of the second
+            decided("omitted", one, two)
             ranked = one
-        elif ranking_result == 2:
+        elif ranking_result == 2:  # office of the second, nothing of the first
+            decided("omitted", two, one)
             ranked = two
-        elif ranking_result == 3:
+        elif ranking_result == 3:  # first, commemoration of the second
+            decided("commemorated", one, two)
             ranked = commemorate(one, two)
-        elif ranking_result == 4:
+        elif ranking_result == 4:  # second, commemoration of the first
+            decided("commemorated", two, one)
             ranked = commemorate(two, one)
-        elif ranking_result == 5:
-            ranked = transfer(one, two)
-        elif ranking_result == 6:
-            ranked = transfer(two, one)
-        elif ranking_result == 7:
-            ranked = nobility(one, two, ranking_result)
-        elif ranking_result == 8:
-            ranked = nobility(one, two, ranking_result)
-        else:
-            # ranked = sorted_feasts(one, two)
+        elif ranking_result == 5:  # first, the second transferred
+            ranked = move(one, two, transferred)
+        elif ranking_result == 6:  # second, the first transferred
+            ranked = move(two, one, transferred)
+        elif ranking_result in (7, 8):  # the nobler; other kept or moved
+            ranked = nobility(one, two, ranking_result, cell)
+        else:  # 0: the table says this cannot occur, so it decides nothing
+            decided("omitted", one, two)
             ranked = one  # NOTE: might sometimes be invalid
 
     if ranked is not None:
