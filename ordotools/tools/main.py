@@ -1,4 +1,4 @@
-from ordotools.tools.commemorations import seasonal_commemorations
+from ordotools.tools.commemorations import seasonal_commemorations, MONTH
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
 from ordotools.tools.helpers import days, leap_year
@@ -85,6 +85,10 @@ class LiturgicalCalendar:
         return sorted(calendar_map.values(), key=lambda x: x.date)
 
     def build(self) -> list:
+        # ponytail: module globals reset per build; not thread-safe, move onto
+        # the instance if builds ever run concurrently
+        transfers.clear()
+        MONTH.clear()
         repo = FeastsRepository()
         full_calendar_map = {}
         for date, feast_id in self.temporal_map.items():
