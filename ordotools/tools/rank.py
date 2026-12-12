@@ -1,5 +1,6 @@
 from ordotools.tools.feast import Feast
 from ordotools.tools.feast import Commemoration
+from ordotools.tools.tables import OCCURRENCE
 import logging
 
 
@@ -183,20 +184,7 @@ def rank(dynamic: Feast, static: Feast):
             else:
                 return 0
 
-        ranking_table = (
-            (0, 1, 3, 1, 3, 3, 3, 3, 3, 3, 6, 5, 8, 6, 3, 3, 6,),
-            (0, 3, 3, 1, 3, 6, 3, 3, 3, 3, 6, 8, 6, 6, 3, 6, 6,),
-            (0, 3, 3, 3, 3, 4, 3, 3, 3, 7, 4, 4, 4, 0, 4, 4, 4,),
-            (0, 3, 3, 3, 3, 4, 3, 3, 7, 4, 4, 4, 4, 4, 4, 4, 4,),
-            (0, 3, 3, 3, 3, 4, 3, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4,),
-            (0, 3, 3, 3, 3, 4, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,),
-            (0, 3, 3, 7, 4, 4, 4, 4, 4, 4, 4, 2, 2, 0, 4, 4, 4,),
-            (0, 3, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 0, 0, 0,),
-            (0, 7, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 2, 0, 4, 4, 4,),
-            (4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4,),
-        )
-
-        ranking_result = ranking_table[position_one()][position_two()]
+        ranking_result = OCCURRENCE[position_one()][position_two()]
 
         if ranking_result == 1:
             ranked = one
