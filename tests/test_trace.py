@@ -100,3 +100,62 @@ def test_nine_lesson_office_excludes_our_lady_on_saturday():
             break
     else:
         raise AssertionError("no record for Ss Fabian and Sebastian")
+
+
+def on(year, month, day, loser, outcome):
+    cal, _ = built(year)
+    return [d for d in cal.decisions.get(datetime(year, month, day), [])
+            if d.loser == loser and d.outcome == outcome]
+
+
+def test_da_4_3_is_not_cited_for_a_day_it_excludes():
+    # 2 July 1905 is a Sunday; DA.4.3 asks for a day free of an occurring Sunday
+    cal, _ = built(1905)
+    [d] = [d for d in cal.decisions[datetime(1905, 7, 2)]
+           if d.outcome == "placed" and d.winner == "petripauli"]
+    assert d.citations == ()
+    # 2 July 1943: the placed office displaces the Sacred Heart, a I class feast
+    cal, _ = built(1943)
+    [d] = [d for d in cal.decisions[datetime(1943, 7, 2)] if d.outcome == "placed"]
+    assert d.citations == ()
+
+
+def test_corpus_christi_octave_day_cannot_justify_moving_a_primary_feast():
+    # NOT.13 says the octave day yields; the code does the opposite
+    [d] = on(1905, 6, 29, "petripauli", "transferred")
+    assert d.citations == () and d.basis == "undecided"
+
+
+def test_a_double_in_the_vigil_slot_is_not_cited_as_a_vigil():
+    cal, _ = built(2026)
+    records = [d for _, d in everything(cal)
+               if "philippibenitii" in (d.winner, d.loser)]
+    assert records and all(not d.citations for d in records)
+
+
+def test_days_in_octaves_are_not_semidouble_feasts():
+    for year in (1905, 1943, 2026):
+        cal, _ = built(year)
+        for _, d in everything(cal):
+            if "DA.4.4" in d.citations:
+                assert not re.search(r"(^|_)8_|_oct_|in_8", d.loser), d
+
+
+def test_third_order_octave_cites_why_it_sits_in_the_common_row():
+    cal, _ = built(1943)
+    cells = [d for d in cal.decisions[datetime(1943, 7, 3)]
+             if d.loser == "2_in_8_SacredHeart"]
+    assert cells and "TAB.octavae-iii-ordinis" in cells[0].citations
+
+
+def test_no_commemoration_is_lost_without_a_record():
+    for year in range(1900, 2101):
+        cal, feasts = built(year)
+        for f in feasts:
+            records = cal.decisions.get(f.date, [])
+            kept = {str(c.id) for c in f.commemorations} | {f.id}
+            for i, d in enumerate(records):
+                if d.outcome == "commemorated" and d.loser not in kept:
+                    assert any(later.loser == d.loser
+                               and later.outcome in ("omitted", "transferred")
+                               for later in records[i + 1:]), (f.date, d)

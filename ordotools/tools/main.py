@@ -94,6 +94,16 @@ class LiturgicalCalendar:
             if moved_from:
                 trace.record(moved_from, "transfer", "unplaced", None, feast.id)
         for feast in calendar:
+            # an office commemorated earlier in the day can disappear with the
+            # office that held it (or travel with it): say so, with no rule
+            records = trace.TRACE.get(feast.date, [])
+            kept = {str(c.id) for c in feast.commemorations} | {feast.id}
+            lost = [d.loser for i, d in enumerate(records)
+                    if d.outcome == "commemorated" and d.loser not in kept
+                    and not any(x.loser == d.loser and x.outcome in ("omitted", "transferred")
+                                for x in records[i + 1:])]
+            for cid in dict.fromkeys(lost):
+                trace.record(feast.date, "occurrence", "omitted", feast.id, cid)
             done = {d.loser for d in trace.TRACE.get(feast.date, ())
                     if d.outcome == "commemorated"}
             for com in feast.commemorations:

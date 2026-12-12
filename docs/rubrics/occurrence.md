@@ -41,6 +41,17 @@ Every case below is what the code does today. None of it has been changed.
 
 ### Suspected wrong results
 
+These are recorded with no citation where no rule supports them.
+
+- **The octave day of Corpus Christi moves Peter and Paul and John the Baptist**
+  (1905, 1916, 1954, 1965, 1976, 2000, 2049, 2055, 2060, 2079). `NOT.13` says
+  the octave day yields to primary Doubles of the I class.
+- **A transferred feast lands on a day `DA.4.3` excludes**: a Sunday (Peter and
+  Paul, Visitation) or a day whose I class feast it then displaces.
+- **Commemorations vanish with their holder**: when Our Lady on Saturday or
+  another office is itself omitted or moved after receiving a commemoration,
+  that commemoration goes with it.
+
 - **Missing data beats real data.** `nobility()` lets the smaller number win,
   and all zeros means "no data" (311 of 1053 feasts; 64 of 236 nobility
   decisions have such a side). In 1943 the Precious Blood, which has none, moves
@@ -68,9 +79,11 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | 16 `sd` | 23 `feria` | omitted | 51 | 1903-05-20: `bernardinisenensis` / `Rogation_3` |
 | 16 `sd` | 16 `sd` | commemorated | 30 | 1900-05-29: `mariaemagdalenaedepazzis` / `in_8_Ascension_6` |
 | 14 `dm` | 23 `feria` | omitted | 30 | 1902-05-06: `joannisanteportamlatinam` / `Rogation_2` |
+| 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
 | 22 `s` | 23 `feria` | omitted | 24 | 1901-05-14: `bonifatii` / `Rogation_2` |
 | 10 `d II cl` | 23 `feria` | omitted | 21 | 1905-05-31: `mariaevirginisreginae` / `Rogation_3` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
+| 4 `dm` | 2 `d I cl cum Oct communi` | transferred | 10 | 1905-06-29: `8_CorpusChristi` / `petripauli` |
 | 10 `d II cl` | 10 `d II cl` | commemorated | 8 | 1905-05-01: `marci` / `philippijacobi` |
 | 2 `d I cl` | 2 `d I cl cum Oct privil 3 ord` | transferred | 4 | 1943-07-02: `pretiosissimisanguinis` / `SacredHeart` |
 | 2 `d I cl cum Oct privil 2 ord` | 2 `d I cl cum Oct communi` | transferred | 2 | 1943-06-24: `CorpusChristi` / `nativitatejoannisbaptistae` |
@@ -97,6 +110,7 @@ class of the feast:
 ### What the check does not cover
 
 Paragraphs were compared with outcomes only where the code cites them
-(`DA.4.1`-`DA.4.4`, `DA.4.6`, `RG.5.1`, `RG.8.1`, `NOT.13`). The table cell is
+(`DA.4.1`-`DA.4.4`, `DA.4.6`, `RG.5.1`, `RG.8.1`,
+`TAB.octavae-iii-ordinis`). The table cell is
 cited as the code applies it; whether the rank numbers put each feast in the
 right cell has not been audited.

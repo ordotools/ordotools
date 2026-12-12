@@ -3,6 +3,7 @@ from ordotools.tools.feast import Commemoration
 from ordotools.tools.tables import OCCURRENCE, OCC_COLUMNS, OCC_ROWS
 from ordotools.tools.trace import PENDING, record
 import logging
+import re
 
 
 def sort_criterion(e):
@@ -116,6 +117,26 @@ def yields_as_ordinary_feria(feria: Feast, winner: Feast) -> bool:
             and winner.rank_numeric not in (19, 23))
 
 
+def is_day_in_octave(feast: Feast) -> bool:
+    """A day within an octave, or an octave day: not a feast of its own."""
+    return bool(re.search(r"(^|_)8_|_oct_|in_8", feast.id))
+
+
+def unsupported(winner: Feast, loser: Feast, column: Feast, row: Feast) -> bool:
+    """True when citing the table cell would mislead, so nothing is cited."""
+    # NOT.13: the octave day of Corpus Christi yields to primary Doubles of the
+    # I class of the universal Church, yet the cell alone lets it move them.
+    # (The Precious Blood is secondary: TAB.duplex-i-classis-secundarium.)
+    if (winner.id == "8_CorpusChristi" and is_double_i_or_ii(loser)
+            and "II cl" not in loser.rank_verbose
+            and loser.id != "pretiosissimisanguinis"):
+        return True
+    # rank 19 is the vigil and major feria class; some Doubles carry it, and a
+    # cell would then call them vigils
+    return any(f.rank_numeric == 19 and f.rank_verbose.startswith("d")
+               for f in (column, row))
+
+
 def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     """Paragraphs that say what the table cell just did, and nothing else.
 
@@ -124,6 +145,12 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     """
     winner, loser = (one, two) if code in (1, 3, 5) else (two, one)
     cited = []
+    # TAB.octavae-iii-ordinis: III order octaves are preferred only to what a
+    # common octave is preferred to, which is why their days are read in the
+    # "Dies infra Oct. communem" row or column
+    if any(f.rank_numeric == 18 and re.search(r"in_8_(SacredHeart|Ascension)", f.id)
+           for f in (one, two)):
+        cited.append("TAB.octavae-iii-ordinis")
     if is_sunday(two):  # the column office really is a Sunday
         column = two.rank_numeric
         # DA.4.1: a I class Sunday is always kept; a II class Sunday yields
@@ -142,32 +169,34 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     # DA.4.4: impeded Greater and Lesser Doubles and Semidoubles are not
     # transferred but commemorated or omitted
     if (code in (3, 4) and loser.rank_verbose.startswith(("d", "sd"))
-            and "cl" not in loser.rank_verbose and not is_sunday(loser)):
+            and "cl" not in loser.rank_verbose and not is_sunday(loser)
+            and not is_day_in_octave(loser)):
         cited.append("DA.4.4")
-    # NOT.13: the Circumcision is preferred to any occurring feast
-    if winner.id == "Circumcision":
-        cited.append("NOT.13")
     return tuple(cited)
 
 
 def rank(dynamic: Feast, static: Feast):
     """Which of two occurring offices is kept, recording why (see trace.py)."""
     queued = {f.id for f in transferred_feasts}
-    offered = [f for f in (dynamic, static)
+    offered = [(f, other) for f, other in ((dynamic, static), (static, dynamic))
                if f.id in PENDING and f.id not in queued]
     result = _rank(dynamic, static)
-    for f in offered:
+    for f, other in offered:
         if f.id in PENDING and f.id not in {q.id for q in transferred_feasts}:
-            placed(f, result)
+            placed(f, other, result)
     return result
 
 
-def placed(feast: Feast, result: Feast) -> None:
+def placed(feast: Feast, other: Feast, result: Feast) -> None:
+    """Record where a transferred office came to rest; `other` was there."""
     kept = result is not None and result.id == feast.id
     cited = ()
     if kept and feast.id == ALL_SOULS:
         cited = ("DA.4.6",)  # All Souls has the 3rd as its proper seat
-    elif kept and is_double_i_or_ii(feast):
+    # DA.4.3 asks for a day free of another Double of the I or II class, of an
+    # occurring Sunday and of a privileged vigil; the code does not check this
+    elif (kept and is_double_i_or_ii(feast) and feast.date.weekday() != 6
+          and not is_double_i_or_ii(other) and "Vig privil" not in other.rank_verbose):
         cited = ("DA.4.3",)  # moved to the next free day
     record(feast.date, "transfer", "placed",
            feast.id if kept else None, None if kept else feast.id,
@@ -306,7 +335,7 @@ def _rank(dynamic: Feast, static: Feast):
 
         def decided(outcome, winner, loser):
             cited = (cell + supporting(ranking_result, one, two, row)
-                     if cell else ())
+                     if cell and not unsupported(winner, loser, two, one) else ())
             # RG.8.1: no Office of Our Lady on Saturday when an office of nine
             # lessons or a vigil occurs. The table shows this as an empty cell
             # (code 0), so the paragraph alone is cited.

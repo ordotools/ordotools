@@ -3,7 +3,10 @@
 rank() records a Decision at the moment it picks an outcome; nothing here is
 reconstructed afterwards. Records are keyed by day, not stored on the feast, so
 an omitted or transferred office, which is no longer in the calendar, still
-shows with its reason. Citation forms are listed in docs/rubrics/README.md.
+shows with its reason. A day's records are in the order decided, and a later one
+about the same office supersedes an earlier one (an office commemorated at one
+step can be omitted at the next). Citation forms are listed in
+docs/rubrics/README.md.
 
 State is global and reset at the start of each build, like the transfer queue.
 """
