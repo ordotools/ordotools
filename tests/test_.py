@@ -106,9 +106,16 @@ def test_calendar_types(calendar_type):
     for feast in calendar:
         assert hasattr(feast, 'date')
         assert hasattr(feast, 'name')
-        assert hasattr(feast, 'rank_n')
-        assert hasattr(feast, 'rank_v')
+        assert hasattr(feast, 'rank_numeric')
+        assert hasattr(feast, 'rank_verbose')
         assert hasattr(feast, 'color')
+
+
+def test_commemorations_are_named():
+    """Seasonal commemorations use int ids; they must still be translated."""
+    calendar = LiturgicalCalendar(2025, "roman", "la").build()
+    coms = {str(c.id): c.name for f in calendar for c in f.commemorations}
+    assert coms["99907"]
 
 
 @pytest.mark.parametrize("country", ["australiae", "hispaniae"])

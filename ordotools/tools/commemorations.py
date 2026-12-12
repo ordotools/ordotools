@@ -73,14 +73,14 @@ def fidelium(feast: Feast, bound) -> Feast:
     return feast
 
 
-def seasonal_commemorations(feasts: tuple, year: int) -> tuple:
+def seasonal_commemorations(feasts: list, year: int) -> list:
     """
     Adds the seasonal commeorations to the Feast object. Each
     add_commemoration() must take the optional seasonal parameter
     """
 
     bound = LiturgicalYearMarks(year)
-    processed_feasts = ()
+    processed_feasts = []
     for feast in feasts:
 
         if (
@@ -122,6 +122,6 @@ def seasonal_commemorations(feasts: tuple, year: int) -> tuple:
         else:
             pass
 
-        processed_feasts += (feast,)
+        processed_feasts.append(feast)
 
     return processed_feasts
