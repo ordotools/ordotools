@@ -6,18 +6,12 @@ class TranslationsRepository:
     def __init__(self, db_path: Optional[str] = None):
         self.conn = get_connection(db_path)
 
-    def get_all_translations_for_feast(self, feast_id: str) -> Dict[str, str]:
-        """IDs are now handled strictly as strings."""
+    def get_translations(self, lang: str) -> Dict[str, str]:
+        """All translations for a language, keyed by feast ID."""
+        # descending, so the oldest row wins when a feast ID is duplicated
         cursor = self.conn.execute(
-            "SELECT language_code, translation FROM translations WHERE feast_id = ?",
-            (str(feast_id),)
+            "SELECT feast_id, translation FROM translations "
+            "WHERE language_code = ? ORDER BY id DESC",
+            (lang,)
         )
-        return {row[0]: row[1] for row in cursor.fetchall()}
-
-    def get_translation(self, feast_id: str, lang: str) -> Optional[str]:
-        cursor = self.conn.execute(
-            "SELECT translation FROM translations WHERE feast_id = ? AND language_code = ?",
-            (str(feast_id), lang)
-        )
-        row = cursor.fetchone()
-        return row[0] if row else None
+        return dict(cursor.fetchall())

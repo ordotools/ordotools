@@ -83,4 +83,10 @@ def init_db(conn: sqlite3.Connection):
             FOREIGN KEY(feast_id) REFERENCES feasts(id)
         )
     """)
+
+    # without this every date lookup scans the whole table
+    cur.execute("""
+        CREATE INDEX IF NOT EXISTS idx_assignments_date
+        ON feast_date_assignments (month, day)
+    """)
     conn.commit()

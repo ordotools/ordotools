@@ -138,17 +138,15 @@ class LiturgicalCalendar:
         )
         calendar_list = self.find_octave(calendar_list)
         calendar_list = seasonal_commemorations(calendar_list, self.year)
-        trans_repo = TranslationsRepository()
+        names = TranslationsRepository().get_translations(self.language)
 
         # TODO: add the translations for the commemorations
-        # TODO: call all the translations and then pull from a dictionary
         for feast in calendar_list:
-            t = trans_repo.get_translation(feast.id, self.language)
-            if t:
-                feast.name = t
+            if names.get(feast.id):
+                feast.name = names[feast.id]
             for com in feast.commemorations:
-                ct = trans_repo.get_translation(com.id, self.language)
-                if ct:
-                    com.name = ct
+                # seasonal commemorations carry int ids
+                if names.get(str(com.id)):
+                    com.name = names[str(com.id)]
 
         return calendar_list
