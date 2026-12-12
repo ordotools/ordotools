@@ -16,8 +16,9 @@ def get_connection(db_path: Optional[str] = None) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     with conn:
         conn.execute("PRAGMA foreign_keys = ON;")
-        conn.execute("PRAGMA journal_mode = WAL;")
-    init_db(conn)
+    # CREATE TABLE IF NOT EXISTS still fails on a read-only install
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'feasts'").fetchone():
+        init_db(conn)
     return conn
 
 
