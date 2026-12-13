@@ -1,0 +1,31 @@
+/* Missal theme: a rubricated page from a pre-1955 Roman Missal; red for rubrics, black for text, gilt for ornament */
+:root{
+  --vellum:#f7f3ea; --page:#fffdf8; --ink:#1c1814; --ink-2:#6b6255; --hair:#e3d9c6;
+  --rubric:#a3172a; --rubric-soft:#f6e3e3; --gilt:#a8822a;
+  --lc-white:#fbf8f0; --lc-red:#b3192b; --lc-green:#2f6b3f; --lc-violet:#5b3a86; --lc-rose:#d48aa3; --lc-black:#1a1715; --lc-edge:#cdbfa3;
+  --serif:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --black:"UnifrakturMaguntia","EB Garamond",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --vellum:#15120f; --page:#1d1915; --ink:#ece5d6; --ink-2:#a69d8c; --hair:#352e25;
+  --rubric:#e46a74; --rubric-soft:#3a1c1f; --gilt:#d4ad55;
+  --lc-white:#ece5d6; --lc-red:#d9404f; --lc-green:#58a46c; --lc-violet:#9b7bd0; --lc-rose:#e29bb4; --lc-black:#0b0a09; --lc-edge:#5a5040;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --vellum:#15120f; --page:#1d1915; --ink:#ece5d6; --ink-2:#a69d8c; --hair:#352e25;
+  --rubric:#e46a74; --rubric-soft:#3a1c1f; --gilt:#d4ad55;
+  --lc-white:#ece5d6; --lc-red:#d9404f; --lc-green:#58a46c; --lc-violet:#9b7bd0; --lc-rose:#e29bb4; --lc-black:#0b0a09; --lc-edge:#5a5040;
+  color-scheme:dark}
+.ihs{flex:none;display:block}
+.bl{font-family:var(--black);font-weight:400;letter-spacing:.01em}
+.rub{color:var(--rubric)}
+.ribbons{position:absolute;top:0;right:28px;display:flex;gap:5px;pointer-events:none}
+.ribbons i{display:block;width:11px;height:var(--h);background:var(--rb);border:1px solid var(--lc-edge);border-top:0;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%)}
+.colores{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-family:var(--serif);font-size:.98rem;color:var(--ink-2)}
+.colores-l{font-variant:small-caps;letter-spacing:.06em;color:var(--rubric);font-size:1.02rem}
+.col{display:inline-flex;align-items:center;gap:6px;font-style:italic}
+.col i{width:12px;height:12px;border-radius:50%;border:1px solid var(--lc-edge);flex:none}
+.colophon{font-family:var(--serif);font-variant:small-caps;letter-spacing:.3em;color:var(--rubric);text-align:center;font-size:1.05rem;max-width:none;margin:0}
+.fleuron{color:var(--gilt);font-size:1.3rem;text-align:center;line-height:1;margin:0;max-width:none}
+@media (max-width:560px){.ribbons{right:14px;gap:4px}.ribbons i{width:8px;height:calc(var(--h) * .6)}}

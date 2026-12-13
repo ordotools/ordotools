@@ -1,0 +1,13 @@
+/* matrix */
+table{border-collapse:collapse;font-size:.82rem}
+.matrix{min-width:900px}
+.matrix th,.matrix td{padding:0;text-align:center}
+.matrix thead th{height:150px;vertical-align:bottom;font-weight:500;color:var(--muted)}
+.matrix thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:4px 0}
+.matrix tbody th{text-align:right;padding-right:10px;white-space:nowrap;font-weight:500;color:var(--muted)}
+.matrix td{width:40px;height:30px;font-family:var(--mono);font-variant-numeric:tabular-nums;border:2px solid var(--surface);color:var(--fg)}
+.o0{background:var(--f-legacy)} .o1,.o5{background:var(--f-rubric)} .o2,.o6{background:var(--f-data)} .o3{background:var(--f-engine)} .o4{background:var(--f-build)} .o7,.o8{background:var(--f-broken)}
+.matrix-wrap{padding:16px}
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px;font-size:.85rem}
+.outcomes div{display:flex;gap:8px;align-items:baseline}
+.outcomes .k{font-family:var(--mono);width:22px;text-align:center;border-radius:3px;flex:none}

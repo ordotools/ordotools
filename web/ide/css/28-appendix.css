@@ -1,0 +1,23 @@
+/* appendix in the document */
+.dk-appx .dk-glc{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.dk-gl{position:relative;padding:10px 6px 12px 18px;border-top:1px solid var(--hair);scroll-margin-top:20px}
+.dk-gl::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--gc);box-shadow:0 0 0 1px color-mix(in srgb,var(--lc-edge) 70%,transparent)}
+.dk-gl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.dk-gl-term{font-family:"IM Fell English SC",var(--serif);font-size:1.15rem;font-weight:400;color:var(--ink);letter-spacing:.02em;min-width:2ch}
+.dk-gl .gl-col{font-family:"IM Fell English",var(--serif)}
+.dk-gl-def{font-family:"IM Fell English",var(--serif);font-size:1.02rem;line-height:1.5;margin-top:4px;min-height:1.4em}
+.dk-gl-def p{margin:0 0 6px}
+.dk-gl-use{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--ink-2);margin:6px 0 0}
+.dk-gl .dk-editbtn{margin-left:auto}
+.dk-gl [contenteditable]{outline:none;border-radius:2px}
+.dk-gl [contenteditable]:hover{background:color-mix(in srgb,var(--rubric) 5%,transparent)}
+.dk-gl [contenteditable]:focus{background:color-mix(in srgb,var(--rubric) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--rubric) 40%,transparent)}
+.dk-gl.editing>:not(.gl-form){display:none}
+.dk-glc-la{margin:0;font-family:"IM Fell English",var(--serif);font-style:italic;color:var(--rubric)}
+.dk-glc .gl-addrow{border-top:1px solid var(--hair)}
+.dk-appx .gl-form{font-family:var(--body)}
+#modules > p.gl-fhint,#findings > p.gl-fhint{font-family:var(--body);font-size:.84rem;line-height:1.5;color:var(--muted)}
+.gl-fhint .linkbtn,.dk-gl-use .linkbtn{font-family:var(--body);font-size:inherit}
+.dk-gl-use .linkbtn{font-size:.8rem}
+.dk-glc .dk-glf:empty::before{content:attr(data-ph);color:var(--ink-2);opacity:.55;font-style:italic}
+.dk-glc .dk-glf:empty:not(:focus){font-size:.85rem}

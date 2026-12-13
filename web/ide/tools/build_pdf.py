@@ -25,7 +25,8 @@ ap.add_argument('page'); ap.add_argument('out')
 ap.add_argument('--diagram'); ap.add_argument('--generated'); ap.add_argument('--info', help='write pdf-info.json here')
 args = ap.parse_args()
 
-HTML = open(args.page, encoding='utf8').read()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pagefiles
+HTML = pagefiles.read(args.page)   # the split page (index.html, css, js, data) as one text
 _m = re.search(r'<script id="files-data" type="application/json">(.*?)</script>', HTML, re.S)
 D = json.loads(_m.group(1))
 FILES = D['files']

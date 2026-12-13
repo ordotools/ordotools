@@ -1,0 +1,10 @@
+/* appendix B in the document */
+.dk-hist{width:100%;border-collapse:collapse;font-family:var(--body);font-size:.8rem;margin:6px 0 4px}
+.dk-hist th{text-align:left;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:6px 8px;border-bottom:1px solid var(--gilt)}
+.dk-hist td{padding:6px 8px;border-top:1px solid var(--hair);vertical-align:top}
+.dk-hist td.w{white-space:nowrap;color:var(--ink-2)}
+.dk-hist td.a{white-space:nowrap}
+.dk-hist td.a i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gc);border:1px solid var(--lc-edge);margin-right:6px;vertical-align:-1px}
+.dk-hist .l{font-family:"IM Fell English",var(--serif);font-style:italic;font-size:.95rem}
+.dk-histg{margin-top:20px}
+.dk-hist pre.dk-chg{margin:6px 0 0;font-family:var(--mono);font-size:.7rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}

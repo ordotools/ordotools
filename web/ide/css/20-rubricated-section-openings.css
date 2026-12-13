@@ -1,0 +1,6 @@
+/* rubricated section openings */
+section > .eyebrow{color:var(--rubric)}
+section > .eyebrow::before{content:"\2720\00a0\00a0";letter-spacing:0}
+section > h2{font-size:1.8rem;padding-bottom:10px;border-bottom:3px double color-mix(in srgb,var(--rubric) 35%,var(--hair))}
+section > p,.refsec > p{font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+section > p code{font-size:.78em}

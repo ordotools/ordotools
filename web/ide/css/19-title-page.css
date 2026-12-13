@@ -1,0 +1,11 @@
+/* title page */
+#panel-overview header.tp{position:relative;background:var(--surface);border:4px double var(--rubric);padding:30px 32px 26px;gap:18px;overflow:hidden}
+.tp-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding-right:96px}
+.tp-title{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 280px}
+#panel-overview header.tp h1{font-family:var(--black);font-weight:400;font-size:2.9rem;line-height:1.05}
+#panel-overview header.tp .eyebrow{color:var(--rubric)}
+#panel-overview header.tp .lede{font-family:var(--serif);font-size:1.22rem;color:var(--fg);max-width:62ch}
+#panel-overview header.tp .lede code{font-size:.74em}
+#panel-overview header.tp .colores{border-top:1px solid var(--hair);padding-top:14px}
+#panel-overview header.tp .facts{border-top:1px solid var(--hair);padding-top:14px}
+#panel-overview header.tp .facts b{color:var(--rubric)}

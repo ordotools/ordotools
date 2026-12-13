@@ -1,0 +1,15 @@
+/* ---- what the last sync changed ---- */
+.upds{position:absolute;inset:0;pointer-events:none;z-index:0}
+.upd{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--gold) 16%,transparent);border-left:4px solid var(--gold)}
+.upd-banner{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.82rem;padding:6px 10px;border-radius:4px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));color:var(--fg)}
+.upd-banner code{font-family:var(--mono);font-size:.78rem}
+.upd-banner .btn{font-size:.76rem;padding:2px 9px}
+.chip.c-upd{background:color-mix(in srgb,var(--gold) 18%,var(--surface));color:var(--fg);margin-left:6px}
+.gh-changed:empty{display:none}
+.gh-changed{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:6px;background:var(--surface)}
+.gh-changed h3{margin:0;font-size:1rem}
+.gh-changed ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:320px;overflow:auto}
+.gh-changed li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:.84rem}
+.gh-changed .dd{font-family:var(--mono);font-size:.76rem}
+.gh-changed .pl{color:var(--green)}.gh-changed .mi{color:var(--red)}
+.gh-changed details summary{cursor:pointer;color:var(--muted);font-size:.82rem}

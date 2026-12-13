@@ -1,0 +1,16 @@
+/* ---- watermark ---- */
+.dk-wmbtn.on{color:var(--rubric)}
+.dk-wmpop{position:absolute;z-index:31;right:max(16px,env(safe-area-inset-right,0px));top:56px;width:min(340px,calc(100% - 32px));background:var(--surface);border:1px solid color-mix(in srgb,var(--rubric) 35%,var(--rule));border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:.86rem}
+.dk-wmpop .wmh{display:flex;justify-content:space-between;align-items:center;font-family:var(--fellsc);color:var(--rubric);font-size:1rem}
+.dk-wmpop .wmh b{font-weight:400}
+.dk-wmpop .wmprev{display:flex;align-items:center;gap:10px}
+.dk-wmpop .wmprev img{width:56px;height:56px;object-fit:contain;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:4px}
+.dk-wmpop .fld{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--muted)}
+.dk-wmpop select{font:inherit;font-size:.85rem;padding:4px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--fg)}
+.dk-wmpop .row{display:flex;gap:8px;flex-wrap:wrap}
+.dk-wmpop .btn{font:inherit;font-size:.82rem;padding:5px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex}
+.dk-wmpop .btn.danger{color:var(--red)}
+.dk-wmpop .wmup:focus-within{outline:2px solid var(--rubric);outline-offset:2px}
+.dk-wmpop .small{margin:0;color:var(--muted);font-size:.8rem}
+#panel-pdf.has-wm .dk-sheet{position:relative}
+#panel-pdf.has-wm .dk-sheet::after{content:"";position:absolute;inset:0;background:var(--wm-url) center 50%/min(170px,34%) no-repeat;opacity:.06;pointer-events:none}

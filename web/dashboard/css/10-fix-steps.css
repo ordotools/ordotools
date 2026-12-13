@@ -1,0 +1,10 @@
+/* how a fix gets here: steps that go somewhere */
+ol.steps.flow li { padding: 0; background: none; }
+ol.steps.flow li::before { display: none; }
+.flow .step { display: grid; gap: 4px; align-content: start; height: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 8px; background: var(--sunk); border: 1px solid transparent; font: inherit; font-size: 15px; color: var(--ink); text-align: left; text-decoration: none; }
+.flow .step .k { font-family: var(--f-display); font-weight: 600; color: var(--rubric); font-size: 20px; }
+.flow .step span { color: var(--muted); }
+.flow a.step, .flow button.step { cursor: pointer; background: var(--surface); border-color: var(--line); width: 100%; }
+.flow a.step:hover, .flow button.step:hover { border-color: var(--rubric); }
+.flow .go { font-weight: 600; color: var(--rubric); font-size: 14px; margin-top: 4px; }
+.home-ide { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

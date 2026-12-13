@@ -1,0 +1,12 @@
+/* findings */
+.finding{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+.finding div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.finding .t{font-weight:600}
+.finding .d{color:var(--muted);font-size:.92rem}
+.chip{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;align-self:start;white-space:nowrap}
+.c-break{background:var(--f-broken);color:var(--red)}
+.c-logic{background:var(--f-data);color:var(--gold)}
+.c-debt{background:var(--f-legacy);color:var(--slate)}
+.c-run{background:var(--f-engine);color:var(--accent)}
+.c-build{background:var(--f-build);color:var(--rose)}
+.c-tool{background:var(--f-rubric);color:var(--green)}

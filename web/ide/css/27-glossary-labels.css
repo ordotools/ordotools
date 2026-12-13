@@ -1,0 +1,4 @@
+/* every status and designation label is a link to its entry */
+.chip[data-gl]{cursor:pointer;transition:box-shadow .12s}
+.chip[data-gl]:hover{box-shadow:0 0 0 1px currentColor}
+@media (max-width:700px){.gl-e{grid-template-columns:minmax(0,1fr);padding-right:4px}.gl-act{position:absolute;top:12px;right:4px}.gl-intro{margin-left:0}}

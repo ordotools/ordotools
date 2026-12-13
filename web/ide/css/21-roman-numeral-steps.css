@@ -1,0 +1,14 @@
+/* steps numbered in rubric Roman numerals, as a Missal numbers its parts */
+ol.steps li{grid-template-columns:52px minmax(0,1fr)}
+ol.steps li::before{content:counter(s,upper-roman) ".";font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--rubric);text-align:right}
+ol.steps .what{font-family:var(--serif);font-weight:600;font-size:1.15rem}
+.scroll{border-radius:2px}
+.finding{grid-template-columns:110px minmax(0,1fr)}
+.overview-end{display:flex;flex-direction:column;gap:10px;align-items:center;padding-top:8px}
+@media (max-width:560px){
+  #panel-overview header.tp{padding:22px 18px 20px}
+  .tp-head{padding-right:56px;gap:14px}
+  .tp-head .ihs{width:64px;height:64px}
+  #panel-overview header.tp h1{font-size:2.1rem}
+  .finding{grid-template-columns:1fr}
+}

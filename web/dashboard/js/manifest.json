@@ -1,0 +1,18 @@
+{
+ "strict": true,
+ "data": {
+  "state": "data/state.json"
+ },
+ "parts": [
+  "js/00-state.js",
+  "js/01-measurement.js",
+  "js/02-accuracy.js",
+  "js/03-render-and-tabs.js",
+  "js/04-gantt.js",
+  "js/05-architecture.js",
+  "js/06-backlog.js",
+  "js/07-task-sheet.js",
+  "js/08-events.js",
+  "js/09-saving.js"
+ ]
+}

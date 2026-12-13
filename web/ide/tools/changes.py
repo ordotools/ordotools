@@ -16,6 +16,7 @@ first time someone opens it. A record holds:
 Run it once per publish, after all edits, on the file you are about to publish.
 """
 import sys, re, json, html as H, difflib, time, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pagefiles   # the split page as one text
 
 args = sys.argv[1:]
 def opt(name, many=False, default=None):
@@ -27,7 +28,7 @@ by = opt('--by', default='Claude')
 kind = opt('--kind', default='sync' if title.lower().startswith('synced') else 'edit')
 items = opt('--item', many=True)
 
-old, new = open(old_p, encoding='utf8').read(), open(new_p, encoding='utf8').read()
+old, new = pagefiles.read(old_p), pagefiles.read(new_p)
 DATA_RE = re.compile(r'(<script id="files-data" type="application/json">)(.*?)(</script>)', re.S)
 CH_RE = re.compile(r'\n?<script id="page-changes" type="application/json">(.*?)</script>', re.S)
 def data(h):
@@ -97,6 +98,6 @@ blob = '\n<script id="page-changes" type="application/json">' + json.dumps(recs,
 if m: new = new[:m.start()] + blob + new[m.end():]
 else:
     i = new.index('<script id="files-data"'); new = new[:i] + blob.lstrip('\n') + '\n' + new[i:]
-open(new_p, 'w', encoding='utf8').write(new)
+pagefiles.write(new_p, new)
 print(json.dumps({'id': rec['id'], 'added': len(rec['added']), 'removed': len(rec['removed']), 'changed': len(changed), 'notes': len(rec['notes']),
                   'desc': len(desc), 'text': len(text), 'page_code': rec['page_code'], 'records': len(recs)}))
