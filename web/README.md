@@ -11,7 +11,7 @@ repository on the `ide-dashboard` branch.
 | `ide/tools/` | `sync.py`, `accuracy.py`, `changes.py`, `push.py`, `ordo_check.py`, `build_pdf.py` and the runbook (`README.md`) |
 | `ide/fonts/`, `ide/brand/` | Fonts (SIL Open Font License, see `ide/fonts/OFL.txt`) and the RCI emblem for the documentation PDF |
 | `dashboard/index.html` | The Project Dashboard: Ordo accuracy, to-dos by rubric, the code-set plan and the future pipeline |
-| `builder/` | The Seminary Calendar Builder (`index.html`, `builder.js`, `builder.css`), its settings (`config.json`), the engine's days per year (`years/`, written by `build_years.py`) and its open questions with the provisional answers in use (`DUBIA.md`) |
+| `builder/` | The Seminary Calendar Builder (`index.html`, `builder.js`, `builder.css`), its settings (`config.json`), font options (`fonts.json`, the font pairings from Tempus et Relativitas), the engine's days per year (`years/`, written by `build_years.py`) and its open questions with the provisional answers in use (`DUBIA.md`) |
 | `update_from_master.sh` | Refreshes both pages from the checked-out code |
 
 ## Fed from master

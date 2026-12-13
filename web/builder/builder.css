@@ -10,6 +10,7 @@
   --title: "Throhand Ink", "IM Fell English", "Cormorant Garamond", Georgia, serif;
   --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Heading, Body and UI fonts can be swapped from the edit panel (Fonts): see fonts.json */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15171c; --surface: #1d2027; --ink: #e8eaef; --muted: #9ea4b2; --line: #30343e; --accent: #f08a9a; color-scheme: dark; } }
 :root[data-theme="dark"] { --bg: #15171c; --surface: #1d2027; --ink: #e8eaef; --muted: #9ea4b2; --line: #30343e; --accent: #f08a9a; color-scheme: dark; }
@@ -50,7 +51,7 @@ main { min-width: 0; }
 .page { background: #fff; color: #000; border: 1px solid var(--line); border-radius: 4px; padding: 22px 22px 26px; overflow-x: auto; }
 .mtitle { text-align: center; font: 400 30px/1.1 var(--title); letter-spacing: .08em; white-space: pre; margin: 0 0 14px; color: #000; }
 .cal { width: 100%; min-width: 760px; border-collapse: collapse; table-layout: fixed; border: 3px solid #000; font-family: var(--serif); }
-.cal th { font: 600 12px/1.2 var(--serif); letter-spacing: .08em; text-transform: uppercase; padding: 6px 2px; border: 1px solid #000; border-bottom-width: 2px; cursor: pointer; user-select: none; }
+.cal th { font: 600 12px/1.2 var(--th, var(--serif)); letter-spacing: .08em; text-transform: uppercase; padding: 6px 2px; border: 1px solid #000; border-bottom-width: 2px; cursor: pointer; user-select: none; }
 .cal th:hover { background: #f4f4f4; }
 .cal td { vertical-align: top; border-left: 1px solid #000; border-right: 1px solid #000; padding: 0; }
 .cal tr.days td { border-top: 2px solid #000; }
@@ -132,6 +133,8 @@ main { min-width: 0; }
 .pb ul.items li span { min-width: 0; overflow-wrap: anywhere; }
 .pb .mini { font-size: 12px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); cursor: pointer; }
 .pb .hint { font-size: 12px; color: var(--muted); margin: 0; }
+.pb .fnote { font-size: 12px; color: var(--muted); margin: 0; font-style: italic; }
+.pb select optgroup { font-style: normal; }
 .pb .dub { font-size: 12px; color: #8a5a00; background: #fbf1d8; border-radius: 4px; padding: 4px 7px; margin: 0; }
 
 /* dialog */

@@ -42,7 +42,7 @@
   const nice = s => `${+s.slice(8)} ${MONTHS_EN[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
 
   /* ---------- settings and engine data ---------- */
-  let CFG = null;
+  let CFG = null, FONTS = null;
   const YEARS = {};
   async function loadYear(y) {
     if (YEARS[y] !== undefined) return YEARS[y];
@@ -217,6 +217,7 @@
     $('page').classList.toggle('no-bd', !setting('printBirthdays', CFG.print.include_birthdays));
     document.querySelectorAll('.bd').forEach(b => b.classList.toggle('noprint', !setting('printBirthdays', CFG.print.include_birthdays)));
     $('foot').textContent = 'Right-click a day, a selection or a weekday heading for every option, or use the edit panel. Shift-click selects a range, Ctrl- or Cmd-click adds single days, dragging selects across days; on a keyboard use the arrows and Shift+F10. Gold corner = edited day. Provisional rules are marked with their question (D1–D11) in DUBIA.md.';
+    applyFonts();
     renderPanel();
   }
   function cellHTML(d, inMonth) {
@@ -562,6 +563,47 @@
     });
   }
 
+
+  /* ---------- fonts (font styles from Tempus et Relativitas: fonts.json) ----------
+     Heading = month title and weekday headings; Body = the calendar sheet; UI = toolbar, menus and panel.
+     Kept in the edits' settings, so an exported calendar keeps its fonts. Google Fonts load only when chosen. */
+  const loadedFonts = {};
+  function ensureFont(family) {
+    if (!FONTS || !family || loadedFonts[family] || !FONTS.google_fonts[family]) return;
+    loadedFonts[family] = true;
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + FONTS.google_fonts[family] + '&display=swap';
+    document.head.appendChild(l);
+  }
+  const fontSel = () => Object.assign({ heading: '', body: '', ui: '' }, setting('fonts', {}));
+  function pairingOf(f) {
+    if (!FONTS || (!f.heading && !f.body && !f.ui)) return 'default';
+    const p = FONTS.pairings.find(p => p.display === f.heading && p.body === f.body && p.ui === f.ui);
+    return p ? p.id : 'custom';
+  }
+  function applyFonts() {
+    if (!FONTS) return;
+    const f = fontSel(), root = document.documentElement.style;
+    const set = (list, label, vars) => {
+      const it = label ? list.find(x => x.label === label) : null;
+      if (it) { ensureFont(it.family); vars.forEach(v => root.setProperty(v, it.css)) } else vars.forEach(v => root.removeProperty(v));
+    };
+    set(FONTS.heading, f.heading, ['--title', '--th']);
+    set(FONTS.body, f.body, ['--serif']);
+    set(FONTS.ui, f.ui, ['--ui']);
+  }
+  function fontsSection() {
+    if (!FONTS) return sec('fonts', 'Fonts', '', '<p class="hint">fonts.json could not be loaded.</p>');
+    const f = fontSel(), pid = pairingOf(f), groups = [];
+    for (const p of FONTS.pairings) { let g = groups.find(x => x.name === p.group); if (!g) groups.push(g = { name: p.group, items: [] }); g.items.push(p) }
+    const pairOpts = groups.map(g => `<optgroup label="${esc(g.name)}">${g.items.map(p => `<option value="${p.id}"${p.id === pid ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('') + (pid === 'custom' ? '<option value="custom" selected>Custom selection</option>' : '');
+    const one = (id, label, list, cur) => `<label class="f">${label}<select id="${id}"><option value="">Builder default</option>${list.map(x => `<option${x.label === cur ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label>`;
+    const note = pid === 'custom' ? 'Your own combination.' : (FONTS.pairings.find(p => p.id === pid) || {}).note || '';
+    const name = pid === 'default' ? 'Default' : pid === 'custom' ? 'Custom' : (FONTS.pairings.find(p => p.id === pid) || {}).name.split(' (')[0];
+    return sec('fonts', 'Fonts', name, `<label class="f">Curated font pairing<select id="pt-pair">${pairOpts}</select></label><p class="fnote">${esc(note)}</p>${one('pt-head', 'Heading (month title, weekday headings)', FONTS.heading, f.heading)}${one('pt-body', 'Body (the calendar sheet)', FONTS.body, f.body)}${one('pt-ui', 'UI (toolbar, menus, panel)', FONTS.ui, f.ui)}<p class="hint">Font styles from the Tempus et Relativitas reading site; its colour schemes are not used. Fonts other than the default load from Google Fonts when chosen.</p>`);
+  }
+  function setFonts(f, label) { commit(label, E => { E.settings.fonts = f; if (!f.heading && !f.body && !f.ui) delete E.settings.fonts }) }
+
   /* ---------- edit panel ---------- */
   function openPanel(sec) { UI.panel = true; UI.open[sec] = true; saveUI(); render().then(() => { const el = document.querySelector(`#panel details[data-sec="${sec}"]`); el && el.scrollIntoView({ block: 'nearest' }) }) }
   function sec(id, title, count, body) { return `<details data-sec="${id}"${UI.open[id] ? ' open' : ''}><summary>${esc(title)}${count !== '' ? `<span class="c">${esc(count)}</span>` : ''}</summary><div class="pb">${body}</div></details>` }
@@ -579,11 +621,22 @@
     h += sec('people', 'House observances and birthdays', `${E.birthdays.length} birthdays`, `<button type="button" class="btn" data-do="bd-add">Add a birthday${one ? ' on ' + nice(one) : ''}</button><ul class="items">${E.birthdays.slice().sort((a, b) => a.md.localeCompare(b.md)).map(b => `<li><span>${CAKE.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(b.name)}, ${b.yob} · ${+b.md.slice(3)} ${MONTHS_EN[+b.md.slice(0, 2) - 1]}</span><span class="row"><button type="button" class="mini" data-do="bd-edit" data-id="${b.id}">Edit</button><button type="button" class="mini" data-do="bd-del" data-id="${b.id}">Remove</button></span></li>`).join('')}</ul><p class="hint">Birthdays sit apart from the liturgy: they never change a feast. Kept in this browser and in exported files; anyone the page is shared with can see them (D3).</p><ul class="items">${E.observances.map(ob => `<li><span>${esc(ob.text)} · ${ob.date ? nice(ob.date) : `every ${WD_EN[ob.weekday]}, ${nice(ob.from)} to ${nice(ob.to)}`}</span><button type="button" class="mini" data-do="ob-del" data-id="${ob.id}">Remove</button></li>`).join('')}</ul>`);
     const edits = Object.keys(E.days).sort();
     h += sec('all', 'All edits', String(edits.length), `<input type="text" id="pa-q" placeholder="Filter" value="${esc(UI.allq || '')}"><ul class="items">${edits.filter(d => !UI.allq || (d + JSON.stringify(E.days[d])).toLowerCase().includes(UI.allq.toLowerCase())).map(d => `<li><span><button type="button" class="mini" data-do="go" data-d="${d}">${d}</button> ${esc(Object.keys(E.days[d]).join(', '))}</span><button type="button" class="mini" data-do="revert" data-d="${d}">Revert</button></li>`).join('') || '<li><span>No day has been edited.</span></li>'}</ul>`);
+    h += fontsSection();
     const cw = setting('classWeekdays', CFG.class_weekdays.days);
     h += sec('settings', 'Calendar settings', '', `<p class="dub">Base calendar: ${esc(CFG.calendar.base)} (provisional, D1). The engine data covers ${CFG.first_year}–${CFG.last_year}.</p><label class="f">Academic year begins (MM-DD)<input type="text" id="pg-start" value="${esc(setting('academicStart', CFG.academic_year_start))}" pattern="\\d\\d-\\d\\d"></label><div class="f" style="font-size:12px;color:var(--muted)">Class weekdays (D10)<div class="row">${WD_EN.map((w, i) => `<label class="row" style="font-size:13px;color:var(--ink)"><input type="checkbox" data-cw="${i}"${cw.includes(i) ? ' checked' : ''}>${w.slice(0, 3)}</label>`).join('')}</div></div><label class="row" style="font-size:13px"><input type="checkbox" id="pg-bd"${setting('printBirthdays', CFG.print.include_birthdays) ? ' checked' : ''}> Print birthdays</label><button type="button" class="mini" data-do="settings-save">Save settings</button><hr style="border:0;border-top:1px solid var(--line);width:100%"><div class="row"><button type="button" class="btn" data-do="export">Export edits</button><button type="button" class="btn" data-do="import">Import edits</button><button type="button" class="btn danger" data-do="reset">Clear all edits</button></div><p class="hint">Edits are kept in this browser. Export them to keep a copy or to give them to someone else; shared storage comes with the private server.</p>`);
     $('panel-in').innerHTML = h;
   }
   $('panel').addEventListener('toggle', ev => { const d = ev.target.closest('details[data-sec]'); if (d) { UI.open[d.dataset.sec] = d.open; saveUI() } }, true);
+  $('panel').addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.id === 'pt-pair') {
+      if (t.value === 'custom') return;
+      const p = FONTS.pairings.find(x => x.id === t.value);
+      setFonts(p.id === 'default' ? { heading: '', body: '', ui: '' } : { heading: p.display, body: p.body, ui: p.ui }, 'Fonts: ' + p.name.split(' (')[0]);
+    } else if (['pt-head', 'pt-body', 'pt-ui'].includes(t.id)) {
+      const f = fontSel(); f[{ 'pt-head': 'heading', 'pt-body': 'body', 'pt-ui': 'ui' }[t.id]] = t.value; setFonts(f, 'Font changed');
+    }
+  });
   $('panel').addEventListener('input', ev => { if (ev.target.id === 'pa-q') { UI.allq = ev.target.value; const pos = ev.target.selectionStart; renderPanel(); const q = $('pa-q'); q.focus(); q.setSelectionRange(pos, pos) } });
   $('panel').addEventListener('click', ev => {
     const b = ev.target.closest('[data-do]'); if (!b) return;
@@ -656,6 +709,7 @@
   (async () => {
     try { const r = await fetch('config.json'); CFG = await r.json() }
     catch (e) { $('page').innerHTML = '<p>The builder could not load config.json. Open it through a web server (python3 -m http.server in web/).</p>'; return }
+    try { const r = await fetch('fonts.json'); FONTS = r.ok ? await r.json() : null } catch (e) { FONTS = null }
     if (!/^\d{4}-\d{2}$/.test(UI.month)) UI.month = TODAY.slice(0, 7);
     await render();
   })();

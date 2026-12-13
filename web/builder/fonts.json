@@ -1,0 +1,431 @@
+{
+ "_source": "Font styles from dmic7995/Tempus-et-Relativitas docs/aesthetics-selector.js at f1d4f03 (font pairings and Heading/Body/UI lists only; its colour schemes are not used here).",
+ "google_fonts": {
+  "Baskervville": "Baskervville:ital@0;1",
+  "Bodoni Moda": "Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,400",
+  "Cabin": "Cabin:wght@400;500;600",
+  "Cardo": "Cardo:ital,wght@0,400;0,700;1,400",
+  "Cinzel Decorative": "Cinzel+Decorative:wght@400;700",
+  "Cinzel": "Cinzel:wght@500;600;700",
+  "Cormorant Garamond": "Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600",
+  "EB Garamond": "EB+Garamond:ital,wght@0,400;0,500;0,600;1,400",
+  "Fondamento": "Fondamento:ital@0;1",
+  "Goudy Bookletter 1911": "Goudy+Bookletter+1911",
+  "IM Fell English SC": "IM+Fell+English+SC",
+  "IM Fell English": "IM+Fell+English:ital@0;1",
+  "Libre Baskerville": "Libre+Baskerville:ital,wght@0,400;0,700;1,400",
+  "Libre Caslon Display": "Libre+Caslon+Display",
+  "Libre Caslon Text": "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400",
+  "Marcellus": "Marcellus",
+  "Old Standard TT": "Old+Standard+TT:ital,wght@0,400;0,700;1,400",
+  "Quattrocento": "Quattrocento:wght@400;700",
+  "Sorts Mill Goudy": "Sorts+Mill+Goudy:ital@0;1",
+  "Uncial Antiqua": "Uncial+Antiqua",
+  "UnifrakturMaguntia": "UnifrakturMaguntia",
+  "Alegreya Sans": "Alegreya+Sans:wght@400;500;600",
+  "Alegreya": "Alegreya:ital,wght@0,400;0,500;0,600;1,400",
+  "Gentium Book Plus": "Gentium+Book+Plus:ital,wght@0,400;0,700;1,400",
+  "Literata": "Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400",
+  "Lora": "Lora:ital,wght@0,400;0,500;0,600;1,400",
+  "Newsreader": "Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400",
+  "Spectral": "Spectral:ital,wght@0,400;0,500;0,600;1,400",
+  "Vollkorn": "Vollkorn:ital,wght@0,400;0,500;0,600;1,400",
+  "IBM Plex Sans": "IBM+Plex+Sans:wght@400;500;600"
+ },
+ "heading": [
+  {
+   "label": "Fondamento (Foundational Hand Revival)",
+   "css": "'Fondamento', Georgia, serif",
+   "family": "Fondamento"
+  },
+  {
+   "label": "UnifrakturMaguntia (1901 Pustet)",
+   "css": "'UnifrakturMaguntia', Georgia, serif",
+   "family": "UnifrakturMaguntia"
+  },
+  {
+   "label": "Uncial Antiqua (Medieval Uncial Revival)",
+   "css": "'Uncial Antiqua', Georgia, serif",
+   "family": "Uncial Antiqua"
+  },
+  {
+   "label": "IM Fell English SC (1672 Oxford)",
+   "css": "'IM Fell English SC', Georgia, serif",
+   "family": "IM Fell English SC"
+  },
+  {
+   "label": "IM Fell English (1672 Oxford)",
+   "css": "'IM Fell English', Georgia, serif",
+   "family": "IM Fell English"
+  },
+  {
+   "label": "Cormorant Garamond (1540s Garamont)",
+   "css": "'Cormorant Garamond', Georgia, serif",
+   "family": "Cormorant Garamond"
+  },
+  {
+   "label": "EB Garamond (1592 Berner)",
+   "css": "'EB Garamond', Georgia, serif",
+   "family": "EB Garamond"
+  },
+  {
+   "label": "Old Standard TT (1900s Lethielleux)",
+   "css": "'Old Standard TT', Georgia, serif",
+   "family": "Old Standard TT"
+  },
+  {
+   "label": "Libre Caslon Display (1722 Caslon)",
+   "css": "'Libre Caslon Display', Georgia, serif",
+   "family": "Libre Caslon Display"
+  },
+  {
+   "label": "Goudy Bookletter 1911 (1911 Goudy)",
+   "css": "'Goudy Bookletter 1911', Georgia, serif",
+   "family": "Goudy Bookletter 1911"
+  },
+  {
+   "label": "Baskervville (1757 Baskerville)",
+   "css": "'Baskervville', Georgia, serif",
+   "family": "Baskervville"
+  },
+  {
+   "label": "Bodoni Moda (1798 Vatican/Bodoni)",
+   "css": "'Bodoni Moda', Georgia, serif",
+   "family": "Bodoni Moda"
+  },
+  {
+   "label": "Cardo (1495 Aldine Bembo)",
+   "css": "'Cardo', Georgia, serif",
+   "family": "Cardo"
+  },
+  {
+   "label": "Quattrocento (15th-c. Venetian)",
+   "css": "'Quattrocento', Georgia, serif",
+   "family": "Quattrocento"
+  },
+  {
+   "label": "Cinzel (Roman Lapidary)",
+   "css": "'Cinzel', Georgia, serif",
+   "family": "Cinzel"
+  },
+  {
+   "label": "Cinzel Decorative (Altar Missal)",
+   "css": "'Cinzel Decorative', Georgia, serif",
+   "family": "Cinzel Decorative"
+  },
+  {
+   "label": "Marcellus (Classical Roman)",
+   "css": "'Marcellus', Georgia, serif",
+   "family": "Marcellus"
+  },
+  {
+   "label": "Lora (Soft Brushed Serif)",
+   "css": "'Lora', Georgia, serif",
+   "family": "Lora"
+  },
+  {
+   "label": "Vollkorn (Plush Book Press)",
+   "css": "'Vollkorn', Georgia, serif",
+   "family": "Vollkorn"
+  },
+  {
+   "label": "Alegreya (Calligraphic Flow)",
+   "css": "'Alegreya', Georgia, serif",
+   "family": "Alegreya"
+  },
+  {
+   "label": "Spectral (Quiet French Serif)",
+   "css": "'Spectral', Georgia, serif",
+   "family": "Spectral"
+  }
+ ],
+ "body": [
+  {
+   "label": "EB Garamond (1592 Berner)",
+   "css": "'EB Garamond', Georgia, serif",
+   "family": "EB Garamond"
+  },
+  {
+   "label": "Old Standard TT (1900s Lethielleux)",
+   "css": "'Old Standard TT', Georgia, serif",
+   "family": "Old Standard TT"
+  },
+  {
+   "label": "Cardo (1495 Aldine Bembo)",
+   "css": "'Cardo', Georgia, serif",
+   "family": "Cardo"
+  },
+  {
+   "label": "Libre Caslon Text (1722 Caslon)",
+   "css": "'Libre Caslon Text', Georgia, serif",
+   "family": "Libre Caslon Text"
+  },
+  {
+   "label": "Sorts Mill Goudy (1915 Goudy)",
+   "css": "'Sorts Mill Goudy', Georgia, serif",
+   "family": "Sorts Mill Goudy"
+  },
+  {
+   "label": "Goudy Bookletter 1911 (1911 Goudy)",
+   "css": "'Goudy Bookletter 1911', Georgia, serif",
+   "family": "Goudy Bookletter 1911"
+  },
+  {
+   "label": "Libre Baskerville (1757 Baskerville)",
+   "css": "'Libre Baskerville', Georgia, serif",
+   "family": "Libre Baskerville"
+  },
+  {
+   "label": "Baskervville (1757 Baskerville)",
+   "css": "'Baskervville', Georgia, serif",
+   "family": "Baskervville"
+  },
+  {
+   "label": "IM Fell English (1672 Oxford)",
+   "css": "'IM Fell English', Georgia, serif",
+   "family": "IM Fell English"
+  },
+  {
+   "label": "Bodoni Moda (1798 Bodoni)",
+   "css": "'Bodoni Moda', Georgia, serif",
+   "family": "Bodoni Moda"
+  },
+  {
+   "label": "Quattrocento (15th-c. Venetian)",
+   "css": "'Quattrocento', Georgia, serif",
+   "family": "Quattrocento"
+  },
+  {
+   "label": "Cormorant Garamond (1540s Garamont)",
+   "css": "'Cormorant Garamond', Georgia, serif",
+   "family": "Cormorant Garamond"
+  },
+  {
+   "label": "Lora (Soothing Low-Strain)",
+   "css": "'Lora', Georgia, serif",
+   "family": "Lora"
+  },
+  {
+   "label": "Newsreader (Serene Optical)",
+   "css": "'Newsreader', Georgia, serif",
+   "family": "Newsreader"
+  },
+  {
+   "label": "Gentium Book Plus (Restful Latin)",
+   "css": "'Gentium Book Plus', Georgia, serif",
+   "family": "Gentium Book Plus"
+  },
+  {
+   "label": "Vollkorn (Warm Rag-Paper)",
+   "css": "'Vollkorn', Georgia, serif",
+   "family": "Vollkorn"
+  },
+  {
+   "label": "Literata (Fatigue-Free E-Book)",
+   "css": "'Literata', Georgia, serif",
+   "family": "Literata"
+  },
+  {
+   "label": "Spectral (Calm Evening Flow)",
+   "css": "'Spectral', Georgia, serif",
+   "family": "Spectral"
+  },
+  {
+   "label": "Alegreya (Warm Calligraphic)",
+   "css": "'Alegreya', Georgia, serif",
+   "family": "Alegreya"
+  }
+ ],
+ "ui": [
+  {
+   "label": "IM Fell English SC (1672 Small Caps)",
+   "css": "'IM Fell English SC', Georgia, serif",
+   "family": "IM Fell English SC"
+  },
+  {
+   "label": "Cabin (1928 Gill Humanist)",
+   "css": "'Cabin', Georgia, serif",
+   "family": "Cabin"
+  },
+  {
+   "label": "Cinzel (Roman Inscriptional)",
+   "css": "'Cinzel', Georgia, serif",
+   "family": "Cinzel"
+  },
+  {
+   "label": "Marcellus (Classical Roman)",
+   "css": "'Marcellus', Georgia, serif",
+   "family": "Marcellus"
+  },
+  {
+   "label": "EB Garamond (1592 Book Serif)",
+   "css": "'EB Garamond', Georgia, serif",
+   "family": "EB Garamond"
+  },
+  {
+   "label": "Old Standard TT (1900s Manual)",
+   "css": "'Old Standard TT', Georgia, serif",
+   "family": "Old Standard TT"
+  },
+  {
+   "label": "Alegreya Sans (Soft Humanist UI)",
+   "css": "'Alegreya Sans', Georgia, serif",
+   "family": "Alegreya Sans"
+  }
+ ],
+ "pairings": [
+  {
+   "id": "default",
+   "name": "Builder default (seminary calendar PDFs)",
+   "group": "Default",
+   "display": "",
+   "body": "",
+   "ui": "",
+   "note": "The faces closest to the four seminary calendars: a Didot-style serif for the sheet, as the PDFs use Didot and TaskBook."
+  },
+  {
+   "id": "vespers_serenity",
+   "name": "Vespers Serenity (1540s Cormorant + Lora)",
+   "group": "Calm & Low-Strain Reading Flow (Modern)",
+   "display": "Cormorant Garamond (1540s Garamont)",
+   "body": "Lora (Soothing Low-Strain)",
+   "ui": "Cabin (1928 Gill Humanist)",
+   "note": "Graceful Renaissance headings over Lora’s softly brushed curves—effortless, soothing flow in low light."
+  },
+  {
+   "id": "candlelit_flow",
+   "name": "Candlelit Flow (1592 EB Garamond + Newsreader)",
+   "group": "Calm & Low-Strain Reading Flow (Modern)",
+   "display": "EB Garamond (1592 Berner)",
+   "body": "Newsreader (Serene Optical)",
+   "ui": "Alegreya Sans (Soft Humanist UI)",
+   "note": "Classic Garamond titles paired with optical-sized Newsreader for silky, fatigue-free evening reading."
+  },
+  {
+   "id": "quiet_scriptorium",
+   "name": "Quiet Scriptorium (15th-c. Quattrocento + Gentium Book)",
+   "group": "Calm & Low-Strain Reading Flow (Modern)",
+   "display": "Quattrocento (15th-c. Venetian)",
+   "body": "Gentium Book Plus (Restful Latin)",
+   "ui": "Cabin (1928 Gill Humanist)",
+   "note": "Humane, restful Latin and English scholarly typography engineered to eliminate eye strain across long treatises."
+  },
+  {
+   "id": "velvet_letterpress",
+   "name": "Velvet Letterpress (Fondamento Revival + Vollkorn)",
+   "group": "Calm & Low-Strain Reading Flow (Modern)",
+   "display": "Fondamento (Foundational Hand Revival)",
+   "body": "Vollkorn (Warm Rag-Paper)",
+   "ui": "Cabin (1928 Gill Humanist)",
+   "note": "Calligraphic Foundational Hand revival headings over plush, sturdy book strokes for comfortable dark-mode reading."
+  },
+  {
+   "id": "fireside_reading",
+   "name": "Fireside Reading (Alegreya + Literata)",
+   "group": "Calm & Low-Strain Reading Flow (Modern)",
+   "display": "Alegreya (Calligraphic Flow)",
+   "body": "Literata (Fatigue-Free E-Book)",
+   "ui": "Alegreya Sans (Soft Humanist UI)",
+   "note": "Warm calligraphic rhythm with Literata’s generous x-height for relaxed desktop and iPad sessions."
+  },
+  {
+   "id": "cloister_evening",
+   "name": "Cloister Evening (Classical Marcellus + Spectral)",
+   "group": "Calm & Low-Strain Reading Flow (Modern)",
+   "display": "Marcellus (Classical Roman)",
+   "body": "Spectral (Calm Evening Flow)",
+   "ui": "Alegreya Sans (Soft Humanist UI)",
+   "note": "Softly flared Roman headings paired with Spectral’s poised, calm paragraph cadence."
+  },
+  {
+   "id": "ditchling_calligraphy",
+   "name": "Foundational Calligraphic (Fondamento Revival + 1592 EB Garamond)",
+   "group": "Pre-1955 Catholic Presses (1890–1950)",
+   "display": "Fondamento (Foundational Hand Revival)",
+   "body": "EB Garamond (1592 Berner)",
+   "ui": "IM Fell English SC (1672 Small Caps)",
+   "note": "Modern revival inspired by Edward Johnston’s Foundational Hand paired with warm 1592 Garamond prose."
+  },
+  {
+   "id": "lethielleux_manual",
+   "name": "Lethielleux & Marietti Manual (1900s Old Standard TT)",
+   "group": "Pre-1955 Catholic Presses (1890–1950)",
+   "display": "Old Standard TT (1900s Lethielleux)",
+   "body": "Old Standard TT (1900s Lethielleux)",
+   "ui": "Old Standard TT (1900s Manual)",
+   "note": "Authentic late-19th/early-20th c. Latin Scholastic textbook face used in Hugon’s Cursus, Marietti, and Denzinger."
+  },
+  {
+   "id": "benziger_caslon",
+   "name": "Benziger & Douay-Rheims (1722 Libre Caslon)",
+   "group": "Pre-1955 Catholic Presses (1890–1950)",
+   "display": "Libre Caslon Display (1722 Caslon)",
+   "body": "Libre Caslon Text (1722 Caslon)",
+   "ui": "Cabin (1928 Gill Humanist)",
+   "note": "Workhorse of pre-1955 English Catholic books—Benziger Brothers, Burns Oates, and St. Andrew Daily Missals."
+  },
+  {
+   "id": "sheed_ward_goudy",
+   "name": "Sheed & Ward Revival (1911–1915 Goudy Old Style)",
+   "group": "Pre-1955 Catholic Presses (1890–1950)",
+   "display": "Goudy Bookletter 1911 (1911 Goudy)",
+   "body": "Sorts Mill Goudy (1915 Goudy)",
+   "ui": "Cabin (1928 Gill Humanist)",
+   "note": "Warm, intimate 1911–1915 Frederic Goudy book typography favored by pre-1955 Catholic literary publishers and prayer books."
+  },
+  {
+   "id": "solesmes_uncial",
+   "name": "Monastic Uncial (Uncial Antiqua Revival + 1915 Goudy)",
+   "group": "Liturgical & Monastic Presses (1495–1901)",
+   "display": "Uncial Antiqua (Medieval Uncial Revival)",
+   "body": "Sorts Mill Goudy (1915 Goudy)",
+   "ui": "IM Fell English SC (1672 Small Caps)",
+   "note": "Modern uncial revival inspired by medieval monastic manuscripts paired with softly inked Goudy old-style body text."
+  },
+  {
+   "id": "plantin_scriptorium",
+   "name": "Plantin-Moretus Breviary (1540s Cormorant + 1592 EB Garamond)",
+   "group": "Liturgical & Monastic Presses (1495–1901)",
+   "display": "Cormorant Garamond (1540s Garamont)",
+   "body": "EB Garamond (1592 Berner)",
+   "ui": "IM Fell English SC (1672 Small Caps)",
+   "note": "Antwerp Tridentine Breviary warmth with luminous Renaissance italics and quiet old-style rhythm."
+  },
+  {
+   "id": "oxford_aldine",
+   "name": "Oxford & Aldine Folio (1672 IM Fell SC + 1495 Cardo)",
+   "group": "Liturgical & Monastic Presses (1495–1901)",
+   "display": "IM Fell English SC (1672 Oxford)",
+   "body": "Cardo (1495 Aldine Bembo)",
+   "ui": "IM Fell English SC (1672 Small Caps)",
+   "note": "1672 Oxford letterpress small capitals over Aldus Manutius’s 1495 Bembo revival—built for Latin & medieval scholarship."
+  },
+  {
+   "id": "vatican_bodoni",
+   "name": "Vatican Polyglot Press (1798 Bodoni + 1757 Baskerville)",
+   "group": "Roman & Classical Presses (1st c.–1798)",
+   "display": "Bodoni Moda (1798 Vatican/Bodoni)",
+   "body": "Libre Baskerville (1757 Baskerville)",
+   "ui": "Cinzel (Roman Inscriptional)",
+   "note": "Echoes Acta Apostolicae Sedis and 19th-century Roman decrees, softened for reading by 1757 Baskerville."
+  },
+  {
+   "id": "roman_basilica",
+   "name": "Roman Basilica Inscription (Cinzel + 1495 Cardo)",
+   "group": "Roman & Classical Presses (1st c.–1798)",
+   "display": "Cinzel (Roman Lapidary)",
+   "body": "Cardo (1495 Aldine Bembo)",
+   "ui": "Cinzel (Roman Inscriptional)",
+   "note": "Classical Roman inscriptional feast headers with crisp, balanced Aldine book text for Ordotools."
+  },
+  {
+   "id": "venetian_choir",
+   "name": "Venetian Choirbook (15th-c. Quattrocento + 1757 Baskervville)",
+   "group": "Roman & Classical Presses (1st c.–1798)",
+   "display": "Quattrocento (15th-c. Venetian)",
+   "body": "Baskervville (1757 Baskerville)",
+   "ui": "Marcellus (Classical Roman)",
+   "note": "Open 15th-century Venetian proportions paired with airy, unhurried 1757 treatise prose."
+  }
+ ]
+}
