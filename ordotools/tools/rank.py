@@ -118,6 +118,12 @@ def yields_as_ordinary_feria(feria: Feast, winner: Feast) -> bool:
             and winner.rank_numeric not in (19, 23))
 
 
+def is_primary_double_i_universal(feast: Feast) -> bool:
+    """Rank 2 is the universal Church's Doubles of the I class; the Precious
+    Blood is the secondary one (TAB.duplex-i-classis-secundarium)."""
+    return feast.rank_numeric == 2 and feast.id != "pretiosissimisanguinis"
+
+
 def is_day_in_octave(feast: Feast) -> bool:
     """A day within an octave, or an octave day: not a feast of its own."""
     return bool(re.search(r"(^|_)8_|_oct_|in_8", feast.id))
@@ -125,13 +131,6 @@ def is_day_in_octave(feast: Feast) -> bool:
 
 def unsupported(winner: Feast, loser: Feast, column: Feast, row: Feast) -> bool:
     """True when citing the table cell would mislead, so nothing is cited."""
-    # NOT.13: the octave day of Corpus Christi yields to primary Doubles of the
-    # I class of the universal Church, yet the cell alone lets it move them.
-    # (The Precious Blood is secondary: TAB.duplex-i-classis-secundarium.)
-    if (winner.id == "8_CorpusChristi" and is_double_i_or_ii(loser)
-            and "II cl" not in loser.rank_verbose
-            and loser.id != "pretiosissimisanguinis"):
-        return True
     # rank 19 is the vigil and major feria class; some Doubles carry it, and a
     # cell would then call them vigils
     return any(f.rank_numeric == 19 and f.rank_verbose.startswith("d")
@@ -231,6 +230,16 @@ def _rank(dynamic: Feast, static: Feast):
             ranked = move(b, a, lambda w, x: record(
                 w.date, "occurrence", "transferred", w.id, x.id, ("DA.4.6",)))
             break
+
+    # NOT.13, an exception to the table: the octave day of Corpus Christi yields
+    # in occurrence to primary Doubles of the I class of the universal Church.
+    # DA.3.2: it is still commemorated.
+    for a, b in ((dynamic, static), (static, dynamic)):
+        if (ranked is None and a.id == "8_CorpusChristi"
+                and is_primary_double_i_universal(b)):
+            record(b.date, "occurrence", "commemorated", b.id, a.id,
+                   ("NOT.13", "DA.3.2"))
+            ranked = commemorate(b, a)
 
     # Major ferias and vigils
     if ranked is not None:

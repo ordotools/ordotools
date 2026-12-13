@@ -24,6 +24,7 @@ commemorated or omitted (`DA.4.4`; `RG.9`, `RG.10`; `DA.7`).
 |---|---|
 | The table | `rank()` in `ordotools/tools/rank.py` |
 | All Souls on a Sunday (`DA.4.6`) | `rank()` |
+| The octave day of Corpus Christi (`NOT.13`, `DA.3.2`) | `rank()` |
 | The nobler office | `nobility()` in `rank.py`, from the six `nobility` numbers |
 | Transfer to a later day | `transfer()` in `rank.py`; offered again in `cal_merger()` in `main.py` and at the end of `rank()` |
 | Octaves of sanctoral feasts | `find_octave()` in `main.py` |
@@ -31,9 +32,11 @@ commemorated or omitted (`DA.4.4`; `RG.9`, `RG.10`; `DA.7`).
 ## Not implemented, or not checked
 
 - `DA.4.7` (same Person), `DA.4.8`, `DA.5` (perpetual impediment), `DA.3.5`.
-- The `NOT` entries, except where the table itself gives their result.
-- The meaning of the six `nobility` numbers is undocumented, so `DA.2.1` cannot
-  be cited for a tie-break yet.
+- The `NOT` entries, except where the table itself gives their result, and the
+  octave day of Corpus Christi in `NOT.13`.
+- `DA.2.1` is not yet cited for a tie-break: the six `nobility` numbers are
+  defined in [nobility.md](nobility.md), which lists where code and data differ
+  from the rubric.
 
 ## Work queue (years 1900-2100, universal calendar)
 
@@ -43,9 +46,6 @@ Every case below is what the code does today. None of it has been changed.
 
 These are recorded with no citation where no rule supports them.
 
-- **The octave day of Corpus Christi moves Peter and Paul and John the Baptist**
-  (1905, 1916, 1954, 1965, 1976, 2000, 2049, 2055, 2060, 2079). `NOT.13` says
-  the octave day yields to primary Doubles of the I class.
 - **A transferred feast lands on a day `DA.4.3` excludes**: a Sunday (Peter and
   Paul, Visitation) or a day whose I class feast it then displaces.
 - **Commemorations vanish with their holder**: when Our Lady on Saturday or
@@ -53,9 +53,8 @@ These are recorded with no citation where no rule supports them.
   that commemoration goes with it.
 
 - **Missing data beats real data.** `nobility()` lets the smaller number win,
-  and all zeros means "no data" (311 of 1053 feasts; 64 of 236 nobility
-  decisions have such a side). In 1943 the Precious Blood, which has none, moves
-  the Sacred Heart to 3 July.
+  and all zeros means "no data". The Precious Blood had none and moved the Sacred
+  Heart (1943, 2011); it now has values, the other all-zero feasts do not.
 - **Rogation Monday and Wednesday are dropped** under a feast; `RG.5.1` and
   `RG.6.1` ask for a commemoration.
 - **Transferred offices keep their commemorations** when they move (`RG.10.9`
@@ -83,9 +82,7 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | 22 `s` | 23 `feria` | omitted | 24 | 1901-05-14: `bonifatii` / `Rogation_2` |
 | 10 `d II cl` | 23 `feria` | omitted | 21 | 1905-05-31: `mariaevirginisreginae` / `Rogation_3` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
-| 4 `dm` | 2 `d I cl cum Oct communi` | transferred | 10 | 1905-06-29: `8_CorpusChristi` / `petripauli` |
 | 10 `d II cl` | 10 `d II cl` | commemorated | 8 | 1905-05-01: `marci` / `philippijacobi` |
-| 2 `d I cl` | 2 `d I cl cum Oct privil 3 ord` | transferred | 4 | 1943-07-02: `pretiosissimisanguinis` / `SacredHeart` |
 | 2 `d I cl cum Oct privil 2 ord` | 2 `d I cl cum Oct communi` | transferred | 2 | 1943-06-24: `CorpusChristi` / `nativitatejoannisbaptistae` |
 
 Notes on the table:
@@ -93,8 +90,8 @@ Notes on the table:
 - A vigil or a rank-19 office over an ordinary weekday: `RG.6.1` looks like the
   rule, but it has not been verified and the code does not cite it. Rank 19 with
   `d, mtv` is a data oddity (a Double in the vigil class).
-- Equal ranks are settled by the `nobility` numbers or by nothing at all. What
-  the six numbers mean is undocumented, so `DA.2.1` is never cited.
+- Equal ranks are settled by the [nobility](nobility.md) numbers or by nothing
+  at all. `DA.2.1` is never cited.
 - Some weekdays with rank 23 are labelled `sd` in the data (150 of them).
 
 ### Ranks that do not fit their table label
@@ -103,7 +100,8 @@ A cell citation names the class of the rank number, which is not always the
 class of the feast:
 
 - Rank 3 (table: privileged feria, I class vigil, day in a I order octave) also
-  holds the Circumcision (`d II cl`).
+  holds the Circumcision (`d II cl`). The rank list in
+  [nobility.md](nobility.md) puts it there; no rubric has been checked for it.
 - Rank 19 (major feria or vigil) also holds Doubles labelled `d, mtv`.
 - Rank 23 (ferias) also holds offices labelled `sd`.
 

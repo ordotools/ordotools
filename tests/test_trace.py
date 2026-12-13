@@ -109,10 +109,10 @@ def on(year, month, day, loser, outcome):
 
 
 def test_da_4_3_is_not_cited_for_a_day_it_excludes():
-    # 2 July 1905 is a Sunday; DA.4.3 asks for a day free of an occurring Sunday
-    cal, _ = built(1905)
-    [d] = [d for d in cal.decisions[datetime(1905, 7, 2)]
-           if d.outcome == "placed" and d.winner == "pretiosissimisanguinis"]
+    # 4 July 1943 is a Sunday; DA.4.3 asks for a day free of an occurring Sunday
+    cal, _ = built(1943)
+    [d] = [d for d in cal.decisions[datetime(1943, 7, 4)]
+           if d.outcome == "placed" and d.winner == "visitatione"]
     assert d.citations == ()
     # 3 May 1943: St Mark is placed over the Finding of the Cross, a II class feast
     cal, _ = built(1943)
@@ -120,10 +120,21 @@ def test_da_4_3_is_not_cited_for_a_day_it_excludes():
     assert d.winner == "marci" and d.citations == ()
 
 
-def test_corpus_christi_octave_day_cannot_justify_moving_a_primary_feast():
-    # NOT.13 says the octave day yields; the code does the opposite
-    [d] = on(1905, 6, 29, "petripauli", "transferred")
-    assert d.citations == () and d.basis == "undecided"
+def test_corpus_christi_octave_day_yields_to_primary_doubles_of_the_i_class():
+    # NOT.13: the octave day yields; DA.3.2: it is still commemorated
+    for year, month, day, feast in ((1905, 6, 29, "petripauli"),
+                                    (1943, 7, 1, None),
+                                    (1916, 6, 29, "petripauli")):
+        cal, feasts = built(year)
+        days = {f.date: f for f in feasts}
+        date = datetime(year, month, day)
+        if feast is None:  # secondary (the Precious Blood): the table still applies
+            assert days[date].id == "8_CorpusChristi"
+            continue
+        assert days[date].id == feast
+        assert "8_CorpusChristi" in [c.id for c in days[date].commemorations]
+        [d] = [d for d in cal.decisions[date] if d.loser == "8_CorpusChristi"]
+        assert d.citations == ("NOT.13", "DA.3.2") and d.basis == "source"
 
 
 def test_a_double_in_the_vigil_slot_is_not_cited_as_a_vigil():

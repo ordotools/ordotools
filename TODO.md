@@ -1,0 +1,96 @@
+# TODO
+
+Breviary rubrics and a cited ordo. Regime: after *Divino Afflatu*, before 1955.
+
+Background:
+
+- Design: [docs/superpowers/specs/2026-12-12-breviary-rubrics-design.md](docs/superpowers/specs/2026-12-12-breviary-rubrics-design.md)
+- Cases with examples and counts: [docs/rubrics/occurrence.md](docs/rubrics/occurrence.md)
+
+Done: repeatable builds, rubric sources in `docs/rubrics/`, a recorded citation
+behind each occurrence and transfer decision (`LiturgicalCalendar.decisions`).
+
+Done 2026-12-13: `nobility` numbers documented; values filled for the Precious
+Blood and corrected for the Sacred Heart and John the Baptist; the Corpus Christi
+part of `NOT.13`. Sample years: 29 clean, 35 with mismatches (60 days).
+
+**Start here:** transfers that land on a day `DA.4.3` excludes (first open
+transfer item below). Example: the Visitation moved to Sunday 4 July 1943.
+
+## How to check
+
+- Tests: `env/bin/python -m pytest tests` (only the sample-year test should fail).
+- After editing `data/*.yaml`: `env/bin/python build_database.py`, and commit the database.
+- Before `python -m tests.snapshot write`: compare `dump YEAR` for every changed year.
+
+## Rules for all of this work
+
+- Very detailed documentation: Markdown, and a comment citing the rule where the code applies it.
+- A citation is recorded when the code decides. No supporting rule means `undecided`; never borrow a nearby one.
+- A change to results gets its own test, then `python -m tests.snapshot write`. Read the differences first (`dump YEAR` before and after).
+
+## Next: fix wrong results
+
+Each needs its rule checked against the Latin first.
+
+- [ ] **`nobility` data.** All zeros means "no data" but wins as noblest. The Precious Blood is filled in; the other all-zero feasts are not.
+- [x] **Document the six `nobility` numbers** against `DA.2.1`-`DA.2.2`: [docs/rubrics/nobility.md](docs/rubrics/nobility.md).
+- [ ] **Compare primary/secondary before personal dignity** (`DA.2.1` c, d), then cite `DA.2.1` on tie-breaks. Concurrence also needs "of the Lord" and "same Person".
+- [ ] **Renumber rite digits** in the data to 6 (`s`, `v`) and 7 (feria); it has 8 and 9, sometimes swapped. Each entry is marked `# RENUMBER` in `data/*.yaml`; re-exporting the YAML would drop the marks.
+- [ ] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including rest digit 0 on two Rogation days and 2 on Peter and Paul.
+- [x] **Octave day of Corpus Christi** yields to primary Doubles of the I class (`NOT.13`) and is commemorated (`DA.3.2`). The rest of `NOT.13` is not implemented.
+- [ ] **Transfers (`DA.4.3`)** can land on a Sunday, or on a day whose I or II class feast they then displace (2011: the Precious Blood on the Visitation).
+- [ ] **Rogation Monday and Wednesday** are dropped under a feast instead of commemorated (`RG.5.1`, `RG.6.1`).
+- [ ] **Octave of a transferred feast is counted from its new date** (`DA.4.8`): in 1943 the octave day of John the Baptist falls on 2 July, not 1 July.
+- [ ] **`*_oct_7` is the octave day** but is ranked as a day within the octave (`nativitatejoannisbaptistae_oct_7`, 2 July 1943).
+- [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
+- [ ] **Commemorations that vanish** when the office holding them is omitted or moved.
+- [ ] **Fidelium oration** overwrites a feria's second commemoration (`commemorations.fidelium`).
+- [ ] **All Souls** receives a commemoration (3 November 2025) that the rubrics forbid.
+- [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
+- [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
+- [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
+- [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
+- [ ] **Sample-year test fails:** 36 of 64 years, 60 days.
+
+Rules not implemented at all:
+
+- [ ] `DA.4.7` two feasts of the same Person
+- [ ] `DA.4.8` octave days of the Holy Name and Holy Family
+- [ ] `DA.5` perpetual impediment
+- [ ] `DA.3.5` octaves omitted in certain seasons
+- [ ] The `NOT` entries, except where the table already gives their result
+
+## Then: build the Office
+
+- [ ] **Concurrence** (Vespers of one day against the next): `CONC`, `DA.6`, `RG.11`, `NOT`. The table is transcribed; no code uses it.
+- [ ] **Commemorations:** order per `DA.7.5`; which Hours per `DA.7` and `RG.9`.
+- [ ] **Office lines of the ordo:**
+  - rank and colour
+  - psalm scheme: A festive (Sunday, `DA.1.2`), B weekday (`DA.1.3`)
+  - Matins line: Nocturns, lessons, ninth lesson
+  - Lauds line, separate from Matins, with its commemorations
+  - Prime, Preces, Suffrages
+  - Vespers
+  - Compline A or B
+  - seasonal hymn doxology notes
+  - `(mtv)`, *mutatur tertius versus* (cited as `supplied`)
+- [ ] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
+- [ ] Keep the Mass orations (ids `999xx`) out of the Office commemorations when printing.
+- [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
+
+## Later
+
+- [ ] **Mass**, as a second stage, from the Missal rubrics.
+- [ ] **Local propers:** a way to enter a church's Dedication (and its octave), Title and Patron, and the proper of a place (`DA.9`). The sample ordo cannot be reproduced without it.
+- [ ] **Martyrology notes** (`In Mart in 1 loco`).
+
+## Small things
+
+- [ ] Some in-between decision records name an office that is not the day's final one.
+- [ ] `unplaced` records do not carry `moved_from`.
+- [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).
+- [ ] The transfer queue, Fidelium list and decision trace are module globals: not safe for concurrent builds.
+- [ ] Running the tests rewrites `tests/performance_history.json`.
+- [ ] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
+- [ ] Branch `breviary-rubrics` is not merged or pushed.
