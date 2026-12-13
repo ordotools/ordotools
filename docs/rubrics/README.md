@@ -30,3 +30,5 @@ tables, notes and class lists come from the Divinum Officium project
 cited, its Latin is compared with Divinum Officium's `N*.txt` or `R*.txt`.
 Divinum Officium leaves some opening paragraphs unnumbered (in `N1`, `N7`, `R6`,
 `R7`, `R16`, `R19`, `R22`, `R28`, `R29`, `R32`), so numbers there may be off by one.
+
+The rank numbers and the six `nobility` digits are defined in [nobility.md](nobility.md).

@@ -522,7 +522,7 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 (simple or vigil)
   - 2
   - 6
   - 13
@@ -545,7 +545,7 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 (simple or vigil)
   - 2
   - 6
   - 13
@@ -909,7 +909,7 @@ feasts:
     preface: Paschalis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1491,7 +1491,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1513,7 +1513,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1535,7 +1535,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1879,7 +1879,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1902,7 +1902,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1925,7 +1925,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1948,7 +1948,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1971,7 +1971,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -1994,7 +1994,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2039,7 +2039,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2062,7 +2062,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2085,7 +2085,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2108,7 +2108,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2131,7 +2131,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2154,7 +2154,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2199,7 +2199,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2222,7 +2222,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2245,7 +2245,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2268,7 +2268,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2291,7 +2291,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2314,7 +2314,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2359,7 +2359,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2382,7 +2382,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2405,7 +2405,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2428,7 +2428,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2451,7 +2451,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2474,7 +2474,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2519,7 +2519,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2542,7 +2542,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2565,7 +2565,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2588,7 +2588,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2611,7 +2611,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2634,7 +2634,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2679,7 +2679,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2702,7 +2702,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2725,7 +2725,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2748,7 +2748,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2771,7 +2771,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2794,7 +2794,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2841,7 +2841,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2865,7 +2865,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2889,7 +2889,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2913,7 +2913,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2937,7 +2937,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -2961,7 +2961,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3005,7 +3005,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3027,7 +3027,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3049,7 +3049,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3071,7 +3071,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3093,7 +3093,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3115,7 +3115,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3159,7 +3159,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3181,7 +3181,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3203,7 +3203,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3225,7 +3225,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3247,7 +3247,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3269,7 +3269,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3313,7 +3313,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3335,7 +3335,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3357,7 +3357,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3379,7 +3379,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3401,7 +3401,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3423,7 +3423,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3446,7 +3446,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3469,7 +3469,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3492,7 +3492,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3515,7 +3515,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3538,7 +3538,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3561,7 +3561,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3672,7 +3672,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3695,7 +3695,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3718,7 +3718,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3741,7 +3741,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3764,7 +3764,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3787,7 +3787,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3853,7 +3853,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3875,7 +3875,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3897,7 +3897,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3919,7 +3919,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3941,7 +3941,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -3963,7 +3963,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4007,7 +4007,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4029,7 +4029,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4051,7 +4051,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4073,7 +4073,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4095,7 +4095,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4117,7 +4117,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4161,7 +4161,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4183,7 +4183,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4205,7 +4205,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4227,7 +4227,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4249,7 +4249,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4271,7 +4271,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4315,7 +4315,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4337,7 +4337,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4359,7 +4359,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4381,7 +4381,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4403,7 +4403,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4425,7 +4425,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4469,7 +4469,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4491,7 +4491,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4513,7 +4513,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4535,7 +4535,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4557,7 +4557,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4579,7 +4579,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4623,7 +4623,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4645,7 +4645,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4667,7 +4667,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4689,7 +4689,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4711,7 +4711,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4733,7 +4733,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -4755,7 +4755,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4777,7 +4777,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4799,7 +4799,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4821,7 +4821,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4843,7 +4843,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4865,7 +4865,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4887,7 +4887,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4910,7 +4910,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4933,7 +4933,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4956,7 +4956,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -4979,7 +4979,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -5002,7 +5002,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -5025,7 +5025,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -5048,7 +5048,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
   - 2
   - 6
   - 13
@@ -5224,7 +5224,7 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5246,7 +5246,7 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5268,7 +5268,7 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5290,7 +5290,7 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5312,7 +5312,7 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5334,7 +5334,7 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5378,7 +5378,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5400,7 +5400,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5422,7 +5422,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5444,7 +5444,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5466,7 +5466,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5488,7 +5488,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5532,7 +5532,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5554,7 +5554,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5576,7 +5576,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5598,7 +5598,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5620,7 +5620,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5642,7 +5642,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5686,7 +5686,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5708,7 +5708,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5730,7 +5730,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5752,7 +5752,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5774,7 +5774,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5796,7 +5796,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5840,7 +5840,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5862,7 +5862,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5884,7 +5884,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5906,7 +5906,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5928,7 +5928,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5950,7 +5950,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -5994,7 +5994,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6016,7 +6016,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6038,7 +6038,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6060,7 +6060,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6082,7 +6082,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6104,7 +6104,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6148,7 +6148,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6170,7 +6170,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6192,7 +6192,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6214,7 +6214,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6236,7 +6236,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6258,7 +6258,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6302,7 +6302,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6324,7 +6324,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6346,7 +6346,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6368,7 +6368,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6390,7 +6390,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6412,7 +6412,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6456,7 +6456,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6478,7 +6478,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6500,7 +6500,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6522,7 +6522,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6544,7 +6544,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6566,7 +6566,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6610,7 +6610,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6632,7 +6632,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6654,7 +6654,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6676,7 +6676,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6698,7 +6698,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6720,7 +6720,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6764,7 +6764,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6786,7 +6786,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6808,7 +6808,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6830,7 +6830,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6852,7 +6852,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6874,7 +6874,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6918,7 +6918,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6940,7 +6940,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6962,7 +6962,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -6984,7 +6984,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7006,7 +7006,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7028,7 +7028,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7072,7 +7072,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7094,7 +7094,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7116,7 +7116,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7138,7 +7138,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7160,7 +7160,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7182,7 +7182,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7226,7 +7226,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7248,7 +7248,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7270,7 +7270,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7292,7 +7292,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7314,7 +7314,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7336,7 +7336,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7380,7 +7380,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7402,7 +7402,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7424,7 +7424,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7446,7 +7446,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7468,7 +7468,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7490,7 +7490,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7534,7 +7534,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7556,7 +7556,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7578,7 +7578,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7600,7 +7600,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7622,7 +7622,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7644,7 +7644,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7688,7 +7688,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7710,7 +7710,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7732,7 +7732,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7754,7 +7754,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7776,7 +7776,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7798,7 +7798,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7842,7 +7842,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7864,7 +7864,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7886,7 +7886,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7908,7 +7908,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7930,7 +7930,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7952,7 +7952,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -7996,7 +7996,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8018,7 +8018,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8040,7 +8040,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8062,7 +8062,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8084,7 +8084,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8106,7 +8106,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8150,7 +8150,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8172,7 +8172,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8194,7 +8194,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8216,7 +8216,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8238,7 +8238,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8260,7 +8260,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8304,7 +8304,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8326,7 +8326,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8348,7 +8348,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8370,7 +8370,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8392,7 +8392,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8414,7 +8414,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8458,7 +8458,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8480,7 +8480,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8502,7 +8502,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8524,7 +8524,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8546,7 +8546,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8568,7 +8568,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8612,7 +8612,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8634,7 +8634,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8656,7 +8656,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8678,7 +8678,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8700,7 +8700,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8722,7 +8722,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8766,7 +8766,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8788,7 +8788,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8810,7 +8810,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8832,7 +8832,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8854,7 +8854,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8876,7 +8876,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8920,7 +8920,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8942,7 +8942,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8964,7 +8964,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -8986,7 +8986,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9008,7 +9008,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9030,7 +9030,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9074,7 +9074,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9096,7 +9096,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9118,7 +9118,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9140,7 +9140,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9162,7 +9162,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9184,7 +9184,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9230,7 +9230,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9253,7 +9253,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9276,7 +9276,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9299,7 +9299,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9322,7 +9322,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9345,7 +9345,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9391,7 +9391,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9414,7 +9414,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9437,7 +9437,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9460,7 +9460,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9483,7 +9483,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9506,7 +9506,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9552,7 +9552,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9575,7 +9575,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9598,7 +9598,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9621,7 +9621,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9644,7 +9644,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9667,7 +9667,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9713,7 +9713,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9736,7 +9736,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9759,7 +9759,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9782,7 +9782,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9805,7 +9805,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9828,7 +9828,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9874,7 +9874,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9897,7 +9897,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9920,7 +9920,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9943,7 +9943,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9966,7 +9966,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -9989,7 +9989,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10035,7 +10035,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10058,7 +10058,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10081,7 +10081,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10104,7 +10104,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10127,7 +10127,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10150,7 +10150,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10196,7 +10196,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10219,7 +10219,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10242,7 +10242,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10265,7 +10265,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10288,7 +10288,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10311,7 +10311,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10357,7 +10357,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10380,7 +10380,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10403,7 +10403,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10426,7 +10426,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10449,7 +10449,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10472,7 +10472,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10518,7 +10518,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10541,7 +10541,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10564,7 +10564,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10587,7 +10587,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10610,7 +10610,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10633,7 +10633,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10679,7 +10679,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10702,7 +10702,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10725,7 +10725,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10748,7 +10748,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10771,7 +10771,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10794,7 +10794,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10840,7 +10840,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10863,7 +10863,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10886,7 +10886,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10909,7 +10909,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10932,7 +10932,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -10955,7 +10955,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11001,7 +11001,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11024,7 +11024,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11047,7 +11047,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11070,7 +11070,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11093,7 +11093,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11116,7 +11116,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11162,7 +11162,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11185,7 +11185,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11208,7 +11208,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11231,7 +11231,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11254,7 +11254,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11277,7 +11277,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11323,7 +11323,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11346,7 +11346,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11369,7 +11369,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11392,7 +11392,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11415,7 +11415,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11438,7 +11438,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11484,7 +11484,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11507,7 +11507,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11530,7 +11530,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11553,7 +11553,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11576,7 +11576,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11599,7 +11599,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11645,7 +11645,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11668,7 +11668,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11691,7 +11691,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11714,7 +11714,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11737,7 +11737,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11760,7 +11760,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11806,7 +11806,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11829,7 +11829,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11852,7 +11852,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11875,7 +11875,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11898,7 +11898,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11921,7 +11921,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11967,7 +11967,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -11990,7 +11990,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12013,7 +12013,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12036,7 +12036,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12059,7 +12059,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12082,7 +12082,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12128,7 +12128,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12151,7 +12151,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12174,7 +12174,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12197,7 +12197,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12220,7 +12220,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12243,7 +12243,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12289,7 +12289,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12312,7 +12312,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12335,7 +12335,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12358,7 +12358,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12381,7 +12381,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12404,7 +12404,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12450,7 +12450,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12473,7 +12473,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12496,7 +12496,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12519,7 +12519,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12542,7 +12542,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12565,7 +12565,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12611,7 +12611,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12634,7 +12634,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12657,7 +12657,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12680,7 +12680,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12703,7 +12703,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12726,7 +12726,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12772,7 +12772,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12795,7 +12795,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12818,7 +12818,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12841,7 +12841,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12864,7 +12864,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12887,7 +12887,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12933,7 +12933,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12956,7 +12956,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -12979,7 +12979,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13002,7 +13002,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13025,7 +13025,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13048,7 +13048,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13094,7 +13094,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13117,7 +13117,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13140,7 +13140,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13163,7 +13163,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13186,7 +13186,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13209,7 +13209,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13255,7 +13255,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13278,7 +13278,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13301,7 +13301,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13324,7 +13324,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13347,7 +13347,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13370,7 +13370,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13416,7 +13416,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13439,7 +13439,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13462,7 +13462,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13485,7 +13485,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13508,7 +13508,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13531,7 +13531,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13577,7 +13577,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13600,7 +13600,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13623,7 +13623,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13646,7 +13646,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13669,7 +13669,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13692,7 +13692,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13738,7 +13738,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13761,7 +13761,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13784,7 +13784,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13807,7 +13807,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13830,7 +13830,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13853,7 +13853,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13899,7 +13899,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13922,7 +13922,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13945,7 +13945,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13968,7 +13968,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -13991,7 +13991,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14014,7 +14014,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14060,7 +14060,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14083,7 +14083,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14106,7 +14106,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14129,7 +14129,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14152,7 +14152,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14175,7 +14175,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14221,7 +14221,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14244,7 +14244,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14267,7 +14267,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14290,7 +14290,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14313,7 +14313,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14336,7 +14336,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14382,7 +14382,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14405,7 +14405,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14428,7 +14428,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14451,7 +14451,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14474,7 +14474,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14497,7 +14497,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14543,7 +14543,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14566,7 +14566,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14589,7 +14589,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14612,7 +14612,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14635,7 +14635,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14658,7 +14658,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14704,7 +14704,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14727,7 +14727,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14750,7 +14750,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14773,7 +14773,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14796,7 +14796,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14819,7 +14819,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14863,7 +14863,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14885,7 +14885,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14907,7 +14907,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14929,7 +14929,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14951,7 +14951,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -14973,7 +14973,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15017,7 +15017,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15039,7 +15039,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15061,7 +15061,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15083,7 +15083,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15105,7 +15105,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15127,7 +15127,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15171,7 +15171,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15193,7 +15193,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15215,7 +15215,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15237,7 +15237,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15259,7 +15259,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15281,7 +15281,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15325,7 +15325,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15347,7 +15347,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15369,7 +15369,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15391,7 +15391,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15413,7 +15413,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15435,7 +15435,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15479,7 +15479,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15501,7 +15501,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15523,7 +15523,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15545,7 +15545,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15567,7 +15567,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15589,7 +15589,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15633,7 +15633,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15655,7 +15655,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15677,7 +15677,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15699,7 +15699,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15721,7 +15721,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15743,7 +15743,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15787,7 +15787,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15809,7 +15809,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15831,7 +15831,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15853,7 +15853,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15875,7 +15875,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15897,7 +15897,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15941,7 +15941,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15963,7 +15963,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -15985,7 +15985,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16007,7 +16007,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16029,7 +16029,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16051,7 +16051,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16095,7 +16095,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16117,7 +16117,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16139,7 +16139,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16161,7 +16161,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16183,7 +16183,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16205,7 +16205,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16249,7 +16249,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16271,7 +16271,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16293,7 +16293,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16315,7 +16315,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16337,7 +16337,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16359,7 +16359,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16382,7 +16382,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16405,7 +16405,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16428,7 +16428,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16451,7 +16451,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16474,7 +16474,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16497,7 +16497,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16520,7 +16520,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16543,7 +16543,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16566,7 +16566,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16589,7 +16589,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16612,7 +16612,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16635,7 +16635,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16658,7 +16658,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16681,7 +16681,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16704,7 +16704,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16727,7 +16727,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16750,7 +16750,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16773,7 +16773,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 9  # RENUMBER 9 -> 7 (feria)
   - 2
   - 6
   - 13
@@ -16797,7 +16797,7 @@ feasts:
 #    com_1oration: Deus qui corda
 #    com_2oration: Ecclesiæ
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 13

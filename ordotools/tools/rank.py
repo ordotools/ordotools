@@ -62,8 +62,9 @@ def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
     logging.debug(f"Ranking by nobility between {one.id} and {two.id}")
 
     def decided(winner, loser):
-        # The rubric for "nobler" is DA.2.1, but what the six numbers mean is
-        # undocumented, so only the table cell is cited. All zeros means the
+        # The rubric for "nobler" is DA.2.1; the six numbers are defined in
+        # docs/rubrics/nobility.md. Only the table cell is cited, because the
+        # order and data do not yet fully match DA.2.1. All zeros means the
         # feast has no data at all, and then nothing was really decided.
         known = any(one.nobility) and any(two.nobility)
         record(winner.date, "occurrence",

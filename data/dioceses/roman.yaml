@@ -499,7 +499,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 7
@@ -729,7 +729,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 7
@@ -751,7 +751,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 7
@@ -774,7 +774,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 7
@@ -2915,7 +2915,7 @@ feasts:
     preface: de Apostolis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 8
@@ -5950,7 +5950,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 8  # RENUMBER 8 -> 6 (simple or vigil)
   - 2
   - 6
   - 5
