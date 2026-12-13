@@ -109,12 +109,15 @@ def is_double_i_or_ii(feast: Feast) -> bool:
 def yields_as_ordinary_feria(feria: Feast, winner: Feast) -> bool:
     """RG.5.1: a per annum feria is said only when no Double, Semidouble,
     Simple, octave or Our Lady's Saturday Office falls on it. The ferias of
-    Advent and the Rogations are excluded: the same paragraph requires their
-    commemoration, so it cannot justify dropping them. (Lent, Ember and vigil
-    days do not have rank 23.) Some weekdays are labelled "sd" in the data,
-    so the test is on the id, not the label.
+    Advent are excluded: the same paragraph requires their commemoration, so
+    it cannot justify dropping them. Of the Rogations it names only the Monday
+    (rank 19, never dropped), so the Tuesday is an ordinary feria. (Lent, Ember
+    and vigil days do not have rank 23.) Some weekdays are labelled "sd" in
+    the data, so the test is on the id, not the label.
     """
-    return (feria.id.startswith("de_") and not feria.id.startswith("de_Advent")
+    ordinary = feria.id == "Rogation_2" or (
+        feria.id.startswith("de_") and not feria.id.startswith("de_Advent"))
+    return (ordinary
             and winner.rank_numeric not in (19, 23))
 
 
@@ -270,7 +273,13 @@ def _rank(dynamic: Feast, static: Feast):
                 one, two = static, dynamic
         elif s == 19:
             if "v" in static.rank_verbose.lower():
-                one, two = static, dynamic
+                # RG.9.2: a Simple on a vigil is only commemorated. The table
+                # has no Simple column, so the Simple is read as the row, as in
+                # the d == 19 branch above.
+                if d == 22:
+                    one, two = dynamic, static
+                else:
+                    one, two = static, dynamic
             else:
                 one, two = dynamic, static
 
@@ -368,6 +377,11 @@ def _rank(dynamic: Feast, static: Feast):
                     and (winner.rank_verbose.startswith(("d", "sd"))
                          or "v" in winner.rank_verbose.split())):
                 cited = ("RG.8.1",)
+            # RG.9.2: a Simple on a vigil is only commemorated. The table has
+            # no vigil column, so its "Feria major" cell would mislead.
+            if (outcome == "commemorated" and loser.rank_numeric == 22
+                    and "v" in winner.rank_verbose.split()):
+                cited = ("RG.9.2",)
             record(winner.date, "occurrence", outcome, winner.id, loser.id, cited)
 
         def transferred(winner, loser):

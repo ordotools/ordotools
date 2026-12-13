@@ -30,6 +30,20 @@ commemorated or omitted (`DA.4.4`; `RG.9`, `RG.10`; `DA.7`).
 | Days a transfer must skip (`DA.4.3`) | `free_for_transfer()` in `rank.py`, checked by `rank()` before the table: a Sunday, a I or II class Double, a privileged vigil. The other excluding offices are left to the table, which sends the feast on. All Souls goes to the 3rd regardless (`DA.4.6`) |
 | Octaves of sanctoral feasts | `find_octave()` in `main.py` |
 
+## The Rogation days
+
+- **Monday** (`Rogation_1`, a major feria) is commemorated under a feast:
+  `RG.5.1`, `RG.9.2`, `TAB.feriae-non-privilegiatae`, all of which name the
+  Monday only.
+- **Tuesday** (`Rogation_2`) is an ordinary feria and is omitted under a feast
+  (`RG.5.1`). Its procession and Mass commemoration are not part of the Office.
+- **Wednesday** (`Rogation_3`) is the Vigil of the Ascension, a common vigil:
+  commemorated under Doubles and Semidoubles (table row `Vigilia`, `DA.7.2`),
+  and the Office itself when only a Simple occurs (`RG.9.2`). It is not fasted,
+  so `RG.6.1` does not apply to it (`RG.6.5`).
+- Not yet implemented: that the Monday is commemorated at Lauds only, with the
+  ninth lesson of the homily (`NOT.15`).
+
 ## Not implemented, or not checked
 
 - `DA.4.7` (same Person), `DA.4.8`, `DA.5` (perpetual impediment), `DA.3.5`.
@@ -53,13 +67,13 @@ These are recorded with no citation where no rule supports them.
   checked against the Latin.
 - **Commemorations vanish with their holder**: when Our Lady on Saturday or
   another office is itself omitted or moved after receiving a commemoration,
-  that commemoration goes with it.
+  that commemoration goes with it. Example, 1901-10-26: St Evaristus goes with
+  Our Lady's Office when the vigil of Ss. Simon and Jude displaces it, though
+  `RG.9.2` asks for the commemoration.
 
 - **Missing data beats real data.** `nobility()` lets the smaller number win,
   and all zeros means "no data". The Precious Blood had none and moved the Sacred
   Heart (1943, 2011); it now has values, the other all-zero feasts do not.
-- **Rogation Monday and Wednesday are dropped** under a feast; `RG.5.1` and
-  `RG.6.1` ask for a commemoration.
 - **Transferred offices keep their commemorations** when they move (`RG.10.9`
   says a saint's commemoration is not transferred). These are the 54 carried
   commemorations recorded as `undecided`.
@@ -75,16 +89,13 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 |---|---|---|---|---|
 | 19 `v` | 23 `sd` | omitted | 639 | 1900-07-24: `vigiliajacobi` / `de_Pent_7_f3` |
 | 19 `d, mtv` | 23 `sd` | omitted | 143 | 1900-08-23: `philippibenitii` / `de_Pent_11_f5` |
-| 15 `d` | 23 `feria` | omitted | 127 | 1902-05-07: `stanislai` / `Rogation_3` |
 | 19 `v` | 23 `feria` | omitted | 88 | 1900-11-29: `bigiliaandreae` / `de_UltPent_25_f5` |
-| 15 `d, mtv` | 23 `feria` | omitted | 77 | 1901-05-15: `joannisbaptistaedelasalle` / `Rogation_3` |
-| 16 `sd` | 23 `feria` | omitted | 51 | 1903-05-20: `bernardinisenensis` / `Rogation_3` |
+| 19 `v` | 22 `s` | omitted | 57 | 1901-10-26: `vigiliasimonisjudae` / `evaristi` |
 | 16 `sd` | 16 `sd` | commemorated | 30 | 1900-05-29: `mariaemagdalenaedepazzis` / `in_8_Ascension_6` |
-| 14 `dm` | 23 `feria` | omitted | 30 | 1902-05-06: `joannisanteportamlatinam` / `Rogation_2` |
+| 18 `sd` | 22 `s` | omitted | 29 | 1900-08-18: `assumptione_oct_3` / `agapiti` |
 | 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
-| 22 `s` | 23 `feria` | omitted | 24 | 1901-05-14: `bonifatii` / `Rogation_2` |
-| 10 `d II cl` | 23 `feria` | omitted | 21 | 1905-05-31: `mariaevirginisreginae` / `Rogation_3` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
+| 10 `d II cl` | 22 `s` | omitted | 10 | 1923-06-09: `mariaevirginisreginae` / `primietfeliciani` |
 | 2 `d I cl cum Oct privil 2 ord` | 2 `d I cl cum Oct communi` | transferred | 2 | 1943-06-24: `CorpusChristi` / `nativitatejoannisbaptistae` |
 
 Notes on the table:

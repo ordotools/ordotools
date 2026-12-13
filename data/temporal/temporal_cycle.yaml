@@ -898,8 +898,10 @@ feasts:
   name_translations:
     la: 'Feria IV in Rogationibus in Vigilia Ascensionis '
   date: 00-00
-  rank_verbose: feria
-  rank_numeric: 23
+  # Vigil of the Ascension: a common vigil, being absent from the privileged
+  # ones (TAB.vigiliae-i-classis, TAB.vigilia-ii-classis). RG.9.2, DA.7.2.
+  rank_verbose: v
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -909,7 +911,7 @@ feasts:
     preface: Paschalis
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 7 (feria)
+  - 9  # RENUMBER 9 -> 6 (v)
   - 2
   - 6
   - 13

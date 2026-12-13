@@ -17,8 +17,10 @@ part of `NOT.13`. Sample years: 29 clean, 35 with mismatches (60 days).
 Done 2026-12-13: a transferred feast now skips Sundays, I and II class Doubles
 and privileged vigils (`DA.4.3`). Sample years: 49 mismatched days, was 60.
 
-**Start here:** Rogation Monday and Wednesday dropped under a feast (`RG.5.1`,
-`RG.6.1`).
+Done 2026-12-13: the Wednesday of the Rogations is ranked as the Vigil of the
+Ascension; the Tuesday's omission cites `RG.5.1`. Sample years: 44 days.
+
+**Start here:** `nobility` data (first open item below).
 
 ## How to check
 
@@ -44,18 +46,18 @@ Each needs its rule checked against the Latin first.
 - [x] **Octave day of Corpus Christi** yields to primary Doubles of the I class (`NOT.13`) and is commemorated (`DA.3.2`). The rest of `NOT.13` is not implemented.
 - [x] **Transfers (`DA.4.3`)** skip a Sunday, a I or II class Double and a privileged vigil.
 - [ ] **Order of two waiting transfers:** the nobler is placed first (1943, 2011: Ss. Philip and James before St Mark); the sample ordo has St Mark first. Find the rule.
-- [ ] **Rogation Monday and Wednesday** are dropped under a feast instead of commemorated (`RG.5.1`, `RG.6.1`).
+- [x] **Rogation days:** the Wednesday (Vigil of the Ascension) is now commemorated; the Monday already was, and the Tuesday is rightly omitted.
 - [ ] **Octave of a transferred feast is counted from its new date** (`DA.4.8`): in 1943 the octave day of John the Baptist falls on 2 July, not 1 July.
 - [ ] **`*_oct_7` is the octave day** but is ranked as a day within the octave (`nativitatejoannisbaptistae_oct_7`, 2 July 1943).
 - [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
-- [ ] **Commemorations that vanish** when the office holding them is omitted or moved.
+- [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
 - [ ] **Fidelium oration** overwrites a feria's second commemoration (`commemorations.fidelium`).
 - [ ] **All Souls** receives a commemoration (3 November 2025) that the rubrics forbid.
 - [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
-- [ ] **Sample-year test fails:** 35 of 64 years, 49 days.
+- [ ] **Sample-year test fails:** 32 of 64 years, 44 days.
 
 Rules not implemented at all:
 

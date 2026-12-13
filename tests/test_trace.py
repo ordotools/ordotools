@@ -87,10 +87,31 @@ def test_ordinary_weekday_yields_to_a_feast_under_rg_5_1():
     assert d.citations == ("RG.5.1",)
 
 
-def test_rg_5_1_is_not_cited_for_dropping_rogation_wednesday():
-    # RG.5.1 asks for a commemoration of such days; it cannot justify omission
-    [(_, d)] = records_for(2026, "Rogation_3")
-    assert d.citations == () and d.basis == "undecided"
+def test_rogation_tuesday_is_an_ordinary_feria():
+    # RG.5.1 asks for a commemoration of the Rogation Monday only
+    [(_, d)] = records_for(2026, "Rogation_2")
+    assert d.citations == ("RG.5.1",)
+
+
+def test_the_vigil_of_the_ascension_is_commemorated_under_a_feast():
+    # as in the sample ordo: St Robert Bellarmine, "In Vigilia Ascensionis"
+    cal, feasts = built(2026)
+    date = datetime(2026, 5, 13)
+    day = {f.date: f for f in feasts}[date]
+    assert day.id == "robertibellarmino"
+    assert "Rogation_3" in [c.id for c in day.commemorations]
+    [d] = [d for d in cal.decisions[date] if d.loser == "Rogation_3"]
+    assert d.citations == ("OCC[Vigilia, Duplex minus]",)
+
+
+def test_a_simple_on_the_vigil_of_the_ascension_is_commemorated():
+    # RG.9.2: the Office is of the vigil, St Boniface is commemorated
+    day = {f.date: f for f in built(1947)[1]}[datetime(1947, 5, 14)]
+    assert day.id == "Rogation_3"
+    assert "bonifatii" in [c.id for c in day.commemorations]
+    [d] = [d for d in built(1947)[0].decisions[datetime(1947, 5, 14)]
+           if d.loser == "bonifatii"]
+    assert d.citations == ("RG.9.2",)
 
 
 def test_nine_lesson_office_excludes_our_lady_on_saturday():
