@@ -108,16 +108,30 @@ def on(year, month, day, loser, outcome):
             if d.loser == loser and d.outcome == outcome]
 
 
-def test_da_4_3_is_not_cited_for_a_day_it_excludes():
-    # 4 July 1943 is a Sunday; DA.4.3 asks for a day free of an occurring Sunday
-    cal, _ = built(1943)
-    [d] = [d for d in cal.decisions[datetime(1943, 7, 4)]
-           if d.outcome == "placed" and d.winner == "visitatione"]
-    assert d.citations == ()
-    # 3 May 1943: St Mark is placed over the Finding of the Cross, a II class feast
-    cal, _ = built(1943)
-    [d] = [d for d in cal.decisions[datetime(1943, 5, 3)] if d.outcome == "placed"]
-    assert d.winner == "marci" and d.citations == ()
+def test_a_transfer_skips_the_days_da_4_3_excludes():
+    # an occurring Sunday (the Visitation skips 4 July 1943) and another
+    # Double of the II class (St Mark skips the Finding of the Cross, 3 May)
+    for year, month, day, feast in ((1943, 7, 5, "visitatione"),
+                                    (1943, 5, 5, "marci")):
+        [d] = [d for d in built(year)[0].decisions[datetime(year, month, day)]
+               if d.outcome == "placed" and d.winner == feast]
+        assert d.citations == ("DA.4.3",)
+
+
+def test_a_transfer_does_not_displace_a_double_of_the_i_or_ii_class():
+    # 2011: the Precious Blood, moved off the Sacred Heart, skips the Visitation
+    days = {f.date.strftime("%m-%d"): f.id for f in built(2011)[1]}
+    assert days["07-02"] == "visitatione"
+    assert days["07-04"] == "pretiosissimisanguinis"
+
+
+def test_a_transferred_office_is_placed_on_a_weekday_and_stays_there():
+    for year in range(1900, 2101):
+        cal, feasts = built(year)
+        days = {f.date: f.id for f in feasts}
+        for date, d in everything(cal):
+            if d.stage == "transfer" and d.outcome == "placed":
+                assert date.weekday() != 6 and days[date] == d.winner, (date, d)
 
 
 def test_corpus_christi_octave_day_yields_to_primary_doubles_of_the_i_class():

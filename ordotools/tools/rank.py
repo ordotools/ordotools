@@ -175,11 +175,29 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     return tuple(cited)
 
 
+def free_for_transfer(resident: Feast) -> bool:
+    """DA.4.3: a transferred Double of the I or II class goes to the nearest
+    following day free of another such Double, of an occurring Sunday and of a
+    privileged vigil. The other offices that exclude it are left to the table,
+    which sends it back to the queue.
+    """
+    return (resident.date.weekday() != 6
+            and not is_double_i_or_ii(resident)
+            and "Vig privil" not in resident.rank_verbose)
+
+
 def rank(dynamic: Feast, static: Feast):
     """Which of two occurring offices is kept, recording why (see trace.py)."""
     queued = {f.id for f in transferred_feasts}
     offered = [(f, other) for f, other in ((dynamic, static), (static, dynamic))
                if f.id in PENDING and f.id not in queued]
+    for f, other in offered:
+        # DA.4.3, checked before the table: the table would let a II class
+        # Double take a minor Sunday, or a nobler feast displace the resident.
+        # All Souls has its own seat on the 3rd (DA.4.6).
+        if f.id != ALL_SOULS and not free_for_transfer(other):
+            transfer(other, f)
+            return other
     result = _rank(dynamic, static)
     for f, other in offered:
         if f.id in PENDING and f.id not in {q.id for q in transferred_feasts}:
@@ -193,10 +211,7 @@ def placed(feast: Feast, other: Feast, result: Feast) -> None:
     cited = ()
     if kept and feast.id == ALL_SOULS:
         cited = ("DA.4.6",)  # All Souls has the 3rd as its proper seat
-    # DA.4.3 asks for a day free of another Double of the I or II class, of an
-    # occurring Sunday and of a privileged vigil; the code does not check this
-    elif (kept and is_double_i_or_ii(feast) and feast.date.weekday() != 6
-          and not is_double_i_or_ii(other) and "Vig privil" not in other.rank_verbose):
+    elif kept and is_double_i_or_ii(feast) and free_for_transfer(other):
         cited = ("DA.4.3",)  # moved to the next free day
     record(feast.date, "transfer", "placed",
            feast.id if kept else None, None if kept else feast.id,

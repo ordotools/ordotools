@@ -14,8 +14,11 @@ Done 2026-12-13: `nobility` numbers documented; values filled for the Precious
 Blood and corrected for the Sacred Heart and John the Baptist; the Corpus Christi
 part of `NOT.13`. Sample years: 29 clean, 35 with mismatches (60 days).
 
-**Start here:** transfers that land on a day `DA.4.3` excludes (first open
-transfer item below). Example: the Visitation moved to Sunday 4 July 1943.
+Done 2026-12-13: a transferred feast now skips Sundays, I and II class Doubles
+and privileged vigils (`DA.4.3`). Sample years: 49 mismatched days, was 60.
+
+**Start here:** Rogation Monday and Wednesday dropped under a feast (`RG.5.1`,
+`RG.6.1`).
 
 ## How to check
 
@@ -39,7 +42,8 @@ Each needs its rule checked against the Latin first.
 - [ ] **Renumber rite digits** in the data to 6 (`s`, `v`) and 7 (feria); it has 8 and 9, sometimes swapped. Each entry is marked `# RENUMBER` in `data/*.yaml`; re-exporting the YAML would drop the marks.
 - [ ] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including rest digit 0 on two Rogation days and 2 on Peter and Paul.
 - [x] **Octave day of Corpus Christi** yields to primary Doubles of the I class (`NOT.13`) and is commemorated (`DA.3.2`). The rest of `NOT.13` is not implemented.
-- [ ] **Transfers (`DA.4.3`)** can land on a Sunday, or on a day whose I or II class feast they then displace (2011: the Precious Blood on the Visitation).
+- [x] **Transfers (`DA.4.3`)** skip a Sunday, a I or II class Double and a privileged vigil.
+- [ ] **Order of two waiting transfers:** the nobler is placed first (1943, 2011: Ss. Philip and James before St Mark); the sample ordo has St Mark first. Find the rule.
 - [ ] **Rogation Monday and Wednesday** are dropped under a feast instead of commemorated (`RG.5.1`, `RG.6.1`).
 - [ ] **Octave of a transferred feast is counted from its new date** (`DA.4.8`): in 1943 the octave day of John the Baptist falls on 2 July, not 1 July.
 - [ ] **`*_oct_7` is the octave day** but is ranked as a day within the octave (`nativitatejoannisbaptistae_oct_7`, 2 July 1943).
@@ -51,7 +55,7 @@ Each needs its rule checked against the Latin first.
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
-- [ ] **Sample-year test fails:** 36 of 64 years, 60 days.
+- [ ] **Sample-year test fails:** 35 of 64 years, 49 days.
 
 Rules not implemented at all:
 

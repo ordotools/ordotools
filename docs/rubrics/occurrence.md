@@ -27,6 +27,7 @@ commemorated or omitted (`DA.4.4`; `RG.9`, `RG.10`; `DA.7`).
 | The octave day of Corpus Christi (`NOT.13`, `DA.3.2`) | `rank()` |
 | The nobler office | `nobility()` in `rank.py`, from the six `nobility` numbers |
 | Transfer to a later day | `transfer()` in `rank.py`; offered again in `cal_merger()` in `main.py` and at the end of `rank()` |
+| Days a transfer must skip (`DA.4.3`) | `free_for_transfer()` in `rank.py`, checked by `rank()` before the table: a Sunday, a I or II class Double, a privileged vigil. The other excluding offices are left to the table, which sends the feast on. All Souls goes to the 3rd regardless (`DA.4.6`) |
 | Octaves of sanctoral feasts | `find_octave()` in `main.py` |
 
 ## Not implemented, or not checked
@@ -46,8 +47,10 @@ Every case below is what the code does today. None of it has been changed.
 
 These are recorded with no citation where no rule supports them.
 
-- **A transferred feast lands on a day `DA.4.3` excludes**: a Sunday (Peter and
-  Paul, Visitation) or a day whose I class feast it then displaces.
+- **Order of two waiting transfers**: `cal_merger()` offers the nobler first, so
+  in 1943 and 2011 Ss. Philip and James are placed before St Mark, whose day was
+  impeded first. The sample ordo places St Mark first. The rule has not been
+  checked against the Latin.
 - **Commemorations vanish with their holder**: when Our Lady on Saturday or
   another office is itself omitted or moved after receiving a commemoration,
   that commemoration goes with it.
@@ -82,7 +85,6 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | 22 `s` | 23 `feria` | omitted | 24 | 1901-05-14: `bonifatii` / `Rogation_2` |
 | 10 `d II cl` | 23 `feria` | omitted | 21 | 1905-05-31: `mariaevirginisreginae` / `Rogation_3` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
-| 10 `d II cl` | 10 `d II cl` | commemorated | 8 | 1905-05-01: `marci` / `philippijacobi` |
 | 2 `d I cl cum Oct privil 2 ord` | 2 `d I cl cum Oct communi` | transferred | 2 | 1943-06-24: `CorpusChristi` / `nativitatejoannisbaptistae` |
 
 Notes on the table:
