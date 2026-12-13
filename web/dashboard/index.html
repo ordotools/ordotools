@@ -1,0 +1,886 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ordotools Project Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style id="css">/* Layout: one 1080px column; summary meters first, then the Gantt (sticky task names, scrolling timeline), the dependency graph, the backlog, and the working pages. Rubric red marks today, milestones and the critical path only. */
+:root {
+  --bg: #f3f4f7; --surface: #ffffff; --sunk: #eceef3; --ink: #1a1d26; --muted: #5a6070; --line: #dcdfe6;
+  --rubric: #a3122a; --rubric-soft: #f7e5e8; --on-accent: #ffffff;
+  --green: #2c6a4b; --green-soft: #dcebe2; --gold: #82630f; --gold-soft: #f1e8cc;
+  --rose: #a3466c; --rose-soft: #f4e0e8; --violet: #5b3f8c; --violet-soft: #e7e0f3; --slate: #6b7080; --slate-soft: #e6e8ee;
+  --good: #2c6a4b; --warn: #8a5a00; --bad: #b3261e;
+  --or: #c99a2e; --or-deep: #7a5810; --argent: #d9dde4; --argent-deep: #7f8694; --gules: #b0182f;
+  --f-display: "Spectral", Georgia, "Times New Roman", serif;
+  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121419; --surface: #1a1d24; --sunk: #15171d; --ink: #e7e9ee; --muted: #9ba1ae; --line: #2d313b;
+  --rubric: #f0697d; --rubric-soft: #3a1a21; --on-accent: #1b0b0f;
+  --green: #6dc497; --green-soft: #16301f; --gold: #d8b65a; --gold-soft: #322912;
+  --rose: #e48bb2; --rose-soft: #3a2030; --violet: #b39ae6; --violet-soft: #2a2340; --slate: #a3a8b8; --slate-soft: #252833;
+  --good: #6dc497; --warn: #e0b85a; --bad: #ff8a80; --or: #e0b85a; --or-deep: #a07a24; --argent: #c9ced8; --argent-deep: #8a909c; --gules: #d93d55; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121419; --surface: #1a1d24; --sunk: #15171d; --ink: #e7e9ee; --muted: #9ba1ae; --line: #2d313b;
+  --rubric: #f0697d; --rubric-soft: #3a1a21; --on-accent: #1b0b0f;
+  --green: #6dc497; --green-soft: #16301f; --gold: #d8b65a; --gold-soft: #322912;
+  --rose: #e48bb2; --rose-soft: #3a2030; --violet: #b39ae6; --violet-soft: #2a2340; --slate: #a3a8b8; --slate-soft: #252833;
+  --good: #6dc497; --warn: #e0b85a; --bad: #ff8a80; --or: #e0b85a; --or-deep: #a07a24; --argent: #c9ced8; --argent-deep: #8a909c; --gules: #d93d55; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--f-body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+p { margin: 0; }
+a { color: var(--rubric); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.mono, code { font-family: var(--f-mono); font-size: .86em; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--rubric); font-weight: 600; }
+.muted { color: var(--muted); }
+
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { padding-block: 32px 22px; display: grid; gap: 10px; }
+h1 { font-size: clamp(32px, 6vw, 46px); }
+header.top .wrap.mast { grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
+.mast-t { display: grid; gap: 10px; min-width: 0; }
+.emblem-fig { margin: 0; display: grid; justify-items: center; gap: 2px; }
+.emblem { width: 96px; height: auto; display: block; }
+.emblem-fig figcaption { font: 600 10px/1.2 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--rubric); white-space: nowrap; }
+@media (max-width: 560px) { header.top .wrap.mast { column-gap: 14px; align-items: start; } .emblem { width: 62px; } .emblem-fig figcaption { font-size: 8.5px; letter-spacing: .1em; } }
+.lede { color: var(--muted); max-width: 66ch; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.crumbs a { color: var(--rubric); text-decoration: none; font-weight: 600; letter-spacing: .04em; }
+.crumbs a:hover { text-decoration: underline; }
+.metaline { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+.metaline b { color: var(--ink); font-weight: 600; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.quick a { display: inline-flex; gap: 8px; align-items: center; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; background: var(--bg); }
+.quick a:hover { border-color: var(--rubric); }
+.quick .sym { font-family: var(--f-display); color: var(--rubric); }
+
+main .wrap { padding-block: 28px 72px; display: grid; gap: 44px; }
+section { display: grid; gap: 16px; min-width: 0; }
+.sh { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
+.sh h2 { font-size: 26px; }
+.sh p { color: var(--muted); max-width: 64ch; font-size: 15px; }
+
+/* meters */
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.meter { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px; min-width: 0; align-content: start; }
+.meter-h { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.meter-h h3 { font-size: 20px; }
+.due { font-size: 14px; color: var(--muted); }
+.due b { color: var(--rubric); font-weight: 600; }
+.big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.big .pct { font-family: var(--f-display); font-size: 56px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.big .pct small { font-size: 26px; }
+.big .cap { font-size: 14px; color: var(--muted); max-width: 26ch; }
+.bar { position: relative; height: 14px; border-radius: 7px; background: var(--sunk); border: 1px solid var(--line); }
+.bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: var(--ink); }
+.bar .tick { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--muted); }
+.bar .tick.plan { background: var(--rubric); }
+.keys { display: grid; gap: 6px; font-size: 14px; }
+.keys div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.keys i { width: 12px; height: 12px; border-radius: 2px; display: block; }
+.keys .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+.state { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.st-good { background: var(--green-soft); color: var(--good); }
+.st-warn { background: var(--gold-soft); color: var(--warn); }
+.st-bad { background: var(--rubric-soft); color: var(--bad); }
+.st-none { background: var(--sunk); color: var(--muted); }
+.burn { width: 100%; height: auto; display: block; }
+.burn text { font: 11px var(--f-body); fill: var(--muted); }
+.system { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted); align-items: center; }
+.system b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* gantt */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.btn { font: 600 14px/1 var(--f-body); border-radius: 6px; padding: 9px 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--rubric); border-color: var(--rubric); color: var(--on-accent); }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.btn.danger { color: var(--bad); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; }
+.gantt { display: grid; grid-template-columns: 236px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.g-names { border-right: 1px solid var(--line); min-width: 0; }
+.g-names .hd { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: end; padding: 0 12px 6px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.g-row { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; font-size: 14px; min-width: 0; }
+.g-row.trk { font-family: var(--f-display); font-weight: 600; font-size: 15px; background: var(--sunk); }
+.g-row { overflow: hidden; }
+.g-row .tn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.g-row.trk i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.g-row button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; color: var(--ink); }
+.g-row button:hover { color: var(--rubric); }
+.g-row .tid { font-family: var(--f-mono); font-size: 11px; color: var(--muted); flex: none; width: 22px; }
+.g-row .pc { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.g-time { overflow-x: auto; min-width: 0; }
+.g-time svg { display: block; }
+.g-time text { font-family: var(--f-body); }
+.gx { font-size: 11px; fill: var(--muted); }
+.gx-y { font-size: 11px; fill: var(--ink); font-weight: 600; }
+.gbar { cursor: pointer; }
+.gbar:hover .bg { stroke: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 640px) { .gantt { grid-template-columns: 150px minmax(0, 1fr); } .g-row .pc { display: none; } .g-row .tid { display: none; } }
+
+/* graph */
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.scroll svg { display: block; }
+.node { cursor: pointer; }
+.node:hover .nb { stroke-width: 2; }
+.node text { font-family: var(--f-body); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.tbl th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl tbody tr { cursor: pointer; }
+.tbl tbody tr:hover td { background: var(--sunk); }
+.mini { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--sunk); position: relative; vertical-align: middle; margin-left: 8px; }
+.mini b { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--ink); }
+.lay { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; }
+details.more > summary { cursor: pointer; color: var(--muted); font-size: 15px; }
+details.more[open] > summary { margin-bottom: 10px; }
+
+/* backlog */
+.flist { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.frow { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); }
+.frow:first-child { border-top: 0; }
+.chip { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; text-align: center; }
+.c-break { background: var(--rubric-soft); color: var(--bad); }
+.c-logic { background: var(--gold-soft); color: var(--warn); }
+.c-debt { background: var(--slate-soft); color: var(--slate); }
+.tchips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; }
+.tchip { font: 600 12px/1 var(--f-mono); border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; background: var(--bg); cursor: pointer; }
+.tchip.done { background: var(--green-soft); color: var(--good); border-color: transparent; }
+.tchip.prog { background: var(--gold-soft); color: var(--warn); border-color: transparent; }
+@media (max-width: 560px) { .frow { grid-template-columns: 1fr; } .tchips { justify-content: start; } }
+
+/* working pages */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.tile { display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-width: 0; }
+a.tile:hover { border-color: var(--rubric); }
+.tile .sym { font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--rubric); }
+.tile h3 { font-size: 22px; }
+.tile p { color: var(--muted); }
+.tile ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+.go { font-weight: 600; color: var(--rubric); }
+ol.steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; counter-reset: s; }
+ol.steps li { counter-increment: s; background: var(--sunk); border-radius: 8px; padding: 14px 16px; font-size: 15px; display: grid; gap: 4px; }
+ol.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 600; color: var(--rubric); font-size: 20px; }
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; font-size: 15px; }
+.method p { max-width: 74ch; }
+.hist { display: grid; gap: 4px; font-size: 14px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.hist b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.note { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; max-width: 74ch; }
+
+/* sheet + save bar */
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 28px rgba(0,0,0,.14); max-height: 78vh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet .wrap { padding-block: 18px 22px; display: grid; gap: 14px; }
+.sheet-h { display: flex; gap: 12px; justify-content: space-between; align-items: start; }
+.sheet-h h3 { font-size: 22px; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 16px; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+label, .lbl { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+input[type="text"], input[type="date"], select, textarea { font: 400 15px/1.5 var(--f-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; width: 100%; box-sizing: border-box; }
+input[type="range"] { width: 100%; accent-color: var(--rubric); }
+textarea { min-height: 70px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.crits { display: grid; gap: 6px; }
+.crits label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; color: var(--ink); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.crits .via { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--ink); color: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.savebar .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.savebar .btn { border-color: transparent; }
+.savebar .btn.quiet { color: var(--bg); }
+.warnline { font-size: 14px; color: var(--warn); }
+@media (prefers-reduced-motion: no-preference) { .fill, .mini b { transition: width .3s ease; } }
+/* ordo accuracy */
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
+.yr { font: 600 13px/1.2 var(--f-body); border: 1px solid var(--line); border-radius: 6px; padding: 7px 6px 6px; background: var(--surface); cursor: pointer; display: grid; gap: 2px; text-align: left; color: var(--ink); }
+.yr small { font: 400 11px/1.2 var(--f-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.yr:hover { border-color: var(--ink); }
+.yr.ok { background: var(--green-soft); border-color: transparent; }
+.yr.lo { background: var(--gold-soft); border-color: transparent; }
+.yr.hi { background: var(--rubric-soft); border-color: transparent; }
+.yr.crash { background: var(--bad); color: var(--on-accent); border-color: transparent; }
+.yr.crash small { color: var(--on-accent); }
+.acc-pat { width: 100%; border-collapse: collapse; font-size: 14px; }
+.acc-pat td { padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.acc-pat td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.acc-pat .yrs { color: var(--muted); font-size: 12px; }
+.mm { display: grid; gap: 0; font-size: 14px; }
+.mm div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.mm .d { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+.mm .o { color: var(--bad); }
+.mm .x { color: var(--good); }
+.acc-trend text { font: 11px var(--f-body); fill: var(--muted); }
+.todos { display: grid; gap: 8px; }
+.todo { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; cursor: pointer; color: var(--ink); width: 100%; }
+.todo:hover { border-color: var(--rubric); }
+.todo .tid { font: 600 12px/1 var(--f-mono); color: var(--muted); }
+.todo .tb { display: grid; gap: 4px; min-width: 0; }
+.todo .tb b { font-weight: 600; font-size: 16px; }
+.todo .tw { font-size: 13px; color: var(--muted); }
+.todo .gain { font: 600 22px/1 var(--f-display); color: var(--rubric); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.todo .gain small { font: 600 12px var(--f-body); color: var(--muted); }
+.todo.done { opacity: .7; } .todo.done .gain { color: var(--good); }
+.mini.wide { width: min(260px, 100%); margin-left: 0; }
+.pace { font-size: 15px; background: var(--rubric-soft); border-radius: 8px; padding: 10px 14px; }
+.stack { display: grid; gap: 36px; margin-top: 18px; }
+.plt { display: grid; gap: 10px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-width: 0; }
+.plt h3 { font-size: 22px; }
+.plt p { color: var(--muted); }
+.plt ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+.stack .burn { max-width: 440px; }
+/* tabs */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); }
+.tabbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19; background: var(--surface); border-bottom: 1px solid var(--line); }
+.tabbar .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabbar .wrap::-webkit-scrollbar { display: none; }
+.tabbar button { font: 600 15px/1 var(--f-body); background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); padding: 14px 14px 11px; cursor: pointer; white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; }
+.tabbar button:hover { color: var(--ink); }
+.tabbar button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--rubric); }
+.tabbar .n { font: 600 12px/1 var(--f-body); background: var(--rubric-soft); color: var(--rubric); border-radius: 999px; padding: 3px 7px; font-variant-numeric: tabular-nums; }
+/* how a fix gets here: steps that go somewhere */
+ol.steps.flow li { padding: 0; background: none; }
+ol.steps.flow li::before { display: none; }
+.flow .step { display: grid; gap: 4px; align-content: start; height: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 8px; background: var(--sunk); border: 1px solid transparent; font: inherit; font-size: 15px; color: var(--ink); text-align: left; text-decoration: none; }
+.flow .step .k { font-family: var(--f-display); font-weight: 600; color: var(--rubric); font-size: 20px; }
+.flow .step span { color: var(--muted); }
+.flow a.step, .flow button.step { cursor: pointer; background: var(--surface); border-color: var(--line); width: 100%; }
+.flow a.step:hover, .flow button.step:hover { border-color: var(--rubric); }
+.flow .go { font-weight: 600; color: var(--rubric); font-size: 14px; margin-top: 4px; }
+.home-ide { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+/* seminary calendar builder */
+.build { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: b; }
+.build li { counter-increment: b; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 10px; font-size: 14px; color: var(--muted); }
+.build li::before { content: counter(b); font-family: var(--f-display); font-weight: 600; color: var(--rubric); font-size: 17px; grid-row: span 2; }
+.build li b { color: var(--ink); font-weight: 600; }
+.build li code { font-size: .82em; }
+.plt h4 { margin: 10px 0 0; font: 600 13px/1.3 var(--f-body); letter-spacing: .05em; text-transform: uppercase; color: var(--rubric); }
+</style>
+<script type="application/json" id="state">{"v":1,"snapshot":{"commit":"ea118c2","committed":"2026-12-12","version":"0.0.46","modules":{"tool":33,"build":15,"run":13,"legacy":17,"broken":12,"unused":4},"db":{"feasts":1053,"translations":1668,"assignments":293,"dioceses":9}},"milestones":[{"phase":"code","name":"Code set complete","date":"2026-12-01","start":"2026-10-23"},{"phase":"office","name":"Divine Office complete and integrated","date":"2027-08-15","start":"2026-12-02"}],"tracks":[{"id":"rub","name":"Rubrics and engine","phase":"code","c":"green"},{"id":"data","name":"Data and repositories","phase":"code","c":"gold"},{"id":"qa","name":"Quality and release","phase":"code","c":"violet"},{"id":"odata","name":"Office texts","phase":"office","c":"gold"},{"id":"ohours","name":"Office hours","phase":"office","c":"green"},{"id":"ointeg","name":"Integration and release","phase":"office","c":"violet"}],"components":[{"id":"feast","name":"Feast object","phase":"code","layer":"rubric","deps":[],"pos":[0,0],"files":["ordotools/tools/feast.py"],"crit":[{"id":"F1","t":"Typed dataclass with slots","ok":true},{"id":"F2","t":"Office slots declared (Matins to Compline)","ok":true},{"id":"F3","t":"Attribute names match the tests","ok":true},{"id":"F4","t":"Fasting and abstinence fields filled","ok":false}]},{"id":"helpers","name":"Date helpers","phase":"code","layer":"rubric","deps":[],"pos":[0,1],"files":["ordotools/tools/helpers.py"],"crit":[{"id":"H1","t":"Easter and season boundaries","ok":true},{"id":"H2","t":"Leap-year handling wired in","ok":false}]},{"id":"db","name":"SQLite schema","phase":"code","layer":"data","deps":[],"pos":[0,3],"files":["ordotools/tools/db.py"],"crit":[{"id":"D1","t":"Schema created by init_db","ok":true},{"id":"D2","t":"One shared connection, closed cleanly","ok":false},{"id":"D3","t":"Stale sanctoral_feasts_new table dropped","ok":false}]},{"id":"legacy","name":"Legacy retired","phase":"code","layer":"legacy","deps":[],"pos":[0,4.0],"files":["migration_scripts/","ordotools/sanctoral/","algorithm.py","tools/sanctoral_repo.py","logger.py"],"crit":[{"id":"L1","t":"Rennes moved to YAML (rhendonensis.yaml)","ok":true},{"id":"L2","t":"Migration scripts removed","ok":false},{"id":"L3","t":"Unused modules removed","ok":false},{"id":"L4","t":"Python calendar modules retired","ok":false}]},{"id":"rank","name":"Occurrence rules","phase":"code","layer":"rubric","deps":["feast"],"pos":[1,0],"files":["ordotools/tools/rank.py"],"crit":[{"id":"K1","t":"Occurrence table","ok":true},{"id":"K2","t":"Commemoration when a feast loses","ok":true},{"id":"K3","t":"Transfer and nobility tie-break","ok":true},{"id":"K4","t":"Outcome 0 resolves correctly","ok":false},{"id":"K5","t":"Edge cases: Our Lady's Saturday, position_two","ok":false},{"id":"K6","t":"Transfer queue kept per calendar","ok":false},{"id":"K7","t":"Transfers always finish (no infinite loop)","ok":true}]},{"id":"comms","name":"Commemorations","phase":"code","layer":"rubric","deps":["feast","helpers"],"pos":[1,1],"files":["ordotools/tools/commemorations.py"],"crit":[{"id":"S1","t":"Seasonal orations added","ok":true},{"id":"S2","t":"Monthly Fidelium added","ok":true},{"id":"S3","t":"Returns a list","ok":true},{"id":"S4","t":"Fidelium month state kept per calendar","ok":false},{"id":"S5","t":"Commemoration ids share one type","ok":false},{"id":"S6","t":"Fidelium Monday rule runs","ok":false}]},{"id":"temporal","name":"Temporal cycle","phase":"code","layer":"rubric","deps":["helpers"],"pos":[1,2],"files":["ordotools/tools/temporal.py"],"crit":[{"id":"T1","t":"Easter and the movable cycle","ok":true},{"id":"T2","t":"Our Lady's Saturdays","ok":true},{"id":"T3","t":"Per-year cache","ok":true},{"id":"T4","t":"Checked against the reference years","ok":true},{"id":"T5","t":"Every day of the year present (a Sunday on 30 December)","ok":true}]},{"id":"build","name":"Database build","phase":"code","layer":"build","deps":["db"],"pos":[1,3],"files":["build_database.py","models.py","export_*.py"],"crit":[{"id":"B1","t":"build_database rebuilds from YAML","ok":true},{"id":"B2","t":"Pydantic schema for the YAML","ok":true},{"id":"B3","t":"One canonical exporter","ok":false},{"id":"B4","t":"Build dependencies declared","ok":false}]},{"id":"data","name":"Calendar data","phase":"code","layer":"data","deps":["build"],"pos":[2,3],"files":["data/**/*.yaml","ordotools.sqlite3"],"crit":[{"id":"Y1","t":"Roman sanctoral: 266 dated feasts","ok":true},{"id":"Y2","t":"Temporal cycle: 745 feasts","ok":true},{"id":"Y3","t":"Latin and English names","ok":true},{"id":"Y4","t":"Rennes: 21 feasts","ok":true},{"id":"Y5","t":"Diocese codes filled","ok":false},{"id":"Y6","t":"Introits after Pentecost aligned","ok":false},{"id":"Y7","t":"Hispaniae entry valid","ok":false},{"id":"Y8","t":"Leap-year date assignments","ok":false}]},{"id":"repos","name":"Repositories","phase":"code","layer":"data","deps":["db","data"],"pos":[3,3],"files":["repositories/feasts_repo.py","repositories/translations_repo.py","repositories/dioceses_repo.py"],"crit":[{"id":"P1","t":"FeastsRepository reads the unified feasts table","ok":true},{"id":"P2","t":"TranslationsRepository by id and language","ok":true},{"id":"P3","t":"Diocese lookup by code","ok":false},{"id":"P4","t":"save_feast upsert keeps commemorations","ok":false},{"id":"P5","t":"Old-layout repositories removed","ok":false},{"id":"P6","t":"Queries batched per build","ok":false}]},{"id":"engine","name":"build() engine","phase":"code","layer":"engine","deps":["feast","helpers","rank","comms","temporal","repos"],"pos":[4,1.5],"files":["ordotools/tools/main.py","ordotools/__init__.py"],"crit":[{"id":"E1","t":"Temporal and sanctoral merge","ok":true},{"id":"E2","t":"Octave expansion","ok":true},{"id":"E3","t":"Day and commemoration names","ok":true},{"id":"E4","t":"build() returns a list","ok":true},{"id":"E5","t":"Country calendars reach dioceses","ok":false},{"id":"E6","t":"Dead anticipation code removed","ok":false},{"id":"E7","t":"Fasting and abstinence set per day","ok":false}]},{"id":"tests","name":"Tests","phase":"code","layer":"tool","deps":["engine"],"pos":[5,0.5],"files":["tests/test_.py","test.py","test_files/"],"crit":[{"id":"X1","t":"pytest suite exists","ok":true},{"id":"X2","t":"1950 regression file","ok":true},{"id":"X3","t":"Asserts current attributes","ok":true},{"id":"X4","t":"Exercises build()","ok":true},{"id":"X5","t":"Reference years for the Roman calendar (64 years)","ok":true},{"id":"X6","t":"Reference years for the dioceses","ok":false}]},{"id":"pkg","name":"Packaging and CI","phase":"code","layer":"tool","deps":["engine","tests"],"pos":[6,1.5],"files":["setup.cfg","pyproject.toml","requirements.txt",".github/workflows/"],"crit":[{"id":"G1","t":"setup.cfg and pyproject","ok":true},{"id":"G2","t":"PyPI publish workflow","ok":true},{"id":"G3","t":"requirements.txt complete","ok":false},{"id":"G4","t":"Package ships the SQLite file","ok":false},{"id":"G5","t":"CI on Python 3.10 and later","ok":false},{"id":"G6","t":"Pages build produces output/html","ok":false}]},{"id":"odm","name":"Office data model","phase":"office","layer":"office","deps":["feast","db"],"pos":[1,6.0],"files":["feast.py (office slots)","db.py"],"crit":[{"id":"M1","t":"Office slots on Feast","ok":true},{"id":"M2","t":"Office tables in SQLite","ok":false},{"id":"M3","t":"YAML schema for Office data","ok":false},{"id":"M4","t":"Governing rubrics fixed and documented","ok":false}]},{"id":"psalter","name":"Psalter and Ordinary","phase":"office","layer":"office","deps":["odm"],"pos":[3,5.3],"files":[],"crit":[{"id":"PS1","t":"Psalter by week and feria","ok":false},{"id":"PS2","t":"Ordinary of the Hours","ok":false},{"id":"PS3","t":"Hymns and seasonal variants","ok":false}]},{"id":"otime","name":"Proper of Time (Office)","phase":"office","layer":"office","deps":["odm","data"],"pos":[3,6.3],"files":[],"crit":[{"id":"OT1","t":"Advent to Epiphany","ok":false},{"id":"OT2","t":"Septuagesima to Passiontide","ok":false},{"id":"OT3","t":"Paschaltide and after Pentecost","ok":false},{"id":"OT4","t":"Matins lessons of the season","ok":false}]},{"id":"osaints","name":"Proper and Common of Saints","phase":"office","layer":"office","deps":["odm","data"],"pos":[3,7.3],"files":[],"crit":[{"id":"OS1","t":"Legacy Matins and Vespers fields carried into the database","ok":false},{"id":"OS2","t":"Proper antiphons, chapters and orations","ok":false},{"id":"OS3","t":"Commons of Saints","ok":false},{"id":"OS4","t":"Lessons of the nocturns","ok":false}]},{"id":"hours","name":"Hours assembly","phase":"office","layer":"office","deps":["psalter","otime","osaints"],"pos":[4,6.3],"files":[],"crit":[{"id":"HR1","t":"Matins","ok":false},{"id":"HR2","t":"Lauds","ok":false},{"id":"HR3","t":"Vespers","ok":false},{"id":"HR4","t":"Prime","ok":false},{"id":"HR5","t":"Terce, Sext and None","ok":false},{"id":"HR6","t":"Compline","ok":false}]},{"id":"concur","name":"Concurrence of Vespers","phase":"office","layer":"office","deps":["rank","hours"],"pos":[5,5.3],"files":[],"crit":[{"id":"CC1","t":"Concurrence table","ok":false},{"id":"CC2","t":"Commemorations at Vespers","ok":false},{"id":"CC3","t":"Suffrages and preces","ok":false}]},{"id":"ointeg","name":"Office in build()","phase":"office","layer":"engine","deps":["engine","hours","concur"],"pos":[6,6.3],"files":[],"crit":[{"id":"OI1","t":"build() fills the Office slots","ok":false},{"id":"OI2","t":"Office texts named in Latin and English","ok":false},{"id":"OI3","t":"Diocesan Office propers","ok":false}]},{"id":"oout","name":"Ordo output and validation","phase":"office","layer":"tool","deps":["ointeg","tests"],"pos":[7,6.3],"files":[],"crit":[{"id":"OO1","t":"Ordo export with Office directions","ok":false},{"id":"OO2","t":"Checked against a printed Ordo","ok":false},{"id":"OO3","t":"Regression suite covers the Office","ok":false}]},{"id":"oweb","name":"Office data editing","phase":"office","layer":"build","deps":["odm"],"pos":[7,7.3],"files":[],"crit":[{"id":"OW1","t":"Office data editable without hand-editing the YAML","ok":false}]}],"tasks":[{"id":"R1","track":"rub","name":"build() returns a list; test asserts it","start":"2026-10-23","end":"2026-10-26","deps":[],"crit":["S3","E4"],"comp":"engine","progress":100,"owner":"","notes":"Done upstream in 9a1b5bf (12 December): build() returns a list and the tests assert it.","phase":"code"},{"id":"R3","track":"rub","name":"Per-calendar state for transfers and Fidelium","start":"2026-10-27","end":"2026-10-29","deps":["R1"],"crit":["K6","S4"],"comp":"rank","progress":0,"owner":"","notes":"","phase":"code"},{"id":"R4","track":"rub","name":"One type for commemoration ids; Fidelium Monday rule","start":"2026-10-30","end":"2026-11-03","deps":["R3"],"crit":["S5","S6"],"comp":"comms","progress":0,"owner":"","notes":"","phase":"code"},{"id":"R5","track":"rub","name":"Realign introits after Pentecost","start":"2026-10-26","end":"2026-10-28","deps":[],"crit":["Y6"],"comp":"data","progress":0,"owner":"","notes":"","phase":"code"},{"id":"R2","track":"rub","name":"Outcome 0 and rank() edge cases","start":"2026-11-02","end":"2026-11-13","deps":["R3"],"crit":["K4","K5"],"comp":"rank","progress":0,"owner":"","notes":"","phase":"code"},{"id":"R6","track":"rub","name":"Leap years: St Matthias and the bissextile day","start":"2026-11-04","end":"2026-11-10","deps":[],"crit":["H2","Y8"],"comp":"helpers","progress":88,"owner":"","notes":"St Matthias now moves correctly in leap years; 11 sample days remain, all the Vigil of St Matthias on 24 February (to-do A1).","phase":"code"},{"id":"R7","track":"rub","name":"Apply country calendars to dioceses","start":"2026-11-09","end":"2026-11-18","deps":["A1"],"crit":["E5"],"comp":"engine","progress":0,"owner":"","notes":"","phase":"code"},{"id":"R8","track":"rub","name":"Fasting and abstinence rules","start":"2026-11-12","end":"2026-11-20","deps":["R1"],"crit":["E7","F4"],"comp":"engine","progress":0,"owner":"","notes":"","phase":"code"},{"id":"R9","track":"rub","phase":"code","name":"Sunday on 30 December: fix the Christmas-week Sunday rule","start":"2026-11-06","end":"2026-11-09","deps":[],"crit":["T5"],"comp":"temporal","progress":100,"owner":"","notes":"Done upstream (8 December, 5356075): every year from 1900 to 3500 now builds with all its days."},{"id":"A1","track":"data","name":"Fill diocese codes; fix lookup by code","start":"2026-10-26","end":"2026-10-28","deps":[],"crit":["Y5","P3"],"comp":"data","progress":0,"owner":"","notes":"","phase":"code"},{"id":"A2","track":"data","name":"Fix Hispaniae data; retire Python calendar modules","start":"2026-10-29","end":"2026-11-03","deps":["A1"],"crit":["Y7","L4"],"comp":"data","progress":0,"owner":"","notes":"","phase":"code"},{"id":"A3","track":"data","name":"One shared connection; fix save_feast; drop stale table","start":"2026-11-04","end":"2026-11-10","deps":[],"crit":["D2","D3","P4"],"comp":"repos","progress":0,"owner":"","notes":"","phase":"code"},{"id":"A4","track":"data","name":"Remove old repositories, migrations and dead code","start":"2026-11-11","end":"2026-11-16","deps":["A3","A2"],"crit":["P5","L2","L3","E6","B3"],"comp":"legacy","progress":0,"owner":"","notes":"","phase":"code"},{"id":"Q1","track":"qa","name":"Repair the pytest suite","start":"2026-10-23","end":"2026-10-27","deps":[],"crit":["F3","X3","X4"],"comp":"tests","progress":100,"owner":"","notes":"Done upstream in 9a1b5bf: the tests use the current rank attribute names; all 6 tests in tests/test_.py pass.","phase":"code"},{"id":"Q2","track":"qa","name":"Reference years for the dioceses","start":"2026-11-02","end":"2026-11-23","deps":["R1","Q1"],"crit":["X6"],"comp":"tests","progress":0,"owner":"","notes":"","phase":"code"},{"id":"Q3","track":"qa","name":"Packaging and CI for Python 3.10+","start":"2026-11-17","end":"2026-11-20","deps":["A4"],"crit":["B4","G3","G4","G5"],"comp":"pkg","progress":0,"owner":"","notes":"","phase":"code"},{"id":"Q4","track":"qa","name":"Batch the queries in a build","start":"2026-11-16","end":"2026-11-23","deps":["A3"],"crit":["P6"],"comp":"repos","progress":40,"owner":"","notes":"Partly done in 8523e68: date lookups indexed and translations loaded in one query (54 ms to 10 ms per build).","phase":"code"},{"id":"Q5","track":"qa","name":"Freeze, docs, Pages build, tag v0.1.0","start":"2026-11-24","end":"2026-12-01","deps":["Q2","Q3","Q4","R2","R4","R5","R6","R7","R8","R9"],"crit":["G6"],"comp":"pkg","progress":0,"owner":"","notes":"","phase":"code"},{"id":"D1","track":"odata","name":"Office data model, schema and governing rubrics","start":"2026-12-02","end":"2026-12-22","deps":["Q5"],"crit":["M2","M3","M4"],"comp":"odm","progress":0,"owner":"","notes":"","phase":"office"},{"id":"D2","track":"odata","name":"Psalter, Ordinary and hymns","start":"2027-01-04","end":"2027-02-19","deps":["D1"],"crit":["PS1","PS2","PS3"],"comp":"psalter","progress":0,"owner":"","notes":"","phase":"office"},{"id":"D3","track":"odata","name":"Proper of Time for the Office","start":"2027-01-18","end":"2027-04-02","deps":["D1"],"crit":["OT1","OT2","OT3","OT4"],"comp":"otime","progress":0,"owner":"","notes":"","phase":"office"},{"id":"D4","track":"odata","name":"Proper and Common of Saints","start":"2027-02-01","end":"2027-05-14","deps":["D1"],"crit":["OS1","OS2","OS3","OS4"],"comp":"osaints","progress":0,"owner":"","notes":"output.csv already carries Matins and Vespers fields for all 266 Roman feasts from roman.py; the database dropped them.","phase":"office"},{"id":"H1","track":"ohours","name":"Matins: nocturns, lessons, Te Deum","start":"2027-03-01","end":"2027-04-16","deps":["D2"],"crit":["HR1"],"comp":"hours","progress":0,"owner":"","notes":"","phase":"office"},{"id":"H2","track":"ohours","name":"Lauds and Vespers","start":"2027-03-08","end":"2027-04-16","deps":["D2"],"crit":["HR2","HR3"],"comp":"hours","progress":0,"owner":"","notes":"","phase":"office"},{"id":"H3","track":"ohours","name":"Prime, Little Hours and Compline","start":"2027-04-12","end":"2027-05-14","deps":["D2"],"crit":["HR4","HR5","HR6"],"comp":"hours","progress":0,"owner":"","notes":"","phase":"office"},{"id":"H4","track":"ohours","name":"Concurrence, suffrages and preces","start":"2027-04-19","end":"2027-05-14","deps":["H2"],"crit":["CC1","CC2","CC3"],"comp":"concur","progress":0,"owner":"","notes":"","phase":"office"},{"id":"I1","track":"ointeg","name":"Fill the Office slots in build()","start":"2027-05-17","end":"2027-06-25","deps":["H1","H3","H4","D3","D4"],"crit":["OI1","OI2","OI3"],"comp":"ointeg","progress":0,"owner":"","notes":"","phase":"office"},{"id":"I4","track":"ointeg","name":"Office data editing tool","start":"2027-06-01","end":"2027-07-09","deps":["D1"],"crit":["OW1"],"comp":"oweb","progress":0,"owner":"","notes":"The web admin was removed upstream on 30 October (34c6497); this task now needs its own editing tool.","phase":"office"},{"id":"I2","track":"ointeg","name":"Ordo export with Office directions","start":"2027-06-28","end":"2027-07-23","deps":["I1"],"crit":["OO1"],"comp":"oout","progress":0,"owner":"","notes":"","phase":"office"},{"id":"I3","track":"ointeg","name":"Validate against a printed Ordo","start":"2027-06-28","end":"2027-07-30","deps":["I1"],"crit":["OO2","OO3"],"comp":"oout","progress":0,"owner":"","notes":"","phase":"office"},{"id":"I5","track":"ointeg","name":"Contingency and v1.0 release","start":"2027-08-02","end":"2027-08-15","deps":["I2","I3","I4"],"crit":[],"comp":"oout","progress":0,"owner":"","notes":"","phase":"office"}],"findings":[{"k":"break","t":"Legacy repositories target tables that no longer exist","tasks":["A4"]},{"k":"break","t":"Diocese codes are empty","tasks":["A1"]},{"k":"break","t":"Two calendar modules cannot load","tasks":["A2"]},{"k":"logic","t":"Outcome 0 silently drops the existing feast","tasks":["R2"]},{"k":"logic","t":"Transfer queue and Fidelium month list are module globals","tasks":["R3"]},{"k":"logic","t":"Introits after Pentecost are shifted by one Sunday","tasks":["R5"]},{"k":"logic","t":"Leap years are not handled","tasks":["R6"]},{"k":"logic","t":"Country calendars are not applied to dioceses","tasks":["R7"]},{"k":"logic","t":"Edge cases in rank()","tasks":["R2","R4"]},{"k":"logic","t":"Commemoration ids are mixed types and one write path is broken","tasks":["R4","A3"]},{"k":"debt","t":"Dead or broken modules beside live ones","tasks":["A4"]},{"k":"debt","t":"Packaging and CI","tasks":["Q3"]},{"k":"debt","t":"Stale TODO and unused code after the commemoration change","tasks":["A4"]},{"k":"debt","t":"Query pattern per build","tasks":["Q4","A3"]}],"links":{"hub":"../index.html","ide":"../ide/index.html"},"history":[{"at":"2026-10-22","text":"Plan laid out; architecture measured at commit 33a0dc1."},{"at":"2026-11-04","text":"Ordo accuracy added from tests/test_sample_years.py: 97.04% of sample days at commit 9e4025f."},{"at":"2026-11-04","text":"Dashboard centred on Ordo accuracy: to-dos grouped from the 693 wrong sample days; the code-set plan moved under Supporting code work; the Divine Office and a seminary calendar moved to the future pipeline."},{"at":"2026-11-05","text":"Architecture re-measured at 9e4025f: web admin removed upstream (component and its 3 tasks retired, two findings closed); transfers now always finish; tests exercise build() against 64 Roman reference years; new defect: a Sunday on 30 December drops the day (task R9)."},{"at":"2026-11-05","text":"Dashboard arranged in three tabs (Home; To-do list and sample years; Measurement and future pipeline); a calendar-builder process added to the proposed seminary calendar."},{"at":"2026-12-12","text":"Synced to v0.0.46 (ea118c2): sample accuracy 97.04% to 99.69% (693 to 73 wrong days), every year 1900–3500 builds with all its days, build() returns a list, tests repaired. To-dos regrouped around the 73 remaining days; the private-server move added to the future pipeline. The commit message reports 40 mismatches; measured here it is 73, at both the merge and the release."}],"accuracy":{"test":"tests/test_sample_years.py","diocese":"roman","lang":"la","commit":"ea118c2","subject":"RELEASE: v0.0.46","committed":"2026-12-12","measured":"2026-12-13T16:36:02+00:00","sample":{"years":64,"clean":28,"crashed":0,"days":23391,"matched":23318,"pct":99.69},"perms":{"covered":64,"total":70,"missing":["03-22","03-22 leap","03-24","03-25 leap","04-24 leap","04-25 leap"]},"other":{"from":1900,"to":3500,"total":1601,"built":1601,"fails":[],"credited":1582,"uncovered":19,"uncovered_years":[2285,2353,2391,2437,2475,2505,2543,2695,2847,2915,2972,2999,3029,3067,3219,3371,3401,3439,3496],"pct":99.76},"years":[{"y":1900,"easter":"04-15","leap":false,"days":365,"bad":1,"rows":[["02-10","Dominica VI post Epiphaniam","S. Scholasticæ Virginis"]]},{"y":1901,"easter":"04-07","leap":false,"days":365,"bad":0,"rows":[]},{"y":1902,"easter":"03-30","leap":false,"days":365,"bad":0,"rows":[]},{"y":1903,"easter":"04-12","leap":false,"days":365,"bad":0,"rows":[]},{"y":1904,"easter":"04-03","leap":true,"days":366,"bad":0,"rows":[]},{"y":1905,"easter":"04-23","leap":false,"days":365,"bad":7,"rows":[["05-01","S Marci Ev","Ss. Philippi et Jacobi Apostolorum"],["05-02","S Athanasii ECD","S. Marci Evangelistæ"],["06-09","Ss Primi et Feliciani Mm","Feria VI post Octavam Ascensionis"],["06-29","Octava Ssmi Corporis Christi","SS. Apostolorum Petri et Pauli"],["07-02","Ss Petri et Pauli App","In Visitatione Beatæ Mariæ Virginis"],["07-03","In Visitatione BMV","S. Leonis Papæ et Confessoris"],["07-06","De VII die infra Oct. Sacratissimi Cordis Jesu","In Octava Ss. Apostolorum Petri et Pauli"]]},{"y":1907,"easter":"03-31","leap":false,"days":365,"bad":0,"rows":[]},{"y":1908,"easter":"04-19","leap":true,"days":366,"bad":1,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."]]},{"y":1909,"easter":"04-11","leap":false,"days":365,"bad":0,"rows":[]},{"y":1910,"easter":"03-27","leap":false,"days":365,"bad":0,"rows":[]},{"y":1911,"easter":"04-16","leap":false,"days":365,"bad":2,"rows":[["02-11","Dominica VI post Epiphaniam","In Apparitione Beatæ Mariæ Virginis Immaculatæ"],["06-02","Ss Marcellini, Petri atque Erasmi E Mm","Feria VI post Octavam Ascensionis"]]},{"y":1912,"easter":"04-07","leap":true,"days":366,"bad":1,"rows":[["02-03","Dominica V post Epiphaniam","Sanctæ Mariæ Sabbato"]]},{"y":1913,"easter":"03-23","leap":false,"days":365,"bad":0,"rows":[]},{"y":1915,"easter":"04-04","leap":false,"days":365,"bad":0,"rows":[]},{"y":1916,"easter":"04-23","leap":true,"days":366,"bad":8,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."],["05-01","S Marci Ev","Ss. Philippi et Jacobi Apostolorum"],["05-02","S Athanasii ECD","S. Marci Evangelistæ"],["06-09","Ss Primi et Feliciani Mm","Feria VI post Octavam Ascensionis"],["06-29","Octava Ssmi Corporis Christi","SS. Apostolorum Petri et Pauli"],["07-02","Ss Petri et Pauli App","In Visitatione Beatæ Mariæ Virginis"],["07-03","In Visitatione BMV","S. Leonis Papæ et Confessoris"],["07-06","De VII die infra Oct. Sacratissimi Cordis Jesu","In Octava Ss. Apostolorum Petri et Pauli"]]},{"y":1917,"easter":"04-08","leap":false,"days":365,"bad":1,"rows":[["02-03","Dominica V post Epiphaniam","Sanctæ Mariæ Sabbato"]]},{"y":1919,"easter":"04-20","leap":false,"days":365,"bad":0,"rows":[]},{"y":1920,"easter":"04-04","leap":true,"days":366,"bad":0,"rows":[]},{"y":1923,"easter":"04-01","leap":false,"days":365,"bad":1,"rows":[["01-27","Dominica IV post Epiphaniam","S. Joannis Chrysostomi Episcopi Confessoris et Ecclesiæ Doctoris"]]},{"y":1924,"easter":"04-20","leap":true,"days":366,"bad":0,"rows":[]},{"y":1927,"easter":"04-17","leap":false,"days":365,"bad":0,"rows":[]},{"y":1928,"easter":"04-08","leap":true,"days":366,"bad":1,"rows":[["02-04","Dominica V post Epiphaniam","S. Andreæ Corsini Episcopi et Confessoris"]]},{"y":1931,"easter":"04-05","leap":false,"days":365,"bad":0,"rows":[]},{"y":1932,"easter":"03-27","leap":true,"days":366,"bad":0,"rows":[]},{"y":1935,"easter":"04-21","leap":false,"days":365,"bad":0,"rows":[]},{"y":1936,"easter":"04-12","leap":true,"days":366,"bad":1,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."]]},{"y":1937,"easter":"03-28","leap":false,"days":365,"bad":1,"rows":[["05-14","S Bonifatii M","Feria VI post Octavam Ascensionis"]]},{"y":1939,"easter":"04-09","leap":false,"days":365,"bad":1,"rows":[["02-04","Dominica V post Epiphaniam","S. Andreæ Corsini Episcopi et Confessoris"]]},{"y":1940,"easter":"03-24","leap":true,"days":366,"bad":1,"rows":[["01-20","Dominica III post Epiphaniam","Ss. Fabiani et Sebastiani Martyrum"]]},{"y":1941,"easter":"04-13","leap":false,"days":365,"bad":1,"rows":[["05-30","S Felix I PM","Feria VI post Octavam Ascensionis"]]},{"y":1943,"easter":"04-25","leap":false,"days":365,"bad":9,"rows":[["05-03","S Marci Ev","Inventione Sanctæ Crucis"],["05-04","Ss Philippi et Jacobi App","S. Marci Evangelistæ"],["05-05","S Pii V PC","Ss. Philippi et Jacobi Apostolorum"],["06-02","Ss Marcellini, Petri atque Erasmi E Mm","Feria Quarta in Rogationibus in Vigilia Ascensionis"],["07-02","In Festo Pretiosissimi Sanguinis DNJC","Sacratissimi Cordis Domini Nostri Jesu Christi"],["07-03","Sacratissimi Cordis Jesu","Pretiosissimi Sanguinis Domini Nostri Jesu Christi"],["07-04","In Visitatione BMV","Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C"],["07-05","S Antonii Mariæ Zaccaria C","In Visitatione Beatæ Mariæ Virginis"],["07-06","De V die infra Oct. Sacratissimi Cordis Jesu","In Octava Ss. Apostolorum Petri et Pauli"]]},{"y":1944,"easter":"04-09","leap":true,"days":366,"bad":0,"rows":[]},{"y":1947,"easter":"04-06","leap":false,"days":365,"bad":1,"rows":[["05-14","S Bonifatii M","Feria Quarta in Rogationibus in Vigilia Ascensionis"]]},{"y":1948,"easter":"03-28","leap":true,"days":366,"bad":1,"rows":[["05-14","S Bonifatii M","Feria VI post Octavam Ascensionis"]]},{"y":1951,"easter":"03-25","leap":false,"days":365,"bad":1,"rows":[["01-20","Dominica III post Epiphaniam","Ss. Fabiani et Sebastiani Martyrum"]]},{"y":1952,"easter":"04-13","leap":true,"days":366,"bad":1,"rows":[["05-30","S Felix I PM","Feria VI post Octavam Ascensionis"]]},{"y":1954,"easter":"04-18","leap":false,"days":365,"bad":2,"rows":[["06-24","Octava Ssmi Corporis Christi","In Nativitate S. Joannis Baptistæ"],["06-26","In Nativitate S Joannis Baptistæ","Ss. Joannis et Pauli Martyrum"]]},{"y":1955,"easter":"04-10","leap":false,"days":365,"bad":0,"rows":[]},{"y":1956,"easter":"04-01","leap":true,"days":366,"bad":1,"rows":[["01-28","Dominica IV post Epiphaniam","S. Petri Nolasci Confessoris"]]},{"y":1959,"easter":"03-29","leap":false,"days":365,"bad":0,"rows":[]},{"y":1960,"easter":"04-17","leap":true,"days":366,"bad":1,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."]]},{"y":1961,"easter":"04-02","leap":false,"days":365,"bad":2,"rows":[["01-28","Dominica IV post Epiphaniam","S. Petri Nolasci Confessoris"],["03-24","S Gabrielis Arch","Septem Dolorum Beatæ Mariæ Virginis"]]},{"y":1962,"easter":"04-22","leap":false,"days":365,"bad":1,"rows":[["05-30","S Felix I PM","Feria Quarta in Rogationibus in Vigilia Ascensionis"]]},{"y":1963,"easter":"04-14","leap":false,"days":365,"bad":0,"rows":[]},{"y":1964,"easter":"03-29","leap":true,"days":366,"bad":0,"rows":[]},{"y":1967,"easter":"03-26","leap":false,"days":365,"bad":1,"rows":[["01-21","Dominica III post Epiphaniam","S. Agnetis Virginis et Martyris"]]},{"y":1968,"easter":"04-14","leap":true,"days":366,"bad":2,"rows":[["02-10","Dominica VI post Epiphaniam","S. Scholasticæ Virginis"],["02-24","S Maria in Sabbato","In Vigilia S. Matthiæ Ap."]]},{"y":1972,"easter":"04-02","leap":true,"days":366,"bad":1,"rows":[["03-24","S Gabrielis Arch","Septem Dolorum Beatæ Mariæ Virginis"]]},{"y":1976,"easter":"04-18","leap":true,"days":366,"bad":3,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."],["06-24","Octava Ssmi Corporis Christi","In Nativitate S. Joannis Baptistæ"],["06-26","In Nativitate S Joannis Baptistæ","Ss. Joannis et Pauli Martyrum"]]},{"y":1980,"easter":"04-06","leap":true,"days":366,"bad":1,"rows":[["05-14","S Bonifatii M","Feria Quarta in Rogationibus in Vigilia Ascensionis"]]},{"y":1981,"easter":"04-19","leap":false,"days":365,"bad":0,"rows":[]},{"y":1983,"easter":"04-03","leap":false,"days":365,"bad":0,"rows":[]},{"y":1984,"easter":"04-22","leap":true,"days":366,"bad":2,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."],["05-30","S Felix I PM","Feria Quarta in Rogationibus in Vigilia Ascensionis"]]},{"y":2004,"easter":"04-11","leap":true,"days":366,"bad":1,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."]]},{"y":2008,"easter":"03-23","leap":true,"days":366,"bad":0,"rows":[]},{"y":2011,"easter":"04-24","leap":false,"days":365,"bad":8,"rows":[["05-02","Ss Philippi et Jacobi App","S. Marci Evangelistæ"],["05-03","S Marci Ev","Inventione Sanctæ Crucis"],["05-04","S Monicæ V","Ss. Philippi et Jacobi Apostolorum"],["07-01","In Festo Pretiosissimi Sanguinis DNJC","Sacratissimi Cordis Domini Nostri Jesu Christi"],["07-02","Sacratissimi Cordis Jesu","In Visitatione Beatæ Mariæ Virginis"],["07-03","In Visitatione BMV","Dominica III Post Pentecosten infra Octavam SSmi Cordis D.N.J.C"],["07-04","De IV die infra Oct. Sacratissimi Cordis Jesu","Pretiosissimi Sanguinis Domini Nostri Jesu Christi"],["07-06","De VI die infra Oct. Sacratissimi Cordis Jesu","In Octava Ss. Apostolorum Petri et Pauli"]]},{"y":2024,"easter":"03-31","leap":true,"days":366,"bad":1,"rows":[["01-27","Dominica IV post Epiphaniam","S. Joannis Chrysostomi Episcopi Confessoris et Ecclesiæ Doctoris"]]},{"y":2028,"easter":"04-16","leap":true,"days":366,"bad":2,"rows":[["02-24","De ea","In Vigilia S. Matthiæ Ap."],["06-02","Ss Marcellini, Petri atque Erasmi E Mm","Feria VI post Octavam Ascensionis"]]},{"y":2048,"easter":"04-05","leap":true,"days":366,"bad":0,"rows":[]},{"y":2052,"easter":"04-21","leap":true,"days":366,"bad":1,"rows":[["02-24","S Maria in Sabbato","In Vigilia S. Matthiæ Ap."]]},{"y":2072,"easter":"04-10","leap":true,"days":366,"bad":0,"rows":[]},{"y":2084,"easter":"03-26","leap":true,"days":366,"bad":0,"rows":[]},{"y":2092,"easter":"03-30","leap":true,"days":366,"bad":0,"rows":[]},{"y":2096,"easter":"04-15","leap":true,"days":366,"bad":2,"rows":[["02-11","Dominica VI post Epiphaniam","In Apparitione Beatæ Mariæ Virginis Immaculatæ"],["02-24","De ea","In Vigilia S. Matthiæ Ap."]]}],"secs":20,"history":[{"commit":"33a0dc1","at":"2026-10-21","measured":"2026-11-04","sample":56.79,"other":null,"crashed":26},{"commit":"34c6497","at":"2026-10-30","measured":"2026-11-04","sample":56.79,"other":null,"crashed":26},{"commit":"52f06a0","at":"2026-10-31","measured":"2026-11-04","sample":95.4,"other":95.68,"crashed":0},{"commit":"9e4025f","at":"2026-11-04","measured":"2026-11-04","sample":97.04,"other":97.32,"crashed":0},{"commit":"ea118c2","at":"2026-12-12","measured":"2026-12-13","sample":99.69,"other":99.76}]},"acctasks":[{"id":"A1","name":"Leap years: the Vigil of St Matthias on 24 February","why":"In a leap year the Vigil of St Matthias stays on 24 February and the feast moves to the 25th. The feast itself is now right; what remains is the vigil, which ordotools leaves as a feria (De ea) or Our Lady’s Saturday.","rules":[{"any":"Matthi|Gabrielis a Virgine"}],"baseline":90,"owner":"","notes":"","since":"9e4025f"},{"id":"A2","name":"Feast names that do not match the reference","why":"Same feast, different spelling: the checker cannot match ‘S Felix I PM’ with ‘S. Felicis I Papæ et Martyris’. Fix the Latin name in the YAML (genitive Felicis).","rules":[{"x":"Felicis I","o":"Felix I"}],"baseline":8,"owner":"","notes":"","since":"9e4025f"},{"id":"A3","name":"Christmas octave: the Sunday within the octave","why":"The Sunday within the Octave of Christmas (29–31 Dec, or 30 Dec when the Sunday falls on a feast) is missing or loses to St Thomas Becket or a day of the octave.","rules":[{"any":"infra Octavam Nativitatis|Diei VI infra"},{"d":["12-29","12-31"]}],"baseline":54,"owner":"","notes":"Part of this is a code defect, not rubrics: since 9e4025f a Sunday on 30 December is dropped entirely (task R9).","since":"9e4025f"},{"id":"A13","name":"Saturdays before Septuagesima: the anticipated Sunday after Epiphany","why":"When a Sunday after Epiphany has no room before Septuagesima it is anticipated on the Saturday before, but only if that Saturday is free. The reference keeps the feast that falls there (St Agnes, St John Chrysostom, St Andrew Corsini, St Peter Nolasco, St Scholastica, Our Lady of Lourdes, Our Lady on Saturday) and drops the anticipated Sunday; ordotools still puts the Sunday on it.","rules":[{"o":"^Dominica [IV]+ post Epiphaniam$"}],"owner":"","notes":"","since":"ea118c2","baseline":15},{"id":"A6","name":"Our Lady's Saturday: when it gives way","why":"The Saturday Office of Our Lady is being put on days that belong to vigils, Ember Saturdays and feasts; it should only fill a free Saturday.","rules":[{"any":"Maria in Sabbato|Mariæ Sabbato"}],"baseline":74,"owner":"","notes":"","since":"9e4025f"},{"id":"A4","name":"Advent: counting the Sundays, St Thomas, the Ember days and St Andrew's vigil","why":"In some years Advent's Sundays are numbered one short, so St Thomas, the Ember Friday and the vigil of St Andrew land on the wrong days.","rules":[{"any":"Adventus|Andre"},{"x":"S\\. Thomæ Apostoli"},{"o":"S Thomæ Ap"}],"baseline":74,"owner":"","notes":"","since":"9e4025f"},{"id":"A5","name":"All Souls when 2 November is a Sunday","why":"All Souls is moved to Monday 3 November when the 2nd is a Sunday; ordotools keeps a day of the octave of All Saints instead.","rules":[{"any":"Omnium Fidelium|Omnium Sanctorum"}],"baseline":10,"owner":"","notes":"","since":"9e4025f"},{"id":"A7","name":"Last Sundays after Pentecost and the resumed Sundays after Epiphany","why":"From October the Sundays left over from after Epiphany are resumed, and the last Sunday after Pentecost is always the 24th (Ultima). The numbering and the resumed Sundays do not yet match.","rules":[{"x":"(Octobris|Novembris)$"},{"o":"ultima post Pentecosten|Epiphania$"},{"any":"Dedicatione Basilicarum"},{"x":"^Dominica I Adventus"}],"baseline":83,"owner":"","notes":"","since":"9e4025f"},{"id":"A8","name":"Vigils that fall on a Sunday","why":"A vigil on a Sunday is anticipated on the Saturday; ordotools puts the vigil on the Sunday (St James, the Assumption, St John the Baptist).","rules":[{"x":"^Dominica","o":"In Vigilia"}],"baseline":25,"owner":"","notes":"","since":"9e4025f"},{"id":"A9","name":"January: Holy Family, the Octave of the Epiphany and the Sundays after it","why":"The Holy Family is kept on the Sunday within the Octave of the Epiphany (or 12 January), and the Sundays after Epiphany take precedence over the saints of January and February.","rules":[{"any":"Familiæ|Epiphani"},{"x":"^Dominica [IV]+ Post Epiphaniam$"}],"baseline":49,"owner":"","notes":"","since":"9e4025f"},{"id":"A10","name":"After a late Easter: St Mark, Ss Philip and James, the Holy Cross; 24 March in Passion week","why":"After a late Easter, St Mark, Ss Philip and James and the Finding of the Holy Cross are transferred into the first free days of May; ordotools now transfers them but lands one day off. Also 24 March in Passion week: the Seven Sorrows (Friday of Passion Week) should give the day, not St Gabriel.","rules":[{"any":"Joseph|Josephi|Annuntiatione|Marci|Inventione|Philippi et Jacobi|Isidori|Francisci de Paula|Monicæ|Pii V|Parasceve|Cena Domini|Passione|Palmis|Quadr|Paschæ"},{"any":"Gabrielis Arch"}],"baseline":90,"owner":"","notes":"","since":"9e4025f"},{"id":"A14","name":"After the Ascension: the Friday after the octave and the Rogation vigil","why":"The Friday after the Octave of the Ascension and the Wednesday of the Rogations (Vigil of the Ascension) outrank simple feasts in the reference (St Felix I, St Boniface, Ss Marcellinus and Peter, Ss Primus and Felician); ordotools gives the day to the simple feast.","rules":[{"x":"Feria VI post Octavam Ascensionis|Feria Quarta in Rogationibus"}],"owner":"","notes":"","since":"9e4025f","baseline":13},{"id":"A11","name":"June and July: the Corpus Christi and Sacred Heart octaves against St John Baptist, Ss Peter and Paul, the Visitation and the Precious Blood","why":"In late-Easter years the octaves of Corpus Christi and the Sacred Heart run into St John the Baptist, Ss Peter and Paul, the Visitation and the Precious Blood. The reference resolves each meeting by occurrence and transfers; ordotools keeps the octave day and pushes the feasts one or two days late.","rules":[{"any":"Reginæ|Cordis|Ascensionis|Rogationibus|Joannis Baptistæ|Petri et Pauli|Sanguinis|Visitatione|Pentecostes|Corporis|Pii I"}],"baseline":95,"owner":"","notes":"","since":"9e4025f"},{"id":"A12","name":"August and September: Sundays against feasts, Ember days, Holy Cross","why":"Sundays after Pentecost against St Philip Benizi and the Exaltation of the Cross, and the September Ember Friday against Ss Cyprian and Justina.","rules":[{"any":"Exaltatione|Philippi Benitii|Septembris|Cypriani|Septem Dolorum|Augusti"}],"baseline":28,"owner":"","notes":"","since":"9e4025f"}],"pipeline":[{"id":"office","name":"Divine Office","when":"Later","desc":"The Office of each day built on the same engine: Psalter, Proper of Time and of Saints, the Hours, concurrence, and the Ordo with Office directions."},{"id":"seminary","name":"Proposed seminary calendar","when":"Later","desc":"A calendar for the seminary, kept as its own data set and built by this engine, so it can be worked on with the same tools and checked the same way as the Roman calendar. The four past seminary calendars have been analysed and the builder is planned in the “Seminary Calendar Builder: Draft Plan” doc; it will run on the private server.","items":["Write down the seminary's proper feasts and their ranks as a calendar of its own (YAML, like a diocese)","Build it with LiturgicalCalendar from that calendar's id","Reference years for the seminary calendar, checked by the same accuracy test","Its Office propers, once the Divine Office is in place"],"build_title":"Building it with a calendar builder (a page on top of the engine)","build":[{"t":"Start the calendar","d":"Name the seminary calendar in Latin and English and choose what it builds on: the Roman calendar, and a country or diocese if the seminary keeps one. The builder creates data/dioceses/\u003cid>.yaml with diocese_name set, the same shape as rhendonensis.yaml, so the engine treats it like any diocese."},{"t":"Mark changes to inherited feasts","d":"A month-by-month grid shows the Roman sanctoral from the feasts table. Click a feast to raise or lower its rank, move it to another date, or suppress it. Each change is written as an entry in the calendar’s YAML, never as an edit to roman.yaml."},{"t":"Add proper feasts with a form","d":"Date (MM-DD), Latin and English names, rank picked from the ranks rank.py knows, colour, office type, octave on or off, commemorations, and the Mass taken from a Common or written out (introit, Gloria, Credo, preface). The form checks every field against the Pydantic models in models.py as it is filled in."},{"t":"Guided feasts of the house","d":"A short wizard asks for the seminary’s titular, its patrons and the anniversary of the dedication of its church, and proposes each with the rank and octave the pre-1955 rubrics give it, for the user to confirm."},{"t":"Preview any year","d":"Pick a year and the builder runs LiturgicalCalendar(year, \"\u003cthe calendar>\") on the draft, the same way the Master IDE runs its Ordo in the browser. It shows the month with every feast that won, lost to occurrence, was transferred or only commemorated, and marks the days the seminary’s own feasts changed."},{"t":"Check every year","d":"Build every year from 1900 to 2100: none may crash or loop, and every year must have all its days. Then enter the printed seminary Ordo for a few reference years in a day grid; they become tests/sample_years files for this calendar and are scored by the same accuracy test as the Roman calendar."},{"t":"Review and send to GitHub","d":"The builder shows the YAML change as a diff and sends it through the Master IDE’s Push to GitHub, as a pull request by default, with the before-and-after check. Once merged, build_database.py loads it and the hourly sync brings it into the IDE and this dashboard."},{"t":"Use and print","d":"Anyone can then build the seminary’s Ordo for a year and export it, and the calendar joins the accuracy measurement. Its Office propers follow once the Divine Office is in place."}]},{"id":"server","name":"Private server for the IDE and dashboard","when":"Planned","desc":"The Master IDE and this dashboard moved to a private server, unchanged in look, with Google sign-in, a direct GitHub connection and a model panel for Claude and Gemini. Planned in the “Master IDE Self-Hosting: Porting Plan” doc; nothing has started yet.","build_title":"Build phases (from the porting plan)","build":[{"t":"Scaffolding","d":"Server, backups, domain, Google sign-in, Google Cloud project with Gemini and Claude."},{"t":"Stand-in layer","d":"runtime.js gives the pages the same calls they use on claude.ai, so their code does not change."},{"t":"Database and live updates","d":"Drafts, sync and push records copied to Postgres; edits show live."},{"t":"GitHub App, sync and push","d":"A webhook syncs on every commit; push.py and ordo_check.py run unchanged on a worker, pushing under each editor’s name."},{"t":"Hosted IDE and dashboard","d":"Every IDE tab working; this dashboard’s data read from the database and its accuracy written after each check."},{"t":"Start page and model panel","d":"One sign-in for all pages; LiteLLM gateway with a spending cap; Claude or Gemini drafting into the Drafts column."},{"t":"Side-by-side run and cut-over","d":"Both homes on the same GitHub until they agree, then Daniel decides which stays the main one."},{"t":"Seminary calendar builder","d":"Phases 12–18: data file, grid, menus, edit panel, birthdays, PDF style, and updates with the IDE."}]}]}</script>
+<script type="text/plain" id="page-head"><title>Ordotools Project Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style id="css">/*CSS*/</style>
+</script>
+<div id="app-root"></div>
+<script id="app">(function(){
+"use strict";
+const ORIG = document.getElementById('state').textContent;
+let S = JSON.parse(ORIG);
+const root = document.getElementById('app-root');
+const DAY = 864e5;
+const D = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
+const iso = t => new Date(t).toISOString().slice(0,10);
+const now = new Date();
+const TODAY = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt = t => { const d = new Date(t); return MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
+const fmtL = t => { const d = new Date(t); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const pct = v => Math.round(v * 100);
+const COL = {green:'var(--green)', gold:'var(--gold)', rose:'var(--rose)', violet:'var(--violet)', slate:'var(--slate)'};
+const SOFT = {green:'var(--green-soft)', gold:'var(--gold-soft)', rose:'var(--rose-soft)', violet:'var(--violet-soft)', slate:'var(--slate-soft)'};
+const LAYER = {rubric:['Rubric logic','green'], data:['Data access','gold'], build:['Build and admin','rose'], engine:['Engine','violet'], tool:['Tests and tooling','slate'], legacy:['Legacy','slate'], office:['Divine Office','gold']};
+
+let view = 'code', showDeps = true, dirty = [], art = null, artTried = false, sheetOpen = null;
+let ui = {};
+try { const v = localStorage.getItem('oc-view'); if (v && v === 'code') view = v; const d = localStorage.getItem('oc-deps'); if (d) showDeps = d === '1'; } catch (e) {}
+
+/* ---------- measurement ---------- */
+const taskById = () => Object.fromEntries(S.tasks.map(t => [t.id, t]));
+function critVal(c){
+  if (c.ok) return 1;
+  let v = 0;
+  for (const t of S.tasks) if ((t.crit||[]).includes(c.id)) v = Math.max(v, (t.progress||0)/100);
+  return v;
+}
+function measure(){
+  const by = Object.fromEntries(S.components.map(c => [c.id, c]));
+  const own = {}, eff = {}, w = {}, met = {};
+  S.components.forEach(c => {
+    const vals = c.crit.map(critVal);
+    own[c.id] = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
+    met[c.id] = [vals.filter(v => v >= 1).length, vals.length];
+  });
+  const ef = (id, stack) => {
+    if (id in eff) return eff[id];
+    if (stack.has(id)) return own[id];
+    stack.add(id);
+    const ds = by[id].deps.filter(d => by[d]);
+    const m = ds.length ? ds.reduce((a,d)=>a+ef(d, stack),0)/ds.length : 1;
+    stack.delete(id);
+    return eff[id] = own[id] * (ds.length ? 0.5 + 0.5*m : 1);
+  };
+  const rev = {};
+  S.components.forEach(c => c.deps.forEach(d => (rev[d] = rev[d] || []).push(c.id)));
+  const dependents = id => { const s = new Set(), st = [id]; while (st.length) for (const x of rev[st.pop()]||[]) if (!s.has(x)) { s.add(x); st.push(x); } return s.size; };
+  S.components.forEach(c => { ef(c.id, new Set()); w[c.id] = 1 + dependents(c.id); });
+  const agg = ph => {
+    const cs = S.components.filter(c => !ph || c.phase === ph);
+    const W = cs.reduce((a,c)=>a+w[c.id],0);
+    let cm = 0, ct = 0; cs.forEach(c => { cm += met[c.id][0]; ct += met[c.id][1]; });
+    return { eff: cs.reduce((a,c)=>a+w[c.id]*eff[c.id],0)/W,
+             own: cs.reduce((a,c)=>a+w[c.id]*own[c.id],0)/W,
+             share: ct ? cs.reduce((a,c)=>a + c.crit.reduce((x,k)=>x+critVal(k),0),0)/ct : 0,
+             met: cm, total: ct };
+  };
+  return { own, eff, w, met, code: agg('code'), office: agg('office'), all: agg() };
+}
+function sched(ph, at){
+  const ts = S.tasks.filter(t => t.phase === ph);
+  let tot = 0, pl = 0, ac = 0;
+  ts.forEach(t => { const dur = Math.max(1, (D(t.end)-D(t.start))/DAY + 1); tot += dur;
+    pl += dur * clamp(((at - D(t.start))/DAY + 1)/dur, 0, 1); ac += dur * (t.progress||0)/100; });
+  return { planned: tot ? pl/tot : 0, actual: tot ? ac/tot : 0 };
+}
+function analyse(){
+  const by = taskById(), succ = {};
+  S.tasks.forEach(t => (t.deps||[]).forEach(d => (succ[d] = succ[d] || []).push(t)));
+  const ms = Object.fromEntries(S.milestones.map(m => [m.phase, D(m.date)]));
+  const LF = {};
+  const lf = (t, st) => {
+    if (t.id in LF) return LF[t.id];
+    if (st.has(t.id)) return ms[t.phase];
+    st.add(t.id);
+    let v = ms[t.phase];
+    for (const s of succ[t.id]||[]) v = Math.min(v, lf(s, st) - (D(s.end) - D(s.start)) - DAY);
+    st.delete(t.id);
+    return LF[t.id] = v;
+  };
+  S.tasks.forEach(t => {
+    t._slack = Math.round((lf(t, new Set()) - D(t.end))/DAY);
+    t._crit = t._slack <= 1 && (t.progress||0) < 100;
+    t._clash = (t.deps||[]).filter(d => by[d] && D(by[d].end) >= D(t.start)).map(d => d);
+    t._overdue = (t.progress||0) < 100 && D(t.end) < TODAY;
+  });
+}
+
+/* ---------- Ordo accuracy: tests/test_sample_years.py ---------- */
+function accYears(){ return (S.accuracy && S.accuracy.years) || []; }
+const reCache = {};
+const rx = s => reCache[s] || (reCache[s] = new RegExp(s, 'i'));
+function ruleHit(r, d, o, x){
+  o = o || ''; x = x || '';
+  if (r.any && !(rx(r.any).test(o) || rx(r.any).test(x))) return false;
+  if (r.x && !rx(r.x).test(x)) return false;
+  if (r.o && !rx(r.o).test(o)) return false;
+  if (r.d && !(d >= r.d[0] && d <= r.d[1])) return false;
+  return true;
+}
+/* every disagreeing day belongs to the first to-do whose rules it matches, else to "Other" */
+function accSort(){
+  const out = {}; (S.acctasks||[]).forEach(t => out[t.id] = []); out.OTHER = [];
+  accYears().forEach(r => (r.rows||[]).forEach(([d, o, x]) => {
+    const t = (S.acctasks||[]).find(t => (t.rules||[]).some(ru => ruleHit(ru, d, o, x)));
+    out[t ? t.id : 'OTHER'].push({ y: r.y, d, o, x });
+  }));
+  accYears().filter(r => r.crash).forEach(r => out.OTHER.push({ y: r.y, d: '', o: null, x: 'The build crashed: ' + r.crash, crash: true, n: r.days }));
+  return out;
+}
+const rowsN = rs => rs.reduce((a, r) => a + (r.crash ? r.n : 1), 0);
+function accTrend(A){
+  const h = (A.history||[]).filter(x => x.sample != null);
+  if (h.length < 2) return '';
+  const W = 520, H = 150, L = 36, R = 30, T = 16, B = 30;
+  const lo = Math.max(0, Math.floor(Math.min(...h.map(x => x.sample), ...h.filter(x => x.other != null).map(x => x.other)) / 10) * 10);
+  const x = i => L + i * (W - L - R) / (h.length - 1), y = v => T + (100 - v) / (100 - lo) * (H - T - B);
+  const an = i => i === 0 ? 'start' : i === h.length - 1 ? 'end' : 'middle';
+  let s = '<svg class="acc-trend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Accuracy of the sample years at each measured commit" style="width:100%;max-width:640px;height:auto;display:block">';
+  [lo, (lo + 100) / 2, 100].forEach(v => { s += '<line x1="' + L + '" x2="' + (W-R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (L-6) + '" y="' + (y(v)+4) + '" text-anchor="end">' + v + '%</text>'; });
+  s += '<polyline points="' + h.map((p, i) => x(i) + ',' + y(p.sample)).join(' ') + '" fill="none" stroke="var(--rubric)" stroke-width="2"/>';
+  h.forEach((p, i) => { s += '<circle cx="' + x(i) + '" cy="' + y(p.sample) + '" r="4" fill="var(--rubric)" stroke="var(--surface)" stroke-width="1.5"><title>' + esc(p.commit + ' · ' + p.at + ' · ' + p.sample + '% of sample days' + (p.crashed ? ' · ' + p.crashed + ' years crashed' : '')) + '</title></circle>'
+    + '<text x="' + x(i) + '" y="' + (H - 14) + '" text-anchor="' + an(i) + '" style="font-family:var(--f-mono)">' + esc(p.commit) + '</text>'
+    + '<text x="' + x(i) + '" y="' + (H - 2) + '" text-anchor="' + an(i) + '">' + esc(fmt(D(p.at))) + '</text>'
+    + '<text x="' + x(i) + '" y="' + (y(p.sample) - 9) + '" text-anchor="' + (i === h.length - 1 ? 'end' : 'middle') + '" style="fill:var(--ink);font-weight:600">' + p.sample + '%</text>'; });
+  return s + '</svg>';
+}
+function accHero(){
+  const A = S.accuracy;
+  if (!A) return '<section><p class="muted">No accuracy measurement yet. The next sync of the Master IDE from GitHub measures it.</p></section>';
+  const s = A.sample, o = A.other, p = A.perms;
+  const due = S.milestones.find(m => m.phase === 'code'), left = due ? Math.round((D(due.date) - TODAY)/DAY) : null;
+  const wrong = s.days - s.matched, weeks = left > 0 ? left / 7 : 0;
+  const card = (title, v, cap, keys) => '<article class="meter"><div class="meter-h"><h3>' + title + '</h3><span class="state ' + (v >= 100 ? 'st-good' : v >= 95 ? 'st-warn' : 'st-bad') + '">' + (v >= 100 ? 'Complete' : (100 - v).toFixed(2) + ' pts to go') + '</span></div>'
+    + '<div class="big"><span class="pct">' + v.toFixed(2) + '<small>%</small></span><span class="cap">' + cap + '</span></div>'
+    + '<div class="bar" role="img" aria-label="' + v + '% of the way to 100%"><div class="fill" style="width:' + Math.min(100, v) + '%;background:var(--rubric)"></div></div>'
+    + '<div class="keys">' + keys.map(k => '<div><i style="background:' + k[2] + '"></i><span>' + k[0] + '</span><span class="v">' + k[1] + '</span></div>').join('') + '</div></article>';
+  return '<section aria-labelledby="acc-h"><div class="sh"><h2 id="acc-h">Ordo accuracy</h2><p>How often the generator names the same feast as the reference calendars in <code>tests/sample_years/</code>. Each sample year stands for one combination of Easter date and leap year, so the sample years also predict every other year.</p></div>'
+   + '<div class="meters">'
+   + card('Sample years', s.pct, 'of ' + s.days.toLocaleString() + ' days in ' + s.years + ' unique years agree with the reference', [
+       ['Days still wrong', wrong.toLocaleString(), 'var(--rubric)'],
+       ['Years with every day right', s.clean + ' of ' + s.years, 'var(--green)'],
+       ['Years that crash or hang', String(s.crashed), 'var(--bad)'],
+       ['Easter and leap-year combinations covered', p.covered + ' of ' + p.total, 'var(--muted)']])
+   + card('Every year ' + o.from + '–' + o.to, o.pct, 'expected accuracy, each year credited with its sample year', [
+       ['Years that build without error', o.built.toLocaleString() + ' of ' + o.total.toLocaleString(), 'var(--green)'],
+       ['Years with a sample for their combination', o.credited.toLocaleString(), 'var(--rubric)'],
+       ['Years whose combination has no sample yet', String(o.uncovered), 'var(--muted)']])
+   + '</div>'
+   + (due && left > 0 && wrong > 0 ? '<p class="pace"><b>' + left + ' days</b> to the code-set deadline (' + esc(fmtL(D(due.date))) + '): about <b>' + Math.ceil(wrong / weeks) + ' wrong days fixed a week</b> reaches 100% on time.</p>' : '')
+   + '<p class="muted" style="font-size:14px">Measured at commit <b class="mono">' + esc(A.commit) + '</b> (' + esc(A.committed) + ', “' + esc(A.subject) + '”) on ' + esc(A.measured.slice(0, 10)) + '. Measured again with each sync of the Master IDE from GitHub.'
+   + (p.missing.length ? ' Combinations without a sample year (Easter date): ' + p.missing.map(esc).join(', ') + '.' : '') + '</p>'
+   + accTrend(A) + '</section>';
+}
+function todo(){
+  const A = S.accuracy; if (!A) return '';
+  const G = accSort(), total = A.sample.days;
+  const items = (S.acctasks||[]).map(t => ({ t, rs: G[t.id] })).concat(G.OTHER.length ? [{ t: { id: 'OTHER', name: 'Other disagreements', why: 'Days that none of the to-dos above describe yet. Give them their own to-do when a pattern shows.', baseline: 0 }, rs: G.OTHER }] : []);
+  items.forEach(i => { i.n = rowsN(i.rs); i.ys = new Set(i.rs.map(r => r.y)).size; i.base = Math.max(i.t.baseline || 0, i.n); i.prog = i.base ? 1 - i.n / i.base : 1; });
+  const open = items.filter(i => i.n > 0).sort((a, b) => b.n - a.n), done = items.filter(i => i.n === 0);
+  const row = i => '<button type="button" class="todo' + (i.n === 0 ? ' done' : '') + '" data-acc="' + esc(i.t.id) + '">'
+     + '<span class="tid">' + esc(i.t.id) + '</span>'
+     + '<span class="tb"><b>' + esc(i.t.name) + '</b><span class="tw">' + (i.n === 0 ? 'All its days now agree' : i.n + ' wrong day' + (i.n === 1 ? '' : 's') + ' in ' + i.ys + ' year' + (i.ys === 1 ? '' : 's')) + (i.t.owner ? ' · ' + esc(i.t.owner) : '') + '</span>'
+     + '<span class="mini wide"><b style="width:' + (i.prog*100).toFixed(0) + '%"></b></span></span>'
+     + '<span class="gain">' + (i.n === 0 ? '✓' : '+' + (100 * i.n / total).toFixed(2) + '<small> pts</small>') + '</span></button>';
+  return '<section aria-labelledby="t-h"><div class="sh"><h2 id="t-h">To do: the road to 100%</h2><p>Every day the generator still gets wrong, grouped by the rubric behind it, largest first. Each to-do shows how many points it is worth and closes by itself when its days agree with the reference. Tap one to see its days and the rule to fix.</p></div>'
+   + '<div class="todos">' + open.map(row).join('') + '</div>'
+   + (done.length ? '<details class="more"><summary>Done (' + done.length + ')</summary><div class="todos">' + done.map(row).join('') + '</div></details>' : '')
+   + '</section>';
+}
+function yearsSec(){
+  const ys = accYears().slice().sort((a, b) => a.y - b.y); if (!ys.length) return '';
+  return '<section aria-labelledby="y-h"><div class="sh"><h2 id="y-h">Sample years</h2><p>Each tile is one reference year and the number of days that disagree. Tap a year to see them.</p></div>'
+   + '<div class="acc-grid">' + ys.map(r => { const cls = r.crash ? 'crash' : r.bad === 0 ? 'ok' : r.bad <= 8 ? 'lo' : 'hi';
+       return '<button type="button" class="yr ' + cls + '" data-year="' + r.y + '" title="' + esc(r.y + ' · Easter ' + r.easter + (r.leap ? ' · leap year' : '') + ' · ' + (r.crash ? 'crashed' : r.bad + ' of ' + r.days + ' days disagree')) + '">' + r.y + '<small>' + (r.crash ? 'crashed' : r.bad === 0 ? 'all right' : r.bad + ' wrong') + '</small></button>'; }).join('') + '</div></section>';
+}
+const mmList = rs => '<div class="mm">' + rs.map(r => '<div><span class="d">' + (r.crash ? r.y : esc((r.y ? r.y + '-' : '') + r.d)) + '</span><span>' + (r.crash ? '<span class="o">' + esc(r.x) + '</span>' : '<span class="o">' + esc(r.o == null ? 'missing from ordotools' : r.o) + '</span><br><span class="x">' + esc(r.x == null ? 'not in the reference' : r.x) + '</span>') + '</span></div>').join('') + '</div>';
+function yearSheet(y){
+  const r = accYears().find(x => x.y === y); if (!r) return '';
+  return '<div class="sheet" role="dialog" aria-modal="false" aria-labelledby="sh-y"><div class="wrap">'
+   + '<div class="sheet-h"><div><span class="eyebrow">Sample year · Easter ' + esc(r.easter) + (r.leap ? ' · leap year' : '') + '</span><h3 id="sh-y">' + r.y + ': ' + (r.crash ? 'the build failed' : r.bad === 0 ? 'every day agrees' : r.bad + ' of ' + r.days + ' days disagree') + '</h3></div><button type="button" class="btn quiet" data-act="close">Close</button></div>'
+   + (r.crash ? '<p class="mono" style="color:var(--bad)">' + esc(r.crash) + '</p>' : '')
+   + mmList((r.rows||[]).map(([d, o, x]) => ({ d, o, x })))
+   + '<p class="muted" style="font-size:14px">Red: what ordotools gives. Green: the reference in <code>tests/sample_years/' + r.y + '.txt</code>.</p></div></div>';
+}
+function accSheet(id){
+  const G = accSort(), t = (S.acctasks||[]).find(x => x.id === id) || { id: 'OTHER', name: 'Other disagreements', why: 'Days that none of the to-dos describe yet.' };
+  const rs = (G[id]||[]).slice().sort((a, b) => (a.d||'').localeCompare(b.d||'') || a.y - b.y), n = rowsN(rs);
+  const own = id !== 'OTHER';
+  return '<div class="sheet" role="dialog" aria-modal="false" aria-labelledby="sh-a"><div class="wrap">'
+   + '<div class="sheet-h"><div><span class="eyebrow">' + esc(t.id) + ' · ' + (n ? n + ' wrong day' + (n === 1 ? '' : 's') + ' · worth ' + (100 * n / S.accuracy.sample.days).toFixed(2) + ' pts' : 'done') + '</span><h3 id="sh-a">' + esc(t.name) + '</h3></div><button type="button" class="btn quiet" data-act="close">Close</button></div>'
+   + '<p>' + esc(t.why || '') + '</p>'
+   + (own ? '<div class="form"><div class="field"><label for="f-aown">Owner</label><input type="text" id="f-aown" value="' + esc(t.owner||'') + '" placeholder="Unassigned"></div><div class="field wide"><label for="f-anotes">Notes</label><textarea id="f-anotes">' + esc(t.notes||'') + '</textarea></div></div>'
+     + '<div class="row"><button type="button" class="btn primary" data-act="acc-apply">Apply</button><span class="muted" style="font-size:14px">Progress is measured, not entered: it moves when a sync shows these days agreeing.</span></div>' : '')
+   + '<span class="lbl">The days, by date (year-month-day): red is ordotools, green the reference</span>' + mmList(rs)
+   + '</div></div>';
+}
+function pipeline(){
+  const off = S.tasks.filter(t => t.phase === 'office'), ms = S.milestones.find(m => m.phase === 'office');
+  const P = S.pipeline || [];
+  return '<section aria-labelledby="pl-h"><div class="sh"><h2 id="pl-h">Future pipeline</h2><p>Long-term projects that build on the engine once the Ordo is accurate. They are not counted in the accuracy and carry no deadline pressure yet.</p></div><div class="grid2">'
+   + P.map(p => '<article class="tile plt"><span class="eyebrow">' + esc(p.when || 'Later') + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>'
+       + (p.id === 'office' ? '<ul>' + off.map(t => '<li>' + esc(t.name) + '</li>').join('') + '</ul>' + (ms ? '<p class="muted" style="font-size:14px">Earlier target: ' + esc(fmtL(D(ms.date))) + '.</p>' : '')
+          : '<ul>' + (p.items||[]).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+            + ((p.build||[]).length ? '<h4>' + esc(p.build_title || 'How it gets built') + '</h4><ol class="build">' + p.build.map(b => '<li><b>' + esc(b.t) + '</b><span>' + esc(b.d).replace(/((?:data|tests)\/[\w&;.\-\/]+|\w+\.ya?ml|\w+\.py|LiturgicalCalendar\([^)]*\))/g, '<code>$1</code>') + '</span></li>').join('') + '</ol>' : '')) + '</article>').join('')
+   + '</div></section>';
+}
+function supporting(M){
+  const m = S.milestones.find(x => x.phase === 'code');
+  return '<section aria-labelledby="s-h"><div class="sh"><h2 id="s-h">Supporting code work</h2><p>Engineering tasks from the Architecture Map. Do them when they help the accuracy, or when the code set needs them by its deadline.</p></div>'
+   + '<details class="more"><summary>Show the code-set plan: meter, timeline, architecture and integrity findings</summary><div class="stack">'
+   + (m ? '<div class="meters">' + meter(m, M) + '</div>' : '') + gantt() + arch(M) + backlog() + '</div></details></section>';
+}
+
+/* ---------- render ---------- */
+/* ---------- tabs ---------- */
+const TABS = [['home', 'Home'], ['todo', 'To-do list & sample years'], ['measure', 'Measurement & future pipeline']];
+let tab = 'home';
+try { const h0 = (location.hash || '').slice(1), s0 = localStorage.getItem('oc-tab'); tab = TABS.some(t => t[0] === h0) ? h0 : TABS.some(t => t[0] === s0) ? s0 : 'home'; } catch (e) {}
+function openTodos(){ const A = S.accuracy; if (!A) return 0; const G = accSort(); return (S.acctasks||[]).filter(t => rowsN(G[t.id]||[]) > 0).length + (G.OTHER && G.OTHER.length ? 1 : 0); }
+function tabBar(){
+  const n = openTodos();
+  return '<nav class="tabbar" aria-label="Dashboard sections"><div class="wrap" role="tablist">' + TABS.map(([id, label]) =>
+    '<button type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '" aria-selected="' + (id === tab) + '" aria-controls="tabpanel" tabindex="' + (id === tab ? 0 : -1) + '">' + label + (id === 'todo' && n ? '<span class="n">' + n + '</span>' : '') + '</button>').join('') + '</div></nav>';
+}
+function setTab(id, focus){
+  if (!TABS.some(t => t[0] === id) || id === tab) return;
+  tab = id; try { localStorage.setItem('oc-tab', id); } catch (e) {}
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  render();
+  const bar = root.querySelector('.tabbar'); if (bar && window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop, behavior: 'auto' });
+  if (focus) { const b = document.getElementById('tab-' + id); if (b) b.focus(); }
+}
+function render(){
+  analyse();
+  const M = measure();
+  const keepScroll = {};
+  root.querySelectorAll('[data-keep]').forEach(el => keepScroll[el.dataset.keep] = el.scrollLeft);
+  const body = tab === 'todo' ? todo() + yearsSec() : tab === 'measure' ? method() + pipeline() : accHero() + flow() + supporting(M);
+  root.innerHTML = header(M) + tabBar() + '<main><div class="wrap" id="tabpanel" role="tabpanel" aria-labelledby="tab-' + tab + '">' + body + '</div></main>' + saveBar() + sheet(M);
+  root.querySelectorAll('[data-keep]').forEach(el => { if (keepScroll[el.dataset.keep] != null) el.scrollLeft = keepScroll[el.dataset.keep]; else if (el.dataset.keep === 'gantt') scrollToToday(el); });
+}
+function scrollToToday(el){
+  const x = +el.dataset.today;
+  if (x > el.clientWidth * .6) el.scrollLeft = x - el.clientWidth * .35;
+}
+
+function header(M){
+  const last = S.history.length ? S.history[S.history.length-1].at : '';
+  return '<header class="top"><div class="wrap mast"><figure class="emblem-fig"><svg class="emblem" viewBox="0 0 100 128" role="img" aria-label="Arms of the Holy See during the Sede Vacante: an umbraculum of gold and red over two keys in saltire, the gold in bend over the silver in bend sinister, wards upward, bows joined by a gold cord with tassels"><title>Arms of the Holy See during the Sede Vacante: an umbraculum of gold and red over two keys in saltire, the gold in bend over the silver in bend sinister, wards upward, bows joined by a gold cord with tassels</title><defs><clipPath id="sv-dome"><path d="M28 60 C28 36 39 22 50 22 C61 22 72 36 72 60 Z"/></clipPath></defs><rect x="49.2" y="20" width="1.6" height="74" fill="var(--or)" stroke="var(--or-deep)" stroke-width=".5"/><g transform="translate(50,80) rotate(45)" fill="var(--argent)" stroke="var(--argent-deep)" stroke-width=".8"><rect x="-2.2" y="-44" width="4.4" height="73"/><rect x="-4.6" y="-27" width="9.2" height="3.2"/><rect x="-4" y="23" width="8" height="3"/><path d="M2 -44 h10 v4 h-4 v3 h4 v5 h-10 z"/><path fill-rule="evenodd" d="M-8 36 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 z M-4 36 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 z"/></g><g transform="translate(50,80) rotate(-45) scale(-1,1)" fill="var(--or)" stroke="var(--or-deep)" stroke-width=".8"><rect x="-2.2" y="-44" width="4.4" height="73"/><rect x="-4.6" y="-27" width="9.2" height="3.2"/><rect x="-4" y="23" width="8" height="3"/><path d="M2 -44 h10 v4 h-4 v3 h4 v5 h-10 z"/><path fill-rule="evenodd" d="M-8 36 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 z M-4 36 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 z"/></g><path d="M24.5 105.5 C34 117 66 117 75.5 105.5" fill="none" stroke="var(--or-deep)" stroke-width="2.6" stroke-linecap="round"/><path d="M24.5 105.5 C34 117 66 117 75.5 105.5" fill="none" stroke="var(--or)" stroke-width="1.4" stroke-linecap="round"/><g fill="var(--or)" stroke="var(--or-deep)" stroke-width=".5"><path d="M48.6 115 L44.2 120.5"/><path d="M51.4 115 L55.8 120.5"/><circle cx="43.8" cy="121.2" r="1.5"/><path d="M42.4 122 L40.6 127.4 H47 L45.2 122 Z"/><circle cx="56.2" cy="121.2" r="1.5"/><path d="M54.8 122 L53 127.4 H59.4 L57.6 122 Z"/><circle cx="50" cy="114.2" r="2.4"/></g><g clip-path="url(#sv-dome)"><polygon points="50,18 -1.3,60 6.0,60" fill="var(--gules)"/><polygon points="50,18 6.0,60 13.3,60" fill="var(--or)"/><polygon points="50,18 13.3,60 20.7,60" fill="var(--gules)"/><polygon points="50,18 20.7,60 28.0,60" fill="var(--or)"/><polygon points="50,18 28.0,60 35.3,60" fill="var(--gules)"/><polygon points="50,18 35.3,60 42.7,60" fill="var(--or)"/><polygon points="50,18 42.7,60 50.0,60" fill="var(--gules)"/><polygon points="50,18 50.0,60 57.3,60" fill="var(--or)"/><polygon points="50,18 57.3,60 64.7,60" fill="var(--gules)"/><polygon points="50,18 64.7,60 72.0,60" fill="var(--or)"/><polygon points="50,18 72.0,60 79.3,60" fill="var(--gules)"/><polygon points="50,18 79.3,60 86.7,60" fill="var(--or)"/><polygon points="50,18 86.7,60 94.0,60" fill="var(--gules)"/><polygon points="50,18 94.0,60 101.3,60" fill="var(--or)"/></g><path d="M28 60 C28 36 39 22 50 22 C61 22 72 36 72 60 Z" fill="none" stroke="var(--or-deep)" stroke-width=".9"/><g stroke="var(--or-deep)" stroke-width=".6"><path d="M28.0 60 h7.333333333333333 v3 q-3.6666666666666665 5 -7.333333333333333 0 z" fill="var(--or)"/><path d="M35.3 60 h7.333333333333333 v3 q-3.6666666666666665 5 -7.333333333333333 0 z" fill="var(--gules)"/><path d="M42.7 60 h7.333333333333333 v3 q-3.6666666666666665 5 -7.333333333333333 0 z" fill="var(--or)"/><path d="M50.0 60 h7.333333333333333 v3 q-3.6666666666666665 5 -7.333333333333333 0 z" fill="var(--gules)"/><path d="M57.3 60 h7.333333333333333 v3 q-3.6666666666666665 5 -7.333333333333333 0 z" fill="var(--or)"/><path d="M64.7 60 h7.333333333333333 v3 q-3.6666666666666665 5 -7.333333333333333 0 z" fill="var(--gules)"/></g><rect x="49.3" y="6" width="1.4" height="12" fill="var(--or)" stroke="var(--or-deep)" stroke-width=".4"/><rect x="46.6" y="9" width="6.8" height="1.5" fill="var(--or)" stroke="var(--or-deep)" stroke-width=".4"/><circle cx="50" cy="19.5" r="2.8" fill="var(--or)" stroke="var(--or-deep)" stroke-width=".6"/></svg><figcaption>Sede vacante</figcaption></figure><div class="mast-t">'
+   + '<nav class="crumbs" aria-label="Breadcrumb"><a href="' + esc(S.links.hub) + '" target="_blank" rel="noopener">Ordotools Collab</a><span aria-hidden="true">›</span><span>Project Dashboard</span></nav>'
+   + '<h1>Project Dashboard</h1>'
+   + '<p class="lede">The main job is an accurate Ordo: the generator naming the right feast on every day of every year. Everything below is measured against the reference calendars in the repository and ordered by how much accuracy it buys. The Divine Office and a seminary calendar follow in the future pipeline.</p>'
+   + '<div class="metaline"><span>Architecture measured at <b class="mono">' + esc(S.snapshot.commit) + '</b> (' + esc(S.snapshot.committed) + ', v' + esc(S.snapshot.version) + ')</span>'
+   + (S.accuracy ? '<span>Ordo accuracy <b>' + S.accuracy.sample.pct.toFixed(2) + '%</b> of sample days at <b class="mono">' + esc(S.accuracy.commit) + '</b></span>' : '')
+   + (last ? '<span>Plan last saved <b>' + esc(last) + '</b></span>' : '') + '</div>'
+   + '<nav class="quick" aria-label="Working pages"><a href="' + esc(S.links.hub) + '" target="_blank" rel="noopener"><span class="sym">←</span>Ordotools Collab</a><a href="' + esc(S.links.ide) + '" target="_blank" rel="noopener"><span class="sym">✠</span>Master IDE ↗</a></nav>'
+   + '</div></div></header>';
+}
+
+function meters(M){
+  return '<section aria-labelledby="m-h"><div class="sh"><h2 id="m-h">How far from done</h2><p>Each meter weights the components of the Architecture Map by how much of the system rests on them, and discounts work built on unfinished foundations.</p></div>'
+   + '<div class="meters">' + S.milestones.map(m => meter(m, M)).join('') + '</div>'
+   + '<div class="system"><span>Whole system <b>' + pct(M.all.eff) + '%</b></span><span>Criteria met <b>' + M.all.met + ' of ' + M.all.total + '</b></span><span>Open integrity findings <b>' + S.findings.filter(f => !findDone(f)).length + ' of ' + S.findings.length + '</b></span></div></section>';
+}
+function meter(m, M){
+  const A = m.phase === 'code' ? M.code : M.office;
+  const end = D(m.date), start = D(m.start);
+  const left = Math.round((end - TODAY)/DAY);
+  const sc = sched(m.phase, TODAY);
+  const gap = sc.actual - sc.planned;
+  let st;
+  if (TODAY < start) st = ['st-none', 'Starts ' + fmt(start)];
+  else if (A.eff >= 0.999) st = ['st-good', 'Complete'];
+  else if (gap >= -0.02) st = ['st-good', 'On schedule'];
+  else if (gap >= -0.10) st = ['st-warn', Math.round(-gap*100) + ' pts behind plan'];
+  else st = ['st-bad', Math.round(-gap*100) + ' pts behind plan'];
+  const dueTxt = left > 0 ? '<b>' + left + ' days</b> to ' + fmtL(end) : left === 0 ? '<b>Due today</b>' : '<b>' + (-left) + ' days past</b> ' + fmtL(end);
+  return '<article class="meter"><div class="meter-h"><h3>' + esc(m.name) + '</h3><span class="state ' + st[0] + '">' + st[1] + '</span></div>'
+   + '<div class="due">' + dueTxt + '</div>'
+   + '<div class="big"><span class="pct">' + pct(A.eff) + '<small>%</small></span><span class="cap">complete after weighting for dependencies</span></div>'
+   + '<div class="bar" role="img" aria-label="' + pct(A.eff) + '% complete; ' + pct(A.share) + '% of criteria met; ' + pct(sc.planned) + '% of tasks planned by today">'
+   + '<div class="fill" style="width:' + (A.eff*100).toFixed(1) + '%"></div>'
+   + '<div class="tick" style="left:calc(' + (A.share*100).toFixed(1) + '% - 1px)"></div>'
+   + (TODAY >= start ? '<div class="tick plan" style="left:calc(' + (sc.planned*100).toFixed(1) + '% - 1px)"></div>' : '') + '</div>'
+   + '<div class="keys">'
+   + '<div><i style="background:var(--ink)"></i><span>Dependency-weighted completion</span><span class="v">' + pct(A.eff) + '%</span></div>'
+   + '<div><i style="background:var(--muted)"></i><span>Criteria met, unweighted (' + A.met + ' of ' + A.total + ')</span><span class="v">' + pct(A.share) + '%</span></div>'
+   + '<div><i style="background:var(--rubric)"></i><span>Task work planned by today</span><span class="v">' + pct(sc.planned) + '%</span></div>'
+   + '<div><i style="background:transparent;border:1px solid var(--line)"></i><span>Task work reported done</span><span class="v">' + pct(sc.actual) + '%</span></div>'
+   + '</div>' + burn(m) + '</article>';
+}
+function burn(m){
+  const start = D(m.start), end = D(m.date);
+  const W = 320, H = 96, L = 30, R = 8, T = 8, B = 20;
+  const x = t => L + (t - start)/(end - start) * (W - L - R);
+  const y = v => T + (1 - v) * (H - T - B);
+  const pts = []; const steps = 40;
+  for (let i = 0; i <= steps; i++) { const t = start + (end - start) * i/steps; pts.push(x(t).toFixed(1) + ',' + y(sched(m.phase, t).planned).toFixed(1)); }
+  const sc = sched(m.phase, clamp(TODAY, start, end));
+  const tx = x(clamp(TODAY, start, end));
+  let s = '<svg class="burn" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Planned task work over the phase, with today\'s reported work">';
+  [0, .5, 1].forEach(v => { s += '<line x1="' + L + '" x2="' + (W-R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (L-6) + '" y="' + (y(v)+4) + '" text-anchor="end">' + (v*100) + '%</text>'; });
+  s += '<polygon points="' + x(start) + ',' + y(0) + ' ' + pts.join(' ') + ' ' + x(end) + ',' + y(0) + '" fill="var(--rubric-soft)" stroke="none"/>';
+  s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--rubric)" stroke-width="1.5"/>';
+  if (TODAY >= start && TODAY <= end) {
+    s += '<line x1="' + tx + '" x2="' + tx + '" y1="' + T + '" y2="' + (H-B) + '" stroke="var(--muted)" stroke-dasharray="2 3"/>';
+    s += '<circle cx="' + tx + '" cy="' + y(sc.actual) + '" r="4" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/>';
+  }
+  s += '<text x="' + L + '" y="' + (H-4) + '">' + fmt(start) + '</text><text x="' + (W-R) + '" y="' + (H-4) + '" text-anchor="end">' + fmt(end) + '</text>';
+  return s + '</svg>';
+}
+
+/* gantt */
+const VIEWS = {
+  code: { a: '2026-10-19', b: '2026-12-06', ticks: 'week', label: 'Code set' }
+};
+function gantt(){
+  const V = VIEWS[view] || VIEWS.code;
+  const a = D(V.a), b = D(V.b);
+  const W = 920, HD = 44, RH = 32;
+  const px = W / ((b - a)/DAY);
+  const X = t => (t - a)/DAY * px;
+  const rows = [];
+  S.tracks.filter(tr => tr.phase === 'code').forEach(tr => {
+    const ts = S.tasks.filter(t => t.track === tr.id && D(t.end) >= a && D(t.start) <= b).sort((p,q) => D(p.start) - D(q.start) || p.id.localeCompare(q.id));
+    if (!ts.length) return;
+    rows.push({ tr }); ts.forEach(t => rows.push({ t, tr }));
+  });
+  const H = HD + rows.length * RH + 8;
+  let names = '<div class="g-names"><div class="hd">Task</div>';
+  let g = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(V.label) + ' timeline">';
+  // grid + ticks
+  if (V.ticks === 'week') {
+    for (let t = a; t <= b; t += DAY) { const d = new Date(t); if (d.getUTCDay() === 1) { g += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (HD-14) + '" y2="' + H + '" stroke="var(--line)"/><text class="gx" x="' + (X(t)+4) + '" y="' + (HD-18) + '">' + fmt(t) + '</text>'; }
+      if (d.getUTCDay() === 6) g += '<rect x="' + X(t) + '" y="' + HD + '" width="' + (2*px) + '" height="' + (H-HD) + '" fill="var(--sunk)" opacity=".6"/>'; }
+  } else {
+    const s0 = new Date(a); for (let y = s0.getUTCFullYear(), m = s0.getUTCMonth()+1; ; m++) { if (m > 11) { m = 0; y++; } const t = Date.UTC(y, m, 1); if (t > b) break;
+      g += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (HD-14) + '" y2="' + H + '" stroke="var(--line)"/><text class="' + (m === 0 ? 'gx-y' : 'gx') + '" x="' + (X(t)+4) + '" y="' + (HD-18) + '">' + MON[m] + (m === 0 ? ' ' + y : '') + '</text>'; }
+  }
+  g += '<line x1="0" x2="' + W + '" y1="' + HD + '" y2="' + HD + '" stroke="var(--line)"/>';
+  // rows
+  const pos = {};
+  rows.forEach((r, i) => {
+    const y = HD + i * RH;
+    if (!r.t) {
+      g += '<rect x="0" y="' + y + '" width="' + W + '" height="' + RH + '" fill="var(--sunk)"/>';
+      names += '<div class="g-row trk"><i style="background:' + COL[r.tr.c] + '"></i><span class="tn">' + esc(r.tr.name) + '</span></div>';
+      return;
+    }
+    const t = r.t, p = (t.progress||0)/100;
+    const x1 = X(D(t.start)), x2 = X(D(t.end) + DAY), bw = Math.max(4, x2 - x1);
+    pos[t.id] = { x1, x2: x1 + bw, y: y + RH/2 };
+    const warn = t._overdue || t._clash.length;
+    names += '<div class="g-row"><span class="tid">' + esc(t.id) + '</span><button type="button" data-task="' + esc(t.id) + '" title="' + esc(t.name) + '">' + esc(t.name) + '</button><span class="pc">' + (warn ? '<span style="color:var(--bad)" title="Needs attention">●</span> ' : '') + Math.round(p*100) + '%</span></div>';
+    g += '<g class="gbar" data-task="' + esc(t.id) + '" tabindex="0" role="button" aria-label="' + esc(t.id + ' ' + t.name + ', ' + fmt(D(t.start)) + ' to ' + fmt(D(t.end)) + ', ' + Math.round(p*100) + '% done') + '">'
+      + '<title>' + esc(t.id + ' · ' + t.name + '\n' + fmt(D(t.start)) + ' to ' + fmt(D(t.end)) + ' · ' + Math.round(p*100) + '% · slack ' + t._slack + ' d') + '</title>'
+      + '<rect class="bg" x="' + x1 + '" y="' + (y+7) + '" width="' + bw + '" height="' + (RH-14) + '" rx="3" fill="' + SOFT[r.tr.c] + '" stroke="' + (t._crit ? 'var(--rubric)' : COL[r.tr.c]) + '" stroke-width="' + (t._crit ? 2 : 1) + '"/>'
+      + (p > 0 ? '<rect x="' + x1 + '" y="' + (y+7) + '" width="' + (bw*p) + '" height="' + (RH-14) + '" rx="3" fill="' + COL[r.tr.c] + '"/>' : '')
+      + (warn ? '<circle cx="' + (x1 + bw + 7) + '" cy="' + (y+RH/2) + '" r="3.5" fill="var(--bad)"/>' : '')
+      + '</g>';
+  });
+  // deps
+  if (showDeps) {
+    let dp = '';
+    S.tasks.forEach(t => (t.deps||[]).forEach(d => {
+      const A = pos[d], B = pos[t.id]; if (!A || !B) return;
+      const mx = Math.max(A.x2 + 6, Math.min(B.x1 - 6, A.x2 + 14));
+      dp += '<path d="M' + A.x2 + ' ' + A.y + ' H' + mx + ' V' + B.y + ' H' + (B.x1 - 2) + '" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".55"/>'
+          + '<path d="M' + (B.x1-2) + ' ' + B.y + ' l-4 -3 v6 z" fill="var(--muted)" opacity=".7"/>';
+    }));
+    g = g.replace('<line x1="0" x2="' + W + '" y1="' + HD + '"', dp + '<line x1="0" x2="' + W + '" y1="' + HD + '"');
+  }
+  // milestones and today
+  S.milestones.forEach(m => { const t = D(m.date) + DAY; if (t < a || t > b + DAY) return; const xm = X(t);
+    g += '<line x1="' + xm + '" x2="' + xm + '" y1="' + (HD-6) + '" y2="' + H + '" stroke="var(--rubric)" stroke-width="1.5"/><path d="M' + xm + ' ' + (HD-12) + ' l6 6 l-6 6 l-6 -6 z" fill="var(--rubric)"/>'
+       + '<text class="gx" x="' + (xm - 10) + '" y="' + (HD-28) + '" text-anchor="end" style="fill:var(--rubric);font-weight:600">' + esc(m.phase === 'code' ? 'Code set · ' + fmt(D(m.date)) : 'Office · ' + fmt(D(m.date))) + '</text>'; });
+  let todayX = -1;
+  if (TODAY >= a && TODAY <= b) { todayX = X(TODAY + DAY/2);
+    g += '<line x1="' + todayX + '" x2="' + todayX + '" y1="' + HD + '" y2="' + H + '" stroke="var(--rubric)" stroke-dasharray="3 3"/><rect x="' + (todayX-22) + '" y="' + (HD-1) + '" width="44" height="14" rx="3" fill="var(--rubric)"/><text x="' + todayX + '" y="' + (HD+10) + '" text-anchor="middle" style="font-size:10px;font-weight:600;fill:var(--on-accent)">Today</text>'; }
+  g += '</svg>';
+  names += '</div>';
+  const crit = S.tasks.filter(t => t._crit && (view === 'all' || t.phase === view)).length;
+  const att = S.tasks.filter(t => (t._overdue || t._clash.length) && (view === 'all' || t.phase === view));
+  return '<section aria-labelledby="g-h"><div class="sh"><h3 id="g-h" style="font-size:20px">Timeline</h3><p>Tap a task to update its progress, dates or owner.</p></div>'
+   + '<div class="toolbar"><div class="seg" role="group" aria-label="Timeline range">' + Object.keys(VIEWS).map(k => '<button type="button" data-view="' + k + '" aria-pressed="' + (k === view) + '">' + VIEWS[k].label + '</button>').join('') + '</div>'
+   + '<div class="row"><label class="check" for="deps-toggle"><input type="checkbox" id="deps-toggle"' + (showDeps ? ' checked' : '') + '> Dependencies</label><button type="button" class="btn" data-act="add">Add task</button></div></div>'
+   + '<div class="gantt">' + names + '<div class="g-time" data-keep="gantt" data-today="' + todayX + '">' + g + '</div></div>'
+   + '<div class="legend"><span><i style="background:var(--sunk);border:2px solid var(--rubric)"></i>Critical path (' + crit + ' tasks, 1 day of slack or less)</span><span><i style="background:var(--ink)"></i>Filled part shows progress</span><span><i style="background:var(--bad);width:8px;height:8px;border-radius:50%"></i>Overdue, or starts before a task it depends on ends</span></div>'
+   + (att.length ? '<p class="warnline">Needs attention: ' + att.map(t => '<button type="button" class="tchip" data-task="' + esc(t.id) + '">' + esc(t.id) + '</button>').join(' ') + '</p>' : '')
+   + '</section>';
+}
+
+/* architecture */
+function arch(M){
+  const CS = S.components.filter(c => c.phase === 'code');
+  const CW = 140, NW = 124, NH = 46, RHh = 58, PADX = 12, PADY = 30;
+  const by = Object.fromEntries(CS.map(c => [c.id, c]));
+  const maxc = Math.max(...CS.map(c => c.pos[0])), maxr = Math.max(...CS.map(c => c.pos[1]));
+  const W = PADX*2 + maxc*CW + NW, H = PADY + maxr*RHh + NH + 16;
+  const P = c => ({ x: PADX + c.pos[0]*CW, y: PADY + c.pos[1]*RHh });
+  const bandY = PADY + 5.0*RHh - 6;
+  let s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Components and their dependencies, shaded by completion">';
+  s += '<text x="' + PADX + '" y="18" style="font-size:12px;letter-spacing:.06em;font-weight:600;fill:var(--muted)">CODE SET · DUE 1 DEC 2026</text>';
+  CS.forEach(c => c.deps.forEach(d => { const A = by[d]; if (!A) return; const a = P(A), b = P(c);
+    const x1 = a.x + NW, y1 = a.y + NH/2, x2 = b.x, y2 = b.y + NH/2, mx = (x1 + x2)/2;
+    s += '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + (x2-3) + ' ' + y2 + '" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".5"/>'; }));
+  CS.forEach(c => { const p = P(c), e = M.eff[c.id], o = M.own[c.id], col = LAYER[c.layer][1];
+    s += '<g class="node" data-comp="' + c.id + '" tabindex="0" role="button" aria-label="' + esc(c.name + ': ' + pct(e) + '% after dependencies, ' + pct(o) + '% own criteria') + '">'
+      + '<title>' + esc(c.name + '\nOwn ' + pct(o) + '% · after dependencies ' + pct(e) + '% · weight ' + M.w[c.id]) + '</title>'
+      + '<rect class="nb" x="' + p.x + '" y="' + p.y + '" width="' + NW + '" height="' + NH + '" rx="6" fill="var(--surface)" stroke="' + COL[col] + '" stroke-width="1.2"/>'
+      + '<text x="' + (p.x + 9) + '" y="' + (p.y + 18) + '" style="font-size:12.5px;font-weight:600;fill:var(--ink)">' + esc(c.name.length > 19 ? c.name.slice(0,18) + '…' : c.name) + '</text>'
+      + '<text x="' + (p.x + NW - 9) + '" y="' + (p.y + 36) + '" text-anchor="end" style="font-size:12px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums">' + pct(e) + '%</text>'
+      + '<rect x="' + (p.x + 9) + '" y="' + (p.y + 30) + '" width="' + (NW - 50) + '" height="6" rx="3" fill="var(--sunk)"/>'
+      + '<rect x="' + (p.x + 9) + '" y="' + (p.y + 30) + '" width="' + ((NW - 50) * o) + '" height="6" rx="3" fill="' + SOFT[col] + '" stroke="' + COL[col] + '" stroke-width=".6"/>'
+      + '<rect x="' + (p.x + 9) + '" y="' + (p.y + 30) + '" width="' + ((NW - 50) * e) + '" height="6" rx="3" fill="' + COL[col] + '"/>'
+      + '</g>'; });
+  s += '</svg>';
+  const rowsC = CS.slice().sort((a,b) => M.w[b.id] - M.w[a.id] || a.name.localeCompare(b.name));
+  const tbl = '<div class="scroll"><table class="tbl"><thead><tr><th>Component</th><th>Phase</th><th class="n">Criteria met</th><th class="n">Own</th><th class="n">After dependencies</th><th class="n">Weight</th></tr></thead><tbody>'
+    + rowsC.map(c => '<tr data-comp="' + c.id + '"><td><span class="lay" style="background:' + COL[LAYER[c.layer][1]] + '"></span>' + esc(c.name) + '</td><td>' + (c.phase === 'code' ? 'Code set' : 'Office') + '</td><td class="n">' + M.met[c.id][0] + ' / ' + M.met[c.id][1] + '</td><td class="n">' + pct(M.own[c.id]) + '%</td><td class="n">' + pct(M.eff[c.id]) + '%<span class="mini"><b style="width:' + (M.eff[c.id]*100).toFixed(0) + '%"></b></span></td><td class="n">' + M.w[c.id] + '</td></tr>').join('')
+    + '</tbody></table></div>';
+  return '<section aria-labelledby="a-h"><div class="sh"><h3 id="a-h" style="font-size:20px">Progress through the architecture</h3><p>Components follow the layers of the Architecture Map; arrows run from what a component imports to the component itself. The pale bar is its own criteria, the solid bar what remains after its foundations are accounted for.</p></div>'
+   + '<div class="scroll" data-keep="arch">' + s + '</div>'
+   + '<div class="legend">' + ['rubric','data','build','engine','tool'].map(k => '<span><i style="background:' + COL[LAYER[k][1]] + '"></i>' + LAYER[k][0] + '</span>').join('') + '</div>'
+   + '<details class="more"><summary>All components, by weight</summary>' + tbl + '</details></section>';
+}
+
+/* backlog */
+function findDone(f){ const by = taskById(); return f.tasks.every(id => by[id] && (by[id].progress||0) >= 100); }
+function backlog(){
+  const by = taskById();
+  const lab = { break: ['Breaks','c-break'], logic: ['Logic','c-logic'], debt: ['Debt','c-debt'] };
+  return '<section aria-labelledby="b-h"><div class="sh"><h3 id="b-h" style="font-size:20px">Integrity findings</h3><p>The disagreements the Master IDE found between the code and the data, each assigned to the tasks that close it. A finding clears when all its tasks reach 100%.</p></div>'
+   + '<div class="flist">' + S.findings.map(f => '<div class="frow"><span class="chip ' + lab[f.k][1] + '">' + lab[f.k][0] + '</span><span' + (findDone(f) ? ' style="text-decoration:line-through;color:var(--muted)"' : '') + '>' + esc(f.t) + '</span><span class="tchips">'
+     + f.tasks.map(id => { const t = by[id]; const p = t ? (t.progress||0) : 0; return '<button type="button" class="tchip ' + (p >= 100 ? 'done' : p > 0 ? 'prog' : '') + '" data-task="' + esc(id) + '" title="' + esc(t ? t.name : '') + '">' + esc(id) + ' · ' + p + '%</button>'; }).join('') + '</span></div>').join('')
+   + '</div></section>';
+}
+
+function flow(){
+  return '<section aria-labelledby="p-h"><div class="sh"><h2 id="p-h">How a fix gets here</h2><p>From a wrong day to a higher accuracy. The first two steps open where the work is done.</p></div>'
+   + '<ol class="steps flow">'
+   + '<li><button type="button" class="step" data-tab="todo"><b class="k">1</b><strong>Pick the top to-do</strong><span>It names the rubric, the days it gets wrong and how many points it is worth.</span><b class="go">Open the to-do list \u2192</b></button></li>'
+   + '<li><a class="step" href="' + esc(S.links.ide) + '" target="_blank" rel="noopener"><b class="k">2</b><strong>Find the code in the Master IDE</strong><span>Open the module, read its notes and draft the change; the IDE\u2019s Ordo and pre-push check show the effect before you push.</span><b class="go">Open the Master IDE \u2197</b></a></li>'
+   + '<li><div class="step"><b class="k">3</b><strong>Push to GitHub</strong><span>In the IDE\u2019s Check tab, Push sends the fix as a pull request or straight to master, after rebuilding the calendar with and without it.</span></div></li>'
+   + '<li><div class="step"><b class="k">4</b><strong>Sync and measure</strong><span>New commits on GitHub reach the IDE within the hour, or at once with Sync with GitHub. The accuracy is measured again: the to-do shrinks or closes and the chart gains a point.</span></div></li></ol>'
+   + '<div class="home-ide"><a class="tile" href="' + esc(S.links.ide) + '" target="_blank" rel="noopener"><span class="sym" aria-hidden="true">\u2720</span><h3>Master IDE</h3><p>The architecture map of ordotools: how <code>LiturgicalCalendar.build()</code> turns the temporal and sanctoral cycles into a dated Ordo, with the code, drafts, the Ordo, the pre-push check and Push to GitHub.</p><span class="go">Open Master IDE \u2197</span></a>'
+   + (S.links.hub ? '<a class="tile" href="' + esc(S.links.hub) + '" target="_blank" rel="noopener"><span class="sym" aria-hidden="true">\u2190</span><h3>Ordotools Collab</h3><p>The hub page linking the Master IDE, the Prompt and Response Log and this dashboard.</p><span class="go">Open the hub \u2197</span></a>' : '')
+   + '</div><p class="note">To let someone update this plan, share it with them as an Editor; Viewers and Commenters can read but not change it.</p></section>';
+}
+
+function method(){
+  return '<section aria-labelledby="h-h"><div class="sh"><h2 id="h-h">How it is measured</h2></div><div class="method">'
+   + '<p><b>Accuracy.</b> <code>tests/test_sample_years.py</code> in the repository builds each sample year with <code>LiturgicalCalendar(year, "roman", "la")</code> and compares the feast of each day with the reference calendar in <code>tests/sample_years/</code>, allowing for spelling and abbreviation. The sample-year figure is days that agree over days checked; a year that crashes or hangs counts all its days as wrong.</p>'
+   + '<p><b>Every year.</b> Each year from 1900 to 3500 is built once. A year that fails counts as 0%; the others are credited with the accuracy of the sample year that shares their Easter date and leap year, which fixes how the year falls.</p>'
+   + '<p><b>To-dos.</b> Each wrong day goes to the first to-do whose rule matches the names on that day (for example every day that mentions St Matthias or St Gabriel goes to the leap-year to-do). A to-do\'s points are its wrong days as a share of all sample days; its bar is how far it has come from the count it started with. Days no rule describes collect under Other.</p>'
+   + '<p><b>Supporting code work.</b> The code-set meter weights the components of the Architecture Map by how much rests on them and discounts work on unfinished foundations, as before; it is kept for the code-set deadline but no longer leads.</p>'
+   + '<ul class="hist">' + S.history.slice(-6).reverse().map(h => '<li><b>' + esc(h.at) + '</b>' + esc(h.text) + '</li>').join('') + '</ul></div></section>';
+}
+
+function saveBar(){
+  if (!dirty.length || sheetOpen) return '';
+  const can = art !== null;
+  return '<div class="savebar" role="region" aria-label="Unsaved changes"><div class="wrap"><span>' + dirty.length + ' unsaved change' + (dirty.length > 1 ? 's' : '') + (ui.saveMsg ? ' · ' + esc(ui.saveMsg) : (can ? '' : ' · this view can\'t save, so changes last until you reload')) + '</span>'
+   + '<span class="row"><button type="button" class="btn quiet" data-act="discard">Discard</button>' + (can ? '<button type="button" class="btn primary" data-act="save"' + (ui.saving ? ' disabled' : '') + '>' + (ui.saving ? 'Saving…' : 'Save for everyone') + '</button>' : '') + '</span></div></div>';
+}
+
+/* sheet */
+function sheet(M){
+  if (!sheetOpen) return '';
+  if (sheetOpen.kind === 'task') return taskSheet(sheetOpen.id === null ? null : taskById()[sheetOpen.id]);
+  if (sheetOpen.kind === 'comp') return compSheet(S.components.find(c => c.id === sheetOpen.id), M);
+  if (sheetOpen.kind === 'year') return yearSheet(sheetOpen.id);
+  if (sheetOpen.kind === 'acc') return accSheet(sheetOpen.id);
+  return '';
+}
+function taskSheet(t){
+  const isNew = !t;
+  const d = t || { id: '', track: 'rub', name: '', start: iso(TODAY), end: iso(TODAY + 6*DAY), deps: [], crit: [], progress: 0, owner: '', notes: '' };
+  const by = taskById();
+  const comp = t ? S.components.find(c => c.id === t.comp) : null;
+  const critNames = (d.crit||[]).map(k => { for (const c of S.components) { const x = c.crit.find(z => z.id === k); if (x) return esc(x.t) + ' <span class="muted">(' + esc(c.name) + ')</span>'; } return esc(k); });
+  return '<div class="sheet" role="dialog" aria-modal="false" aria-labelledby="sh-t"><div class="wrap">'
+   + '<div class="sheet-h"><div><span class="eyebrow">' + (isNew ? 'New task' : esc(d.id) + ' · ' + esc((S.tracks.find(x => x.id === d.track)||{}).name || '')) + '</span><h3 id="sh-t">' + (isNew ? 'Add a task' : esc(d.name)) + '</h3></div><button type="button" class="btn quiet" data-act="close" aria-label="Close">Close</button></div>'
+   + '<div class="form">'
+   + (isNew ? '<div class="field wide"><label for="f-name">Task</label><input type="text" id="f-name" value=""></div><div class="field"><label for="f-track">Track</label><select id="f-track">' + S.tracks.map(x => '<option value="' + x.id + '">' + esc(x.name) + '</option>').join('') + '</select></div>' : '')
+   + '<div class="field"><label for="f-start">Start</label><input type="date" id="f-start" value="' + esc(d.start) + '"></div>'
+   + '<div class="field"><label for="f-end">Finish</label><input type="date" id="f-end" value="' + esc(d.end) + '"></div>'
+   + '<div class="field"><label for="f-owner">Owner</label><input type="text" id="f-owner" value="' + esc(d.owner) + '" placeholder="Unassigned"></div>'
+   + '<div class="field wide"><label for="f-prog">Progress · <output id="f-prog-out">' + (d.progress||0) + '%</output></label><input type="range" id="f-prog" min="0" max="100" step="5" value="' + (d.progress||0) + '"></div>'
+   + '<div class="field wide"><label for="f-notes">Notes</label><textarea id="f-notes">' + esc(d.notes) + '</textarea></div>'
+   + '</div>'
+   + (!isNew ? '<div class="field"><span class="lbl">Closes these criteria</span><div>' + (critNames.length ? critNames.join('<br>') : '<span class="muted">None. This task carries schedule only.</span>') + '</div></div>'
+     + '<div class="field"><span class="lbl">Depends on</span><div>' + ((d.deps||[]).length ? d.deps.map(id => '<button type="button" class="tchip" data-task="' + esc(id) + '">' + esc(id) + '</button> ' + esc(by[id] ? by[id].name : '')).join('<br>') : '<span class="muted">Nothing</span>') + '</div></div>'
+     + '<p class="muted" style="font-size:14px">Slack before the milestone: <b class="num">' + t._slack + ' days</b>' + (t._clash.length ? ' · <span style="color:var(--bad)">starts before ' + t._clash.join(', ') + ' finishes</span>' : '') + (t._overdue ? ' · <span style="color:var(--bad)">past its finish date</span>' : '') + '</p>' : '')
+   + '<div class="row"><button type="button" class="btn primary" data-act="' + (isNew ? 'create' : 'apply') + '">' + (isNew ? 'Add task' : 'Apply') + '</button><button type="button" class="btn quiet" data-act="close">Cancel</button>'
+   + (!isNew ? (ui.confirmDel ? '<span class="row"><span>Remove ' + esc(d.id) + ' from the plan?</span><button type="button" class="btn danger" data-act="del-yes">Remove</button><button type="button" class="btn quiet" data-act="del-no">Keep</button></span>' : '<button type="button" class="btn quiet danger" data-act="del">Remove task</button>') : '')
+   + '</div><p class="muted" style="font-size:14px">Apply updates this view; Save for everyone, in the bar that appears, shares it.</p></div></div>';
+}
+function compSheet(c, M){
+  const by = taskById();
+  return '<div class="sheet" role="dialog" aria-modal="false" aria-labelledby="sh-c"><div class="wrap">'
+   + '<div class="sheet-h"><div><span class="eyebrow">' + esc(LAYER[c.layer][0]) + ' · weight ' + M.w[c.id] + '</span><h3 id="sh-c">' + esc(c.name) + '</h3></div><button type="button" class="btn quiet" data-act="close">Close</button></div>'
+   + '<p class="muted">Own ' + pct(M.own[c.id]) + '% · after dependencies ' + pct(M.eff[c.id]) + '%' + (c.deps.length ? ' · imports ' + c.deps.map(d => esc((S.components.find(x => x.id === d)||{}).name || d)).join(', ') : '') + '</p>'
+   + (c.files.length ? '<p class="mono muted">' + c.files.map(esc).join(' · ') + '</p>' : '')
+   + '<div class="crits"><span class="lbl">Criteria · tick one when it is met in the code</span>'
+   + c.crit.map(k => { const ts = S.tasks.filter(t => (t.crit||[]).includes(k.id)); const v = critVal(k);
+       return '<label for="cr-' + k.id + '"><input type="checkbox" id="cr-' + k.id + '" data-crit="' + k.id + '"' + (k.ok ? ' checked' : '') + '><span>' + esc(k.t) + '</span><span class="via">' + (k.ok ? 'met' : ts.length ? ts.map(t => t.id + ' ' + (t.progress||0) + '%').join(', ') : 'no task') + '</span></label>'; }).join('')
+   + '</div></div></div>';
+}
+
+/* ---------- events ---------- */
+function mark(text){ dirty.push(text); ui.saveMsg = ''; }
+root.addEventListener('click', e => {
+  const el = e.target.closest('[data-tab],[data-view],[data-task],[data-comp],[data-year],[data-acc],[data-act]');
+  if (!el) return;
+  if (el.dataset.tab) { e.preventDefault(); setTab(el.dataset.tab, el.getAttribute('role') === 'tab'); return; }
+  if (el.dataset.view) { view = el.dataset.view; try { localStorage.setItem('oc-view', view); } catch (x) {} const g = root.querySelector('[data-keep="gantt"]'); if (g) g.removeAttribute('data-keep'); render(); const ng = root.querySelector('.g-time'); if (ng) scrollToToday(ng); return; }
+  if (el.dataset.task) { sheetOpen = { kind: 'task', id: el.dataset.task }; ui.confirmDel = false; render(); focusSheet(); return; }
+  if (el.dataset.acc) { sheetOpen = { kind: 'acc', id: el.dataset.acc }; render(); focusSheet(); return; }
+  if (el.dataset.year) { sheetOpen = { kind: 'year', id: +el.dataset.year }; render(); focusSheet(); return; }
+  if (el.dataset.comp) { sheetOpen = { kind: 'comp', id: el.dataset.comp }; render(); focusSheet(); return; }
+  const act = el.dataset.act;
+  if (act === 'close') { sheetOpen = null; render(); return; }
+  if (act === 'add') { sheetOpen = { kind: 'task', id: null }; render(); focusSheet(); return; }
+  if (act === 'apply' || act === 'create') return applyTask(act === 'create');
+  if (act === 'acc-apply') { const t = (S.acctasks||[]).find(x => x.id === sheetOpen.id); if (t) { const ow = (document.getElementById('f-aown')||{}).value || '', nt = (document.getElementById('f-anotes')||{}).value || ''; if (ow.trim() !== (t.owner||'') || nt !== (t.notes||'')) { t.owner = ow.trim(); t.notes = nt; mark(t.id + ' updated'); } } sheetOpen = null; render(); return; }
+  if (act === 'del') { ui.confirmDel = true; render(); return; }
+  if (act === 'del-no') { ui.confirmDel = false; render(); return; }
+  if (act === 'del-yes') { const id = sheetOpen.id; S.tasks = S.tasks.filter(t => t.id !== id); S.tasks.forEach(t => t.deps = (t.deps||[]).filter(d => d !== id)); S.findings.forEach(f => f.tasks = f.tasks.filter(d => d !== id)); mark('Removed ' + id); sheetOpen = null; ui.confirmDel = false; render(); return; }
+  if (act === 'discard') { S = JSON.parse(ORIG); dirty = []; ui.saveMsg = ''; render(); return; }
+  if (act === 'save') return save();
+});
+root.addEventListener('keydown', e => {
+  if (e.target.getAttribute && e.target.getAttribute('role') === 'tab' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End')) {
+    e.preventDefault(); const i = TABS.findIndex(t => t[0] === tab), n = TABS.length;
+    const j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n; setTab(TABS[j][0], true); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-task],g[data-comp]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  if (e.key === 'Escape' && sheetOpen) { sheetOpen = null; render(); }
+});
+root.addEventListener('input', e => { if (e.target.id === 'f-prog') { const o = document.getElementById('f-prog-out'); if (o) o.textContent = e.target.value + '%'; } });
+root.addEventListener('change', e => {
+  if (e.target.id === 'deps-toggle') { showDeps = e.target.checked; try { localStorage.setItem('oc-deps', showDeps ? '1' : '0'); } catch (x) {} render(); return; }
+  if (e.target.dataset.crit) { const id = e.target.dataset.crit; for (const c of S.components) { const k = c.crit.find(z => z.id === id); if (k) { k.ok = e.target.checked; mark((k.ok ? 'Met: ' : 'Reopened: ') + k.t); } } render(); }
+});
+function focusSheet(){ const s = root.querySelector('.sheet input, .sheet button'); if (s) s.focus({ preventScroll: true }); }
+function applyTask(isNew){
+  const v = id => (document.getElementById(id)||{}).value || '';
+  const start = v('f-start'), end = v('f-end');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end) || D(end) < D(start)) { ui.err = 'Finish must be on or after start.'; alert2('Finish must be on or after start.'); return; }
+  if (isNew) {
+    const name = v('f-name').trim(); if (!name) { alert2('Give the task a name.'); return; }
+    const track = v('f-track'); const tr = S.tracks.find(x => x.id === track);
+    let n = 1; while (S.tasks.some(t => t.id === 'T' + n)) n++;
+    S.tasks.push({ id: 'T' + n, track, phase: tr.phase, name, start, end, deps: [], crit: [], comp: '', progress: +v('f-prog') || 0, owner: v('f-owner').trim(), notes: v('f-notes') });
+    mark('Added T' + n + ' ' + name);
+  } else {
+    const t = taskById()[sheetOpen.id]; const before = t.progress || 0;
+    t.start = start; t.end = end; t.owner = v('f-owner').trim(); t.notes = v('f-notes'); t.progress = +v('f-prog') || 0;
+    mark(t.id + (t.progress !== before ? ' ' + before + '% → ' + t.progress + '%' : ' updated'));
+  }
+  sheetOpen = null; render();
+}
+function alert2(msg){ const w = root.querySelector('.sheet .row'); if (!w) return; let p = root.querySelector('.sheet .warnline'); if (!p) { p = document.createElement('p'); p.className = 'warnline'; w.after(p); } p.textContent = msg; }
+
+/* ---------- saving ---------- */
+const SKEL = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
+function serialize(){
+  const clean = JSON.parse(JSON.stringify(S, (k, v) => k.charAt(0) === '_' ? undefined : v));
+  const json = JSON.stringify(clean).replace(/</g, '\\u003c');
+  const head = document.getElementById('page-head').textContent;
+  return SKEL + head.replace('/*CSS*/', document.getElementById('css').textContent)
+    + '<script type="application/json" id="state">' + json + '<\/script>\n'
+    + '<script type="text/plain" id="page-head">' + head + '<\/script>\n'
+    + '<div id="app-root"></div>\n<script id="app">' + document.getElementById('app').textContent + '<\/script>\n</body></html>';
+}
+async function save(){
+  if (!art || ui.saving) return;
+  ui.saving = true; render();
+  const d = new Date();
+  const stamp = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  S.history.push({ at: stamp, text: dirty.slice(0, 6).join('; ') + (dirty.length > 6 ? '; and ' + (dirty.length - 6) + ' more' : '') });
+  if (S.history.length > 40) S.history = S.history.slice(-40);
+  try { await art.publish(serialize()); dirty = []; ui.saving = false; ui.saveMsg = ''; render(); }
+  catch (err) {
+    S.history.pop(); ui.saving = false;
+    const c = err && err.code;
+    ui.saveMsg = c === 'conflict' ? 'Someone saved first; the page will reload with their version' : (c === 'not_writer' || c === 'not_granted') ? 'You can view this plan but not save it' : 'Save failed; try again';
+    if (c === 'not_writer' || c === 'not_granted') art = null;
+    render();
+  }
+}
+
+window.addEventListener('hashchange', () => { const id = (location.hash || '').slice(1); if (TABS.some(t => t[0] === id)) setTab(id); });
+render();
+(async () => { try { if (window.claude && window.claude.use) art = await window.claude.use('artifact'); } catch (e) { art = null; } artTried = true; render(); })();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordotools Collab</title>
+<style>
+:root{--bg:#f3f4f7;--surface:#fff;--ink:#1a1d26;--muted:#5a6070;--line:#dcdfe6;--rubric:#a3122a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121419;--surface:#1a1d24;--ink:#e7e9ee;--muted:#9ba1ae;--line:#2d313b;--rubric:#f0697d}}
+:root[data-theme="dark"]{--bg:#121419;--surface:#1a1d24;--ink:#e7e9ee;--muted:#9ba1ae;--line:#2d313b;--rubric:#f0697d}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:0 auto;padding:48px 16px 64px;display:grid;gap:28px}
+h1{font-size:clamp(30px,6vw,42px);margin:0;line-height:1.15}
+p{margin:0;color:var(--muted);max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.tile{display:grid;gap:8px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+a.tile:hover,a.tile:focus-visible{border-color:var(--rubric);outline:none}
+.tile b{font-size:22px}
+.go{color:var(--rubric);font-weight:600;font-family:system-ui,sans-serif;font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ordotools Collab</h1>
+  <p>The working pages for <code>ordotools</code>, kept on the <code>ide-dashboard</code> branch and refreshed from <code>master</code> after every push by the GitHub workflow <code>ide-dashboard.yml</code>.</p>
+  <div class="grid">
+    <a class="tile" href="dashboard/index.html"><b>Project Dashboard</b><p>Ordo accuracy against the reference years, the to-do list grouped by rubric, the code-set plan and the future pipeline.</p><span class="go">Open the dashboard →</span></a>
+    <a class="tile" href="ide/index.html"><b>Master IDE</b><p>The architecture map of the engine: code with notes, drafts, the in-browser Ordo and pre-push check, documentation and history.</p><span class="go">Open the IDE →</span></a>
+  </div>
+  <p>Open these pages through a web server (for example <code>python3 -m http.server</code> in <code>web/</code>), not as files: the IDE loads its Python runtime and fonts from files beside it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "title": "Ordotools Architecture v0.0.44 · 2026-10-21",
+ "filename": "ordotools-architecture-v0.0.44-2026-10-21.pdf",
+ "version": "0.0.44",
+ "snapshot": "2026-10-21",
+ "commit": "33a0dc1d09b7c8128d463fe3e26fb7926cda8a09",
+ "short": "33a0dc1",
+ "generated": "2026-10-21 19:20 UTC",
+ "pages": 65,
+ "bytes": 812176,
+ "repo": "github.com/ordotools/ordotools",
+ "subject": "change the order of adding the dates when getting our lady's saturday and fixing octave collisions"
+}

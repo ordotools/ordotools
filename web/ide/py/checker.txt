@@ -1,0 +1,549 @@
+"""Pre-push checks for ordotools, run inside Pyodide (or CPython).
+
+run_checks(root, opts) -> dict
+  root: directory holding the repository tree
+  opts: {"files": [...paths to compile+lint...], "year": 2026, "dioceses": ["roman"],
+         "lang": "la", "tests": True, "imports": True}
+"""
+import ast, io, os, sys, time, json, types, traceback, importlib, contextlib
+
+PKG = "ordotools"
+
+
+def _rel(root, fn):
+    try:
+        fn = os.path.abspath(fn)
+        if fn.startswith(root + os.sep):
+            return fn[len(root) + 1:]
+    except Exception:
+        pass
+    return None
+
+
+def _tb_frames(root, tb):
+    out = []
+    for fr in traceback.extract_tb(tb):
+        r = _rel(root, fr.filename)
+        if r:
+            out.append({"p": r, "line": fr.lineno, "fn": fr.name, "src": (fr.line or "").strip()})
+    return out
+
+
+def _err(root, kind, where, exc):
+    frames = _tb_frames(root, exc.__traceback__)
+    if isinstance(exc, SyntaxError) and exc.filename:
+        r = _rel(root, exc.filename)
+        if r:
+            frames.append({"p": r, "line": exc.lineno or 1, "fn": "<syntax>", "src": (exc.text or "").strip()})
+    loc = frames[-1] if frames else None
+    return {
+        "kind": kind, "where": where, "type": type(exc).__name__,
+        "msg": str(exc)[:600], "frames": frames[-8:],
+        "p": loc["p"] if loc else None, "line": loc["line"] if loc else None,
+        "key": "%s|%s|%s|%s" % (kind, where, type(exc).__name__, (loc or {}).get("p")),
+    }
+
+
+# ---------------------------------------------------------------- pytest shim
+def _install_pytest_shim():
+    if "pytest" in sys.modules and getattr(sys.modules["pytest"], "_ordo_shim", False):
+        return
+    m = types.ModuleType("pytest")
+    m._ordo_shim = True
+
+    class _Mark:
+        def parametrize(self, names, values, **kw):
+            def deco(fn):
+                fn.__dict__.setdefault("_params", []).append((names, list(values)))
+                return fn
+            return deco
+
+        def __getattr__(self, name):
+            def deco(*a, **k):
+                if a and callable(a[0]) and len(a) == 1 and not k:
+                    return a[0]
+                return lambda fn: fn
+            return deco
+
+    class _Raises:
+        def __init__(self, exc):
+            self.exc = exc
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, t, v, tb):
+            if t is None:
+                raise AssertionError("DID NOT RAISE %s" % self.exc)
+            return issubclass(t, self.exc)
+
+    def fixture(*a, **k):
+        if a and callable(a[0]):
+            a[0]._fixture = True
+            return a[0]
+        def deco(fn):
+            fn._fixture = True
+            return fn
+        return deco
+
+    class _Skip(Exception):
+        pass
+
+    def skip(msg=""):
+        raise _Skip(msg)
+
+    m.mark = _Mark()
+    m.raises = _Raises
+    m.fixture = fixture
+    m.skip = skip
+    m._Skip = _Skip
+    m.approx = lambda v, **k: v
+    sys.modules["pytest"] = m
+
+
+def _expand(fn):
+    cases = [({}, "")]
+    for names, values in reversed(fn.__dict__.get("_params", [])):
+        names = [n.strip() for n in (names.split(",") if isinstance(names, str) else names)]
+        nxt = []
+        for base, label in cases:
+            for v in values:
+                vals = v if len(names) > 1 else (v,)
+                d = dict(base)
+                d.update(zip(names, vals))
+                nxt.append((d, (label + "-" if label else "") + "-".join(str(x) for x in vals)))
+        cases = nxt
+    return cases
+
+
+# ---------------------------------------------------------------- lint
+def _lint(root, rel, src):
+    probs = []
+    try:
+        from pyflakes import checker as pfc
+        tree = ast.parse(src, filename=rel)
+        w = pfc.Checker(tree, filename=rel)
+        for m in w.messages:
+            name = type(m).__name__
+            sev = "error" if name in (
+                "UndefinedName", "UndefinedLocal", "UndefinedExport", "ImportStarUsage",
+                "DuplicateArgument", "ReturnOutsideFunction", "YieldOutsideFunction",
+                "ContinueOutsideLoop", "BreakOutsideLoop", "DefaultExceptNotLast",
+                "TwoStarredExpressions", "TooManyExpressionsInStarredAssignment",
+                "ForwardAnnotationSyntaxError", "IsLiteral", "FStringMissingPlaceholders",
+                "PercentFormatInvalidFormat", "StringDotFormatInvalidFormat",
+            ) else "warn"
+            if name in ("IsLiteral", "FStringMissingPlaceholders"):
+                sev = "warn"
+            probs.append({"kind": "lint", "sev": sev, "code": name, "p": rel,
+                          "line": m.lineno, "msg": m.message % m.message_args})
+    except SyntaxError:
+        pass
+    except Exception as e:  # pyflakes missing or crashed
+        probs.append({"kind": "lint", "sev": "warn", "code": "LintUnavailable", "p": rel, "line": 1,
+                      "msg": "%s: %s" % (type(e).__name__, e)})
+    return probs
+
+
+# ---------------------------------------------------------------- main
+def _purge():
+    for k in list(sys.modules):
+        if k == PKG or k.startswith(PKG + ".") or k in ("models", "web_interface") or k.startswith("tests"):
+            del sys.modules[k]
+    importlib.invalidate_caches()
+
+
+def _db_from_yaml(root, cache, res):
+    """Use the database the project builds from data/**/*.yaml (build_database.py), as the Ordo does.
+    A copy is kept per version of the data, so later checks reuse it."""
+    import shutil, sqlite3
+    dbp = os.path.join(root, PKG, "ordotools.sqlite3")
+    for ext in ("", "-wal", "-shm"):
+        if os.path.exists(dbp + ext):
+            os.remove(dbp + ext)
+    if cache and os.path.exists(cache):
+        shutil.copyfile(cache, dbp)
+        res["db"] = "cached"
+        return
+    t = time.time()
+    try:
+        sys.modules.pop("build_database", None)
+        bd = importlib.import_module("build_database")
+        bd.build_from_yaml("data")
+        res["db"] = "built"
+        res["db_ms"] = int((time.time() - t) * 1000)
+        if cache:
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            src, dst = sqlite3.connect(dbp), sqlite3.connect(cache)
+            with dst:
+                src.backup(dst)
+            src.close()
+            dst.close()
+    except BaseException as e:
+        r = _err(root, "import", "build_database.py (database from data/*.yaml)", e)
+        r["ok"] = False
+        res["imports"].append(r)
+
+
+def run_checks(root, opts=None):
+    opts = opts or {}
+    root = os.path.abspath(root)
+    t0 = time.time()
+    res = {"root": root, "syntax": [], "lint": [], "imports": [], "runs": [], "tests": [], "log": []}
+    files = opts.get("files") or []
+
+    # 1. syntax + lint on requested files
+    for rel in files:
+        fn = os.path.join(root, rel)
+        if not rel.endswith(".py") or not os.path.exists(fn):
+            continue
+        with open(fn, encoding="utf-8", errors="replace") as f:
+            src = f.read()
+        try:
+            compile(src, rel, "exec", dont_inherit=True)
+        except SyntaxError as e:
+            res["syntax"].append({"kind": "syntax", "type": type(e).__name__, "p": rel, "line": e.lineno or 1,
+                                  "col": e.offset or 0, "msg": e.msg, "src": (e.text or "").rstrip(),
+                                  "key": "syntax|%s|%s" % (rel, e.msg)})
+            continue
+        res["lint"].extend(_lint(root, rel, src))
+
+    # 2. runtime: import + calendar build + tests
+    _purge()
+    old_path, old_cwd = list(sys.path), os.getcwd()
+    sys.path.insert(0, root)
+    os.chdir(root)
+    os.environ["ORDOTOOLS_DB_PATH"] = os.path.join(root, PKG, "ordotools.sqlite3")
+    _install_pytest_shim()
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            if opts.get("imports", True):
+                for mod in opts.get("modules") or [PKG, PKG + ".tools.main", PKG + ".tools.temporal",
+                                                     PKG + ".tools.rank", PKG + ".tools.commemorations",
+                                                     PKG + ".tools.helpers", PKG + ".tools.feast"]:
+                    try:
+                        importlib.import_module(mod)
+                        res["imports"].append({"mod": mod, "ok": True})
+                    except BaseException as e:
+                        r = _err(root, "import", mod, e)
+                        r["ok"] = False
+                        res["imports"].append(r)
+
+            if opts.get("rebuild_db"):
+                _db_from_yaml(root, opts.get("db_cache"), res)
+
+            year = int(opts.get("year") or 2026)
+            for dio in opts.get("dioceses") or ["roman"]:
+                t = time.time()
+                where = "LiturgicalCalendar(%d, %r, %r).build()" % (year, dio, opts.get("lang", "la"))
+                try:
+                    from ordotools import LiturgicalCalendar
+                    deadline, calls = time.time() + float(opts.get("limit") or 20), [0]
+
+                    def _watch(frame, event, arg):
+                        # stop a build that never finishes where it loops, so the traceback shows the place
+                        calls[0] += 1
+                        if calls[0] % 2000 == 0 and time.time() > deadline:
+                            raise TimeoutError("the build did not finish within %d seconds; it appears to loop" % int(opts.get("limit") or 20))
+                        return None
+                    sys.settrace(_watch)
+                    try:
+                        data = LiturgicalCalendar(year, dio, opts.get("lang", "la")).build()
+                    finally:
+                        sys.settrace(None)
+                    n = len(data)
+                    days = 366 if (year % 4 == 0 and (year % 100 or year % 400 == 0)) else 365
+                    sample = []
+                    for f in list(data)[:3]:
+                        try:
+                            sample.append("%s  %s" % (getattr(f, "date", "?"), getattr(f, "name", f)))
+                        except Exception:
+                            pass
+                    r = {"where": where, "ok": n >= days, "days": n, "expected": days,
+                         "ms": int((time.time() - t) * 1000), "sample": sample}
+                    if n < days:
+                        r.update({"type": "MissingDays", "msg": "build returned %d of %d days" % (n, days),
+                                  "key": "run|%s|MissingDays|" % where})
+                    res["runs"].append(r)
+                except BaseException as e:
+                    r = _err(root, "run", where, e)
+                    r["ok"] = False
+                    r["ms"] = int((time.time() - t) * 1000)
+                    res["runs"].append(r)
+
+            if opts.get("tests", True):
+                for tf in opts.get("test_files") or ["tests/test_.py"]:
+                    if not os.path.exists(os.path.join(root, tf)):
+                        continue
+                    modname = tf[:-3].replace("/", ".")
+                    try:
+                        mod = importlib.import_module(modname)
+                    except BaseException as e:
+                        res["tests"].append(_err(root, "test", tf + " (import)", e) | {"ok": False})
+                        continue
+                    skip = set(opts.get("skip_tests") or ["test_performance"])
+                    for name in sorted(n for n in dir(mod) if n.startswith("test")):
+                        fn = getattr(mod, name)
+                        if not callable(fn) or name in skip:
+                            continue
+                        for kwargs, label in _expand(fn):
+                            tid = "%s::%s%s" % (tf, name, "[%s]" % label if label else "")
+                            t = time.time()
+                            try:
+                                fn(**kwargs)
+                                res["tests"].append({"where": tid, "ok": True, "ms": int((time.time() - t) * 1000)})
+                            except BaseException as e:
+                                if type(e).__name__ == "_Skip":
+                                    res["tests"].append({"where": tid, "ok": True, "skipped": True})
+                                    continue
+                                r = _err(root, "test", tid, e)
+                                r["ok"] = False
+                                r["ms"] = int((time.time() - t) * 1000)
+                                res["tests"].append(r)
+    finally:
+        sys.path[:] = old_path
+        os.chdir(old_cwd)
+    log = out.getvalue()
+    res["log"] = log[-6000:]
+    res["ms"] = int((time.time() - t0) * 1000)
+    return res
+
+
+def run_json(root, opts_json):
+    return json.dumps(run_checks(root, json.loads(opts_json)))
+
+
+
+# ---------------------------------------------------------------- the Ordo, by run.py
+class _RichTable:
+    def __init__(self, *a, **k):
+        self.cols, self.rows = [], []
+
+    def add_column(self, name="", *a, **k):
+        self.cols.append(str(name))
+
+    def add_row(self, *cells, **k):
+        self.rows.append([str(c) for c in cells])
+
+    def add_section(self):
+        self.rows.append(None)
+
+
+def _strip_markup(s):
+    import re
+    return re.sub(r"\[/?[a-z ]+\]", "", s)
+
+
+def _render_table(t):
+    rows = [[_strip_markup(c) for c in r] if r else None for r in t.rows]
+    n = max([len(t.cols)] + [len(r) for r in rows if r])
+    w = [len(t.cols[i]) if i < len(t.cols) else 0 for i in range(n)]
+    for r in rows:
+        if r:
+            for i, c in enumerate(r):
+                w[i] = min(max(w[i], len(c)), 70)
+    fmt = lambda r: "  ".join((r[i] if i < len(r) else "")[:w[i]].ljust(w[i]) for i in range(n)).rstrip()
+    out = [fmt(t.cols), "  ".join("-" * x for x in w)]
+    for r in rows:
+        out.append("" if r is None else fmt(r))
+    return "\n".join(out)
+
+
+def _install_run_shims(sink):
+    rich = types.ModuleType("rich")
+    con = types.ModuleType("rich.console")
+    tab = types.ModuleType("rich.table")
+
+    class Console:
+        def __init__(self, *a, **k):
+            pass
+
+        def print(self, *objs, **k):
+            for o in objs:
+                sink.append(_render_table(o) if isinstance(o, _RichTable) else _strip_markup(str(o)))
+
+        def pager(self, *a, **k):
+            return contextlib.nullcontext()
+
+        def log(self, *objs, **k):
+            self.print(*objs)
+
+    con.Console = Console
+    tab.Table = _RichTable
+    rich.console, rich.table = con, tab
+    rich.print = lambda *a, **k: sink.append(" ".join(_strip_markup(str(x)) for x in a))
+    box = types.ModuleType("rich.box")
+    rich.box = box
+    sp = types.ModuleType("subprocess")
+    sp.run = lambda *a, **k: None
+    sp.call = lambda *a, **k: 0
+    saved = {k: sys.modules.get(k) for k in ("rich", "rich.console", "rich.table", "rich.box", "subprocess")}
+    sys.modules.update({"rich": rich, "rich.console": con, "rich.table": tab, "rich.box": box, "subprocess": sp})
+    return saved
+
+
+def _mass_list(mp):
+    if not isinstance(mp, dict) or not mp:
+        return []
+    if any(isinstance(v, dict) for v in mp.values()):
+        items = [(k, v) for k, v in mp.items() if isinstance(v, dict)]
+    else:
+        items = [("", mp)]
+    out = []
+    for label, m in items:
+        g = lambda *ks: next((m[k] for k in ks if k in m and m[k] not in (None, "")), None)
+        out.append({"label": label, "int": g("introit", "int"), "glo": bool(g("gloria", "glo")), "cre": bool(g("credo", "cre")),
+                    "seq": g("seq", "sequence"), "pre": g("preface", "pre")})
+    return out
+
+
+def _day(f):
+    d = getattr(f, "date", None)
+    coms = []
+    for c in getattr(f, "commemorations", None) or []:
+        n = getattr(c, "name", None) if not isinstance(c, dict) else c.get("name")
+        if n:
+            coms.append(str(n))
+    return {"date": d.strftime("%Y-%m-%d") if d else None, "id": str(getattr(f, "id", "")),
+            "name": str(getattr(f, "name", "") or ""), "rank": str(getattr(f, "rank_verbose", "") or ""),
+            "rankn": getattr(f, "rank_numeric", None), "color": str(getattr(f, "color", "") or ""),
+            "coms": coms, "mass": _mass_list(getattr(f, "mass_properties", None)),
+            "fast": bool(getattr(f, "fasting", False)), "abst": bool(getattr(f, "abstinence", False)),
+            "octave": str(getattr(f, "infra_octave_name", "") or "")}
+
+
+def run_ordo(root, opts=None):
+    """Rebuild the database from the YAML sources (once per tree), then execute run.py for the
+    requested year, diocese and language, returning its printed output and every day as data."""
+    opts = opts or {}
+    root = os.path.abspath(root)
+    t0 = time.time()
+    res = {"ok": False, "days": [], "output": "", "build_log": "", "dioceses": [], "asked": None, "errors": [], "syntax": []}
+    # 0. changed files must compile; if one does not, nothing runs and the last good Ordo stays on screen
+    for rel in opts.get("files") or []:
+        fn = os.path.join(root, rel)
+        if not rel.endswith(".py") or not os.path.exists(fn):
+            continue
+        with open(fn, encoding="utf-8", errors="replace") as fh:
+            src = fh.read()
+        try:
+            compile(src, rel, "exec", dont_inherit=True)
+        except SyntaxError as e:
+            res["syntax"].append({"kind": "syntax", "type": type(e).__name__, "p": rel, "line": e.lineno or 1,
+                                  "col": e.offset or 0, "msg": e.msg, "src": (e.text or "").rstrip(),
+                                  "frames": [{"p": rel, "line": e.lineno or 1, "fn": "<syntax>", "src": (e.text or "").strip()}]})
+    if res["syntax"]:
+        res["ms"] = int((time.time() - t0) * 1000)
+        return res
+    _purge()
+    for k in [k for k in sys.modules if k in ("build_database", "run") or k.startswith("rich")]:
+        del sys.modules[k]
+    old_path, old_cwd = list(sys.path), os.getcwd()
+    sys.path.insert(0, root)
+    os.chdir(root)
+    dbp = os.path.join(root, PKG, "ordotools.sqlite3")
+    os.environ["ORDOTOOLS_DB_PATH"] = dbp
+    flag = os.path.join(root, ".ordo-db-built")
+    log = io.StringIO()
+    try:
+        # 1. the database, rebuilt from data/**/*.yaml by the project's own build_database.py
+        if not os.path.exists(flag):
+            for ext in ("", "-wal", "-shm"):
+                if os.path.exists(dbp + ext):
+                    os.remove(dbp + ext)
+            t = time.time()
+            try:
+                with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+                    bd = importlib.import_module("build_database")
+                    bd.build_from_yaml("data")
+                open(flag, "w").write("1")
+                res["db_ms"] = int((time.time() - t) * 1000)
+            except BaseException as e:
+                res["errors"].append(_err(root, "database", "build_database.py", e))
+                return res
+        res["build_log"] = log.getvalue()[-3000:]
+        try:
+            import sqlite3
+            con = sqlite3.connect(dbp)
+            res["dioceses"] = [r[0] for r in con.execute("SELECT name_english FROM dioceses ORDER BY CASE WHEN name_english='Roman' THEN 0 ELSE 1 END, name_english")]
+            con.close()
+        except Exception:
+            pass
+        # 2. run.py, with the year, diocese and language chosen on the page
+        _purge()
+        import ordotools
+        Base = ordotools.LiturgicalCalendar
+        year, dio, lang = int(opts.get("year") or 2026), opts.get("diocese") or "Roman", opts.get("lang") or "la"
+        built = {}
+
+        class Calendar(Base):
+            def __init__(self, y=None, d="Roman", l="la", *a, **k):
+                built["asked"] = [y, d, l]
+                super().__init__(year, dio, lang, *a, **k)
+
+            def build(self, *a, **k):
+                data = super().build(*a, **k)
+                built["data"] = data
+                return data
+
+        ordotools.LiturgicalCalendar = Calendar
+        sink = []
+        saved = _install_run_shims(sink)
+        t = time.time()
+        src_path = os.path.join(root, "run.py")
+        try:
+            with open(src_path, encoding="utf-8") as fh:
+                src = fh.read()
+            ns = {"__name__": "__main__", "__file__": src_path}
+            limit = float(opts.get("limit") or 20)
+            deadline = time.time() + limit
+            calls = [0]
+
+            def _watch(frame, event, arg):
+                # a build that never finishes is stopped where it loops, so the traceback shows the place
+                calls[0] += 1
+                if calls[0] % 2000 == 0 and time.time() > deadline:
+                    raise TimeoutError("run.py did not finish within %d seconds; the build appears to loop" % limit)
+                return None
+            sys.settrace(_watch)
+            try:
+                with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+                    exec(compile(src, "run.py", "exec"), ns)
+            finally:
+                sys.settrace(None)
+        except BaseException as e:
+            res["errors"].append(_err(root, "run", "run.py (%d, %r, %r)" % (year, dio, lang), e))
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    sys.modules.pop(k, None)
+                else:
+                    sys.modules[k] = v
+            ordotools.LiturgicalCalendar = Base
+        res["run_ms"] = int((time.time() - t) * 1000)
+        res["asked"] = built.get("asked")
+        res["output"] = ("\n".join(sink))[-120000:]
+        data = built.get("data")
+        if data is not None:
+            for f in data:
+                try:
+                    res["days"].append(_day(f))
+                except Exception as e:
+                    res["errors"].append({"kind": "run", "where": "reading a day", "type": type(e).__name__, "msg": str(e)[:300], "frames": []})
+            res["ok"] = not res["errors"] or bool(res["days"])
+    finally:
+        sys.path[:] = old_path
+        os.chdir(old_cwd)
+        res["stdout"] = log.getvalue()[-4000:]
+        res["ms"] = int((time.time() - t0) * 1000)
+    return res
+
+
+def run_ordo_json(root, opts_json):
+    return json.dumps(run_ordo(root, json.loads(opts_json)), default=str)
+
+if __name__ == "__main__":
+    import pprint
+    r = run_checks(sys.argv[1], {"files": sys.argv[2:]})
+    print(json.dumps(r, indent=1)[:6000])
