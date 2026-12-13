@@ -1,0 +1,28 @@
+/* meters */
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.meter { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px; min-width: 0; align-content: start; }
+.meter-h { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.meter-h h3 { font-size: 20px; }
+.due { font-size: 14px; color: var(--muted); }
+.due b { color: var(--rubric); font-weight: 600; }
+.big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.big .pct { font-family: var(--f-display); font-size: 56px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.big .pct small { font-size: 26px; }
+.big .cap { font-size: 14px; color: var(--muted); max-width: 26ch; }
+.bar { position: relative; height: 14px; border-radius: 7px; background: var(--sunk); border: 1px solid var(--line); }
+.bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: var(--ink); }
+.bar .tick { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--muted); }
+.bar .tick.plan { background: var(--rubric); }
+.keys { display: grid; gap: 6px; font-size: 14px; }
+.keys div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.keys i { width: 12px; height: 12px; border-radius: 2px; display: block; }
+.keys .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+.state { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.st-good { background: var(--green-soft); color: var(--good); }
+.st-warn { background: var(--gold-soft); color: var(--warn); }
+.st-bad { background: var(--rubric-soft); color: var(--bad); }
+.st-none { background: var(--sunk); color: var(--muted); }
+.burn { width: 100%; height: auto; display: block; }
+.burn text { font: 11px var(--f-body); fill: var(--muted); }
+.system { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted); align-items: center; }
+.system b { color: var(--ink); font-variant-numeric: tabular-nums; }

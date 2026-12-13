@@ -1,0 +1,13 @@
+/* backlog */
+.flist { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.frow { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); }
+.frow:first-child { border-top: 0; }
+.chip { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; text-align: center; }
+.c-break { background: var(--rubric-soft); color: var(--bad); }
+.c-logic { background: var(--gold-soft); color: var(--warn); }
+.c-debt { background: var(--slate-soft); color: var(--slate); }
+.tchips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; }
+.tchip { font: 600 12px/1 var(--f-mono); border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; background: var(--bg); cursor: pointer; }
+.tchip.done { background: var(--green-soft); color: var(--good); border-color: transparent; }
+.tchip.prog { background: var(--gold-soft); color: var(--warn); border-color: transparent; }
+@media (max-width: 560px) { .frow { grid-template-columns: 1fr; } .tchips { justify-content: start; } }

@@ -1,0 +1,17 @@
+/* working pages */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.tile { display: grid; gap: 10px; align-content: start; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-width: 0; }
+a.tile:hover { border-color: var(--rubric); }
+.tile .sym { font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--rubric); }
+.tile h3 { font-size: 22px; }
+.tile p { color: var(--muted); }
+.tile ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
+.go { font-weight: 600; color: var(--rubric); }
+ol.steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; counter-reset: s; }
+ol.steps li { counter-increment: s; background: var(--sunk); border-radius: 8px; padding: 14px 16px; font-size: 15px; display: grid; gap: 4px; }
+ol.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 600; color: var(--rubric); font-size: 20px; }
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; font-size: 15px; }
+.method p { max-width: 74ch; }
+.hist { display: grid; gap: 4px; font-size: 14px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.hist b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.note { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; max-width: 74ch; }

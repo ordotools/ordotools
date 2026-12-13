@@ -18,6 +18,7 @@ With --dashboard, the result is written into the Ordotools Project Dashboard's s
 (state.accuracy) and a point is added to its history, one per commit.
 """
 import sys, os, json, re, signal, subprocess, calendar, time, datetime, io, contextlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pagefiles   # the split page as one text
 
 args = sys.argv[1:]
 repo = os.path.abspath(args[0])
@@ -69,10 +70,11 @@ for y in range(Y0, Y1 + 1):
     if k in acc: credited.append(acc[k])
     else: uncovered.append(y)
 allp = {perm(y) for y in range(1583, 5000)}
+SRC = os.environ.get('ORDO_SOURCE_REF') or 'HEAD'   # see sync.py
 out = {
     'test': 'tests/test_sample_years.py', 'diocese': 'roman', 'lang': 'la',
-    'commit': git('rev-parse', '--short=7', 'HEAD'), 'subject': git('log', '-1', '--format=%s'),
-    'committed': git('log', '-1', '--format=%cs'),
+    'commit': git('rev-parse', '--short=7', SRC), 'subject': git('log', '-1', '--format=%s', SRC),
+    'committed': git('log', '-1', '--format=%cs', SRC),
     'measured': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
     'sample': {'years': len(years), 'clean': sum(1 for r in years if r['bad'] == 0), 'crashed': sum(1 for r in years if 'crash' in r),
                'days': days, 'matched': days - bad, 'pct': round(100 * (days - bad) / days, 2) if days else 0},
@@ -87,7 +89,7 @@ print(json.dumps(summary))
 if OUT_JSON: json.dump(out, open(OUT_JSON, 'w'), ensure_ascii=False)
 dash = DASH
 if dash:
-    h = open(dash, encoding='utf8').read()
+    h = pagefiles.read(dash)
     m = re.search(r'(<script type="application/json" id="state">)(.*?)(</script>)', h, re.S)
     S = json.loads(m.group(2))
     prev = S.get('accuracy') or {}
@@ -97,4 +99,4 @@ if dash:
     S['accuracy'] = out
     js = json.dumps(S, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     h = h[:m.start(2)] + js + h[m.end(2):]
-    open(dash, 'w', encoding='utf8').write(h)
+    pagefiles.write(dash, h)

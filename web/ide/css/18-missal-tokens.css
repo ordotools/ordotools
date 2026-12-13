@@ -1,0 +1,10 @@
+/* map overrides: the page's own tokens now come from the Missal set */
+:root{--bg:var(--vellum);--surface:var(--page);--fg:var(--ink);--muted:var(--ink-2);--rule:var(--hair);
+  --accent:var(--rubric);--band:color-mix(in srgb,var(--rubric) 10%,transparent);--band-hover:color-mix(in srgb,var(--rubric) 5%,transparent);
+  --display:var(--serif)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:var(--vellum);--surface:var(--page);--fg:var(--ink);--muted:var(--ink-2);--rule:var(--hair);--accent:var(--rubric);--gold:#ddb75e;--band:color-mix(in srgb,var(--rubric) 16%,transparent);--band-hover:color-mix(in srgb,var(--rubric) 7%,transparent)}}
+:root[data-theme="dark"]{--bg:var(--vellum);--surface:var(--page);--fg:var(--ink);--muted:var(--ink-2);--rule:var(--hair);--accent:var(--rubric);--gold:#ddb75e;--band:color-mix(in srgb,var(--rubric) 16%,transparent);--band-hover:color-mix(in srgb,var(--rubric) 7%,transparent)}
+h1,h2,h3{font-weight:500}
+.topbar{border-bottom:3px double color-mix(in srgb,var(--rubric) 55%,var(--hair))}
+.brand{font-family:var(--black);font-weight:400;font-size:1.3rem;display:flex;align-items:center;gap:6px}
+.brand .x{color:var(--rubric);font-family:var(--serif);font-size:1.15rem}

@@ -1,0 +1,20 @@
+/* ---- Edit buttons and plain-text editor ---- */
+.dk-meta{flex-wrap:wrap}
+.dk-filemeta{justify-content:flex-end;margin-bottom:-6px}
+.dk-editbtn{font:inherit;font-family:var(--fell);font-style:italic;font-size:.8rem;margin-left:auto;padding:1px 10px;border:1px solid color-mix(in srgb,var(--rubric) 40%,var(--rule));border-radius:3px;background:var(--paper);color:var(--rubric);cursor:pointer;opacity:.55;transition:opacity .12s}
+.dk-blk:hover .dk-editbtn,.dk-blk.focus .dk-editbtn,.dk-editbtn:focus-visible{opacity:1}
+@media (hover:none){.dk-editbtn{opacity:1}}
+.dk-editbtn:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+#panel-pdf .dk-f{cursor:text}
+#panel-pdf .dk-f:hover{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--rubric) 35%,transparent)}
+.dk-blk.txedit>.dk-f,.dk-blk.txedit>.dk-xwrap{display:none}
+.dk-tx{display:flex;flex-direction:column;gap:8px;padding:6px 0 4px}
+.dk-tx .fld{display:flex;flex-direction:column;gap:4px;font-family:var(--fellsc);color:var(--rubric);font-size:.86rem}
+.dk-tx textarea{font:inherit;font-family:var(--display);font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid color-mix(in srgb,var(--rubric) 30%,var(--rule));border-radius:3px;padding:7px 9px;resize:vertical;width:100%;min-width:0;line-height:1.5}
+.dk-tx textarea:focus-visible{outline:2px solid var(--rubric);outline-offset:1px}
+.dk-tx .small{font-size:.78rem;color:var(--sepia);margin:0}
+.dk-tx .small code{font-family:var(--mono);font-size:.76rem}
+.dk-tx .row{display:flex;gap:8px;flex-wrap:wrap}
+.dk-tx button{font:inherit;font-size:.85rem;padding:5px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--fg);cursor:pointer}
+.dk-tx button.pri{background:var(--rubric);border-color:var(--rubric);color:var(--paper)}
+.dk-tx button:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}

@@ -1,0 +1,22 @@
+/* sheet + save bar */
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 28px rgba(0,0,0,.14); max-height: 78vh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sheet .wrap { padding-block: 18px 22px; display: grid; gap: 14px; }
+.sheet-h { display: flex; gap: 12px; justify-content: space-between; align-items: start; }
+.sheet-h h3 { font-size: 22px; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 16px; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+label, .lbl { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+input[type="text"], input[type="date"], select, textarea { font: 400 15px/1.5 var(--f-body); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; width: 100%; box-sizing: border-box; }
+input[type="range"] { width: 100%; accent-color: var(--rubric); }
+textarea { min-height: 70px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.crits { display: grid; gap: 6px; }
+.crits label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; color: var(--ink); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.crits .via { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--ink); color: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.savebar .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.savebar .btn { border-color: transparent; }
+.savebar .btn.quiet { color: var(--bg); }
+.warnline { font-size: 14px; color: var(--warn); }
+@media (prefers-reduced-motion: no-preference) { .fill, .mini b { transition: width .3s ease; } }

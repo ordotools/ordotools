@@ -1,7 +1,7 @@
 import ast, difflib, json, os, subprocess
 
 EXCLUDE_PREFIX = ('graphify-out/', '.antigravitycli/', 'web/')
-EXCLUDE_EXACT = {'ordotools/sanctoral/country/_TEMPLATE.py', 'ordotools/sanctoral/diocese/_TEMPLATE.py',
+EXCLUDE_EXACT = {'.github/workflows/ide-dashboard.yml', 'ordotools/sanctoral/country/_TEMPLATE.py', 'ordotools/sanctoral/diocese/_TEMPLATE.py',
                  'ordotools/old_ordotools.sqlite3', 'ordotools/ordotools.sqlite3', 'performance_trend.png'}
 
 def syms_of(path, src):

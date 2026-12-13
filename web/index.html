@@ -28,7 +28,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
     <a class="tile" href="dashboard/index.html"><b>Project Dashboard</b><p>Ordo accuracy against the reference years, the to-do list grouped by rubric, the code-set plan and the future pipeline.</p><span class="go">Open the dashboard →</span></a>
     <a class="tile" href="ide/index.html"><b>Master IDE</b><p>The architecture map of the engine: code with notes, drafts, the in-browser Ordo and pre-push check, documentation and history.</p><span class="go">Open the IDE →</span></a>
   </div>
-  <p>Open these pages through a web server (for example <code>python3 -m http.server</code> in <code>web/</code>), not as files: the IDE loads its Python runtime and fonts from files beside it.</p>
+  <p>Open these pages through <code>python3 web/server/server.py</code> (shared drafts, notes and plan edits, Sync and Push), or any static web server for a read-and-draft copy kept in your browser. They do not work opened as files.</p>
 </main>
 </body>
 </html>

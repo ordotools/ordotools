@@ -1,52 +1,99 @@
 # Master IDE and Project Dashboard
 
-This folder holds the two working pages for ordotools, moved from claude.ai into the
-repository on the `ide-dashboard` branch.
+The two working pages for ordotools, moved from claude.ai into the repository on the
+`ide-dashboard` branch, split into ordinary files and served by a small server of their own.
+
+## Running them
+
+```
+python3 web/server/server.py            # then open http://127.0.0.1:8765/?as=Your%20Name
+```
+
+`?as=` is needed once per browser; the name is kept and shown in the History tab. The server
+uses only the Python standard library. Without it (any static server, such as
+`python3 -m http.server` in `web/`, or GitHub Pages) both pages still work for one person:
+drafts, notes and glossary edits are kept in that browser, Sync and Push are disabled, and the
+dashboard's Save downloads `state.json` to commit. Opened as files (`file://`) they do not load.
+
+## Layout
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Start page linking both |
-| `ide/index.html` | The Master IDE (Ordotools Architecture Map): code with notes, drafts, the in-browser Ordo and pre-push check, documentation, glossary and history |
-| `ide/py/` | The Python runtime (Pyodide 0.26.4), `checker.txt` and the database the in-browser check uses |
-| `ide/tools/` | `sync.py`, `accuracy.py`, `changes.py`, `push.py`, `ordo_check.py`, `build_pdf.py` and the runbook (`README.md`) |
-| `ide/fonts/`, `ide/brand/` | Fonts (SIL Open Font License, see `ide/fonts/OFL.txt`) and the RCI emblem for the documentation PDF |
-| `dashboard/index.html` | The Project Dashboard: Ordo accuracy, to-dos by rubric, the code-set plan and the future pipeline |
+| `index.html` | Start page |
+| `shared/boot.js` | Loads a page: reads `js/manifest.json`, puts each `data/*.json` into the page, joins the `js/` parts into one function (they share one scope, as before the split) with a source map, so errors and breakpoints point at the part files |
+| `shared/runtime.js` | `window.ordo.use(name)`: the services the pages used on claude.ai (`db`, `user`, `downloads`, `assets`, plus `jobs` and `state`), backed by the server or, without one, by the browser |
+| `server/server.py` | The server: static files, the shared database (SQLite), live updates (server-sent events), uploaded files, the dashboard's saves, and the Sync and Push jobs. Its settings are in its docstring |
+| `ide/index.html` | The Master IDE's markup |
+| `ide/css/NN-*.css` | Its styles, one file per section, in cascade order |
+| `ide/js/NN-*.js` | Its script in 20 parts, in run order (below) |
+| `ide/data/files-data.json` | Code, notes, symbols, call edges and commit list, written by `ide/tools/sync.py` |
+| `ide/data/page-changes.json` | The page's own change log, written by `ide/tools/changes.py` |
+| `ide/py/`, `ide/fonts/`, `ide/brand/` | Pyodide runtime files and the in-browser check, fonts (OFL), the RCI emblem |
+| `ide/tools/` | `sync.py`, `accuracy.py`, `changes.py`, `push.py`, `ordo_check.py`, `build_pdf.py`, `pagefiles.py` and the runbook |
+| `dashboard/index.html`, `css/`, `js/` | The Project Dashboard, split the same way (10 parts) |
+| `dashboard/data/state.json` | The plan: accuracy, to-dos, tasks, milestones and history. Saved here by the dashboard |
 | `update_from_master.sh` | Refreshes both pages from the checked-out code |
+| `tools/split_pages.py` | The one-off script that split the single-file pages, kept for reference |
+
+### The IDE's parts
+
+| Part | |
+| --- | --- |
+| `00-data-and-indexes` | Reads `files-data` and builds the indexes everything else uses |
+| `01-tabs`, `02-code-viewer` | Tab bar, file tabs, the code view with notes |
+| `03-drafts-store` to `07-check-panel` | Suggestions (yours and Claude's), applying them, the sync-changes view, the prompt composer, the pre-push check |
+| `08-note-editor` | Editing notes on code |
+| `09-structure-map`, `10-reference`, `11-pdf-tab` | The clickable architecture map, the Reference tab, the PDF tab |
+| `12-glossary` to `15-watermark` | Glossary, the documentation document and its typesetting, the watermark |
+| `16-history` | History of changes |
+| `17-github-sync-push` | Sync with GitHub and Push to GitHub |
+| `18-ordo`, `19-autocheck` | The in-browser Ordo and the automatic check |
+
+A part may use what earlier parts declare, and functions from any part (function declarations
+are hoisted across the joined script). A new part goes into `js/manifest.json`; a new
+stylesheet is a `<link>` in `index.html`.
+
+## What replaced the claude.ai services
+
+| On claude.ai | Here |
+| --- | --- |
+| The artifact database (shared drafts, notes, glossary, document text, history, Ordo builds, checks) | The same collections in `server/var/ordo.sqlite3`, live in every open page |
+| Signed-in user, owner, editor | The name given with `?as=` (or a sign-in proxy's header with `ORDO_TRUST_PROXY=1`); `ORDO_EDITORS`, `ORDO_OWNER` |
+| Uploaded files (the watermark image) | `server/var/assets/` |
+| Downloads | The browser's ordinary download |
+| Sync with GitHub: a claude.ai scheduled task started through Claude Code Remote, relayed by the owner's open page | A server job: fetch, merge `origin/master`, run `update_from_master.sh`, commit (and push with `ORDO_SYNC_PUSH=1`) |
+| Push to GitHub: the same scheduled task | A server job running `ide/tools/push.py` in a separate clone (`ORDO_PUSH_REPO`); it marks the drafts it sent and syncs after a push to master |
+| The dashboard republishing itself | `PUT /api/state/dashboard` writes `dashboard/data/state.json` |
+
+Dropped: the scheduled-task trigger and its hourly fallback, the owner's page relaying other
+editors' requests, claude.ai permission checks, the prompt composer's "new chat" and "drafting
+chat" links, and the line asking Claude to write into the artifact's database. The prompt
+composer still builds a prompt to copy into any chat, and a pasted reply still becomes
+suggestions.
+
+Drafts, notes, glossary and history entries saved on claude.ai after the pages were last
+published are not in the repository.
 
 ## Fed from master
 
-`.github/workflows/ide-dashboard.yml` runs on every push to `master`, once a day, and by
-hand. It merges `master` into `ide-dashboard`, then runs `web/update_from_master.sh`:
+`.github/workflows/ide-dashboard.yml` (it has to be on `master` as well to run) and the server's
+Sync both merge `master` and run `web/update_from_master.sh`:
 
-1. `ide/tools/sync.py` rewrites the IDE's embedded code, symbols, call edges, database counts and
-   commit list from the merged files. Notes whose lines changed are flagged for a re-read.
+1. `ide/tools/sync.py` rewrites `ide/data/files-data.json` from the merged files. Notes whose
+   lines changed are flagged for a re-read.
 2. The in-browser check gets the current `ordotools/ordotools.sqlite3`.
-3. `ide/tools/accuracy.py` rebuilds the database from `data/*.yaml` into a temporary file, measures
-   every reference year in `tests/sample_years/` and every year 1900-3500, and writes the result
-   into the dashboard.
-4. `ide/tools/changes.py` records the sync in the IDE's History tab.
+3. `ide/tools/accuracy.py` rebuilds the database from `data/*.yaml` into a temporary file,
+   measures every reference year and every year 1900-3500, and writes the result into
+   `dashboard/data/state.json`.
+4. `ide/tools/changes.py` records the sync in `ide/data/page-changes.json`.
 
-The workflow commits the result to `ide-dashboard`. Nothing is ever written to `master`.
+The tools were written for the single-file pages; `ide/tools/pagefiles.py` gives them the joined
+view and splits what they write back into `data/*.json` and `index.html`. They never write CSS
+or JS. Nothing is written to `master` except by Push, and only after its checks.
 
-## Opening the pages
+## Notes
 
-Serve the folder, do not open the files directly: the IDE loads its Python runtime from
-files beside it.
-
-```
-cd web && python3 -m http.server 8000
-# then open http://localhost:8000/
-```
-
-## What works outside claude.ai today
-
-Works: every view of the IDE (structure map, code and notes, reference, glossary, history,
-documentation), its in-browser Ordo and pre-push check, drafts kept in your own browser, and
-the whole dashboard.
-
-Not yet: the parts that used claude.ai's services. Shared drafts between people, sign-in,
-the IDE's "Sync with GitHub" and "Push to GitHub" buttons (they started a claude.ai
-scheduled task), and saving dashboard edits for everyone. These are phases 1-4 of the
-"Master IDE Self-Hosting: Porting Plan": a small stand-in layer (`runtime.js`) gives the
-pages the same calls backed by a server. Until then, sync happens through the workflow
-above, and changes reach `master` through ordinary pull requests.
+- Browsers keep about six connections open per server, and each open IDE tab holds one for live
+  updates, so keep fewer than six IDE tabs open on one server.
+- The server listens on 127.0.0.1. To share it, put it behind a sign-in proxy
+  (`ORDO_TRUST_PROXY=1`) or at least set `ORDO_TOKEN`, then use `--host 0.0.0.0`.

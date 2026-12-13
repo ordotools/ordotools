@@ -1,0 +1,13 @@
+/* module index */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.filters button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mods{width:100%;min-width:640px}
+.mods th{text-align:left;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--rule)}
+.mods td{padding:9px 12px;border-top:1px solid var(--rule);vertical-align:top}
+.mods td:first-child{font-family:var(--mono);font-size:.8rem;overflow-wrap:anywhere}
+.mods td:nth-child(2){color:var(--muted);white-space:nowrap}
+.foot{color:var(--muted);font-size:.85rem}
+@media (max-width:560px){h1{font-size:1.8rem}.finding{grid-template-columns:1fr;gap:6px}.ids div{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

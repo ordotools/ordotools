@@ -1,0 +1,7 @@
+/* pipeline */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-size:1.5rem;color:var(--accent);line-height:1}
+ol.steps li div{display:flex;flex-direction:column;gap:4px;min-width:0}
+ol.steps .what{font-weight:600}
+ol.steps .how{color:var(--muted);font-size:.92rem}

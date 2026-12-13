@@ -2,7 +2,7 @@
 
 usage: sync.py REPO_DIR PAGE.html [--report report.json]
 
-Rewrites the files-data JSON inside PAGE.html in place:
+Rewrites the page's files-data (PAGE = web/ide/index.html; the data lives in web/ide/data/files-data.json):
   * code, line counts, imports, symbols and call edges of changed files
   * notes re-anchored by diff; a note whose lines changed gets "ch":1 (needs a human/Claude re-read)
   * new tracked text files appear as stubs flagged "new":1; deleted files are dropped with their symbols and edges
@@ -14,10 +14,11 @@ import sys, json, os, re, sqlite3, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync_lib import *
 import yaml_stats
+import pagefiles   # the split page (index.html + data/*.json) as one text
 repo, page = sys.argv[1], sys.argv[2]
 report_path = sys.argv[sys.argv.index('--report') + 1] if '--report' in sys.argv else None
 page = os.path.abspath(page)
-html_text = open(page, encoding='utf8').read()
+html_text = pagefiles.read(page)
 _m = re.search(r'(<script id="files-data" type="application/json">)(.*?)(</script>)', html_text, re.S)
 d = json.loads(_m.group(2))
 os.chdir(repo)
@@ -194,9 +195,12 @@ for x in files:
     if x['p'] in changed_py or any(x['p'] in (o | nw) for o, nw in old_imp_targets.values()):
         x['by'] = sorted(set(x['by']) | by[x['p']])
 # meta
-head = subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip()
-when = subprocess.check_output(['git', 'log', '-1', '--format=%cI']).decode().strip()
-subj = subprocess.check_output(['git', 'log', '-1', '--format=%s']).decode().strip()
+# the commit the code comes from: ORDO_SOURCE_REF (update_from_master.sh sets it to origin/master
+# when this branch's code is master's), else the checkout
+REF = os.environ.get('ORDO_SOURCE_REF') or 'HEAD'
+head = subprocess.check_output(['git', 'rev-parse', REF]).decode().strip()
+when = subprocess.check_output(['git', 'log', '-1', '--format=%cI', head]).decode().strip()
+subj = subprocess.check_output(['git', 'log', '-1', '--format=%s', head]).decode().strip()
 ver = ''
 for cfg in ('setup.cfg', 'pyproject.toml'):
     if os.path.exists(cfg):
@@ -282,7 +286,7 @@ html_text = fill_static(html_text)
 _m = re.search(r'(<script id="files-data" type="application/json">)(.*?)(</script>)', html_text, re.S)
 out = json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
 html_text = html_text[:_m.start(2)] + out + html_text[_m.end(2):]
-open(page, 'w', encoding='utf8').write(html_text)
+pagefiles.write(page, html_text)
 if report_path:
     json.dump(report, open(report_path, 'w'), indent=1, ensure_ascii=False)
 print(json.dumps({k: (v if k != 'note_review' else len(v)) for k, v in report.items()}, indent=1))

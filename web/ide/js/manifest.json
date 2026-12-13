@@ -1,0 +1,29 @@
+{
+ "strict": false,
+ "data": {
+  "files-data": "data/files-data.json",
+  "page-changes": "data/page-changes.json"
+ },
+ "parts": [
+  "js/00-data-and-indexes.js",
+  "js/01-tabs.js",
+  "js/02-code-viewer.js",
+  "js/03-drafts-store.js",
+  "js/04-drafts-apply.js",
+  "js/05-sync-changes.js",
+  "js/06-prompt-composer.js",
+  "js/07-check-panel.js",
+  "js/08-note-editor.js",
+  "js/09-structure-map.js",
+  "js/10-reference.js",
+  "js/11-pdf-tab.js",
+  "js/12-glossary.js",
+  "js/13-document.js",
+  "js/14-document-typesetting.js",
+  "js/15-watermark.js",
+  "js/16-history.js",
+  "js/17-github-sync-push.js",
+  "js/18-ordo.js",
+  "js/19-autocheck.js"
+ ]
+}

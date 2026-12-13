@@ -1,0 +1,9 @@
+/* tabs */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); }
+.tabbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19; background: var(--surface); border-bottom: 1px solid var(--line); }
+.tabbar .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabbar .wrap::-webkit-scrollbar { display: none; }
+.tabbar button { font: 600 15px/1 var(--f-body); background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); padding: 14px 14px 11px; cursor: pointer; white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; }
+.tabbar button:hover { color: var(--ink); }
+.tabbar button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--rubric); }
+.tabbar .n { font: 600 12px/1 var(--f-body); background: var(--rubric-soft); color: var(--rubric); border-radius: 999px; padding: 3px 7px; font-variant-numeric: tabular-nums; }

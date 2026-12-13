@@ -1,0 +1,17 @@
+/* graph */
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.scroll svg { display: block; }
+.node { cursor: pointer; }
+.node:hover .nb { stroke-width: 2; }
+.node text { font-family: var(--f-body); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.tbl th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl tbody tr { cursor: pointer; }
+.tbl tbody tr:hover td { background: var(--sunk); }
+.mini { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--sunk); position: relative; vertical-align: middle; margin-left: 8px; }
+.mini b { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--ink); }
+.lay { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; }
+details.more > summary { cursor: pointer; color: var(--muted); font-size: 15px; }
+details.more[open] > summary { margin-bottom: 10px; }
