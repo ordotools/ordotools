@@ -56,8 +56,9 @@
   const eng = d => (YEARS[yearOf(d)] && YEARS[yearOf(d)].days[d]) || null;
 
   /* ---------- the layer of edits ---------- */
-  const blank = () => ({ v: 1, days: {}, periods: [], birthdays: [], octaves: [], rules: [], observances: [], settings: {} });
+  const blank = () => ({ v: 1, days: {}, periods: [], birthdays: [], octaves: [], rules: [], observances: [], styles: [], settings: {} });
   let E = Object.assign(blank(), lsGet(LS_EDITS) || {});
+  if (!Array.isArray(E.styles)) E.styles = [];
   const UNDO = [], REDO = [];
   let saved = true;
   function save() { saved = lsSet(LS_EDITS, E); }
@@ -65,7 +66,8 @@
     UNDO.push(JSON.stringify(E)); if (UNDO.length > 200) UNDO.shift(); REDO.length = 0;
     fn(E); tidy(); save(); render(); if (label) toast(label + (saved ? '' : ' (not saved: this browser blocks storage; use Export)'));
   }
-  function tidy() { for (const [d, o] of Object.entries(E.days)) { for (const k of Object.keys(o)) if (o[k] === undefined || o[k] === null || o[k] === '') delete o[k]; if (!Object.keys(o).length) delete E.days[d] } }
+  function cleanStyle(x) { if (!x) return undefined; for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object' && !Array.isArray(v)) { for (const j of Object.keys(v)) if (v[j] === undefined || v[j] === '' || v[j] === null) delete v[j]; if (!Object.keys(v).length) delete x[k] } else if (v === undefined || v === '') delete x[k] } return Object.keys(x).length ? x : undefined }
+  function tidy() { if (E.settings.dayStyle) { E.settings.dayStyle = cleanStyle(E.settings.dayStyle); if (!E.settings.dayStyle) delete E.settings.dayStyle } for (const o of Object.values(E.days)) if (o.style) o.style = cleanStyle(o.style); for (const [d, o] of Object.entries(E.days)) { for (const k of Object.keys(o)) if (o[k] === undefined || o[k] === null || o[k] === '') delete o[k]; if (!Object.keys(o).length) delete E.days[d] } }
   function undo() { if (!UNDO.length) return; REDO.push(JSON.stringify(E)); E = JSON.parse(UNDO.pop()); save(); render(); toast('Undone') }
   function redo() { if (!REDO.length) return; UNDO.push(JSON.stringify(E)); E = JSON.parse(REDO.pop()); save(); render(); toast('Redone') }
   const ov = d => E.days[d] || (E.days[d] = {});
@@ -220,29 +222,52 @@
     applyFonts();
     renderPanel();
   }
+  /* ---------- date box style: per day, on top of a default for every day ----------
+     style = { box: {font, size, lh, ls, pad, align, valign, bg, border, borderW, height},
+               feast: {color, size, weight, italic, case, font}, comms: {color, size, italic},
+               rank: {color, size}, num: {color, size, pos}, notes: {color, size},
+               hide: {icons, stars, rank, comms, deea, notes, birthdays, count}, order: [...] } */
+  const PARTS = ['feast', 'comms', 'notes', 'birthdays'];
+  function merge2(a, b) { const o = JSON.parse(JSON.stringify(a || {})); for (const [k, v] of Object.entries(b || {})) o[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? Object.assign({}, o[k] || {}, v) : v; return o }
+  const styleOf = d => merge2(setting('dayStyle', {}), (E.days[d] || {}).style);
+  const fontCss = label => { if (!FONTS || !label) return ''; const f = [...FONTS.body, ...FONTS.heading, ...FONTS.ui].find(x => x.label === label); if (f) ensureFont(f.family); return f ? f.css : '' };
+  const st = obj => Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => `${k}:${v}`).join(';');
+  const pct = v => (v ? +v / 100 : undefined);
+  function caseCss(c) { return c === 'upper' ? { 'text-transform': 'uppercase', 'font-variant': 'normal' } : c === 'smallcaps' ? { 'text-transform': 'none', 'font-variant': 'small-caps' } : c === 'none' ? { 'text-transform': 'none', 'font-variant': 'normal' } : {} }
   function cellHTML(d, inMonth) {
-    const v = dayView(d), c = classCount(d);
+    const v = dayView(d), c = classCount(d), S = styleOf(d), B = S.box || {}, F = S.feast || {}, C = S.comms || {}, R = S.rank || {}, N = S.num || {}, O = S.notes || {}, H = S.hide || {};
     const kcls = v.ink === 'rose' ? 'rose' : v.rk === '1' ? 'k1' : v.rk === '2' ? 'k2' : v.rk === 'dm' ? 'kdm' : '';
-    const inkStyle = (v.ink !== (CFG.rank_style[v.rk] || CFG.rank_style.other).ink && v.ink !== 'rose') ? ` style="color:${esc(CFG.palette.ink[v.ink] || v.ink)}"` : '';
-    const icons = (v.holyday ? '<span class="cross" title="Sunday or holy day of obligation">✠</span>' : '')
-      + (v.stars ? `<span class="stars" title="${v.stars} star${v.stars > 1 ? 's' : ''} (D7)">${starStr(v.stars)}</span>` : '')
+    const rankInk = (v.ink !== (CFG.rank_style[v.rk] || CFG.rank_style.other).ink && v.ink !== 'rose') ? (CFG.palette.ink[v.ink] || v.ink) : '';
+    const icons = (H.icons ? '' : (v.holyday ? '<span class="cross" title="Sunday or holy day of obligation">✠</span>' : '')
+      + (v.stars && !H.stars ? `<span class="stars" title="${v.stars} star${v.stars > 1 ? 's' : ''} (D7)">${starStr(v.stars)}</span>` : '')
       + (v.ab === 2 ? `<span title="Abstinence">${FISH(true)}</span>` : v.ab === 1 ? `<span title="Partial abstinence (D5)">${FISH(false)}</span>` : '')
-      + (v.fast ? `<span title="Day of fast">${MITRE}</span>` : '');
+      + (v.fast ? `<span title="Day of fast">${MITRE}</span>` : ''));
     const cls = ['day', inMonth ? '' : 'out', v.fast ? 'fast' : '', SEL.has(d) ? 'sel' : '', FOCUS === d ? 'focus' : '', v.edited ? 'edited' : ''].filter(Boolean).join(' ');
-    const comms = v.comms.filter(x => x && x !== v.name).map(x => `<div class="cm${/Vigil/.test(x) ? ' vig' : ''}">${esc(x)}</div>`).join('');
-    const bds = v.birthdays.map(b => `<div class="bd" title="${esc(b.name)}, born ${b.yob}: turns ${yearOf(d) - b.yob}">${CAKE}<span>${esc(b.name)} ${b.yob}</span></div>`).join('');
-    const notes = v.notes.map(n => `<div class="obs">${esc(n)}</div>`).join('');
+    const boxStyle = st({ '--ds': pct(B.size), '--fs': pct(F.size), '--cs': pct(C.size), '--rs': pct(R.size), '--ns': pct(N.size), '--os': pct(O.size),
+      '--lh': B.lh, '--ls': B.ls !== undefined && B.ls !== '' ? B.ls + 'px' : undefined, '--box-font': fontCss(B.font) || undefined,
+      padding: B.pad !== undefined && B.pad !== '' ? B.pad + 'px' : undefined, background: B.bg, 'min-height': B.height ? B.height + 'px' : undefined,
+      outline: B.border ? `${B.borderW || 2}px solid ${B.border}` : undefined, 'outline-offset': B.border ? `-${B.borderW || 2}px` : undefined });
+    const ftStyle = st(Object.assign({ color: F.color || rankInk || undefined, 'font-weight': F.weight === 'bold' ? 700 : F.weight === 'normal' ? 400 : undefined, 'font-style': F.italic ? 'italic' : undefined, 'font-family': fontCss(F.font) || undefined }, caseCss(F.case)));
+    const rkStyle = st({ color: R.color });
+    const cmStyle = st({ color: C.color, 'font-style': C.italic === false ? 'normal' : undefined });
+    const obStyle = st({ color: O.color });
+    const comms = H.comms ? '' : v.comms.filter(x => x && x !== v.name && !(H.deea && x === 'De ea')).map(x => `<div class="cm${/Vigil/.test(x) ? ' vig' : ''}"${cmStyle ? ` style="${esc(cmStyle)}"` : ''}>${esc(x)}</div>`).join('');
+    const bds = H.birthdays ? '' : v.birthdays.map(b => `<div class="bd" title="${esc(b.name)}, born ${b.yob}: turns ${yearOf(d) - b.yob}"${obStyle ? ` style="${esc(obStyle)}"` : ''}>${CAKE}<span>${esc(b.name)} ${b.yob}</span></div>`).join('');
+    const notes = H.notes ? '' : v.notes.map(n => `<div class="obs"${obStyle ? ` style="${esc(obStyle)}"` : ''}>${esc(n)}</div>`).join('');
+    const feast = (v.eng || v.name) ? `<div class="ft ${kcls}${v.suppressed ? ' sup' : ''}"${ftStyle ? ` style="${esc(ftStyle)}"` : ''}>${esc(v.name)}${H.rank ? '' : ` <span class="rk"${rkStyle ? ` style="${esc(rkStyle)}"` : ''}>${esc(rankLabel(v.rank))}</span>`}</div>` : '<div class="ft" style="color:#999">—</div>';
+    const parts = { feast, comms, notes, birthdays: bds };
+    const order = (Array.isArray(S.order) && S.order.length === PARTS.length ? S.order : PARTS);
     let cnt = '';
-    if (inMonth && v.cls) {
+    if (inMonth && v.cls && !H.count) {
       // each class day shows its number; the last class day of the week shows the running total, as in the PDFs
       let lastOfWeek = true;
       for (let k = 1; k <= 6 - dow(d); k++) if (classDay(add(d, k))) { lastOfWeek = false; break }
       cnt = lastOfWeek ? `<span class="cnt">${c.n}/${c.total} (${Math.round(100 * c.n / Math.max(1, c.total))}%)</span>` : `<span class="cnt">${c.n}</span>`;
     }
-    return `<div class="${cls}" data-date="${d}" tabindex="-1" role="gridcell" aria-selected="${SEL.has(d)}" aria-label="${esc(nice(d) + ': ' + (v.name || 'no data'))}">`
-      + `<div class="dn"><span class="n">${+d.slice(8)}</span><span class="icons">${icons}</span></div>`
-      + (v.eng || v.name ? `<div class="ft ${kcls}${v.suppressed ? ' sup' : ''}"${inkStyle}>${esc(v.name)} <span class="rk">${esc(rankLabel(v.rank))}</span></div>` : '<div class="ft" style="color:#999">—</div>')
-      + comms + notes + bds + cnt + '</div>';
+    return `<div class="${cls}" data-date="${d}" tabindex="-1" role="gridcell" aria-selected="${SEL.has(d)}" aria-label="${esc(nice(d) + ': ' + (v.name || 'no data'))}"${boxStyle ? ` style="${esc(boxStyle)}"` : ''}>`
+      + `<div class="dn${N.pos ? ' pos-' + N.pos : ''}"><span class="n"${N.color ? ` style="color:${esc(N.color)}"` : ''}>${+d.slice(8)}</span><span class="icons">${icons}</span></div>`
+      + `<div class="dc${B.valign ? ' v-' + B.valign : ''}${B.align ? ' al-' + B.align : ''}"${B.align ? ` style="text-align:${B.align}"` : ''}>${order.map(k => parts[k] || '').join('')}</div>`
+      + cnt + '</div>';
   }
   function stripHTML(week, m) {
     const cells = []; let i = 0;
@@ -381,6 +406,7 @@
         { label: 'Stars', sub: [0, 1, 2, 3].map(n => ({ label: (v.stars === n ? '✓ ' : '') + (n ? starStr(n) : 'None'), act: () => forSel('Stars set', o2 => { o2.stars = n }) })) },
         { label: 'Reset fast, abstinence and class to the rules', act: () => forSel('Reset to the rules', o2 => { delete o2.fast; delete o2.abstinence; delete o2.holyday; delete o2.classday; delete o2.stars }) },
       ] },
+      styleMenu(),
       { label: 'Why this feast?', act: () => why(d) },
       'sep',
       { label: 'Copy', act: () => { CLIP = Object.assign({}, E.days[d] || {}, { name: v.name, rank: v.rank, color: v.color }); delete CLIP.transferTo; toast('Copied ' + v.name) } },
@@ -403,6 +429,7 @@
         { label: 'Free days (no class)', act: () => forSel('Free days', o => { o.classday = 'free' }) },
       ] },
       { label: 'Mark as a period', sub: Object.entries(CFG.palette.bands).map(([k, B]) => ({ label: k === 'other' ? 'Other…' : `${k[0].toUpperCase() + k.slice(1)} (“${B.label}”)`, sw: B.fill, act: () => addPeriod(k, a, b) })) },
+      styleMenu(),
       { label: 'Weekday rule within the selection…', act: () => ask({ title: `Weekday rule, ${nice(a)} to ${nice(b)}`, fields: [{ name: 'wd', label: 'Every', type: 'select', options: WD_EN, value: 'Thursday' }, { name: 'set', label: 'is', type: 'select', options: ['a free day (no class)', 'a class day'] }] }).then(r => r && commit('Weekday rule added', E => E.rules.push({ id: uid(), weekday: WD_EN.indexOf(r.wd), from: a, to: b, set: r.set.startsWith('a class') ? 'class' : 'free' }))) },
       'sep',
       { label: 'Paste to all', disabled: !CLIP, act: () => forSel('Pasted', o => Object.assign(o, JSON.parse(JSON.stringify(CLIP)))) },
@@ -604,6 +631,86 @@
   }
   function setFonts(f, label) { commit(label, E => { E.settings.fonts = f; if (!f.heading && !f.body && !f.ui) delete E.settings.fonts }) }
 
+
+  /* ---------- date box style panel ---------- */
+  let CLIPSTYLE = null;
+  const styleTarget = () => UI.styleTarget === 'all' ? 'all' : 'sel';
+  function styleDates() { const ds = selList(); return ds.length ? ds : (FOCUS ? [FOCUS] : []) }
+  function levelStyle() { if (styleTarget() === 'all') return setting('dayStyle', {}) || {}; const d = FOCUS && SEL.has(FOCUS) ? FOCUS : styleDates()[0]; return (d && E.days[d] && E.days[d].style) || {} }
+  function setStyle(path, val, label) {
+    const [g, k] = path.split('.');
+    const apply = obj => { if (k === undefined) { if (val === undefined) delete obj[g]; else obj[g] = val; return obj } obj[g] = obj[g] || {}; if (val === undefined || val === '') delete obj[g][k]; else obj[g][k] = val; return obj };
+    if (styleTarget() === 'all') commit(label || 'Default style changed', E => { E.settings.dayStyle = apply(E.settings.dayStyle || {}) });
+    else { const ds = styleDates(); if (!ds.length) { toast('Select a day first'); return } commit(label || (ds.length > 1 ? `Style set on ${ds.length} days` : 'Style set'), E => ds.forEach(d => { const o = ov(d); o.style = apply(o.style || {}) })) }
+  }
+  function replaceStyle(style, label) {
+    if (styleTarget() === 'all') commit(label, E => { E.settings.dayStyle = style ? JSON.parse(JSON.stringify(style)) : undefined });
+    else { const ds = styleDates(); commit(label, E => ds.forEach(d => { const o = ov(d); o.style = style ? JSON.parse(JSON.stringify(style)) : undefined })) }
+  }
+  function styleSection() {
+    const L = levelStyle(), g = (a, b) => (L[a] || {})[b], tgt = styleTarget(), ds = styleDates();
+    const fontsList = FONTS ? FONTS.body.concat(FONTS.heading.filter(h => !FONTS.body.some(b => b.family === h.family))) : [];
+    const fontSel = (path, cur) => `<label class="f">Font<select data-sp="${path}"><option value="">${tgt === 'all' ? 'As the calendar' : 'As the default'}</option>${fontsList.map(f => `<option${f.label === cur ? ' selected' : ''}>${esc(f.label)}</option>`).join('')}</select></label>`;
+    const rng = (path, label, min, max, step, cur, unit, auto) => `<label class="rng"><span>${label}</span><output>${cur !== undefined && cur !== '' ? cur + unit : auto}</output><input type="range" data-sp="${path}" data-unit="${unit}" data-auto="${esc(auto)}" min="${min}" max="${max}" step="${step}" value="${cur !== undefined && cur !== '' ? cur : (auto === 'auto' ? min : auto.replace(/[^\d.\-]/g, ''))}"></label>`;
+    const clr = (path, label, cur) => `<div class="clr"><span style="min-width:74px">${label}</span><input type="color" data-sp="${path}" value="${esc(cur || '#000000')}" aria-label="${esc(label)} colour">${PALETTE_INKS().map(([k, hex]) => `<button type="button" class="chip" data-sp="${path}" data-v="${hex}" style="background:${hex}" title="${k}" aria-label="${k}"></button>`).join('')}<button type="button" class="mini" data-sp="${path}" data-v="" title="Back to the default">${cur ? 'Clear' : 'Auto'}</button></div>`;
+    const seg = (path, opts, cur) => `<div class="seg2" role="group">${opts.map(([v, l]) => `<button type="button" data-sp="${path}" data-v="${v}" aria-pressed="${(cur || '') === v}">${l}</button>`).join('')}</div>`;
+    const H = L.hide || {}, show = (k, l) => `<label><input type="checkbox" data-hide="${k}"${H[k] ? '' : ' checked'}>${l}</label>`;
+    const order = Array.isArray(L.order) && L.order.length === PARTS.length ? L.order : PARTS, oname = { feast: 'Feast', comms: 'Commemorations', notes: 'Notes and observances', birthdays: 'Birthdays' };
+    const body = `<div class="tgt">${seg('_target', [['sel', 'Selected days'], ['all', 'Every day (default)']], tgt)}<p class="hint" style="margin-top:4px">${tgt === 'all' ? 'Sets the default for every date box; a day’s own style wins over it.' : ds.length ? `Changes apply to ${ds.length > 1 ? ds.length + ' selected days' : nice(ds[0])}. Shown: ${ds.length > 1 ? 'the focused day’s own style' : 'its own style'}; empty means the default.` : 'Select one or more days.'}</p></div>`
+      + `<p class="sty-h">Box</p>${fontSel('box.font', g('box', 'font'))}<div class="sty-grid">${rng('box.size', 'Text size', 60, 180, 5, g('box', 'size'), '%', '100%')}${rng('box.lh', 'Line spacing', 0.9, 2, 0.05, g('box', 'lh'), '', 'auto')}${rng('box.ls', 'Letter spacing', -1, 3, 0.1, g('box', 'ls'), 'px', 'auto')}${rng('box.pad', 'Padding', 0, 16, 1, g('box', 'pad'), 'px', 'auto')}${rng('box.height', 'Minimum height', 60, 300, 5, g('box', 'height'), 'px', 'auto')}${rng('box.borderW', 'Border width', 1, 5, 1, g('box', 'borderW'), 'px', '2px')}</div>`
+      + `<div class="row"><span class="hint">Align</span>${seg('box.align', [['', 'Auto'], ['left', 'Left'], ['center', 'Centre'], ['right', 'Right'], ['justify', 'Justify']], g('box', 'align'))}</div><div class="row"><span class="hint">Vertical</span>${seg('box.valign', [['', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']], g('box', 'valign'))}</div>`
+      + clr('box.bg', 'Background', g('box', 'bg')) + clr('box.border', 'Border', g('box', 'border'))
+      + `<p class="sty-h">Feast name</p>${clr('feast.color', 'Colour', g('feast', 'color'))}<div class="sty-grid">${rng('feast.size', 'Size', 60, 200, 5, g('feast', 'size'), '%', '100%')}<label class="f">Case<select data-sp="feast.case">${[['', 'As the rank gives it'], ['none', 'As written'], ['upper', 'CAPITALS'], ['smallcaps', 'Small capitals']].map(([v, l]) => `<option value="${v}"${(g('feast', 'case') || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div><div class="row">${seg('feast.weight', [['', 'Auto'], ['normal', 'Regular'], ['bold', 'Bold']], g('feast', 'weight'))}<label class="row" style="font-size:12.5px"><input type="checkbox" data-sp="feast.italic"${g('feast', 'italic') ? ' checked' : ''}> Italic</label></div>${fontSel('feast.font', g('feast', 'font'))}`
+      + `<p class="sty-h">Commemorations</p>${clr('comms.color', 'Colour', g('comms', 'color'))}<div class="sty-grid">${rng('comms.size', 'Size', 60, 200, 5, g('comms', 'size'), '%', '100%')}<label class="row" style="font-size:12.5px;align-self:end"><input type="checkbox" data-sp="comms.italic"${g('comms', 'italic') === false ? '' : ' checked'}> Italic</label></div>`
+      + `<p class="sty-h">Rank</p>${clr('rank.color', 'Colour', g('rank', 'color'))}${rng('rank.size', 'Size', 60, 200, 5, g('rank', 'size'), '%', '100%')}`
+      + `<p class="sty-h">Day number</p>${clr('num.color', 'Colour', g('num', 'color'))}<div class="sty-grid">${rng('num.size', 'Size', 60, 250, 5, g('num', 'size'), '%', '100%')}<div class="f" style="font-size:12px;color:var(--muted)">Position${seg('num.pos', [['', 'Left'], ['center', 'Centre'], ['right', 'Right']], g('num', 'pos'))}</div></div>`
+      + `<p class="sty-h">Notes and birthdays</p>${clr('notes.color', 'Colour', g('notes', 'color'))}${rng('notes.size', 'Size', 60, 200, 5, g('notes', 'size'), '%', '100%')}`
+      + `<p class="sty-h">Show in the box</p><div class="checks">${show('icons', 'Icons')}${show('stars', 'Stars')}${show('rank', 'Rank')}${show('comms', 'Commemorations')}${show('deea', '“De ea” lines')}${show('notes', 'Notes')}${show('birthdays', 'Birthdays')}${show('count', 'Class count')}</div>`
+      + `<p class="sty-h">Order of the lines</p><ul class="items">${order.map((k, i) => `<li><span>${oname[k]}</span><span class="row"><button type="button" class="mini" data-ord="${i}" data-dir="-1"${i ? '' : ' disabled'} aria-label="Move up">↑</button><button type="button" class="mini" data-ord="${i}" data-dir="1"${i < order.length - 1 ? '' : ' disabled'} aria-label="Move down">↓</button></span></li>`).join('')}</ul>`
+      + `<p class="sty-h">Styles</p><div class="row"><button type="button" class="mini" data-do="sty-copy">Copy style</button><button type="button" class="mini" data-do="sty-paste"${CLIPSTYLE ? '' : ' disabled'}>Paste style</button><button type="button" class="mini" data-do="sty-save">Save as a preset</button><button type="button" class="mini" data-do="sty-reset">Reset${tgt === 'all' ? ' the default' : ''}</button></div>`
+      + `<ul class="items">${E.styles.map(p => `<li><span>${esc(p.name)}</span><span class="row"><button type="button" class="mini" data-do="sty-apply" data-id="${p.id}">Apply</button><button type="button" class="mini" data-do="sty-del" data-id="${p.id}">Delete</button></span></li>`).join('') || '<li><span>No presets yet. Style a day, then “Save as a preset”.</span></li>'}</ul>`;
+    return sec('style', 'Date box style', tgt === 'all' ? 'every day' : ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', body);
+  }
+  function styleMenu() {
+    return { label: 'Date box style', sub: [
+      { label: 'Edit in the panel…', act: () => { UI.styleTarget = 'sel'; openPanel('style') } },
+      { label: 'Copy style', act: () => { CLIPSTYLE = JSON.parse(JSON.stringify(styleOf(FOCUS))); toast('Style copied') } },
+      { label: 'Paste style', disabled: !CLIPSTYLE, act: () => { UI.styleTarget = 'sel'; replaceStyle(CLIPSTYLE, 'Style pasted') } },
+      { label: 'Apply a preset', disabled: !E.styles.length, sub: E.styles.map(p => ({ label: p.name, act: () => { UI.styleTarget = 'sel'; replaceStyle(p.style, 'Preset applied: ' + p.name) } })) },
+      { label: 'Save as a preset…', act: savePreset },
+      { label: 'Reset to the default style', act: () => { UI.styleTarget = 'sel'; replaceStyle(null, 'Style reset') } },
+    ] };
+  }
+  function savePreset() {
+    const d = FOCUS || styleDates()[0], own = UI.styleTarget === 'all' ? setting('dayStyle', {}) : (d && E.days[d] && E.days[d].style);
+    if (!own || !Object.keys(own).length) { toast('This day has no style of its own to save'); return }
+    ask({ title: 'Save the style as a preset', fields: [{ name: 'n', label: 'Name (e.g. House feast, Exam week)', required: true }] }).then(r => r && commit('Preset saved: ' + r.n, E => E.styles.push({ id: uid(), name: r.n, style: JSON.parse(JSON.stringify(own)) })));
+  }
+  $('panel').addEventListener('input', ev => { const t = ev.target; if (t.matches('input[type=range][data-sp]')) { const o = t.parentElement.querySelector('output'); if (o) o.textContent = t.value + (t.dataset.unit || '') } });
+  $('panel').addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.matches('[data-hide]')) { const L = levelStyle(), H = Object.assign({}, L.hide || {}); if (t.checked) delete H[t.dataset.hide]; else H[t.dataset.hide] = true; setStyle('hide', Object.keys(H).length ? H : undefined, 'Shown lines changed'); return }
+    if (!t.matches('[data-sp]') || t.tagName === 'BUTTON') return;
+    const path = t.dataset.sp;
+    if (t.type === 'checkbox') { setStyle(path, path === 'comms.italic' ? (t.checked ? undefined : false) : (t.checked || undefined)); return }
+    if (t.type === 'range') { setStyle(path, +t.value); return }
+    setStyle(path, t.value || undefined);
+  });
+  $('panel').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.sp === '_target') { UI.styleTarget = b.dataset.v; saveUI(); renderPanel(); return }
+    if (b.dataset.sp && b.dataset.v !== undefined) { setStyle(b.dataset.sp, b.dataset.v || undefined); return }
+    if (b.dataset.ord !== undefined) { const L = levelStyle(), o = (Array.isArray(L.order) && L.order.length === PARTS.length ? L.order : PARTS).slice(), i = +b.dataset.ord, j = i + +b.dataset.dir;[o[i], o[j]] = [o[j], o[i]]; setStyle('order', o, 'Order changed'); return }
+    switch (b.dataset.do) {
+      case 'sty-copy': CLIPSTYLE = JSON.parse(JSON.stringify(styleTarget() === 'all' ? setting('dayStyle', {}) : styleOf(FOCUS || styleDates()[0]))); toast('Style copied'); renderPanel(); break;
+      case 'sty-paste': replaceStyle(CLIPSTYLE, 'Style pasted'); break;
+      case 'sty-save': savePreset(); break;
+      case 'sty-reset': replaceStyle(null, styleTarget() === 'all' ? 'Default style cleared' : 'Style reset'); break;
+      case 'sty-apply': { const p = E.styles.find(x => x.id === b.dataset.id); replaceStyle(p.style, 'Preset applied: ' + p.name); break }
+      case 'sty-del': commit('Preset deleted', E => { E.styles = E.styles.filter(x => x.id !== b.dataset.id) }); break;
+    }
+  });
+
   /* ---------- edit panel ---------- */
   function openPanel(sec) { UI.panel = true; UI.open[sec] = true; saveUI(); render().then(() => { const el = document.querySelector(`#panel details[data-sec="${sec}"]`); el && el.scrollIntoView({ block: 'nearest' }) }) }
   function sec(id, title, count, body) { return `<details data-sec="${id}"${UI.open[id] ? ' open' : ''}><summary>${esc(title)}${count !== '' ? `<span class="c">${esc(count)}</span>` : ''}</summary><div class="pb">${body}</div></details>` }
@@ -614,6 +721,7 @@
     let h = '';
     h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? (ds.length === 1 ? nice(ds[0]) : `${nice(ds[0])} to ${nice(ds[ds.length - 1])}${span(ds[0], ds[ds.length - 1]).length !== ds.length ? ' (separate dates)' : ''}`) : 'Nothing selected: click a day.'}</p><div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div>`);
     h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label><div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f">Stars (D7)<select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f">Class<select id="pf-class"><option value="">By the rules (D10)</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f">Fast<select id="pf-fast"><option value="">By the rules (D11)</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><div class="row"><button type="button" class="btn pri" data-do="feast-save">Save</button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
+    h += styleSection();
     h += sec('comms', 'Commemorations', one ? String(v.comms.length) : '', one ? `<ul class="items">${(o.comms || (v.eng ? v.eng.comms : [])).map((c, i, a) => `<li><span>${esc(c)}</span><span class="row"><button type="button" class="mini" data-do="cm-up" data-i="${i}"${i ? '' : ' disabled'} aria-label="Move up">↑</button><button type="button" class="mini" data-do="cm-down" data-i="${i}"${i < a.length - 1 ? '' : ' disabled'} aria-label="Move down">↓</button><button type="button" class="mini" data-do="cm-del" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('') || '<li><span>None</span></li>'}</ul><div class="row"><input type="text" id="pc-new" placeholder="Add a commemoration" style="flex:1"><button type="button" class="mini" data-do="cm-add">Add</button></div><p class="hint">Octave days added by your octaves appear on the calendar on top of this list.</p>` : '<p class="hint">Select one day.</p>');
     h += sec('octaves', 'Octaves', String(E.octaves.length), `<ul class="items">${E.octaves.map(oc => `<li><span>${esc(oc.name)}: ${nice(oc.start)} to ${nice(oc.end)}</span><span class="row"><button type="button" class="mini" data-do="oc-show" data-id="${oc.id}">Show</button><button type="button" class="mini" data-do="oc-del" data-id="${oc.id}">Remove</button></span></li>`).join('') || '<li><span>No octaves added. The engine’s own octaves are already in its days.</span></li>'}</ul>${one ? `<button type="button" class="mini" data-do="oc-add">Begin an octave on ${nice(one)}</button>` : ''}`);
     h += sec('mass', 'Mass', '', one ? `<div class="row"><label class="row" style="font-size:13px"><input type="checkbox" id="pm-gloria"${v.mass.gloria ? ' checked' : ''}> Gloria</label><label class="row" style="font-size:13px"><input type="checkbox" id="pm-credo"${v.mass.credo ? ' checked' : ''}> Credo</label></div><label class="f">Introit<input type="text" value="${esc(v.mass.introit || '')}" disabled></label><label class="f">Preface<input type="text" id="pm-pref" value="${esc(v.mass.preface || '')}"></label><label class="f">From a Common<input type="text" id="pm-common" value="${esc(v.mass.common || '')}"></label><button type="button" class="btn" data-do="mass-save">Save Mass</button>` : '<p class="hint">Select one day.</p>');
