@@ -218,9 +218,10 @@
     $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : listHTML(first, last);
     $('page').classList.toggle('no-bd', !setting('printBirthdays', CFG.print.include_birthdays));
     document.querySelectorAll('.bd').forEach(b => b.classList.toggle('noprint', !setting('printBirthdays', CFG.print.include_birthdays)));
-    $('foot').textContent = 'Right-click a day, a selection or a weekday heading for every option, or use the edit panel. Shift-click selects a range, Ctrl- or Cmd-click adds single days, dragging selects across days; on a keyboard use the arrows and Shift+F10. Gold corner = edited day. Provisional rules are marked with their question (D1–D11) in DUBIA.md.';
+    $('foot').textContent = 'Right-click a day, a selection or a weekday heading for every option, or use the edit panel. Shift-click selects a range and Ctrl- or Cmd-click adds single days, in any month (the selection is kept when you change month); dragging selects across days; on a keyboard use the arrows and Shift+F10. Gold corner = edited day. Provisional rules are marked with their question (D1–D11) in DUBIA.md.';
     applyFonts();
     renderPanel();
+    renderSelBar();
   }
   /* ---------- date box style: per day, on top of a default for every day ----------
      style = { box: {font, size, lh, ls, pad, align, valign, bg, border, borderW, height},
@@ -302,8 +303,27 @@
   }
 
   /* ---------- selection ---------- */
-  function setSel(dates, anchor) { SEL = new Set(dates); if (anchor !== undefined) ANCHOR = anchor; paintSel(); renderPanel() }
+  // contiguous runs of the selection, e.g. [[a, b], [c, c]]; used for periods and the summary
+  function runs(ds) { const out = []; for (const d of ds) { const last = out[out.length - 1]; if (last && add(last[1], 1) === d) last[1] = d; else out.push([d, d]) } return out }
+  const MON_SHORT = m => MONTHS_EN[m - 1].slice(0, 3);
+  function selMonths(ds) { const m = new Map(); for (const d of ds) { const k = d.slice(0, 7); m.set(k, (m.get(k) || 0) + 1) } return m }
+  function selSummary(ds) {
+    if (!ds.length) return 'Nothing selected';
+    const r = runs(ds), m = selMonths(ds);
+    const what = r.length === 1 ? (ds.length === 1 ? nice(ds[0]) : `${nice(r[0][0])} to ${nice(r[0][1])}`) : `${r.length} separate ${r.length === ds.length ? 'dates' : 'stretches'}`;
+    return `${ds.length} day${ds.length > 1 ? 's' : ''} · ${what}${m.size > 1 ? ` · across ${m.size} months` : ''}`;
+  }
+  function renderSelBar() {
+    const bar = $('selbar'); if (!bar) return;
+    const ds = selList();
+    if (ds.length < 2) { bar.hidden = true; return }
+    const m = selMonths(ds);
+    bar.hidden = false;
+    bar.innerHTML = `<span><b>${esc(selSummary(ds))}</b></span><span class="months">${[...m].map(([k, n]) => `<button type="button" class="mchip${k === UI.month ? ' on' : ''}" data-month="${k}" title="Show ${MONTHS_EN[+k.slice(5) - 1]} ${k.slice(0, 4)}">${MON_SHORT(+k.slice(5))} ${k.slice(0, 4)} <small>${n}</small></button>`).join('')}</span><span class="sp"></span><button type="button" class="mini" data-selact="menu">Options…</button><button type="button" class="mini" data-selact="clear">Clear selection</button>`;
+  }
+  function setSel(dates, anchor) { SEL = new Set(dates); if (anchor !== undefined) ANCHOR = anchor; paintSel(); renderPanel(); renderSelBar() }
   function paintSel() {
+    renderSelBar();
     document.querySelectorAll('[data-date]').forEach(el => { const on = SEL.has(el.dataset.date); el.classList.toggle('sel', on); el.setAttribute('aria-selected', String(on)); el.classList.toggle('focus', el.dataset.date === FOCUS && el.classList.contains('day')) });
   }
   function focusDay(d, { keepSel } = {}) {
@@ -318,8 +338,11 @@
     const d = dayFrom(ev.target); if (!d || ev.button > 0) return;
     if (ev.pointerType === 'touch') { press = setTimeout(() => { press = null; if (!SEL.has(d)) setSel([d], d); FOCUS = d; paintSel(); const r = ev.target.closest('[data-date]').getBoundingClientRect(); openMenuFor('day', r.left + 20, r.top + 20) }, 550); return }
     FOCUS = d;
-    if (ev.shiftKey && ANCHOR) setSel(span(ANCHOR, d));
-    else if (ev.ctrlKey || ev.metaKey) { const s = new Set(SEL); s.has(d) ? s.delete(d) : s.add(d); setSel([...s], d) }
+    const multi = ev.ctrlKey || ev.metaKey;
+    // Shift: a range from the last day clicked (in any month); Ctrl/Cmd+Shift: add that range;
+    // Ctrl/Cmd: add or remove one day. The selection is kept when you change month.
+    if (ev.shiftKey && ANCHOR) setSel(multi ? [...SEL, ...span(ANCHOR, d)] : span(ANCHOR, d));
+    else if (multi) { const s = new Set(SEL); s.has(d) ? s.delete(d) : s.add(d); setSel([...s], d) }
     else { setSel([d], d); drag = { from: d } }
     const el = ev.target.closest('[data-date]'); el && el.focus({ preventScroll: true });
   });
@@ -335,7 +358,9 @@
     const th = ev.target.closest('th[data-wd]');
     if (th) { ev.preventDefault(); openMenuFor('weekday', ev.clientX, ev.clientY, +th.dataset.wd); return }
     const d = dayFrom(ev.target); if (!d) return;
-    ev.preventDefault(); if (!SEL.has(d)) setSel([d], d); FOCUS = d; paintSel();
+    ev.preventDefault();
+    if (ev.ctrlKey && ev.button === 0) return;   // macOS: Ctrl+click is the multi-select click above, not a right-click
+    if (!SEL.has(d)) setSel([d], d); FOCUS = d; paintSel();
     openMenuFor(SEL.size > 1 ? 'multi' : 'day', ev.clientX, ev.clientY);
   });
   $('page').addEventListener('dblclick', ev => { const d = dayFrom(ev.target); if (d) { UI.panel = true; UI.open.feast = true; saveUI(); render() } });
@@ -345,7 +370,15 @@
     if (th && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); th.click(); return }
     const d = dayFrom(ev.target); if (!d) return;
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
-    if (step) { ev.preventDefault(); const n = add(d, UI.view === 'list' ? Math.sign(step) : step); if (ev.shiftKey) { FOCUS = n; setSel(span(ANCHOR || d, n)); focusDay(n, { keepSel: true }) } else focusDay(n); return }
+    if (step) {
+      ev.preventDefault(); const n = add(d, UI.view === 'list' ? Math.sign(step) : step);
+      if (ev.shiftKey) { FOCUS = n; setSel((ev.ctrlKey || ev.metaKey) ? [...SEL, ...span(ANCHOR || d, n)] : span(ANCHOR || d, n)); focusDay(n, { keepSel: true }) }
+      else if (ev.ctrlKey || ev.metaKey) focusDay(n, { keepSel: true });   // move without changing the selection, then Space adds the day
+      else focusDay(n);
+      return;
+    }
+    if (ev.key === ' ') { ev.preventDefault(); const s2 = new Set(SEL); s2.has(d) ? s2.delete(d) : s2.add(d); FOCUS = d; setSel([...s2], d); return }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'a') { ev.preventDefault(); const { first, last } = monthDays(UI.month); setSel(ev.shiftKey ? [...SEL, ...span(first, last)] : span(first, last), first); return }
     if (ev.key === 'ContextMenu' || (ev.shiftKey && ev.key === 'F10')) { ev.preventDefault(); const r = ev.target.getBoundingClientRect(); if (!SEL.has(d)) setSel([d], d); openMenuFor(SEL.size > 1 ? 'multi' : 'day', r.left + 16, r.top + 24); return }
     if (ev.key === 'Enter') { ev.preventDefault(); UI.panel = true; saveUI(); render() }
     if (ev.key === 'Escape') { setSel([], null) }
@@ -418,7 +451,7 @@
   function itemsMulti() {
     const ds = selList(), a = ds[0], b = ds[ds.length - 1];
     return [
-      { head: `${ds.length} days selected`, sub: ds.length && span(a, b).length === ds.length ? `${nice(a)} to ${nice(b)}` : 'separate dates' },
+      { head: `${ds.length} days selected`, sub: selSummary(ds).split(' · ').slice(1).join(' · ') },
       { label: 'Set for all', sub: [
         { label: 'Text colour', sub: PALETTE_INKS().map(([k, hex]) => ({ label: k, sw: hex, act: () => forSel('Text colour set', o => { o.ink = k }) })) },
         { label: 'Vestment colour', sub: VESTMENTS.map(c => ({ label: c, sw: VEST_HEX[c], act: () => forSel('Vestment colour set', o => { o.color = c }) })) },
@@ -428,7 +461,7 @@
         { label: 'Class days', act: () => forSel('Class days', o => { o.classday = 'class' }) },
         { label: 'Free days (no class)', act: () => forSel('Free days', o => { o.classday = 'free' }) },
       ] },
-      { label: 'Mark as a period', sub: Object.entries(CFG.palette.bands).map(([k, B]) => ({ label: k === 'other' ? 'Other…' : `${k[0].toUpperCase() + k.slice(1)} (“${B.label}”)`, sw: B.fill, act: () => addPeriod(k, a, b) })) },
+      { label: 'Mark as a period', sub: Object.entries(CFG.palette.bands).map(([k, B]) => ({ label: k === 'other' ? 'Other…' : `${k[0].toUpperCase() + k.slice(1)} (“${B.label}”)`, sw: B.fill, act: () => runs(ds).length > 1 ? addPeriods(k, runs(ds)) : addPeriod(k, a, b) })) },
       styleMenu(),
       { label: 'Weekday rule within the selection…', act: () => ask({ title: `Weekday rule, ${nice(a)} to ${nice(b)}`, fields: [{ name: 'wd', label: 'Every', type: 'select', options: WD_EN, value: 'Thursday' }, { name: 'set', label: 'is', type: 'select', options: ['a free day (no class)', 'a class day'] }] }).then(r => r && commit('Weekday rule added', E => E.rules.push({ id: uid(), weekday: WD_EN.indexOf(r.wd), from: a, to: b, set: r.set.startsWith('a class') ? 'class' : 'free' }))) },
       'sep',
@@ -451,6 +484,11 @@
       { label: 'Make it a free day…', act: () => ask({ title: 'Every ' + WD_EN[wd] + ' free', fields: [{ name: 'a', label: 'From', type: 'date', value: st }, { name: 'b', label: 'To', type: 'date', value: end }] }).then(r => r && commit('Weekday rule added', E => E.rules.push({ id: uid(), weekday: wd, from: r.a, to: r.b, set: 'free' }))) },
       { label: 'Open in the edit panel', act: () => openPanel('periods') },
     ];
+  }
+  function addPeriods(kind, rs) {   // a separate selection: one period for each stretch of days
+    const B = CFG.palette.bands[kind], fields = [{ name: 'label', label: `Label (${rs.length} periods, one per stretch of days)`, value: B.label }];
+    if (kind === 'other') fields.push({ name: 'fill', label: 'Band colour', type: 'color', value: '#eeeeee' });
+    ask({ title: 'Periods', fields }).then(r => r && commit(`${rs.length} periods added`, E => rs.forEach(([a, b]) => E.periods.push({ id: uid(), kind, label: r.label, start: a, end: b, fill: r.fill }))));
   }
   function addPeriod(kind, a, b) {
     const B = CFG.palette.bands[kind];
@@ -719,13 +757,14 @@
     const ds = selList(), one = ds.length === 1 ? ds[0] : (FOCUS && SEL.has(FOCUS) ? FOCUS : null), v = one ? dayView(one) : null, o = one ? (E.days[one] || {}) : {};
     const opt = (arr, cur) => arr.map(x => `<option${x === cur ? ' selected' : ''}>${esc(x)}</option>`).join('');
     let h = '';
-    h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? (ds.length === 1 ? nice(ds[0]) : `${nice(ds[0])} to ${nice(ds[ds.length - 1])}${span(ds[0], ds[ds.length - 1]).length !== ds.length ? ' (separate dates)' : ''}`) : 'Nothing selected: click a day.'}</p><div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div>`);
+    const rs = runs(ds);
+    h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? esc(selSummary(ds)) : 'Nothing selected: click a day.'}</p>${rs.length > 1 ? `<ul class="items">${rs.slice(0, 40).map(([a, z]) => `<li><span>${a === z ? nice(a) : `${nice(a)} to ${nice(z)}`}</span><span class="row"><button type="button" class="mini" data-do="sel-go" data-d="${a}">Show</button><button type="button" class="mini" data-do="sel-drop" data-a="${a}" data-z="${z}" aria-label="Remove from the selection">✕</button></span></li>`).join('')}${rs.length > 40 ? `<li><span>and ${rs.length - 40} more</span></li>` : ''}</ul>` : ''}<div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-add">Add them to the selection</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div><p class="hint">Shift-click: a range from the last day clicked, in any month. Ctrl- or Cmd-click: add or remove single days; the selection is kept when you change month. Ctrl/Cmd+Shift-click adds a range. Keyboard: Shift+arrows extends, Ctrl/Cmd+arrows moves without selecting, Space adds or removes the day, Ctrl/Cmd+A selects the month.</p>`);
     h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label><div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f">Stars (D7)<select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f">Class<select id="pf-class"><option value="">By the rules (D10)</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f">Fast<select id="pf-fast"><option value="">By the rules (D11)</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><div class="row"><button type="button" class="btn pri" data-do="feast-save">Save</button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
     h += styleSection();
     h += sec('comms', 'Commemorations', one ? String(v.comms.length) : '', one ? `<ul class="items">${(o.comms || (v.eng ? v.eng.comms : [])).map((c, i, a) => `<li><span>${esc(c)}</span><span class="row"><button type="button" class="mini" data-do="cm-up" data-i="${i}"${i ? '' : ' disabled'} aria-label="Move up">↑</button><button type="button" class="mini" data-do="cm-down" data-i="${i}"${i < a.length - 1 ? '' : ' disabled'} aria-label="Move down">↓</button><button type="button" class="mini" data-do="cm-del" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('') || '<li><span>None</span></li>'}</ul><div class="row"><input type="text" id="pc-new" placeholder="Add a commemoration" style="flex:1"><button type="button" class="mini" data-do="cm-add">Add</button></div><p class="hint">Octave days added by your octaves appear on the calendar on top of this list.</p>` : '<p class="hint">Select one day.</p>');
     h += sec('octaves', 'Octaves', String(E.octaves.length), `<ul class="items">${E.octaves.map(oc => `<li><span>${esc(oc.name)}: ${nice(oc.start)} to ${nice(oc.end)}</span><span class="row"><button type="button" class="mini" data-do="oc-show" data-id="${oc.id}">Show</button><button type="button" class="mini" data-do="oc-del" data-id="${oc.id}">Remove</button></span></li>`).join('') || '<li><span>No octaves added. The engine’s own octaves are already in its days.</span></li>'}</ul>${one ? `<button type="button" class="mini" data-do="oc-add">Begin an octave on ${nice(one)}</button>` : ''}`);
     h += sec('mass', 'Mass', '', one ? `<div class="row"><label class="row" style="font-size:13px"><input type="checkbox" id="pm-gloria"${v.mass.gloria ? ' checked' : ''}> Gloria</label><label class="row" style="font-size:13px"><input type="checkbox" id="pm-credo"${v.mass.credo ? ' checked' : ''}> Credo</label></div><label class="f">Introit<input type="text" value="${esc(v.mass.introit || '')}" disabled></label><label class="f">Preface<input type="text" id="pm-pref" value="${esc(v.mass.preface || '')}"></label><label class="f">From a Common<input type="text" id="pm-common" value="${esc(v.mass.common || '')}"></label><button type="button" class="btn" data-do="mass-save">Save Mass</button>` : '<p class="hint">Select one day.</p>');
-    h += sec('periods', 'Periods and weekday rules', `${E.periods.length + E.rules.length}`, `<ul class="items">${E.periods.slice().sort((a, b) => a.start.localeCompare(b.start)).map(p => `<li><span><span class="swatch" style="background:${esc(p.fill || CFG.palette.bands[p.kind].fill)}"></span>${esc(p.label || CFG.palette.bands[p.kind].label)}: ${nice(p.start)} to ${nice(p.end)}</span><span class="row"><button type="button" class="mini" data-do="pe-show" data-id="${p.id}">Show</button><button type="button" class="mini" data-do="pe-del" data-id="${p.id}">Remove</button></span></li>`).join('')}${E.rules.map(r => `<li><span>Every ${WD_EN[r.weekday]} ${r.set === 'free' ? 'free' : 'a class day'}, ${nice(r.from)} to ${nice(r.to)}</span><button type="button" class="mini" data-do="ru-del" data-id="${r.id}">Remove</button></li>`).join('') || (E.periods.length ? '' : '<li><span>None yet.</span></li>')}</ul>${ds.length ? `<div class="two"><label class="f">Mark the selection as<select id="pp-kind">${Object.entries(CFG.palette.bands).map(([k, B]) => `<option value="${k}">${k} (“${esc(B.label)}”)</option>`).join('')}</select></label><label class="f">Label<input type="text" id="pp-label" placeholder="as the kind"></label></div><button type="button" class="mini" data-do="pe-add">Add period ${nice(ds[0])} to ${nice(ds[ds.length - 1])}</button>` : '<p class="hint">Select days to mark a vacation, free day, retreat, study days or exams.</p>'}`);
+    h += sec('periods', 'Periods and weekday rules', `${E.periods.length + E.rules.length}`, `<ul class="items">${E.periods.slice().sort((a, b) => a.start.localeCompare(b.start)).map(p => `<li><span><span class="swatch" style="background:${esc(p.fill || CFG.palette.bands[p.kind].fill)}"></span>${esc(p.label || CFG.palette.bands[p.kind].label)}: ${nice(p.start)} to ${nice(p.end)}</span><span class="row"><button type="button" class="mini" data-do="pe-show" data-id="${p.id}">Show</button><button type="button" class="mini" data-do="pe-del" data-id="${p.id}">Remove</button></span></li>`).join('')}${E.rules.map(r => `<li><span>Every ${WD_EN[r.weekday]} ${r.set === 'free' ? 'free' : 'a class day'}, ${nice(r.from)} to ${nice(r.to)}</span><button type="button" class="mini" data-do="ru-del" data-id="${r.id}">Remove</button></li>`).join('') || (E.periods.length ? '' : '<li><span>None yet.</span></li>')}</ul>${ds.length ? `<div class="two"><label class="f">Mark the selection as<select id="pp-kind">${Object.entries(CFG.palette.bands).map(([k, B]) => `<option value="${k}">${k} (“${esc(B.label)}”)</option>`).join('')}</select></label><label class="f">Label<input type="text" id="pp-label" placeholder="as the kind"></label></div><button type="button" class="mini" data-do="pe-add">${runs(ds).length > 1 ? `Add ${runs(ds).length} periods, one per stretch of days` : `Add period ${nice(ds[0])} to ${nice(ds[ds.length - 1])}`}</button>` : '<p class="hint">Select days to mark a vacation, free day, retreat, study days or exams.</p>'}`);
     h += sec('people', 'House observances and birthdays', `${E.birthdays.length} birthdays`, `<button type="button" class="btn" data-do="bd-add">Add a birthday${one ? ' on ' + nice(one) : ''}</button><ul class="items">${E.birthdays.slice().sort((a, b) => a.md.localeCompare(b.md)).map(b => `<li><span>${CAKE.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(b.name)}, ${b.yob} · ${+b.md.slice(3)} ${MONTHS_EN[+b.md.slice(0, 2) - 1]}</span><span class="row"><button type="button" class="mini" data-do="bd-edit" data-id="${b.id}">Edit</button><button type="button" class="mini" data-do="bd-del" data-id="${b.id}">Remove</button></span></li>`).join('')}</ul><p class="hint">Birthdays sit apart from the liturgy: they never change a feast. Kept in this browser and in exported files; anyone the page is shared with can see them (D3).</p><ul class="items">${E.observances.map(ob => `<li><span>${esc(ob.text)} · ${ob.date ? nice(ob.date) : `every ${WD_EN[ob.weekday]}, ${nice(ob.from)} to ${nice(ob.to)}`}</span><button type="button" class="mini" data-do="ob-del" data-id="${ob.id}">Remove</button></li>`).join('')}</ul>`);
     const edits = Object.keys(E.days).sort();
     h += sec('all', 'All edits', String(edits.length), `<input type="text" id="pa-q" placeholder="Filter" value="${esc(UI.allq || '')}"><ul class="items">${edits.filter(d => !UI.allq || (d + JSON.stringify(E.days[d])).toLowerCase().includes(UI.allq.toLowerCase())).map(d => `<li><span><button type="button" class="mini" data-do="go" data-d="${d}">${d}</button> ${esc(Object.keys(E.days[d]).join(', '))}</span><button type="button" class="mini" data-do="revert" data-d="${d}">Revert</button></li>`).join('') || '<li><span>No day has been edited.</span></li>'}</ul>`);
@@ -753,6 +792,9 @@
     switch (b.dataset.do) {
       case 'sel-range': { const a = val('ps-a'), z = val('ps-b'); if (a && z) { UI.month = a.slice(0, 7); saveUI(); setSel(span(a, z), a); render() } break }
       case 'sel-clear': setSel([], null); break;
+      case 'sel-add': { const a = val('ps-a'), z = val('ps-b'); if (a && z) setSel([...SEL, ...span(a, z)], a); break }
+      case 'sel-go': focusDay(b.dataset.d, { keepSel: true }); break;
+      case 'sel-drop': { const drop = new Set(span(b.dataset.a, b.dataset.z)); setSel([...SEL].filter(x => !drop.has(x))); break }
       case 'feast-save': commit('Saved', E => {
         const o = ov(one), e = eng(one) || {};
         const setIf = (k, x, base) => { if (x === base || x === '') delete o[k]; else o[k] = x };
@@ -774,7 +816,7 @@
       case 'oc-show': { const oc = E.octaves.find(x => x.id === id); UI.month = oc.start.slice(0, 7); render().then(() => setSel(span(oc.start, oc.end), oc.start)); break }
       case 'oc-del': commit('Octave removed', E => { E.octaves = E.octaves.filter(x => x.id !== id) }); break;
       case 'mass-save': commit('Mass saved', E => { const o = ov(one), m = (eng(one) || {}).mass || {}; const g = $('pm-gloria').checked, c = $('pm-credo').checked, p = val('pm-pref'), cm = val('pm-common'); if (g === !!m.gloria) delete o.gloria; else o.gloria = g; if (c === !!m.credo) delete o.credo; else o.credo = c; if (p === (m.preface || '')) delete o.preface; else o.preface = p; if (cm) o.common = cm; else delete o.common }); break;
-      case 'pe-add': { const k = val('pp-kind'), l = val('pp-label'); commit('Period added', E => E.periods.push({ id: uid(), kind: k, label: l || CFG.palette.bands[k].label, start: ds[0], end: ds[ds.length - 1] })); break }
+      case 'pe-add': { const k = val('pp-kind'), l = val('pp-label'), rs = runs(ds); commit(rs.length > 1 ? `${rs.length} periods added` : 'Period added', E => rs.forEach(([a, z]) => E.periods.push({ id: uid(), kind: k, label: l || CFG.palette.bands[k].label, start: a, end: z }))); break }
       case 'pe-show': { const p = E.periods.find(x => x.id === id); UI.month = p.start.slice(0, 7); render().then(() => setSel(span(p.start, p.end), p.start)); break }
       case 'pe-del': commit('Period removed', E => { E.periods = E.periods.filter(x => x.id !== id) }); break;
       case 'ru-del': commit('Rule removed', E => { E.rules = E.rules.filter(x => x.id !== id) }); break;
@@ -798,6 +840,13 @@
     const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
     try { const j = JSON.parse(await f.text()); if (!j || j.v !== 1 || typeof j.days !== 'object') throw new Error('not a builder edits file'); commit('Edits imported', E0 => { Object.assign(E0, blank(), j) }) }
     catch (e) { toast('Could not import: ' + e.message) }
+  });
+
+  $('selbar').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.month) { UI.month = b.dataset.month; saveUI(); render(); return }
+    if (b.dataset.selact === 'clear') setSel([], null);
+    if (b.dataset.selact === 'menu') { const r = b.getBoundingClientRect(); FOCUS = FOCUS && SEL.has(FOCUS) ? FOCUS : selList()[0]; openMenuFor('multi', r.left, r.bottom + 4) }
   });
 
   /* ---------- toolbar ---------- */

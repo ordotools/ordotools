@@ -198,3 +198,13 @@ main { min-width: 0; }
 .pb .checks { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; }
 .pb .checks label { display: inline-flex; gap: 4px; align-items: center; }
 .pb .tgt { background: var(--bg); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; }
+
+/* selection across months */
+.selbar { position: sticky; top: 112px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--surface); border: 1px solid var(--sel); border-left-width: 4px; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 13.5px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.selbar .sp { flex: 1; }
+.selbar .months { display: flex; flex-wrap: wrap; gap: 4px; }
+.selbar .mchip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 9px; font-size: 12.5px; cursor: pointer; }
+.selbar .mchip small { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+.selbar .mchip.on { border-color: var(--sel); background: var(--sel-soft); }
+.selbar .mini { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); cursor: pointer; }
+@media print { .selbar { display: none !important; } }
