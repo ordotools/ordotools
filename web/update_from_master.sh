@@ -11,7 +11,8 @@
 # 3. web/ide/tools/accuracy.py rebuilds the database from data/*.yaml into a temporary
 #    file, measures every reference year in tests/sample_years/ and every year
 #    1900-3500, and writes the result into the dashboard (one history point per commit).
-# 4. web/ide/tools/changes.py records the sync in the IDE's History tab.
+# 4. web/builder/build_years.py rewrites the calendar builder's year files from the engine.
+# 5. web/ide/tools/changes.py records the sync in the IDE's History tab.
 # Running it twice on the same commit changes nothing.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -37,6 +38,9 @@ base64 -w 76 ordotools/ordotools.sqlite3 > web/ide/py/ordotools-db.b64.txt
 
 ORDOTOOLS_DB_PATH="$tmp/ordotools.sqlite3" \
   python3 -I web/ide/tools/accuracy.py . --dashboard web/dashboard/index.html --json "$tmp/accuracy.json"
+
+# the seminary calendar builder: the engine's days for each year it can show
+python3 web/builder/build_years.py --from 2021 --to 2032
 
 if ! cmp -s "$tmp/prev.html" web/ide/index.html; then
   python3 -I web/ide/tools/changes.py "$tmp/prev.html" web/ide/index.html \

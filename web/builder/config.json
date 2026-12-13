@@ -1,0 +1,69 @@
+{
+  "_about": "Settings for the seminary calendar builder. Every value marked with a dubium id (D1, D2...) is provisional: it is the answer assumed until Daniel decides, and web/builder/DUBIA.md says how to change it.",
+
+  "calendar": { "base": "roman", "lang": "la", "_dubium": "D1" },
+  "academic_year_start": "08-01",
+  "first_year": 2021,
+  "last_year": 2032,
+
+  "class_weekdays": { "days": [1, 2, 3, 4, 5], "_dubium": "D10", "_note": "0 = Sunday ... 6 = Saturday" },
+
+  "palette": {
+    "_source": "Colours read from the four seminary calendar PDFs (Apple Pages exports, 2021-22 to 2025-26).",
+    "_dubium": "D8",
+    "ink": {
+      "red": "#ff0000",
+      "green": "#008000",
+      "blue": "#004d7f",
+      "black": "#000000",
+      "rose": "#d56480",
+      "grey": "#333333"
+    },
+    "variants_found": { "red": ["#ee220c", "#ff2600"], "green": ["#017100", "#0e8007", "#4f7a28"] },
+    "bands": {
+      "vacation": { "fill": "#deedd7", "ink": "#ff2600", "label": "feriæ" },
+      "free":     { "fill": "#fffc67", "ink": "#ff2600", "label": "DIES FERIALIS", "caps": true, "bold": true },
+      "retreat":  { "fill": "#d3e3fb", "ink": "#ff2600", "label": "Exercitia spiritualia" },
+      "study":    { "fill": "#ffe3ed", "ink": "#ff2600", "label": "Dies studii" },
+      "exams":    { "fill": "#000000", "ink": "#ff2600", "label": "EXAMINA", "bold": true },
+      "other":    { "fill": "#eeeeee", "ink": "#000000", "label": "" }
+    },
+    "fast_cell": "#fcbdfd",
+    "fast_cell_2021": "#c991c7"
+  },
+
+  "rank_style": {
+    "_note": "Text colour follows the rank, not the vestment colour (St Lawrence, red vestments, is set in green as a 2nd-class double).",
+    "1": { "ink": "red", "case": "upper" },
+    "2": { "ink": "green", "case": "smallcaps" },
+    "dm": { "ink": "blue", "case": "smallcaps" },
+    "other": { "ink": "black", "case": "normal" },
+    "rank_abbreviation_ink": "red",
+    "rose_sundays": ["Dominica III Adventus", "Dominica IV in Quadragesima"]
+  },
+
+  "stars": { "dm": 1, "2": 2, "1": 3, "_dubium": "D7", "_note": "Daniel, 10 Nov 2026: one star greater double, two stars 2nd class, three stars 1st class; to verify (85 of 90 marks in 2022-23 fit)." },
+
+  "fasting": {
+    "_note": "The engine does not mark fasts yet (to-do R8), so the builder applies the 1917 Code (can. 1252) until it does. The mitre marks a day of fast (Daniel, 10 Nov 2026).",
+    "_dubium": "D5",
+    "lent_fast": true,
+    "lent_abstinence": ["Ash Wednesday", "Fridays", "Saturdays"],
+    "ember_fast": true,
+    "ember_abstinence": { "friday": "full", "wednesday": "partial", "saturday": "partial" },
+    "vigil_fast": ["12-24", "08-14", "10-31", "pentecost-1"],
+    "friday_abstinence": true,
+    "sunday_lifts": true,
+    "holy_day_lifts_friday": true
+  },
+
+  "holy_days": {
+    "_note": "Holy days of obligation of the 1917 Code (can. 1247), besides every Sunday.",
+    "_dubium": "D1",
+    "fixed": ["01-01", "01-06", "03-19", "06-29", "08-15", "11-01", "12-08", "12-25"],
+    "movable": ["ascension", "corpus-christi"]
+  },
+
+  "weekly_priest": { "enabled": false, "_dubium": "D9" },
+  "print": { "include_birthdays": true, "paper": "11in 17in", "_note": "Birthdays print by default (Daniel, 10 Nov 2026)." }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seminary Calendar Builder</title>
+<link rel="stylesheet" href="builder.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="crumb" href="../index.html">Ordotools Collab</a>
+    <h1>Seminary Calendar Builder</h1>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Month">
+        <button type="button" id="prev" aria-label="Previous month">‹</button>
+        <button type="button" id="today">Today</button>
+        <button type="button" id="next" aria-label="Next month">›</button>
+      </div>
+      <label class="fld-inline">Month <input type="month" id="month-pick"></label>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="grid" aria-pressed="true">Month</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+      <button type="button" class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+      <button type="button" class="btn" id="panel-toggle" aria-expanded="true" aria-controls="panel">Edit panel</button>
+      <button type="button" class="btn" id="print">Print / PDF</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+</header>
+
+<div class="layout" id="layout">
+  <main id="main" tabindex="-1">
+    <section class="page" id="page" aria-live="polite"></section>
+    <p class="foot" id="foot"></p>
+  </main>
+  <aside class="panel" id="panel" aria-label="Edit panel">
+    <div class="panel-in" id="panel-in"></div>
+  </aside>
+</div>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="import-file" accept="application/json" hidden>
+
+<script src="builder.js"></script>
+</body>
+</html>
