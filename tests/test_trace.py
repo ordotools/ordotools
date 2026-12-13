@@ -112,12 +112,12 @@ def test_da_4_3_is_not_cited_for_a_day_it_excludes():
     # 2 July 1905 is a Sunday; DA.4.3 asks for a day free of an occurring Sunday
     cal, _ = built(1905)
     [d] = [d for d in cal.decisions[datetime(1905, 7, 2)]
-           if d.outcome == "placed" and d.winner == "petripauli"]
+           if d.outcome == "placed" and d.winner == "pretiosissimisanguinis"]
     assert d.citations == ()
-    # 2 July 1943: the placed office displaces the Sacred Heart, a I class feast
+    # 3 May 1943: St Mark is placed over the Finding of the Cross, a II class feast
     cal, _ = built(1943)
-    [d] = [d for d in cal.decisions[datetime(1943, 7, 2)] if d.outcome == "placed"]
-    assert d.citations == ()
+    [d] = [d for d in cal.decisions[datetime(1943, 5, 3)] if d.outcome == "placed"]
+    assert d.winner == "marci" and d.citations == ()
 
 
 def test_corpus_christi_octave_day_cannot_justify_moving_a_primary_feast():
@@ -159,3 +159,12 @@ def test_no_commemoration_is_lost_without_a_record():
                     assert any(later.loser == d.loser
                                and later.outcome in ("omitted", "transferred")
                                for later in records[i + 1:]), (f.date, d)
+
+
+def test_precious_blood_does_not_move_the_sacred_heart():
+    # 1943: the Precious Blood, moved off the octave day of Corpus Christi,
+    # reaches the Sacred Heart. DA.2.1: the primary feast keeps its day.
+    days = {f.date.strftime("%m-%d"): f.id
+            for f in LiturgicalCalendar(1943, "Roman", "la").build()}
+    assert days["07-02"] == "SacredHeart"
+    assert days["07-03"] == "pretiosissimisanguinis"

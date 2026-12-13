@@ -2618,7 +2618,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 0
+  - 2
   - 4
   - 4
   - 1
@@ -2755,12 +2755,12 @@ feasts:
     credo: true
     preface: de Cruce
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md; all zeros would win as noblest
+  - 1  # d I cl
+  - 2  # not a day of rest
+  - 6  # no octave
+  - 1  # the Lord
+  - 2  # secondary (TAB.duplex-i-classis-secundarium)
   - 0
 
 - id: visitatione
