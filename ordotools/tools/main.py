@@ -47,8 +47,13 @@ class LiturgicalCalendar:
 
     def expand_octaves(self, feast: Feast) -> tuple:
         octave = ()
+        # DA.4.8: the octave day of a transferred feast stays on its own day;
+        # the days within are counted with it (the paragraph does not say so)
+        start = feast.proper_date or feast.date
         for i in range(1, 8):
-            new_date = feast.date + days(i)
+            new_date = start + days(i)
+            if new_date <= feast.date:  # no octave before or on the feast
+                continue
             if "communi" in feast.rank_verbose:
                 new_rank_n = 18
             else:

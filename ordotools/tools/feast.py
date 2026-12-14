@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Dict
+from typing import Dict, Optional
 from typing import List
 # from typing import Optional
 from typing import Union
@@ -19,6 +19,9 @@ class Feast:
     mass_properties: Dict = field(default_factory=dict)
     alt_mass_properties: Dict = field(default_factory=dict)
     nobility: List[int] = field(default_factory=list)
+
+    # the day the office was impeded, if it was transferred; `date` moves on
+    proper_date: Optional[datetime] = None
 
     # Commemorations are now a list of dictionaries
     commemorations: List[Dict] = field(default_factory=list)

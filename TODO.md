@@ -34,8 +34,11 @@ Done 2026-12-14: primary or secondary is compared before personal dignity
 (`DA.2.1` c, d), so St Benedict and St Gabriel take the day from the Seven
 Sorrows of Passiontide (12 days). Sample years: 46 days, the 4 new ones expected.
 
-**Start here:** the order of two waiting transfers, or the octave of a
-transferred feast (both under "Next").
+Done 2026-12-14: a transferred feast's octave is counted from its proper day
+(`DA.4.8`): 63 days in 1900-2100 are renumbered. Sample years: 46 days.
+
+**Start here:** `*_oct_7` is the octave day but is ranked as a day within the
+octave (under "Next").
 
 ## How to check
 
@@ -67,8 +70,8 @@ Each needs its rule checked against the Latin first.
 - [x] **Transfers (`DA.4.3`)** skip a Sunday, a I or II class Double and a privileged vigil.
 - [ ] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
 - [x] **Rogation days:** the Wednesday (Vigil of the Ascension) is now commemorated; the Monday already was, and the Tuesday is rightly omitted.
-- [ ] **Octave of a transferred feast is counted from its new date** (`DA.4.8`): in 1943 the octave day of John the Baptist falls on 2 July, not 1 July.
-- [ ] **`*_oct_7` is the octave day** but is ranked as a day within the octave (`nativitatejoannisbaptistae_oct_7`, 2 July 1943).
+- [x] **Octave of a transferred feast** is counted from its proper day (`DA.4.8`).
+- [ ] **`*_oct_7` is the octave day** but is ranked as a day within the octave (`nativitatejoannisbaptistae_oct_7`, 1 July 1943).
 - [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
 - [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
 - [ ] **Fidelium oration** overwrites a feria's second commemoration (`commemorations.fidelium`).
@@ -83,7 +86,7 @@ Rules not implemented at all:
 
 - [ ] `DA.4.7` two feasts of the same Person
 - [ ] `DA.4.8` octave days of the Holy Name and Holy Family
-- [ ] `DA.5` perpetual impediment
+- [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
 - [ ] `DA.3.5` octaves omitted in certain seasons
 - [ ] The `NOT` entries, except where the table already gives their result
 

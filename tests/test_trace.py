@@ -292,3 +292,16 @@ def test_primary_comes_before_personal_dignity():
 def test_st_joseph_still_outranks_the_seven_sorrows():
     [d] = on(2027, 3, 19, "SevenSorrows", "commemorated")
     assert d.winner == "josephisponsi"
+
+
+def test_a_transferred_feast_keeps_its_octave_on_the_proper_days():
+    # DA.4.8: the octave day is not transferred. In 1943 Corpus Christi moves
+    # the Nativity of St John the Baptist to 25 June; the octave day stays 1 July
+    days = {f.date.strftime("%m-%d"):
+            [i for i in [f.id] + [str(c.id) for c in f.commemorations]
+             if i.startswith("nativitatejoannisbaptistae")]
+            for f in built(1943)[1]}
+    assert days["06-25"] == ["nativitatejoannisbaptistae"]
+    assert days["06-26"] == ["nativitatejoannisbaptistae_oct_2"]
+    assert days["07-01"] == ["nativitatejoannisbaptistae_oct_7"]
+    assert days["07-02"] == []

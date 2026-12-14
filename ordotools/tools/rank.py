@@ -49,6 +49,8 @@ ALL_SOULS = "commemorationeomniumfideliumdefunctorum"
 def transfer(feast: Feast, transferred: Feast) -> Feast:
     logging.debug(f"Transferring {transferred.id}")
     # transferred.date += days(1)  # this will mess up the merge function
+    # DA.4.8: find_octave() still counts from here after `date` has moved
+    transferred.proper_date = transferred.proper_date or transferred.date
     if transferred_feasts:
         for i, transfer in enumerate(transferred_feasts):
             if transferred.id == transfer.id:
