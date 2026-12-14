@@ -73,30 +73,48 @@ with Joseph (4) and Apostles with Evangelists (5), where the text puts the first
 of each pair higher. Values 6-12 go beyond `DA.2.1` and rest on the wiki alone
 (`supplied`).
 
-The wrong order of positions 4 and 5 changes no result today: in 1900-2100 no
-tie-break in `nobility()` reaches position 4 (universal calendar; 236
-tie-breaks: 75 decided by rite, none by rest, 107 by octave, 54 with one side
-having no data). The sort of the transfer queue in `cal_merger()` (`main.py`)
-also compares these tuples and was not measured.
+In 1900-2100 `nobility()` breaks 194 ties (universal calendar): 105 by rite, 2 by
+day of rest, 75 by octave, 12 by person. The 12 by person are all against
+`DA.2.1`: the secondary Seven Sorrows of Passiontide beats the primary
+St Benedict and St Gabriel on dignity. The sample ordo also keeps the Seven
+Sorrows, so the result is unchanged and these records carry no citation
+(`agrees_with_da_2_1()` in `rank.py`). The sort of the transfer queue in
+`cal_merger()` (`main.py`) also compares these tuples.
+
+## How the universal values were set (2026-12-13)
+
+Every office of `roman.yaml` and `temporal_cycle.yaml` that had a 0 in positions
+1-5 was filled. No 0 may remain there (`tests/test_trace.py`), because it wins
+as noblest.
+
+| Position | Taken from |
+|---|---|
+| 1 rite | `rank_verbose`; a feria labelled `s` is 7 |
+| 2 rest | `TAB.festa-feriata`; Sundays 1. St Mark and St Luke are not listed |
+| 3 octave | `cum Oct ...`; octave days and days within an octave take the feast's |
+| 4 person | the title; 13 for Sundays, ferias, All Souls and the Vigil of All Saints |
+| 5 primary | `TAB.*-secundaria` for 2; Sundays, ferias and vigils 3; otherwise 1 |
+
+Judgement calls, resting on no rubric (`supplied`): St Mary Magdalene and
+St Martha are 12, not 6 (disciples); St Timothy is 7 (martyr); the Immaculate
+Heart and the Queenship of Our Lady are secondary as special titles
+(`TAB.alia-festa-secundaria`); Passiontide Sundays are semidouble, person 13.
 
 ## Where the data differs from these definitions
 
 Counts are from `ordotools.sqlite3`, universal and local feasts together.
 
-- **All zeros wins.** Zero is smaller than every real value, so a feast with no
-  data beats a feast with data (the 54 tie-breaks above).
-- **Rite digits 8 and 9** are still in the data where 6 (`s`, `v`) and 7
-  (feria) are meant. No office has 6 or 7. The wiki's feria example had 9.
-  Some offices also have the other one's digit: 42 ferias have 8. Each such
-  entry in `data/*.yaml` is marked `# RENUMBER` with its intended digit.
+- **Local dioceses** still have feasts that are all zeros. Their values need
+  `DA.2.2`(e) (proper feasts).
+- **Rite digits:** 8 and 9 were renumbered to 6 and 7 as marked, except 14
+  `sd` offices still marked `# RENUMBER ... check`.
 - **Rite digit does not match `rank_verbose`**: for example 4 (`d`) on 16 `sd`.
   The 7 `sd` with 1 are days within an octave, which take the feast's digits.
-  150 of the `sd` with 9 are rank 23 weekdays, apparently ferias mislabelled
+  150 of the `sd` with 7 are rank 23 weekdays, apparently ferias mislabelled
   `sd`.
-- **Rest digit 0** is undefined: `Rogation_1`, `Rogation_2`. (The Sacred Heart
-  and the Nativity of John the Baptist were set to 2: not days of rest.)
-- **Rest digit 2 on days of precept:** `petripauli` has 2 (not a day of rest).
-  Which feasts were of precept in this period has not been checked.
-- **Primary or secondary** is 3 (neither) on almost every office, including
-  ones `TAB` calls primary or secondary.
+- **Rest digit against `TAB.festa-feriata`:** the Nativity of John the Baptist,
+  Ss. Peter and Paul, St Joseph (19 March) and the Sacred Heart ("feriatis
+  aequiparatum") have 2 where the list gives 1.
+- **Primary or secondary** is still 3 (neither) on most offices that already had
+  values, including ones `TAB` calls primary or secondary.
 - **Person:** `omniumsanctorum` has 3 (Angels).

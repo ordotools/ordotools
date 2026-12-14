@@ -16,12 +16,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: hilarii
@@ -132,12 +132,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 2
   - 0
 
 - id: mariimarthaeaudifacis
@@ -268,12 +268,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: conversiopauli
@@ -291,12 +291,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 2
   - 0
 
 - id: polycarpi
@@ -475,12 +475,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 2
+  - 1
   - 0
 
 - id: blasii
@@ -499,7 +499,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8  # RENUMBER 8 -> 6 (simple or vigil)
+  - 6
   - 2
   - 6
   - 7
@@ -659,12 +659,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: apparitioneimmaculatae
@@ -682,12 +682,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: septemfundatoresordinis
@@ -729,7 +729,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8  # RENUMBER 8 -> 6 (simple or vigil)
+  - 6
   - 2
   - 6
   - 7
@@ -751,7 +751,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8  # RENUMBER 8 -> 6 (simple or vigil)
+  - 6
   - 2
   - 6
   - 7
@@ -774,7 +774,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8  # RENUMBER 8 -> 6 (simple or vigil)
+  - 6
   - 2
   - 6
   - 7
@@ -796,12 +796,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 2
   - 0
 
 - id: petridamiani
@@ -842,12 +842,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: gabrielisavirgineperdolente
@@ -979,12 +979,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: quadragintarum
@@ -1117,12 +1117,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 4
+  nobility:  # docs/rubrics/nobility.md
+  - 3
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: gabrielisarch
@@ -1140,12 +1140,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 3
+  - 1
   - 0
 
 - id: annuntiatione
@@ -1345,12 +1345,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: aniceti
@@ -1367,12 +1367,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: anselmi
@@ -1412,12 +1412,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: georgii
@@ -1435,12 +1435,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: fidelissigmaringa
@@ -1457,12 +1457,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: marci
@@ -1480,12 +1480,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: cletimarcellini
@@ -1502,12 +1502,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: petricanisii
@@ -1570,12 +1570,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: catharinaesenensis
@@ -1593,12 +1593,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: philippijacobi
@@ -1616,12 +1616,12 @@ feasts:
     credo: true
     preface: De Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: athanasii
@@ -1662,12 +1662,12 @@ feasts:
     credo: true
     preface: De Cruce
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 1
+  - 2
   - 0
 
 - id: monicae
@@ -1685,12 +1685,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: piiv
@@ -1731,12 +1731,12 @@ feasts:
     credo: true
     preface: De Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 2
   - 0
 
 - id: stanislai
@@ -1754,12 +1754,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: apparitionemichaelisarch
@@ -1777,12 +1777,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 3
+  - 2
   - 0
 
 - id: gregoriinanzanzeni
@@ -1890,12 +1890,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: joannisbaptistaedelasalle
@@ -1981,12 +1981,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: petricaelestini
@@ -2140,12 +2140,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: felixi
@@ -2163,12 +2163,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: mariaevirginisreginae
@@ -2186,12 +2186,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: angelaemarciciae
@@ -2208,12 +2208,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: marcellinipetrierasmi
@@ -2230,12 +2230,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: franciscicaracciolo
@@ -2275,12 +2275,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: norberti
@@ -2320,12 +2320,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: margaritaer
@@ -2343,12 +2343,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: barnabae
@@ -2366,12 +2366,12 @@ feasts:
     credo: true
     preface: de Apostlis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: joannisfacundo
@@ -2456,12 +2456,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: ephraemsyridiaconi
@@ -2500,12 +2500,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: silverii
@@ -2522,12 +2522,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: aloisiigonzagae
@@ -2591,12 +2591,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 4
+  - 3
   - 0
 
 - id: nativitatejoannisbaptistae
@@ -2661,12 +2661,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: irinaei
@@ -2683,12 +2683,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: petripauli
@@ -2732,12 +2732,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 2
   - 0
 
 - id: pretiosissimisanguinis
@@ -2778,12 +2778,12 @@ feasts:
     credo: true
     preface: de BMV
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 1
   - 0
 
 - id: leonisii
@@ -2801,12 +2801,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 8
+  - 1
   - 0
 
 - id: antoniimariaezaccaria
@@ -2869,12 +2869,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: septemfratrum
@@ -2891,12 +2891,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: piii
@@ -2915,7 +2915,7 @@ feasts:
     preface: de Apostolis
   commemorations: []
   nobility:
-  - 8  # RENUMBER 8 -> 6 (simple or vigil)
+  - 6
   - 2
   - 6
   - 8
@@ -2959,12 +2959,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: bonaventurae
@@ -3028,12 +3028,12 @@ feasts:
     credo: true
     preface: ' de B Maria Virg'
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: alexii
@@ -3140,12 +3140,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: mariaemagdalenae
@@ -3162,12 +3162,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: apollinaris
@@ -3184,12 +3184,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: vigiliajacobi
@@ -3206,12 +3206,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 5
+  - 3
   - 0
 
 - id: jacobi
@@ -3228,12 +3228,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: annaematris
@@ -3250,12 +3250,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: pantaleonis
@@ -3272,12 +3272,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: nazariicelsivictorisinnocentii
@@ -3316,12 +3316,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: abdonsennen
@@ -3338,12 +3338,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: ignatii
@@ -3382,12 +3382,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: alphonsimariae
@@ -3426,12 +3426,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 2
   - 0
 
 - id: dominici
@@ -3470,12 +3470,12 @@ feasts:
     credo: true
     preface: De B Mariae Virginis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 1
   - 0
 
 - id: transfiguratione
@@ -3492,12 +3492,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: cajetani
@@ -3536,12 +3536,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: joannismariaevianney
@@ -3580,7 +3580,13 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility: []
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 7
+  - 1
+  - 0
 
 - id: tiburtiisusannae
   name_translations:
@@ -3596,12 +3602,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: clarae
@@ -3618,12 +3624,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: hippolyticassiani
@@ -3640,12 +3646,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: vigiliaassumptionis
@@ -3662,12 +3668,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 2
+  - 3
   - 0
 
 - id: assumptione
@@ -3710,12 +3716,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 8
+  - 1
   - 0
 
 - id: hyacinthi
@@ -3754,12 +3760,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: joanniseudes
@@ -3798,12 +3804,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
   - 0
 
 - id: joannaefraciscaefremiotdechantal
@@ -3820,12 +3826,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: immaculaticordis
@@ -3842,12 +3848,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: philippibenitii
@@ -3886,12 +3892,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: ludovici
@@ -3930,12 +3936,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: josephicalasanctii
@@ -3996,12 +4002,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 4
+  - 1
   - 0
 
 - id: rosaemarialimanae
@@ -4018,12 +4024,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: raymundinonnati
@@ -4150,12 +4156,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 2
+  - 1
   - 0
 
 - id: gorgonii
@@ -4172,12 +4178,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: nicolaitolentino
@@ -4216,12 +4222,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: nominisbmv
@@ -4238,12 +4244,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: exaltationecrucis
@@ -4260,7 +4266,13 @@ feasts:
     credo: true
     preface: de Cruce
   commemorations: []
-  nobility: []
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 1
+  - 2
+  - 0
 
 - id: septemdolorum
   name_translations:
@@ -4277,12 +4289,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: corneliicypriani
@@ -4299,12 +4311,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: impressionestigmatumfrancisci
@@ -4365,12 +4377,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: eustachiisociorum
@@ -4387,12 +4399,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: matthaei
@@ -4409,12 +4421,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: thomaevillanova
@@ -4453,12 +4465,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: mbvmercede
@@ -4475,12 +4487,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: cyprianijustinae
@@ -4497,12 +4509,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: cosmaedamiani
@@ -4519,12 +4531,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: wenceslaiiducis
@@ -4541,12 +4553,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: dedicationemichaelisarch
@@ -4563,12 +4575,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 6
+  - 3
+  - 1
   - 0
 
 - id: hieronymi
@@ -4629,12 +4641,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 3
+  - 1
   - 0
 
 - id: tereisaejesuinfante
@@ -4651,12 +4663,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: francisci
@@ -4695,12 +4707,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: brunonis
@@ -4739,12 +4751,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: birgittae
@@ -4761,12 +4773,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: joannisleonardi
@@ -4827,12 +4839,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: eduardi
@@ -4871,12 +4883,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: teresiae
@@ -4893,12 +4905,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: hedwigis
@@ -4915,12 +4927,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: margaritaemariaealacoque
@@ -4937,12 +4949,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: lucae
@@ -4959,12 +4971,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: petrialacantara
@@ -5047,12 +5059,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 3
+  - 1
   - 0
 
 - id: chrysantidariae
@@ -5069,12 +5081,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: evaristi
@@ -5091,12 +5103,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: vigiliasimonisjudae
@@ -5113,12 +5125,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 5
+  - 3
   - 0
 
 - id: simonisjudae
@@ -5135,12 +5147,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: vigiliaomniumsanctorum
@@ -5157,12 +5169,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: omniumsanctorum
@@ -5219,12 +5231,12 @@ feasts:
       credo: false
       preface: Defunctorum
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 13
+  - 1
   - 0
 
 - id: caroli
@@ -5263,12 +5275,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: andreaeaellini
@@ -5329,12 +5341,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: didaci
@@ -5417,12 +5429,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: gregoriithaumaturgi
@@ -5461,12 +5473,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: elisabeth
@@ -5483,12 +5495,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
   - 0
 
 - id: felicisvalois
@@ -5527,12 +5539,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 1
   - 0
 
 - id: caeciliae
@@ -5549,12 +5561,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: clementis
@@ -5571,12 +5583,12 @@ feasts:
     credo: false
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: joanniscruce
@@ -5615,12 +5627,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: sylbestri
@@ -5659,12 +5671,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 5
+  - 3
   - 0
 
 - id: andreae
@@ -5681,12 +5693,12 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0
 
 - id: bibianae
@@ -5703,12 +5715,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: franciscixaverii
@@ -5769,12 +5781,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 8
+  - 1
   - 0
 
 - id: nicolai
@@ -5839,12 +5851,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 4
+  - 2
+  - 1
   - 0
 
 - id: melchidi
@@ -5861,12 +5873,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: damasii
@@ -5905,12 +5917,12 @@ feasts:
     credo: true
     preface: de B Maria Virg
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: eusebii
@@ -5927,12 +5939,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: vigiliathomae
@@ -5950,7 +5962,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8  # RENUMBER 8 -> 6 (simple or vigil)
+  - 6
   - 2
   - 6
   - 5
@@ -5971,10 +5983,10 @@ feasts:
     credo: true
     preface: de Apostolis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 5
+  - 1
   - 0

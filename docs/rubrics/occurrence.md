@@ -62,18 +62,22 @@ Every case below is what the code does today. None of it has been changed.
 These are recorded with no citation where no rule supports them.
 
 - **Order of two waiting transfers**: `cal_merger()` offers the nobler first, so
-  in 1943 and 2011 Ss. Philip and James are placed before St Mark, whose day was
-  impeded first. The sample ordo places St Mark first. The rule has not been
-  checked against the Latin.
+  in 1943 and 2011 Ss. Philip and James (a day of rest, `TAB.festa-feriata`) are
+  placed before St Mark, whose day was impeded first. `DA.2.1` names the order
+  of transfer among its uses, which supports the code; the sample ordo places
+  St Mark first.
+- **Days within the Ascension octave are ranked as Semidoubles** (16, not 17 as
+  in [nobility.md](nobility.md)). No table cell describes them, so their 644
+  decisions are uncited until the rank is corrected.
+- **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel on personal
+  dignity, though `DA.2.1`(c) puts the primary saint first. The sample ordo
+  agrees with the code. Uncited until a rule is found.
 - **Commemorations vanish with their holder**: when Our Lady on Saturday or
   another office is itself omitted or moved after receiving a commemoration,
   that commemoration goes with it. Example, 1901-10-26: St Evaristus goes with
   Our Lady's Office when the vigil of Ss. Simon and Jude displaces it, though
   `RG.9.2` asks for the commemoration.
 
-- **Missing data beats real data.** `nobility()` lets the smaller number win,
-  and all zeros means "no data". The Precious Blood had none and moved the Sacred
-  Heart (1943, 2011); it now has values, the other all-zero feasts do not.
 - **Transferred offices keep their commemorations** when they move (`RG.10.9`
   says a saint's commemoration is not transferred). These are the 54 carried
   commemorations recorded as `undecided`.
@@ -88,15 +92,19 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | Winner | Loser | Outcome | Count | Example |
 |---|---|---|---|---|
 | 19 `v` | 23 `sd` | omitted | 639 | 1900-07-24: `vigiliajacobi` / `de_Pent_7_f3` |
+| 15 `d` | 16 `sd` | commemorated | 254 | 1900-05-25: `gregoriivii` / `in_8_Ascension_2` |
+| 15 `d, mtv` | 16 `sd` | commemorated | 141 | 1900-05-28: `augustini` / `in_8_Ascension_5` |
 | 19 `d, mtv` | 23 `sd` | omitted | 143 | 1900-08-23: `philippibenitii` / `de_Pent_11_f5` |
 | 19 `v` | 23 `feria` | omitted | 88 | 1900-11-29: `bigiliaandreae` / `de_UltPent_25_f5` |
+| 16 `sd` | 16 `sd` | commemorated | 105 | 1900-05-29: `mariaemagdalenaedepazzis` / `in_8_Ascension_6` |
+| 16 `sd` | 22 `s` | commemorated | 91 | 1900-05-30: `in_8_Ascension_7` / `felixi` |
 | 19 `v` | 22 `s` | omitted | 57 | 1901-10-26: `vigiliasimonisjudae` / `evaristi` |
-| 16 `sd` | 16 `sd` | commemorated | 30 | 1900-05-29: `mariaemagdalenaedepazzis` / `in_8_Ascension_6` |
 | 18 `sd` | 22 `s` | omitted | 29 | 1900-08-18: `assumptione_oct_3` / `agapiti` |
 | 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
+| 10 `d II cl` | 16 `sd` | commemorated | 29 | 1911-05-31: `mariaevirginisreginae` / `in_8_Ascension_7` |
+| 14 `dm` | 16 `sd` | commemorated | 24 | 1910-05-06: `joannisanteportamlatinam` / `in_8_Ascension_2` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
 | 10 `d II cl` | 22 `s` | omitted | 10 | 1923-06-09: `mariaevirginisreginae` / `primietfeliciani` |
-| 2 `d I cl cum Oct privil 2 ord` | 2 `d I cl cum Oct communi` | transferred | 2 | 1943-06-24: `CorpusChristi` / `nativitatejoannisbaptistae` |
 
 Notes on the table:
 
@@ -117,6 +125,8 @@ class of the feast:
   [nobility.md](nobility.md) puts it there; no rubric has been checked for it.
 - Rank 19 (major feria or vigil) also holds Doubles labelled `d, mtv`.
 - Rank 23 (ferias) also holds offices labelled `sd`.
+- Rank 16 (Semidouble) also holds days within the Ascension and Christmas
+  octaves. No cell is cited for them.
 
 ### What the check does not cover
 

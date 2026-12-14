@@ -57,6 +57,16 @@ def transfer(feast: Feast, transferred: Feast) -> Feast:
     return feast
 
 
+def agrees_with_da_2_1(winner: Feast, loser: Feast) -> bool:
+    """DA.2.1 puts primary or secondary (c) before personal dignity (d); the
+    nobility digits hold them the other way round. A result the text's order
+    would reverse is not cited.
+    """
+    order = (0, 1, 2, 4, 3)
+    return ([winner.nobility[i] for i in order]
+            <= [loser.nobility[i] for i in order])
+
+
 def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
     """Table codes 7 and 8: the office of the nobler. `cell` is the citation."""
     logging.debug(f"Ranking by nobility between {one.id} and {two.id}")
@@ -66,7 +76,8 @@ def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
         # docs/rubrics/nobility.md. Only the table cell is cited, because the
         # order and data do not yet fully match DA.2.1. All zeros means the
         # feast has no data at all, and then nothing was really decided.
-        known = any(one.nobility) and any(two.nobility)
+        known = (any(one.nobility) and any(two.nobility)
+                 and agrees_with_da_2_1(winner, loser))
         record(winner.date, "occurrence",
                "commemorated" if handler == 7 else "transferred",
                winner.id, loser.id, cell if known else ())
@@ -135,8 +146,10 @@ def is_day_in_octave(feast: Feast) -> bool:
 def unsupported(winner: Feast, loser: Feast, column: Feast, row: Feast) -> bool:
     """True when citing the table cell would mislead, so nothing is cited."""
     # rank 19 is the vigil and major feria class; some Doubles carry it, and a
-    # cell would then call them vigils
-    return any(f.rank_numeric == 19 and f.rank_verbose.startswith("d")
+    # cell would then call them vigils. Rank 16 is Semidouble; some days within
+    # an octave carry it, and a cell would then call them Semidoubles
+    return any((f.rank_numeric == 19 and f.rank_verbose.startswith("d"))
+               or (f.rank_numeric == 16 and is_day_in_octave(f))
                for f in (column, row))
 
 
@@ -404,7 +417,8 @@ def _rank(dynamic: Feast, static: Feast):
         elif ranking_result == 6:  # second, the first transferred
             ranked = move(two, one, transferred)
         elif ranking_result in (7, 8):  # the nobler; other kept or moved
-            ranked = nobility(one, two, ranking_result, cell)
+            ranked = nobility(one, two, ranking_result,
+                              () if unsupported(one, two, two, one) else cell)
         else:  # 0: the table says this cannot occur, so it decides nothing
             decided("omitted", one, two)
             ranked = one  # NOTE: might sometimes be invalid

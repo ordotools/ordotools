@@ -1,6 +1,9 @@
 """Every occurrence and transfer decision is recorded with an honest basis."""
 import re
 from datetime import datetime
+from pathlib import Path
+
+import yaml
 
 from ordotools import LiturgicalCalendar
 from ordotools.tools.feast import Feast
@@ -8,6 +11,7 @@ from ordotools.tools.rank import rank, transferred_feasts
 from ordotools.tools.trace import DAGGER, PENDING, TRACE
 from tests.test_citations import DOCS, citation_exists
 
+ROOT = Path(__file__).parent.parent
 ALL_SOULS = "commemorationeomniumfideliumdefunctorum"
 
 
@@ -214,3 +218,26 @@ def test_precious_blood_does_not_move_the_sacred_heart():
             for f in LiturgicalCalendar(1943, "Roman", "la").build()}
     assert days["07-02"] == "SacredHeart"
     assert days["07-03"] == "pretiosissimisanguinis"
+
+
+def test_every_universal_office_has_nobility_data():
+    # a 0 is smaller than every real value, so it would win as noblest
+    for name in ("dioceses/roman", "temporal/temporal_cycle"):
+        data = yaml.safe_load((ROOT / "data" / f"{name}.yaml").read_text("utf-8"))
+        assert [f["id"] for f in data["feasts"]
+                if "999" not in str(f.get("id", 999))
+                and (not f.get("nobility") or 0 in f["nobility"][:5])] == []
+
+
+def test_a_day_in_an_octave_is_not_cited_as_a_semidouble():
+    [d] = [d for d in built(1900)[0].decisions[datetime(1900, 5, 29)]
+           if d.loser == "in_8_Ascension_6"]
+    assert d.citations == ()
+
+
+def test_a_tie_that_da_2_1_would_decide_the_other_way_is_not_cited():
+    # DA.2.1(c) puts the primary St Gabriel above the secondary Seven Sorrows;
+    # the code and the sample ordo keep the Seven Sorrows
+    [d] = [d for d in built(1961)[0].decisions[datetime(1961, 3, 24)]
+           if d.loser == "gabrielisarch" and d.outcome == "commemorated"]
+    assert d.winner == "SevenSorrows" and d.citations == ()
