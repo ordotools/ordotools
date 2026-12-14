@@ -1568,7 +1568,7 @@ class TemporalData:
         return {
             f"{date+1}_in_8_SacredHeart": {
                 "id": f"{date+1}_in_8_SacredHeart",
-                "rank": [18, "sd"], # TODO: verify this rank
+                "rank": [17, "sd"], # TODO: verify this rank
                 "color": "white",
                 "mass": {"int": "Cogitationes", "glo": True, "cre": True, "pre": "de Ssmo Corde Iesu"},
                 "com_1": {},

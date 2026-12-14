@@ -162,9 +162,8 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     # TAB.octavae-iii-ordinis: III order octaves are preferred only to what a
     # common octave is preferred to, which is why their days are read in the
     # "Dies infra Oct. communem" row or column. A 17 day in the column has its
-    # own column and needs no such reason; the Sacred Heart days are still 18
-    if one.rank_numeric == 17 or any(
-            f.rank_numeric == 18 and "in_8_SacredHeart" in f.id for f in (one, two)):
+    # own column and needs no such reason
+    if one.rank_numeric == 17:
         cited.append("TAB.octavae-iii-ordinis")
     if is_sunday(two):  # the column office really is a Sunday
         column = two.rank_numeric

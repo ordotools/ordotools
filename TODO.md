@@ -27,6 +27,9 @@ Done 2026-12-14: days within the Ascension and Christmas octaves are rank 17,
 which the table now reads as a row and as a column; 644 decisions gained a
 citation and no day's result changed. Sample years: 42 days.
 
+Done 2026-12-14: the Sacred Heart octave days are rank 17 too; 168 days in
+1900-2100 gain their commemoration. Sample years: 42 days.
+
 **Start here:** decide the Seven Sorrows against `DA.2.1`(c) (below), then
 compare primary/secondary before personal dignity.
 
@@ -47,7 +50,7 @@ compare primary/secondary before personal dignity.
 Each needs its rule checked against the Latin first.
 
 - [x] **Ascension octave ranks:** `in_8_Ascension_*` and `8_Chritmas_f6` are 17.
-- [ ] **Sacred Heart octave days are 18, not 17** (`TAB.octavae-iii-ordinis`): a Double of the I class omits them instead of commemorating.
+- [x] **Sacred Heart octave days** are 17, so a I or II class Double commemorates them.
 - [x] **`nobility` data** for the universal calendar (sources in `nobility.md`; some values are judgement calls).
 - [ ] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
 - [ ] **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel, against `DA.2.1`(c); the sample ordo agrees with the code. Find the rule.

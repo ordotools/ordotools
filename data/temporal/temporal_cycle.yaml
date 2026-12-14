@@ -5062,7 +5062,7 @@ feasts:
     la: De II die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5084,7 +5084,7 @@ feasts:
     la: De III die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5106,7 +5106,7 @@ feasts:
     la: De IV die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5128,7 +5128,7 @@ feasts:
     la: De V die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5150,7 +5150,7 @@ feasts:
     la: De VI die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5172,7 +5172,7 @@ feasts:
     la: De VII die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5194,7 +5194,7 @@ feasts:
     la: De VIII die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:

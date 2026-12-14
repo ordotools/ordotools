@@ -28,7 +28,9 @@ These are the classes of the rows and columns of the tables in
 14. Greater Doubles not of Our Lord
 15. Doubles
 16. Semidoubles
-17. Days within the octaves of Christmas and the Ascension (III order)
+17. Days within the octaves of Christmas, the Sacred Heart and the Ascension
+    (III order; the wiki list omits the Sacred Heart, `TAB.octavae-iii-ordinis`
+    includes it)
 18. Days within common octaves
 19. Major ferias and vigils
 20. Octave day of a simple octave (of a Double of the II class)

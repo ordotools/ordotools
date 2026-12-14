@@ -191,11 +191,18 @@ def test_days_in_octaves_are_not_semidouble_feasts():
                 assert not re.search(r"(^|_)8_|_oct_|in_8", d.loser), d
 
 
-def test_third_order_octave_cites_why_it_sits_in_the_common_row():
-    cal, _ = built(1943)
-    cells = [d for d in cal.decisions[datetime(1943, 7, 3)]
-             if d.loser == "2_in_8_SacredHeart"]
-    assert cells and "TAB.octavae-iii-ordinis" in cells[0].citations
+def test_the_sacred_heart_octave_is_of_the_iii_order():
+    # TAB.octavae-iii-ordinis: read in the "infra III ordinis" column, as the
+    # days within the Christmas and Ascension octaves are
+    [d] = on(1943, 7, 3, "2_in_8_SacredHeart", "commemorated")
+    assert d.citations == ("OCC[Semiduplex, infra III ordinis]",)
+
+
+def test_a_double_of_the_i_class_commemorates_a_day_in_the_sacred_heart_octave():
+    # a common octave day would be omitted
+    [d] = on(1935, 6, 29, "2_in_8_SacredHeart", "commemorated")
+    assert d.winner == "petripauli"
+    assert d.citations == ("OCC[Duplex I classis, infra III ordinis]",)
 
 
 def test_no_commemoration_is_lost_without_a_record():

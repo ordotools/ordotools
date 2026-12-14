@@ -18,9 +18,10 @@ Apply in this order. The first two are exceptions to the table.
 The loser is then transferred (`DA.4.3`: Doubles of the I and II class),
 commemorated or omitted (`DA.4.4`; `RG.9`, `RG.10`; `DA.7`).
 
-## Days within the III order octaves of Christmas and the Ascension
+## Days within the III order octaves of Christmas, the Sacred Heart and the Ascension
 
-Rank 17 (`in_8_Ascension_*`, `S_8_Ascension`, `8_Chritmas_f6`).
+Rank 17 (`*_in_8_SacredHeart`, `in_8_Ascension_*`, `S_8_Ascension`,
+`8_Chritmas_f6`).
 
 - Against a feast, the day is the **column** `infra III ordinis`: a Double of
   the I or II class commemorates it, where it would omit a common octave day.
@@ -76,10 +77,6 @@ These are recorded with no citation where no rule supports them.
   placed before St Mark, whose day was impeded first. `DA.2.1` names the order
   of transfer among its uses, which supports the code; the sample ordo places
   St Mark first.
-- **Days within the Sacred Heart octave are rank 18** (common octave), though
-  `TAB.octavae-iii-ordinis` makes it a III order octave like the Ascension. As
-  rank 17 they would be commemorated under a Double of the I class; today they
-  are omitted.
 - **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel on personal
   dignity, though `DA.2.1`(c) puts the primary saint first. The sample ordo
   agrees with the code. Uncited until a rule is found.
@@ -109,7 +106,6 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | 18 `sd` | 22 `s` | omitted | 29 | 1900-08-18: `assumptione_oct_3` / `agapiti` |
 | 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
-| 10 `d II cl` | 22 `s` | omitted | 10 | 1923-06-09: `mariaevirginisreginae` / `primietfeliciani` |
 
 Notes on the table:
 
