@@ -48,7 +48,14 @@ These are the classes of the rows and columns of the tables in
 | 3 | Solemnity of octave | 1 I order, 2 II order, 3 III order, 4 common, 5 simple, 6 none |
 | 4 | Person | 1 God, 2 Blessed Virgin, 3 Angels, 4 Prophets and Patriarchs, 5 Apostles and Evangelists, 6 Disciples, 7 Martyrs, 8 Bishops and Confessors, 9 Doctors, 10 Priests and Levites, 11 Monks and Hermits, 12 Virgins and Widows, 13 none |
 | 5 | Primary or secondary | 1 primary, 2 secondary, 3 neither |
-| 6 | Proper | not in use, always 0 |
+| 6 | Proper (`DA.2.2` e) | 1 proper to the place, 0 the universal Church's, 2 granted to some places by mere indult |
+
+Digit 6 is the one exception to "smaller wins": `precedence()` reads it in the
+order 1, 0, 2. Universal primary Doubles of the I class count as proper.
+
+Digit 4 keeps each person, but `precedence()` compares 6 to 12 as equal
+(decided 2026-12-14): `DA.2.1`(d) orders persons only down to the Evangelists.
+13, no person, stays below them.
 
 Common values: feria `(7, 2, 6, 13, 3, 0)`, confessor `(4, 2, 6, 8, 3, 0)`,
 martyr `(5, 2, 6, 7, 3, 0)`.
@@ -68,13 +75,12 @@ concurrence.
 | 2, 3 | (b) | Yes, except that the octave counts only on the feast and the octave day, not on days within the octave. The data gives it to days within the octave too (Sacred Heart). |
 | 4 | (d) | Yes. The data holds it before (c), so `precedence()` in `rank.py` compares position 5 first. |
 | 5 | (c) | Yes; compared before position 4. |
-| 6 | (e), `DA.2.2` | Not in use. |
+| 6 | (e), `DA.2.2` | Yes. Compared last. It does not apply in concurrence, so concurrence code must leave it out. |
 
 Person: `DA.2.1`(d) lists the Lord, Our Lady, the Angels, St John the Baptist,
-St Joseph, the Apostles, the Evangelists. The numbering ties John the Baptist
+St Joseph, the Apostles, the Evangelists. Values 6-12 are compared as equal. The numbering ties John the Baptist
 with Joseph (4) and Apostles with Evangelists (5), where the text puts the first
-of each pair higher. Values 6-12 go beyond `DA.2.1` and rest on the wiki alone
-(`supplied`).
+of each pair higher.
 
 In 1900-2100 `nobility()` breaks 194 ties (universal calendar): 105 by rite, 2 by
 day of rest, 75 by octave, 12 by primary or secondary. The sort of the transfer
@@ -106,12 +112,36 @@ St Martha are 12, not 6 (disciples); St Timothy is 7 (martyr); the Immaculate
 Heart and the Queenship of Our Lady are secondary as special titles
 (`TAB.alia-festa-secundaria`); Passiontide Sundays are semidouble, person 13.
 
+## How the local values were set (2026-12-14)
+
+All 27 feasts of the dioceses and countries. Digits 1 to 5 as for the universal
+calendar, with these differences.
+
+| Digit | Taken from |
+|---|---|
+| 2 rest | 1 for St Melanius and Ss. Peter and Paul in Rennes, principal Patrons (`TAB.festa-feriata`). St Patrick is 2: patron of Ireland, not of the dioceses that keep them |
+| 4 person | the title: confessors and bishops 8, abbots 11, virgins and widows 12; the Dedication 1 (`DA.9.1`) |
+| 5 primary | 2 for Our Lady under a special title (`TAB.alia-festa-secundaria`): Pontmain and Mediatrix; otherwise 1 (the Dedication by `DA.9.1`) |
+| 6 proper | 1 for all. Our Lady Mediatrix of All Graces is proper to Rennes (the author, 2026-12-14) |
+
+That these feasts are proper rests on no rubric and no record of the diocese
+(`supplied`).
+
+**Open:**
+
+- St Melanius is principal Patron but has `rank_numeric` 6, not 5. St Patrick
+  has 5, the class of a principal Patron or Title, yet rest digit 2. One of each
+  pair is wrong.
+- `DA.2.2` also counts Sundays, ferias, vigils and privileged octaves as proper
+  everywhere. Only the universal primary I class is so treated; no meeting in
+  the data reaches the others, which earlier digits decide.
+
 ## Where the data differs from these definitions
 
 Counts are from `ordotools.sqlite3`, universal and local feasts together.
 
-- **Local dioceses** still have feasts that are all zeros. Their values need
-  `DA.2.2`(e) (proper feasts).
+- **Local feasts** that meet a universal one on digit 6 are few. Most are
+  decided earlier, often by the universal feast's digit 5 still being 3.
 - **Rite digits:** 8 and 9 were renumbered to 6 and 7 as marked, except 14
   `sd` offices still marked `# RENUMBER ... check`.
 - **Rite digit does not match `rank_verbose`**: for example 4 (`d`) on 16 `sd`.

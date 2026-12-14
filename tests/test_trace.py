@@ -8,7 +8,7 @@ import yaml
 
 from ordotools import LiturgicalCalendar
 from ordotools.tools.feast import Feast
-from ordotools.tools.rank import rank, transferred_feasts
+from ordotools.tools.rank import precedence, rank, transferred_feasts
 from ordotools.tools.trace import DAGGER, PENDING, TRACE
 from tests.test_citations import DOCS, citation_exists
 
@@ -237,6 +237,62 @@ def test_every_universal_office_has_nobility_data():
                 and (not f.get("nobility") or 0 in f["nobility"][:5])] == []
 
 
+def test_every_local_feast_has_nobility_data():
+    # Hispaniae's one entry has no id and is not built (TODO.md)
+    local = [f for p in ROOT.glob("data/*/*.yaml")
+             if p.stem not in ("roman", "temporal_cycle", "hispaniae")
+             for f in yaml.safe_load(p.read_text("utf-8"))["feasts"]]
+    assert len(local) == 27
+    assert [f["id"] for f in local if 0 in f["nobility"]] == []
+
+
+@pytest.mark.parametrize("local, winner", [(1, "local"),       # proper
+                                           (0, "universal"),   # a tie
+                                           (2, "universal")])  # mere indult
+def test_a_proper_feast_is_preferred_other_things_equal(local, winner):
+    # DA.2.2(e); digit 6 of `nobility`
+    feasts = [Feast(id=i, date=datetime(1900, 1, 27), rank_numeric=15,
+                    rank_verbose="d", color="white",
+                    nobility=(4, 2, 6, 8, 1, proper))
+              for i, proper in (("universal", 0), ("local", local))]
+    assert min(feasts, key=precedence).id == winner
+
+
+def test_proper_character_comes_after_the_other_qualities():
+    # DA.2.2(e) is "ceteris paribus": a higher rite still wins
+    proper = Feast(id="p", date=datetime(1900, 1, 1), rank_numeric=15,
+                   rank_verbose="d", color="white", nobility=(4, 2, 6, 8, 1, 1))
+    higher = Feast(id="h", date=datetime(1900, 1, 1), rank_numeric=15,
+                   rank_verbose="dm", color="white", nobility=(3, 2, 6, 8, 1, 0))
+    assert precedence(higher) < precedence(proper)
+
+
+@pytest.mark.parametrize("universal, local", [(8, 11), (7, 12), (6, 8)])
+def test_persons_below_the_evangelists_are_equal(universal, local):
+    # DA.2.1(d) stops at the Evangelists, so DA.2.2(e) decides
+    feasts = [Feast(id=i, date=datetime(1900, 1, 28), rank_numeric=15,
+                    rank_verbose="d", color="white",
+                    nobility=(4, 2, 6, person, 1, proper))
+              for i, person, proper in (("universal", universal, 0),
+                                        ("local", local, 1))]
+    assert min(feasts, key=precedence).id == "local"
+
+
+def test_an_evangelist_is_still_above_a_martyr():
+    feasts = [Feast(id=i, date=datetime(1900, 1, 1), rank_numeric=15,
+                    rank_verbose="d", color="white",
+                    nobility=(4, 2, 6, person, 1, proper))
+              for i, person, proper in (("evangelist", 5, 0), ("martyr", 7, 1))]
+    assert min(feasts, key=precedence).id == "evangelist"
+
+
+def test_local_octave_day_yields_to_the_sacred_heart_octave_day():
+    # DA.2.1(b): a III order octave is greater than a common one. With no
+    # nobility data the patron's octave day won as noblest
+    feast, commemorations, _ = day_of(1962, 7, 6, "D. Rhendonensis")
+    assert feast.id == "8_SacredHeart" and "2100_oct_7" in commemorations
+
+
 def test_a_day_within_a_iii_order_octave_is_read_in_its_own_column():
     for day, winner, loser, cell in (
             ((1900, 5, 25), "gregoriivii", "in_8_Ascension_2", "Duplex minus"),
@@ -378,12 +434,23 @@ def test_simple_outlives_our_ladys_saturday(date, simple):
 
 
 def test_transferred_office_leaves_the_day_behind():
-    # RG.10.9: the Ascension octave day stays on 31 May, not with the feast
-    # that had commemorated it and is moved to 1 June
-    _, on_its_day, _ = day_of(1900, 5, 31, "D. Rhendonensis")
-    moved, carried, _ = day_of(1900, 6, 1, "D. Rhendonensis")
-    assert "8_Ascension" in on_its_day
-    assert moved.id == "1800" and "8_Ascension" not in carried
+    # the octave day commemorated by a II class Double stays on its own day
+    # when a primary I class Double moves that Double. Built by hand: no
+    # calendar in the data has this case
+    TRACE.clear()
+    PENDING.clear()
+    transferred_feasts.clear()
+
+    def office(i, number, verbose):
+        return Feast(id=i, date=datetime(1900, 5, 31), rank_numeric=number,
+                     rank_verbose=verbose, color="white", commemorations=[])
+
+    holder = rank(office("8_Ascension", 13, "dm"), office("held", 10, "d II cl"))
+    assert [c.id for c in holder.commemorations] == ["8_Ascension"]
+    kept = rank(office("nobler", 2, "d I cl"), holder)
+    assert kept.id == "nobler" and transferred_feasts == [holder]
+    assert [c.id for c in kept.commemorations] == ["8_Ascension"]
+    assert holder.commemorations == []
 
 
 def test_no_release_when_no_rule_displaced_the_holder():

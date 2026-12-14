@@ -60,13 +60,37 @@ def transfer(feast: Feast, transferred: Feast) -> Feast:
     return feast
 
 
+# digit 6, DA.2.2(e): 1 proper, 0 the universal Church's, 2 granted to some
+# places by mere indult. Smaller is nobler, so they are reordered here
+PROPER = {1: 0, 0: 1, 2: 2}
+
+# digit 4: DA.2.1(d) orders persons only down to the Evangelists (5). From the
+# disciples (6) to the virgins and widows (12) the data keeps each person, but
+# they count as equal. 13, no person, stays below them
+LAST_RANKED_PERSON = 5
+NO_PERSON = 13
+
+
 def precedence(feast: Feast) -> tuple:
     """The nobility digits in the order of DA.2.1, smaller being nobler. The
     data holds personal dignity (d) before primary or secondary (c), so those
     two are swapped here. Whether a special rubric lets the Seven Sorrows of
     Passiontide outrank a primary Greater Double is still open (TODO.md).
+
+    Digit 6 is last: DA.2.2(e) applies other things being equal. It holds in
+    occurrence, transfer and commemorations, NOT in concurrence (DA.2.2), so
+    concurrence must leave it out.
     """
-    return tuple(feast.nobility[i] for i in (0, 1, 2, 4, 3, 5))
+    digits = tuple(feast.nobility[i] for i in (0, 1, 2, 4))
+    person = feast.nobility[3]
+    if LAST_RANKED_PERSON < person < NO_PERSON:
+        person = LAST_RANKED_PERSON + 1
+    digits += (person,)
+    # DA.2.2(e): the universal primary Doubles of the I class are proper to
+    # every place. So are Sundays, ferias, vigils and privileged octaves; no
+    # meeting reaches digit 6 with one, so they are not treated here
+    proper = 1 if is_primary_double_i_universal(feast) else feast.nobility[5]
+    return digits + (PROPER[proper],)
 
 
 def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:

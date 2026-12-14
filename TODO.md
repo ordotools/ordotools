@@ -59,8 +59,16 @@ kept. 86 days in 1900-2100 in every calendar gain a Simple displaced with
 Our Lady on Saturday; in Rennes a transferred feast leaves the Ascension octave
 and Rogation commemorations behind. Sample years: 34 days (unchanged).
 
-**Start here:** `nobility` data for the local dioceses, with `DA.2.2`(e) (under
-"Next").
+Done 2026-12-14: the local feasts have `nobility` values, and a proper feast is
+preferred to a universal one, other things equal (`DA.2.2` e). Persons below
+the Evangelists compare as equal (`DA.2.1` d). Only Rennes changes: Our Lady
+Mediatrix, proper to the diocese, keeps 31 May in all 201 years and the
+Queenship is transferred; on 6 July the Sacred Heart octave day takes the day
+from the patron's on 5 (`DA.2.1` b, the octave digit). Sample years: 34 days
+(unchanged).
+
+**Start here:** correct the `nobility` values that differ from their
+definitions (under "Next").
 
 ## How to check
 
@@ -81,7 +89,20 @@ Each needs its rule checked against the Latin first.
 - [x] **Ascension octave ranks:** `in_8_Ascension_*` and `8_Chritmas_f6` are 17.
 - [x] **Sacred Heart octave days** are 17, so a I or II class Double commemorates them.
 - [x] **`nobility` data** for the universal calendar (sources in `nobility.md`; some values are judgement calls).
-- [ ] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
+- [x] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
+- [x] **Persons below the Evangelists** (`nobility` digits 6-12) compare as equal.
+- [ ] **A principal Patron or Dedication yields to the universal primary I class**
+  (`DA.2.1`, the caution): not enforced. In Rennes, Ss. Peter and Paul keep the
+  day from the Sacred Heart (29 June 1962). Enforce it only after the duplicate
+  below is solved, or Rennes' Peter and Paul is transferred beside itself.
+- [ ] **A local feast does not replace the universal one:** in Rennes Ss. Peter
+  and Paul (and its octave) commemorates itself, and every Australian calendar
+  commemorates `patricii` under its own St Patrick. Needs a way to name the
+  replaced feast (replacing by date would drop St Gregory under another feast).
+  Do it before correcting Peter and Paul's rest digit or primary/secondary: the
+  two copies would then tie, and argument order would decide 29 June.
+- [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
+  instituted in 1954, and St Angela Merici is on 1 June, her later date.
 - [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
 - [x] **Document the six `nobility` numbers** against `DA.2.1`-`DA.2.2`: [docs/rubrics/nobility.md](docs/rubrics/nobility.md).
 - [x] **Primary/secondary is compared before personal dignity** (`DA.2.1` c, d).
@@ -121,6 +142,7 @@ Each needs its rule checked against the Latin first.
 - [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
+- [ ] **Missing data:** the one feast of Hispaniae (31 July) has no id and is not built.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
 - [ ] **Sample-year test fails:** 29 of 64 years, 34 days.
 
