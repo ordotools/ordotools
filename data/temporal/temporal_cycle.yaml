@@ -4703,7 +4703,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 18  # NOT.9: as a day within a common octave
   color: white
   office_type: feria
   mass_properties:

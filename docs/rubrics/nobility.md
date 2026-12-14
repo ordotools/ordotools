@@ -31,7 +31,8 @@ These are the classes of the rows and columns of the tables in
 17. Days within the octaves of Christmas, the Sacred Heart and the Ascension
     (III order; the wiki list omits the Sacred Heart, `TAB.octavae-iii-ordinis`
     includes it)
-18. Days within common octaves
+18. Days within common octaves, and the Friday after the Ascension octave
+    (`NOT.9`)
 19. Major ferias and vigils
 20. Octave day of a simple octave (of a Double of the II class)
 21. Saturday Office of Our Lady

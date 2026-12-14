@@ -47,8 +47,14 @@ Done 2026-12-14: All Souls commemorates nothing (`DA.7.3`): a day within the All
 Saints octave is dropped from it in all 201 years, on the 2nd or the 3rd. Sample
 years: 42 days.
 
-**Start here:** the Friday after the Ascension octave gives way to a Simple
-(under "Next").
+Done 2026-12-14: the Friday after the Ascension octave is rank 18, as a day within
+a common octave (`NOT.9`). A Simple is now commemorated on it (21 days in
+1900-2100), a Double or Semidouble commemorates it (124 days), and on 50 days it
+stands alone, no longer with the Fidelium oration (which moves to a later feria
+on 10 days). Sample years: 34 days, was 42.
+
+**Start here:** commemorations that vanish when the office holding them is omitted
+or moved (under "Next").
 
 ## How to check
 
@@ -89,9 +95,11 @@ Each needs its rule checked against the Latin first.
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
 - [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
 - [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
-- [ ] **Friday after the Ascension octave** (`de_Easter_6_f6`) is rank 23, so it
-  gives way to a Simple (9 June 1905: the sample ordo keeps the feria). Check
-  its rank against the Latin first; `DA.1.1` names the day, but for psalms.
+- [x] **Friday after the Ascension octave** ranks as a day within a common octave
+  (`NOT.9`, occurrence).
+- [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
+  implemented. Against a common octave day `nobility` would decide, and for the
+  octave. No calendar in the data has an octave that reaches the Friday.
 - [x] **All Souls** commemorates nothing (`DA.7.3`).
 - [ ] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
   transferred feasts of any rite): as rank 15 it loses to a greater Double in the
@@ -101,7 +109,7 @@ Each needs its rule checked against the Latin first.
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
-- [ ] **Sample-year test fails:** 34 of 64 years, 42 days.
+- [ ] **Sample-year test fails:** 29 of 64 years, 34 days.
 
 Rules not implemented at all:
 
@@ -114,6 +122,7 @@ Rules not implemented at all:
 ## Then: build the Office
 
 - [ ] **Concurrence** (Vespers of one day against the next): `CONC`, `DA.6`, `RG.11`, `NOT`. The table is transcribed; no code uses it.
+  - `NOT.9` also gives the Friday after the Ascension octave, and the Vigil of Pentecost, the privileges of a day within a common octave.
 - [ ] **Commemorations:** order per `DA.7.5`; which Hours per `DA.7` and `RG.9`.
 - [ ] **Office lines of the ordo:**
   - rank and colour
@@ -140,7 +149,7 @@ Rules not implemented at all:
   whether it is placed rightly needs the Missal rubrics. Also: the Monday branch
   never runs (`strftime("%w") == 1` compares a string with a number), and the
   Friday after the Ascension octave gets no seasonal orations (gap between
-  `easter_season_end` and `pentecost_season_start`), only the Fidelium one.
+  `easter_season_end` and `pentecost_season_start`).
 
 ## Small things
 

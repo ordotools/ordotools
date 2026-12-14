@@ -36,6 +36,7 @@ Rank 17 (`*_in_8_SacredHeart`, `in_8_Ascension_*`, `S_8_Ascension`,
 | The table | `rank()` in `ordotools/tools/rank.py` |
 | All Souls on a Sunday (`DA.4.6`) | `rank()` |
 | All Souls commemorates nothing (`DA.7.3`) | `rank()` |
+| The Friday after the Ascension octave (`NOT.9`) | its `rank_numeric` 18 in `temporal_cycle.yaml`; cited by `supporting()` |
 | The octave day of Corpus Christi (`NOT.13`, `DA.3.2`) | `rank()` |
 | The nobler office | `nobility()` in `rank.py`, from the six `nobility` numbers |
 | Transfer to a later day | `transfer()` in `rank.py`; offered again in `cal_merger()` in `main.py` and at the end of `rank()` |

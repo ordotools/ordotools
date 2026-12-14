@@ -337,3 +337,20 @@ def test_all_souls_commemorates_nothing(year, day):
     last = [d for date, d in everything(cal)
             if date == souls.date and d.loser and "omniumsanctorum_oct" in d.loser]
     assert (last[-1].outcome, last[-1].citations) == ("omitted", ("DA.7.3",))
+
+
+@pytest.mark.parametrize("year, date, winner, loser", [
+    # NOT.9: the Friday after the Ascension octave ranks as a day within a
+    # common octave, so a Simple is commemorated and a Double is kept
+    (1905, "06-09", "de_Easter_6_f6", "primietfeliciani"),
+    (2025, "06-06", "norberti", "de_Easter_6_f6"),
+])
+def test_the_friday_after_the_ascension_octave(year, date, winner, loser):
+    cal, feasts = built(year)
+    day = next(f for f in feasts if f.date.strftime("%m-%d") == date)
+    assert day.id == winner
+    assert loser in [str(c.id) for c in day.commemorations]
+    [d] = [d for when, d in everything(cal)
+           if when == day.date and d.loser == loser]
+    assert d.outcome == "commemorated"
+    assert "NOT.9" in d.citations

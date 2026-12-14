@@ -164,6 +164,10 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     # own column and needs no such reason
     if one.rank_numeric == 17:
         cited.append("TAB.octavae-iii-ordinis")
+    # NOT.9: the Friday after the Ascension octave is read in the "Dies infra
+    # Oct. communem" row or column, having the privileges of such a day
+    if "de_Easter_6_f6" in (one.id, two.id):
+        cited.append("NOT.9")
     if is_sunday(two):  # the column office really is a Sunday
         column = two.rank_numeric
         # DA.4.1: a I class Sunday is always kept; a II class Sunday yields
