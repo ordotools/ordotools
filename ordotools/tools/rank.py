@@ -57,14 +57,13 @@ def transfer(feast: Feast, transferred: Feast) -> Feast:
     return feast
 
 
-def agrees_with_da_2_1(winner: Feast, loser: Feast) -> bool:
-    """DA.2.1 puts primary or secondary (c) before personal dignity (d); the
-    nobility digits hold them the other way round. A result the text's order
-    would reverse is not cited.
+def precedence(feast: Feast) -> tuple:
+    """The nobility digits in the order of DA.2.1, smaller being nobler. The
+    data holds personal dignity (d) before primary or secondary (c), so those
+    two are swapped here. Whether a special rubric lets the Seven Sorrows of
+    Passiontide outrank a primary Greater Double is still open (TODO.md).
     """
-    order = (0, 1, 2, 4, 3)
-    return ([winner.nobility[i] for i in order]
-            <= [loser.nobility[i] for i in order])
+    return tuple(feast.nobility[i] for i in (0, 1, 2, 4, 3, 5))
 
 
 def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
@@ -74,22 +73,20 @@ def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
     def decided(winner, loser):
         # The rubric for "nobler" is DA.2.1; the six numbers are defined in
         # docs/rubrics/nobility.md. Only the table cell is cited, because the
-        # order and data do not yet fully match DA.2.1. All zeros means the
-        # feast has no data at all, and then nothing was really decided.
-        known = (any(one.nobility) and any(two.nobility)
-                 and agrees_with_da_2_1(winner, loser))
+        # data does not yet fully match DA.2.1. All zeros means the feast has
+        # no data at all, and then nothing was really decided.
+        known = any(one.nobility) and any(two.nobility)
         record(winner.date, "occurrence",
                "commemorated" if handler == 7 else "transferred",
                winner.id, loser.id, cell if known else ())
-    length = min(len(one.nobility), len(two.nobility))
-    for i in range(length):
-        if one.nobility[i] < two.nobility[i]:
+    for first, second in zip(precedence(one), precedence(two)):
+        if first < second:
             if handler == 7:
                 decided(one, two)
                 return commemorate(one, two)
             else:
                 return move(one, two, decided)
-        elif one.nobility[i] > two.nobility[i]:
+        elif first > second:
             if handler == 7:
                 decided(two, one)
                 return commemorate(two, one)

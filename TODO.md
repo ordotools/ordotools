@@ -30,8 +30,12 @@ citation and no day's result changed. Sample years: 42 days.
 Done 2026-12-14: the Sacred Heart octave days are rank 17 too; 168 days in
 1900-2100 gain their commemoration. Sample years: 42 days.
 
-**Start here:** decide the Seven Sorrows against `DA.2.1`(c) (below), then
-compare primary/secondary before personal dignity.
+Done 2026-12-14: primary or secondary is compared before personal dignity
+(`DA.2.1` c, d), so St Benedict and St Gabriel take the day from the Seven
+Sorrows of Passiontide (12 days). Sample years: 46 days, the 4 new ones expected.
+
+**Start here:** the order of two waiting transfers, or the octave of a
+transferred feast (both under "Next").
 
 ## How to check
 
@@ -53,9 +57,10 @@ Each needs its rule checked against the Latin first.
 - [x] **Sacred Heart octave days** are 17, so a I or II class Double commemorates them.
 - [x] **`nobility` data** for the universal calendar (sources in `nobility.md`; some values are judgement calls).
 - [ ] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
-- [ ] **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel, against `DA.2.1`(c); the sample ordo agrees with the code. Find the rule.
+- [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
 - [x] **Document the six `nobility` numbers** against `DA.2.1`-`DA.2.2`: [docs/rubrics/nobility.md](docs/rubrics/nobility.md).
-- [ ] **Compare primary/secondary before personal dignity** (`DA.2.1` c, d), then cite `DA.2.1` on tie-breaks. Concurrence also needs "of the Lord" and "same Person".
+- [x] **Primary/secondary is compared before personal dignity** (`DA.2.1` c, d).
+- [ ] **Cite `DA.2.1` on tie-breaks**, once the data agrees with it. Concurrence also needs "of the Lord" and "same Person".
 - [ ] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
 - [ ] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including the rest digit of Peter and Paul, the Baptist, St Joseph and the Sacred Heart (`TAB.festa-feriata`), and primary/secondary 3 on older entries.
 - [x] **Octave day of Corpus Christi** yields to primary Doubles of the I class (`NOT.13`) and is commemorated (`DA.3.2`). The rest of `NOT.13` is not implemented.
@@ -72,7 +77,7 @@ Each needs its rule checked against the Latin first.
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
-- [ ] **Sample-year test fails:** 31 of 64 years, 42 days.
+- [ ] **Sample-year test fails:** 34 of 64 years, 46 days.
 
 Rules not implemented at all:
 

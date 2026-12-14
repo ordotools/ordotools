@@ -65,8 +65,8 @@ concurrence.
 |---|---|---|
 | 1 | (a) | Yes. |
 | 2, 3 | (b) | Yes, except that the octave counts only on the feast and the octave day, not on days within the octave. The data gives it to days within the octave too (Sacred Heart). |
-| 4 | (d) | **Out of order:** the code compares it before primary or secondary (c). |
-| 5 | (c) | See above. |
+| 4 | (d) | Yes. The data holds it before (c), so `precedence()` in `rank.py` compares position 5 first. |
+| 5 | (c) | Yes; compared before position 4. |
 | 6 | (e), `DA.2.2` | Not in use. |
 
 Person: `DA.2.1`(d) lists the Lord, Our Lady, the Angels, St John the Baptist,
@@ -76,12 +76,14 @@ of each pair higher. Values 6-12 go beyond `DA.2.1` and rest on the wiki alone
 (`supplied`).
 
 In 1900-2100 `nobility()` breaks 194 ties (universal calendar): 105 by rite, 2 by
-day of rest, 75 by octave, 12 by person. The 12 by person are all against
-`DA.2.1`: the secondary Seven Sorrows of Passiontide beats the primary
-St Benedict and St Gabriel on dignity. The sample ordo also keeps the Seven
-Sorrows, so the result is unchanged and these records carry no citation
-(`agrees_with_da_2_1()` in `rank.py`). The sort of the transfer queue in
-`cal_merger()` (`main.py`) also compares these tuples.
+day of rest, 75 by octave, 12 by primary or secondary. The sort of the transfer
+queue in `cal_merger()` (`main.py`) uses the same order.
+
+The 12 are the Seven Sorrows of Passiontide (secondary) meeting St Benedict or
+St Gabriel (primary): the saint takes the day and the Seven Sorrows is
+commemorated (decided 2026-12-14, following the text of `DA.2.1`). Divinum
+Officium and the sample years keep the Seven Sorrows. **Open:** a special rubric
+may let it outrank them; none has been found.
 
 ## How the universal values were set (2026-12-13)
 

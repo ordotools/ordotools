@@ -279,9 +279,16 @@ def test_a_day_within_a_iii_order_octave_stays_the_column_against_a_feast():
     assert d.citations == ("OCC[Duplex II classis, infra III ordinis]",)
 
 
-def test_a_tie_that_da_2_1_would_decide_the_other_way_is_not_cited():
-    # DA.2.1(c) puts the primary St Gabriel above the secondary Seven Sorrows;
-    # the code and the sample ordo keep the Seven Sorrows
-    [d] = [d for d in built(1961)[0].decisions[datetime(1961, 3, 24)]
-           if d.loser == "gabrielisarch" and d.outcome == "commemorated"]
-    assert d.winner == "SevenSorrows" and d.citations == ()
+def test_primary_comes_before_personal_dignity():
+    # DA.2.1(c) before (d): the primary saint is nobler than the secondary
+    # Seven Sorrows of Passiontide, though Our Lady outranks him in dignity
+    for year, day, saint in ((1961, 24, "gabrielisarch"),
+                             (1902, 21, "benedicti")):
+        [d] = on(year, 3, day, "SevenSorrows", "commemorated")
+        assert d.winner == saint
+        assert d.citations == ("OCC[Duplex majus, Duplex majus]",)
+
+
+def test_st_joseph_still_outranks_the_seven_sorrows():
+    [d] = on(2027, 3, 19, "SevenSorrows", "commemorated")
+    assert d.winner == "josephisponsi"

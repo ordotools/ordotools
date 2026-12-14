@@ -77,9 +77,9 @@ These are recorded with no citation where no rule supports them.
   placed before St Mark, whose day was impeded first. `DA.2.1` names the order
   of transfer among its uses, which supports the code; the sample ordo places
   St Mark first.
-- **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel on personal
-  dignity, though `DA.2.1`(c) puts the primary saint first. The sample ordo
-  agrees with the code. Uncited until a rule is found.
+- **Seven Sorrows of Passiontide** now yields to St Benedict and St Gabriel, as
+  `DA.2.1`(c) reads; the sample years and Divinum Officium keep it. A special
+  rubric may exist (see [nobility.md](nobility.md)).
 - **Commemorations vanish with their holder**: when Our Lady on Saturday or
   another office is itself omitted or moved after receiving a commemoration,
   that commemoration goes with it. Example, 1901-10-26: St Evaristus goes with
@@ -105,7 +105,6 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | 19 `v` | 22 `s` | omitted | 57 | 1901-10-26: `vigiliasimonisjudae` / `evaristi` |
 | 18 `sd` | 22 `s` | omitted | 29 | 1900-08-18: `assumptione_oct_3` / `agapiti` |
 | 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
-| 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
 
 Notes on the table:
 

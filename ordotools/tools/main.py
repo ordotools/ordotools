@@ -2,7 +2,7 @@ from ordotools.tools.commemorations import seasonal_commemorations, MONTH
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
 from ordotools.tools.helpers import days, leap_year
-from ordotools.tools.rank import rank
+from ordotools.tools.rank import precedence, rank
 from ordotools.tools.rank import transferred_feasts as transfers
 from ordotools.tools.temporal import Temporal
 from ordotools.tools import trace
@@ -152,7 +152,7 @@ class LiturgicalCalendar:
                 if transfers:
                     # offer the oldest pending transfer to this day; rank()
                     # re-queues it if the day impedes it
-                    transfers.sort(key=lambda f: (f.rank_numeric, f.nobility))
+                    transfers.sort(key=lambda f: (f.rank_numeric, precedence(f)))
                     transferred = transfers.pop(0)
                     transferred.date = date
                     yield [transferred, date]
