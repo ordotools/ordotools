@@ -169,3 +169,6 @@ cython_debug/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,python,latex
 .sample_years_last.json
+
+# left behind when a FUSE mount deletes an open file
+.fuse_hidden*
