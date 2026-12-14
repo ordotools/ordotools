@@ -92,9 +92,9 @@ These are recorded with no citation where no rule supports them.
 - **Transferred offices keep their commemorations** when they move (`RG.10.9`
   says a saint's commemoration is not transferred). These are the 54 carried
   commemorations recorded as `undecided`.
-- **The Fidelium oration overwrites** the second entry of a feria's
-  commemorations (`seasonal_commemorations` / `fidelium`), which can be a real
-  commemoration.
+- **The Fidelium oration replaces** the second entry of a feria's list
+  (`seasonal_commemorations` / `fidelium`). In all 7 calendars, 1900-2100, that
+  entry is always a seasonal Mass oration, never a real commemoration.
 
 ### Decisions with no rule
 

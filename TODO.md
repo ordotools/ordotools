@@ -47,7 +47,7 @@ Done 2026-12-14: All Souls commemorates nothing (`DA.7.3`): a day within the All
 Saints octave is dropped from it in all 201 years, on the 2nd or the 3rd. Sample
 years: 42 days.
 
-**Start here:** the Fidelium oration overwrites a feria's second commemoration
+**Start here:** the Friday after the Ascension octave gives way to a Simple
 (under "Next").
 
 ## How to check
@@ -89,7 +89,9 @@ Each needs its rule checked against the Latin first.
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
 - [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
 - [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
-- [ ] **Fidelium oration** overwrites a feria's second commemoration (`commemorations.fidelium`).
+- [ ] **Friday after the Ascension octave** (`de_Easter_6_f6`) is rank 23, so it
+  gives way to a Simple (9 June 1905: the sample ordo keeps the feria). Check
+  its rank against the Latin first; `DA.1.1` names the day, but for psalms.
 - [x] **All Souls** commemorates nothing (`DA.7.3`).
 - [ ] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
   transferred feasts of any rite): as rank 15 it loses to a greater Double in the
@@ -132,6 +134,13 @@ Rules not implemented at all:
 - [ ] **Mass**, as a second stage, from the Missal rubrics.
 - [ ] **Local propers:** a way to enter a church's Dedication (and its octave), Title and Patron, and the proper of a place (`DA.9`). The sample ordo cannot be reproduced without it.
 - [ ] **Martyrology notes** (`In Mart in 1 loco`).
+- [ ] **Fidelium oration** (`commemorations.fidelium`, a Mass oration): on the
+  first free feria of a month it replaces the second seasonal oration. It never
+  replaces a real commemoration (measured in all 7 calendars, 1900-2100);
+  whether it is placed rightly needs the Missal rubrics. Also: the Monday branch
+  never runs (`strftime("%w") == 1` compares a string with a number), and the
+  Friday after the Ascension octave gets no seasonal orations (gap between
+  `easter_season_end` and `pentecost_season_start`), only the Fidelium one.
 
 ## Small things
 
