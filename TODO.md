@@ -53,8 +53,14 @@ a common octave (`NOT.9`). A Simple is now commemorated on it (21 days in
 stands alone, no longer with the Fidelium oration (which moves to a later feria
 on 10 days). Sample years: 34 days, was 42.
 
-**Start here:** commemorations that vanish when the office holding them is omitted
-or moved (under "Next").
+Done 2026-12-14: a commemoration stays with its day when the office holding it
+is omitted or moved (`RG.9.1`, `RG.9.2`), ranked again against the office
+kept. 86 days in 1900-2100 in every calendar gain a Simple displaced with
+Our Lady on Saturday; in Rennes a transferred feast leaves the Ascension octave
+and Rogation commemorations behind. Sample years: 34 days (unchanged).
+
+**Start here:** `nobility` data for the local dioceses, with `DA.2.2`(e) (under
+"Next").
 
 ## How to check
 
@@ -93,8 +99,15 @@ Each needs its rule checked against the Latin first.
   it needs a local calendar to test (octave day rank 20, simple rite).
 - [ ] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
-- [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
-- [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
+- [x] **Commemorations gained on the day** stay there when the office is transferred.
+- [ ] **A commemoration noted in a feast's own data** still travels with a
+  transferred feast (`RG.10.9`); no current data reaches it.
+- [x] **Commemorations that vanish** when the office holding them is omitted or moved.
+- [ ] **A day within an octave displaces a Holy Week feria** with no rule (local
+  calendars: St Patrick, St Hermenegild in Rennes). The feria is lost and so is
+  its commemoration (St Gabriel). Needs `DA.3.5`.
+- [ ] **Commemorations absorbed from a commemorated office** are copied to the
+  holder without being ranked against it (`commemorate()`).
 - [x] **Friday after the Ascension octave** ranks as a day within a common octave
   (`NOT.9`, occurrence).
 - [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
@@ -153,6 +166,9 @@ Rules not implemented at all:
 
 ## Small things
 
+- [ ] A holder omitted by an uncited decision keeps its commemorations
+  (`omitted_without_rule`), so citing an omission can change a result: diff all
+  calendars after adding such a citation.
 - [ ] Some in-between decision records name an office that is not the day's final one.
 - [ ] `unplaced` records do not carry `moved_from`.
 - [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).

@@ -36,6 +36,7 @@ Rank 17 (`*_in_8_SacredHeart`, `in_8_Ascension_*`, `S_8_Ascension`,
 | The table | `rank()` in `ordotools/tools/rank.py` |
 | All Souls on a Sunday (`DA.4.6`) | `rank()` |
 | All Souls commemorates nothing (`DA.7.3`) | `rank()` |
+| A commemoration stays with its day when the office holding it is omitted or moved, and is ranked again against the office kept (`RG.9.1`, `RG.9.2`, the table) | `release()` |
 | The Friday after the Ascension octave (`NOT.9`) | its `rank_numeric` 18 in `temporal_cycle.yaml`; cited by `supporting()` |
 | The octave day of Corpus Christi (`NOT.13`, `DA.3.2`) | `rank()` |
 | The nobler office | `nobility()` in `rank.py`, from the six `nobility` numbers |
@@ -84,15 +85,10 @@ These are recorded with no citation where no rule supports them.
 - **Seven Sorrows of Passiontide** now yields to St Benedict and St Gabriel, as
   `DA.2.1`(c) reads; the sample years and Divinum Officium keep it. A special
   rubric may exist (see [nobility.md](nobility.md)).
-- **Commemorations vanish with their holder**: when Our Lady on Saturday or
-  another office is itself omitted or moved after receiving a commemoration,
-  that commemoration goes with it. Example, 1901-10-26: St Evaristus goes with
-  Our Lady's Office when the vigil of Ss. Simon and Jude displaces it, though
-  `RG.9.2` asks for the commemoration.
-
-- **Transferred offices keep their commemorations** when they move (`RG.10.9`
-  says a saint's commemoration is not transferred). These are the 54 carried
-  commemorations recorded as `undecided`.
+- **A day within an octave displaces a Holy Week feria** (local calendars, St
+  Patrick and others): the table has no cell, so nothing is cited, and the
+  feria and whatever it commemorated (St Gabriel, 1902-03-24) stay as they
+  fall. `DA.3.5` (octaves omitted in certain seasons) is not implemented.
 - **The Fidelium oration replaces** the second entry of a feria's list
   (`seasonal_commemorations` / `fidelium`). In all 7 calendars, 1900-2100, that
   entry is always a seasonal Mass oration, never a real commemoration.

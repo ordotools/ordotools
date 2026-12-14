@@ -354,3 +354,40 @@ def test_the_friday_after_the_ascension_octave(year, date, winner, loser):
            if when == day.date and d.loser == loser]
     assert d.outcome == "commemorated"
     assert "NOT.9" in d.citations
+
+
+def day_of(year, month, day, diocese="Roman"):
+    cal = LiturgicalCalendar(year, diocese, "la")
+    date = datetime(year, month, day)
+    feast = next(f for f in cal.build() if f.date == date)
+    return feast, [c.id for c in feast.commemorations], cal.decisions.get(date, [])
+
+
+@pytest.mark.parametrize("date, simple", [
+    ((1901, 10, 26), "evaristi"),            # vigil of Ss. Simon and Jude
+    ((1904, 8, 13), "hippolyticassiani"),    # vigil of the Assumption
+    ((1900, 8, 18), "agapiti"),              # within the Assumption octave
+])
+def test_simple_outlives_our_ladys_saturday(date, simple):
+    # RG.9.1, RG.9.2: the commemoration belongs to the day, not to the office
+    # that first held it
+    _, commemorations, records = day_of(*date)
+    assert simple in commemorations
+    mine = [r for r in records if r.loser == simple]
+    assert mine[-1].outcome == "commemorated" and mine[-1].citations
+
+
+def test_transferred_office_leaves_the_day_behind():
+    # RG.10.9: the Ascension octave day stays on 31 May, not with the feast
+    # that had commemorated it and is moved to 1 June
+    _, on_its_day, _ = day_of(1900, 5, 31, "D. Rhendonensis")
+    moved, carried, _ = day_of(1900, 6, 1, "D. Rhendonensis")
+    assert "8_Ascension" in on_its_day
+    assert moved.id == "1800" and "8_Ascension" not in carried
+
+
+def test_no_release_when_no_rule_displaced_the_holder():
+    # 1910 Monday of Holy Week: the day within St Patrick's octave displaces the
+    # feria with no rule; the feria's St Benedict must not take the Office
+    feast, _, _ = day_of(1910, 3, 21, "Ad Melbournensis")
+    assert feast.id != "benedicti"

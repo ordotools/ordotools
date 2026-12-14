@@ -59,6 +59,9 @@ class Feast:
 class Commemoration:
     id: str
     name: str = ""
+    # the office itself, kept so that it can be ranked again if its holder is
+    # omitted or moved; None when the commemoration came with a feast's data
+    feast: object = field(default=None, repr=False, compare=False)
 
 # NOTE: this is the old stuff from the refactor
 # from datetime import datetime

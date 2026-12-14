@@ -1,7 +1,7 @@
 from ordotools.tools.feast import Feast
 from ordotools.tools.feast import Commemoration
 from ordotools.tools.tables import OCCURRENCE, OCC_COLUMNS, OCC_ROWS
-from ordotools.tools.trace import PENDING, record
+from ordotools.tools.trace import PENDING, TRACE, record
 import logging
 import re
 
@@ -31,13 +31,14 @@ def commemorate(feast: Feast, commemoration: Feast) -> Feast:
     }
 
     # Append to the list instead of fixed slots
-    feast.commemorations.append(Commemoration(commemoration.id))
+    feast.commemorations.append(
+        Commemoration(commemoration.id, feast=commemoration))
 
     # If the commemorated feast had its own commemorations, absorb them?
     # Logic in old code was feast.com_2 = commemoration.com_1
     if commemoration.commemorations:
         for c in commemoration.commemorations:
-            feast.commemorations.append(Commemoration(c.id))
+            feast.commemorations.append(c)
 
     return feast
 
@@ -192,6 +193,33 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     return tuple(cited)
 
 
+def omitted_without_rule(office: Feast, date) -> bool:
+    """Then nothing is really decided, and its commemorations are left alone.
+    In the local calendars a day within an octave displaces a Holy Week feria
+    this way (DA.3.5 is not implemented); releasing the feria's commemoration
+    would give a Double the Office on Monday of Holy Week. The test is the
+    missing citation, so citing such an omission can change a result.
+    """
+    return any(r.loser == office.id and r.outcome == "omitted"
+               and not r.citations for r in TRACE.get(date, ()))
+
+
+def release(office: Feast, winner: Feast) -> Feast:
+    """A commemoration belongs to the day, not to the office that holds it
+    (RG.9.1, RG.9.2; on a transfer RG.10.9). When that office is omitted or
+    moved, rank each one again against the office now kept.
+    """
+    # ponytail: commemorations that come with a feast's data have no office to
+    # rank and stay with it; no calendar displaces or moves one today
+    held = [c.feast for c in office.commemorations if c.feast]
+    office.commemorations[:] = [c for c in office.commemorations if not c.feast]
+    for commemorated in held:
+        # its own commemorations were absorbed by `office`, so are in `held`
+        commemorated.commemorations.clear()
+        winner = rank(commemorated, winner)
+    return winner
+
+
 def free_for_transfer(resident: Feast) -> bool:
     """DA.4.3: a transferred Double of the I or II class goes to the nearest
     following day free of another such Double, of an occurring Sunday and of a
@@ -216,6 +244,12 @@ def rank(dynamic: Feast, static: Feast):
             transfer(other, f)
             return other
     result = _rank(dynamic, static)
+    if result is not None:
+        for office in (dynamic, static):
+            if (office is not result
+                    and office.id not in {c.id for c in result.commemorations}
+                    and not omitted_without_rule(office, result.date)):
+                result = release(office, result)
     # DA.7.3: All Souls commemorates no occurring feast or office, which is
     # omitted if it cannot be transferred (on the 3rd too, DA.4.6). Done here
     # because the table itself answers "commemorate"
