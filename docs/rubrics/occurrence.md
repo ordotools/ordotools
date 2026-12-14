@@ -18,6 +18,16 @@ Apply in this order. The first two are exceptions to the table.
 The loser is then transferred (`DA.4.3`: Doubles of the I and II class),
 commemorated or omitted (`DA.4.4`; `RG.9`, `RG.10`; `DA.7`).
 
+## Days within the III order octaves of Christmas and the Ascension
+
+Rank 17 (`in_8_Ascension_*`, `S_8_Ascension`, `8_Chritmas_f6`).
+
+- Against a feast, the day is the **column** `infra III ordinis`: a Double of
+  the I or II class commemorates it, where it would omit a common octave day.
+- Against an office that has no row (a Sunday), it is the **row** `Dies infra
+  Oct. communem`, as `TAB.octavae-iii-ordinis` prefers it only to what a common
+  octave is preferred to. In 1900-2100 the universal calendar never does this.
+
 ## What applies each rule
 
 | Rule | Code |
@@ -66,9 +76,10 @@ These are recorded with no citation where no rule supports them.
   placed before St Mark, whose day was impeded first. `DA.2.1` names the order
   of transfer among its uses, which supports the code; the sample ordo places
   St Mark first.
-- **Days within the Ascension octave are ranked as Semidoubles** (16, not 17 as
-  in [nobility.md](nobility.md)). No table cell describes them, so their 644
-  decisions are uncited until the rank is corrected.
+- **Days within the Sacred Heart octave are rank 18** (common octave), though
+  `TAB.octavae-iii-ordinis` makes it a III order octave like the Ascension. As
+  rank 17 they would be commemorated under a Double of the I class; today they
+  are omitted.
 - **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel on personal
   dignity, though `DA.2.1`(c) puts the primary saint first. The sample ordo
   agrees with the code. Uncited until a rule is found.
@@ -92,17 +103,11 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 | Winner | Loser | Outcome | Count | Example |
 |---|---|---|---|---|
 | 19 `v` | 23 `sd` | omitted | 639 | 1900-07-24: `vigiliajacobi` / `de_Pent_7_f3` |
-| 15 `d` | 16 `sd` | commemorated | 254 | 1900-05-25: `gregoriivii` / `in_8_Ascension_2` |
-| 15 `d, mtv` | 16 `sd` | commemorated | 141 | 1900-05-28: `augustini` / `in_8_Ascension_5` |
 | 19 `d, mtv` | 23 `sd` | omitted | 143 | 1900-08-23: `philippibenitii` / `de_Pent_11_f5` |
 | 19 `v` | 23 `feria` | omitted | 88 | 1900-11-29: `bigiliaandreae` / `de_UltPent_25_f5` |
-| 16 `sd` | 16 `sd` | commemorated | 105 | 1900-05-29: `mariaemagdalenaedepazzis` / `in_8_Ascension_6` |
-| 16 `sd` | 22 `s` | commemorated | 91 | 1900-05-30: `in_8_Ascension_7` / `felixi` |
 | 19 `v` | 22 `s` | omitted | 57 | 1901-10-26: `vigiliasimonisjudae` / `evaristi` |
 | 18 `sd` | 22 `s` | omitted | 29 | 1900-08-18: `assumptione_oct_3` / `agapiti` |
 | 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
-| 10 `d II cl` | 16 `sd` | commemorated | 29 | 1911-05-31: `mariaevirginisreginae` / `in_8_Ascension_7` |
-| 14 `dm` | 16 `sd` | commemorated | 24 | 1910-05-06: `joannisanteportamlatinam` / `in_8_Ascension_2` |
 | 14 `dm` | 14 `dm` | commemorated | 12 | 1902-03-21: `SevenSorrows` / `benedicti` |
 | 10 `d II cl` | 22 `s` | omitted | 10 | 1923-06-09: `mariaevirginisreginae` / `primietfeliciani` |
 
@@ -125,8 +130,6 @@ class of the feast:
   [nobility.md](nobility.md) puts it there; no rubric has been checked for it.
 - Rank 19 (major feria or vigil) also holds Doubles labelled `d, mtv`.
 - Rank 23 (ferias) also holds offices labelled `sd`.
-- Rank 16 (Semidouble) also holds days within the Ascension and Christmas
-  octaves. No cell is cited for them.
 
 ### What the check does not cover
 

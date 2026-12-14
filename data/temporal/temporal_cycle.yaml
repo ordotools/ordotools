@@ -1672,7 +1672,7 @@ feasts:
     en: Friday within the Octave of the Nativity
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: feria
   mass_properties:
@@ -4747,7 +4747,7 @@ feasts:
     la: De I die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4769,7 +4769,7 @@ feasts:
     la: De II die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4791,7 +4791,7 @@ feasts:
     la: De III die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4813,7 +4813,7 @@ feasts:
     la: De IV die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4835,7 +4835,7 @@ feasts:
     la: De V die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4857,7 +4857,7 @@ feasts:
     la: De VI die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4879,7 +4879,7 @@ feasts:
     la: De VII die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:

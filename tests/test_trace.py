@@ -229,10 +229,47 @@ def test_every_universal_office_has_nobility_data():
                 and (not f.get("nobility") or 0 in f["nobility"][:5])] == []
 
 
-def test_a_day_in_an_octave_is_not_cited_as_a_semidouble():
-    [d] = [d for d in built(1900)[0].decisions[datetime(1900, 5, 29)]
-           if d.loser == "in_8_Ascension_6"]
-    assert d.citations == ()
+def test_a_day_within_a_iii_order_octave_is_read_in_its_own_column():
+    for day, winner, loser, cell in (
+            ((1900, 5, 25), "gregoriivii", "in_8_Ascension_2", "Duplex minus"),
+            ((1900, 5, 29), "mariaemagdalenaedepazzis", "in_8_Ascension_6",
+             "Semiduplex")):
+        [d] = on(*day, loser, "commemorated")
+        assert d.winner == winner
+        assert d.citations == (f"OCC[{cell}, infra III ordinis]",)
+
+
+def pair(dynamic_rank, static_rank):
+    TRACE.clear()
+    PENDING.clear()
+    transferred_feasts.clear()
+    date = datetime(2026, 5, 17)
+    a, b = (Feast(id="in_8_Ascension_1" if r == 17 else i, date=date,
+                  rank_numeric=r, rank_verbose="sd", color="white")
+            for i, r in (("a", dynamic_rank), ("b", static_rank)))
+    winner = rank(a, b)
+    [d] = TRACE[date]
+    return winner.id, d
+
+
+def test_a_day_within_a_iii_order_octave_can_be_a_row():
+    # against an office that has only a column it is read, as TAB says, like a
+    # day within a common octave: a II class Sunday is kept
+    for ranks, sunday in (((8, 17), "a"), ((17, 8), "b")):  # either way round
+        winner, d = pair(*ranks)
+        assert winner == sunday
+        assert d.citations[:2] == (
+            "OCC[Dies infra Oct. communem, Dominica II classis]",
+            "TAB.octavae-iii-ordinis")
+
+
+def test_a_day_within_a_iii_order_octave_stays_the_column_against_a_feast():
+    # as the row it would be omitted under a II class Double; III order days
+    # are always at least commemorated
+    winner, d = pair(17, 10)
+    assert winner == "b"
+    assert d.outcome == "commemorated"
+    assert d.citations == ("OCC[Duplex II classis, infra III ordinis]",)
 
 
 def test_a_tie_that_da_2_1_would_decide_the_other_way_is_not_cited():

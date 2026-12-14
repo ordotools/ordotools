@@ -1304,7 +1304,7 @@ class TemporalData:
             },
             "8_Chritmas_f6": {
                 "id": "8_Chritmas_f6",
-                "rank": [16, "sd"],
+                "rank": [17, "sd"],
                 "color": "white",
                 "mass": {"int": "Puer natus est nobis", "glo": True, "cre": True, "pre": "et Comm de Nativitate"},
                 "com_1": {},
@@ -1526,7 +1526,7 @@ class TemporalData:
         return { # NOTE: there are duplicates, but does it matter?
             f"in_8_Ascension_{date}": {
                 "id": f"in_8_Ascension_{date}",
-                "rank": [16, "sd"],
+                "rank": [17, "sd"],
                 "color": "white",
                 "mass": {"int": "Viri galilæi", "glo": True, "cre": False, "pre": "de Ascensione"},
                 "com_1": {},

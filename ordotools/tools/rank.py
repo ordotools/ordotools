@@ -146,10 +146,8 @@ def is_day_in_octave(feast: Feast) -> bool:
 def unsupported(winner: Feast, loser: Feast, column: Feast, row: Feast) -> bool:
     """True when citing the table cell would mislead, so nothing is cited."""
     # rank 19 is the vigil and major feria class; some Doubles carry it, and a
-    # cell would then call them vigils. Rank 16 is Semidouble; some days within
-    # an octave carry it, and a cell would then call them Semidoubles
-    return any((f.rank_numeric == 19 and f.rank_verbose.startswith("d"))
-               or (f.rank_numeric == 16 and is_day_in_octave(f))
+    # cell would then call them vigils
+    return any(f.rank_numeric == 19 and f.rank_verbose.startswith("d")
                for f in (column, row))
 
 
@@ -163,9 +161,10 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     cited = []
     # TAB.octavae-iii-ordinis: III order octaves are preferred only to what a
     # common octave is preferred to, which is why their days are read in the
-    # "Dies infra Oct. communem" row or column
-    if any(f.rank_numeric == 18 and re.search(r"in_8_(SacredHeart|Ascension)", f.id)
-           for f in (one, two)):
+    # "Dies infra Oct. communem" row or column. A 17 day in the column has its
+    # own column and needs no such reason; the Sacred Heart days are still 18
+    if one.rank_numeric == 17 or any(
+            f.rank_numeric == 18 and "in_8_SacredHeart" in f.id for f in (one, two)):
         cited.append("TAB.octavae-iii-ordinis")
     if is_sunday(two):  # the column office really is a Sunday
         column = two.rank_numeric
@@ -312,6 +311,10 @@ def _rank(dynamic: Feast, static: Feast):
         # RG.5.1, as above, from the other side
         record(dynamic.date, "occurrence", "omitted", dynamic.id, static.id,
                ("RG.5.1",) if yields_as_ordinary_feria(static, dynamic) else ())
+    elif d == 17 and s not in group_one:
+        # TAB.octavae-iii-ordinis: the other office has no row, so the III
+        # order day is the row (read with the common octaves)
+        one, two = dynamic, static
     elif d in group_one and s in group_two:
         one, two = dynamic, static
     else:
@@ -334,7 +337,11 @@ def _rank(dynamic: Feast, static: Feast):
                 (11, 14,),      # Duplex majus
                 (15,),          # Duplex minus
                 (16,),          # Semiduplex
-                (18,),          # Dies infra Oct. communem.
+                # TAB.octavae-iii-ordinis: a day within a III order octave
+                # (17) is preferred only to what a common octave is preferred
+                # to, so as a row it is read with them; its own column (infra
+                # III ordinis) is used whenever the other office has a row
+                (17, 18,),      # Dies infra Oct. communem.
                 (19,),          # Vigilia
                 (20,),          # Dies Octava Simplex
                 (22,),          # Simplex

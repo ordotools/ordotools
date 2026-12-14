@@ -23,6 +23,10 @@ Ascension; the Tuesday's omission cites `RG.5.1`. Sample years: 44 days.
 Done 2026-12-13: every universal office has `nobility` values, and the marked
 rite digits are renumbered. Sample years: 42 days.
 
+Done 2026-12-14: days within the Ascension and Christmas octaves are rank 17,
+which the table now reads as a row and as a column; 644 decisions gained a
+citation and no day's result changed. Sample years: 42 days.
+
 **Start here:** decide the Seven Sorrows against `DA.2.1`(c) (below), then
 compare primary/secondary before personal dignity.
 
@@ -42,10 +46,11 @@ compare primary/secondary before personal dignity.
 
 Each needs its rule checked against the Latin first.
 
+- [x] **Ascension octave ranks:** `in_8_Ascension_*` and `8_Chritmas_f6` are 17.
+- [ ] **Sacred Heart octave days are 18, not 17** (`TAB.octavae-iii-ordinis`): a Double of the I class omits them instead of commemorating.
 - [x] **`nobility` data** for the universal calendar (sources in `nobility.md`; some values are judgement calls).
 - [ ] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
 - [ ] **Seven Sorrows of Passiontide** beats St Benedict and St Gabriel, against `DA.2.1`(c); the sample ordo agrees with the code. Find the rule.
-- [ ] **Days within the Ascension octave** (and `8_Chritmas_f6`) are rank 16, not 17; 644 decisions are uncited until then.
 - [x] **Document the six `nobility` numbers** against `DA.2.1`-`DA.2.2`: [docs/rubrics/nobility.md](docs/rubrics/nobility.md).
 - [ ] **Compare primary/secondary before personal dignity** (`DA.2.1` c, d), then cite `DA.2.1` on tie-breaks. Concurrence also needs "of the Lord" and "same Person".
 - [ ] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
