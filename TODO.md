@@ -37,8 +37,14 @@ Sorrows of Passiontide (12 days). Sample years: 46 days, the 4 new ones expected
 Done 2026-12-14: a transferred feast's octave is counted from its proper day
 (`DA.4.8`): 63 days in 1900-2100 are renumbered. Sample years: 46 days.
 
-**Start here:** `*_oct_7` is the octave day but is ranked as a day within the
-octave (under "Next").
+Done 2026-12-14: the octave day of a common octave is rank 13, a greater double
+(`DA.3.3`), with its own rite digit (`DA.2.1` a). 911 days in 1900-2100 change,
+8 of them in the office said (6 July, over a day within the Sacred Heart
+octave); the rest gain the octave day's commemoration or lose the seasonal
+orations. Sample years: 42 days (6 July now agrees in 1905, 1916, 1943, 2011).
+
+**Start here:** All Souls receives a commemoration that the rubrics forbid
+(under "Next").
 
 ## How to check
 
@@ -71,7 +77,12 @@ Each needs its rule checked against the Latin first.
 - [ ] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
 - [x] **Rogation days:** the Wednesday (Vigil of the Ascension) is now commemorated; the Monday already was, and the Tuesday is rightly omitted.
 - [x] **Octave of a transferred feast** is counted from its proper day (`DA.4.8`).
-- [ ] **`*_oct_7` is the octave day** but is ranked as a day within the octave (`nativitatejoannisbaptistae_oct_7`, 1 July 1943).
+- [x] **`*_oct_7` is the octave day** of a common octave and is ranked as one.
+- [ ] **Simple octaves** (`DA.3.4`): a sanctoral one would get days within the
+  octave and a wrong octave day (`expand_octaves`). No current data reaches it;
+  it needs a local calendar to test (octave day rank 20, simple rite).
+- [ ] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
+  makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
 - [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
 - [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
 - [ ] **Fidelium oration** overwrites a feria's second commemoration (`commemorations.fidelium`).
@@ -80,7 +91,7 @@ Each needs its rule checked against the Latin first.
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
-- [ ] **Sample-year test fails:** 34 of 64 years, 46 days.
+- [ ] **Sample-year test fails:** 34 of 64 years, 42 days.
 
 Rules not implemented at all:
 

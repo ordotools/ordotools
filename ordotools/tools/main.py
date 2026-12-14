@@ -54,11 +54,19 @@ class LiturgicalCalendar:
             new_date = start + days(i)
             if new_date <= feast.date:  # no octave before or on the feast
                 continue
+            nobility = feast.nobility
             if "communi" in feast.rank_verbose:
-                new_rank_n = 18
+                # DA.3.3: semidouble on the days within a common octave,
+                # greater double on the octave day
+                new_rank_n, new_rank_v = (13, "dm") if i == 7 else (18, "sd")
+                # DA.2.1 a, b: the octave day has its own rite (3, dm) and is
+                # not a day of rest, whatever the feast is. All zeros: unknown
+                if i == 7 and any(nobility):
+                    nobility = (3, 2, *nobility[2:])
             else:
-                new_rank_n = 18 if i < 6 else 13
-            new_rank_v = "sd"
+                # ponytail: wrong for a simple octave (DA.3.4); no current
+                # sanctoral data reaches this, see TODO.md
+                new_rank_n, new_rank_v = 18 if i < 6 else 13, "sd"
 
             new_feast = Feast(
                 id=f"{feast.id}_oct_{i}",
@@ -68,7 +76,7 @@ class LiturgicalCalendar:
                 color=feast.color,
                 mass_properties=feast.mass_properties,
                 vespers=feast.vespers,
-                nobility=feast.nobility,
+                nobility=nobility,
                 office_type=feast.office_type,
                 infra_octave_name=feast.infra_octave_name,
                 day_in_octave=i,

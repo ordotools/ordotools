@@ -305,3 +305,22 @@ def test_a_transferred_feast_keeps_its_octave_on_the_proper_days():
     assert days["06-26"] == ["nativitatejoannisbaptistae_oct_2"]
     assert days["07-01"] == ["nativitatejoannisbaptistae_oct_7"]
     assert days["07-02"] == []
+
+
+def test_the_octave_day_of_a_common_octave_is_a_greater_double():
+    # DA.3.3: semidouble on the days within, greater double on the octave day
+    cal = LiturgicalCalendar(2025, "Roman", "la")
+    john = next(f for f in cal.build() if f.id == "nativitatejoannisbaptistae")
+    ranks = {f.id[-1]: (f.rank_numeric, f.rank_verbose)
+             for f in cal.expand_octaves(john)}
+    assert ranks["6"] == (18, "sd")
+    assert ranks["7"] == (13, "dm")
+
+
+def test_a_common_octave_day_yields_to_the_sacred_heart_octave_day():
+    # DA.3.1, DA.2.1: both are greater doubles; the III order octave is nobler
+    # than the common one of Ss. Peter and Paul
+    day = next(f for f in LiturgicalCalendar(1962, "Roman", "la").build()
+               if f.date.strftime("%m-%d") == "07-06")
+    assert day.id == "8_SacredHeart"
+    assert [str(c.id) for c in day.commemorations] == ["petripauli_oct_7"]

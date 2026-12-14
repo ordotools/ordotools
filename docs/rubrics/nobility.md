@@ -96,6 +96,7 @@ as noblest.
 | 1 rite | `rank_verbose`; a feria labelled `s` is 7 |
 | 2 rest | `TAB.festa-feriata`; Sundays 1. St Mark and St Luke are not listed |
 | 3 octave | `cum Oct ...`; octave days and days within an octave take the feast's |
+| 1, 2 of a generated octave day | rite 3 (`dm`, `DA.3.3`) and rest 2, whatever the feast has (`expand_octaves()`); days within still keep the feast's, a known gap (`DA.3.3`, `DA.2.1` b; see TODO.md) |
 | 4 person | the title; 13 for Sundays, ferias, All Souls and the Vigil of All Saints |
 | 5 primary | `TAB.*-secundaria` for 2; Sundays, ferias and vigils 3; otherwise 1 |
 
