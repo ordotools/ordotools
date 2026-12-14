@@ -212,6 +212,14 @@ def rank(dynamic: Feast, static: Feast):
             transfer(other, f)
             return other
     result = _rank(dynamic, static)
+    # DA.7.3: All Souls commemorates no occurring feast or office, which is
+    # omitted if it cannot be transferred (on the 3rd too, DA.4.6). Done here
+    # because the table itself answers "commemorate"
+    if result is not None and result.id == ALL_SOULS:
+        for com in result.commemorations:
+            record(result.date, "occurrence", "omitted", ALL_SOULS,
+                   str(com.id), ("DA.7.3",))
+        result.commemorations.clear()
     for f, other in offered:
         if f.id in PENDING and f.id not in {q.id for q in transferred_feasts}:
             placed(f, other, result)

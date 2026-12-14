@@ -43,7 +43,11 @@ Done 2026-12-14: the octave day of a common octave is rank 13, a greater double
 octave); the rest gain the octave day's commemoration or lose the seasonal
 orations. Sample years: 42 days (6 July now agrees in 1905, 1916, 1943, 2011).
 
-**Start here:** All Souls receives a commemoration that the rubrics forbid
+Done 2026-12-14: All Souls commemorates nothing (`DA.7.3`): a day within the All
+Saints octave is dropped from it in all 201 years, on the 2nd or the 3rd. Sample
+years: 42 days.
+
+**Start here:** the Fidelium oration overwrites a feria's second commemoration
 (under "Next").
 
 ## How to check
@@ -86,7 +90,11 @@ Each needs its rule checked against the Latin first.
 - [ ] **Commemorations carried with a transferred office** (`RG.10.9`).
 - [ ] **Commemorations that vanish** when the office holding them is omitted or moved (1901-10-26: St Evaristus, on the vigil of Ss. Simon and Jude).
 - [ ] **Fidelium oration** overwrites a feria's second commemoration (`commemorations.fidelium`).
-- [ ] **All Souls** receives a commemoration (3 November 2025) that the rubrics forbid.
+- [x] **All Souls** commemorates nothing (`DA.7.3`).
+- [ ] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
+  transferred feasts of any rite): as rank 15 it loses to a greater Double in the
+  table, and `free_for_transfer()` lets a transferred feast land on it. No
+  universal feast does this; local calendars are untested.
 - [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
 - [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.

@@ -3,6 +3,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+import pytest
 import yaml
 
 from ordotools import LiturgicalCalendar
@@ -324,3 +325,15 @@ def test_a_common_octave_day_yields_to_the_sacred_heart_octave_day():
                if f.date.strftime("%m-%d") == "07-06")
     assert day.id == "8_SacredHeart"
     assert [str(c.id) for c in day.commemorations] == ["petripauli_oct_7"]
+
+
+@pytest.mark.parametrize("year, day", [(2026, "11-02"), (2025, "11-03")])
+def test_all_souls_commemorates_nothing(year, day):
+    # DA.7.3; DA.4.6 gives it the same rights when moved to the 3rd
+    cal, feasts = built(year)
+    souls = next(f for f in feasts if f.date.strftime("%m-%d") == day)
+    assert souls.id == "commemorationeomniumfideliumdefunctorum"
+    assert souls.commemorations == []
+    last = [d for date, d in everything(cal)
+            if date == souls.date and d.loser and "omniumsanctorum_oct" in d.loser]
+    assert (last[-1].outcome, last[-1].citations) == ("omitted", ("DA.7.3",))
