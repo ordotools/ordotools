@@ -1,3 +1,5 @@
+import threading
+
 from ordotools.tools.commemorations import seasonal_commemorations, MONTH
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
@@ -12,6 +14,14 @@ from ordotools.tools.repositories.translations_repo import TranslationsRepositor
 # DA.4.8: octaves counted from the feast as kept, not from its proper day. No
 # calendar has either octave (no data, and find_octave skips temporal ids)
 FROM_THE_FEAST = ("SNameJesus", "SNameJesu_8_Ste", "HolyFamily", "D_HolyFamily")
+
+
+# The transfer queue, the Fidelium list and the decision trace are module
+# globals, reset at the start of a build. One build at a time, so threads
+# cannot mix them up.
+# ponytail: builds are serialised, not parallel; per-build state on the
+# instance would allow parallel builds.
+_BUILD_LOCK = threading.RLock()
 
 
 class LiturgicalCalendar:
@@ -167,8 +177,10 @@ class LiturgicalCalendar:
                              cid, basis="supplied" if cid in stored else None)
 
     def build(self) -> list:
-        # ponytail: module globals reset per build; not thread-safe, move onto
-        # the instance if builds ever run concurrently
+        with _BUILD_LOCK:
+            return self._build()
+
+    def _build(self) -> list:
         transfers.clear()
         MONTH.clear()
         trace.reset()

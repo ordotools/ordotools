@@ -376,7 +376,8 @@ Before the rules, so that each rule is checked against the whole calendar.
 
 ## 7. Later
 
-- [ ] The transfer queue, Fidelium list and decision trace are module globals: not safe for concurrent builds.
+- [x] The transfer queue, Fidelium list and decision trace are module globals: not safe for concurrent builds.
+  `build()` now holds a lock, so builds run one at a time and threads cannot mix the state (`tests/test_concurrent_builds.py`). Not parallel: per-build state on the instance would be needed for that. No calendar results change.
 - [ ] **Fidelium oration** (`commemorations.fidelium`, a Mass oration): on the
   first free feria of a month it replaces the second seasonal oration. It never
   replaces a real commemoration (measured in all 7 calendars, 1900-2100);
