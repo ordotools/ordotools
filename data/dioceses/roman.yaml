@@ -1830,6 +1830,29 @@ feasts:
   - 1
   - 0
 
+- id: gordianiepimachi
+  name_translations:
+    la: Ss Gordiani et Epimachi Mm
+    en: Ss. Gordian and Epimachus, MM
+  date: 05-10
+  rank_verbose: s
+  rank_numeric: 22
+  color: red
+  office_type: false
+  mass_properties:
+    introit: Sancti tui
+    gloria: true
+    credo: false
+    preface: Communis
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 6
+  - 7
+  - 1
+  - 0
+
 - id: neriachilleidomitialae
   name_translations:
     la: Ss Nerei, Achillei at Domitialæ V atque Pancratii Mm

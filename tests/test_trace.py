@@ -713,3 +713,19 @@ def test_the_vigil_of_bartholomew_is_commemorated_with_st_philip_benizi():
     assert philip.id == "philippibenitii" and "vigiliabartholomaei" in commemorations
     assert "vigiliabartholomaei" in day_of(1908, 8, 22)[1]
     assert "vigiliabartholomaei" not in day_of(1908, 8, 23)[1]
+
+
+def test_gordian_and_epimachus_are_commemorated_after_st_anthony():
+    """10 May, 2026 (as in the sample ordo): the Sunday, with St Antoninus and
+    then Ss. Gordian and Epimachus (a Simple) commemorated."""
+    day, commemorations, _ = day_of(2026, 5, 10)
+    assert day.id == "D_Easter_5"
+    assert commemorations[:2] == ["antonini", "gordianiepimachi"]
+
+
+def test_a_simple_is_dropped_on_the_ascension():
+    """14 May, 2026: St Boniface (a Simple) gives way to a Double of the I class
+    and is not commemorated; the sample ordo only names him under the heading."""
+    day, commemorations, decisions = day_of(2026, 5, 14)
+    assert day.id == "Ascension" and "bonifatii" not in commemorations
+    assert [d.loser for d in decisions] == ["bonifatii"]

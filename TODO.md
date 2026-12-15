@@ -220,7 +220,11 @@ Before the rules, so that each rule is checked against the whole calendar.
   Added `vigiliabartholomaei` (`v`, rank 19, as the other common vigils):
   commemorated under St Philip Benizi on weekdays, anticipated to the Saturday
   when 23 August is a Sunday. Sample years: 34 days (unchanged).
-- [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
+- [x] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
+  Added `gordianiepimachi` (`s`, rank 22, as St Boniface): commemorated after St
+  Antoninus, as in the sample. St Boniface needed no change: a Simple gives way to
+  a Double of the I class and the sample ordo only names him in the heading, with
+  no commemoration (tested). Only 10 May changed in the snapshot.
 - [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
   instituted in 1954, and St Angela Merici is on 1 June, her later date.
 
