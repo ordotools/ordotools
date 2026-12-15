@@ -16,7 +16,32 @@ def sorted_feasts(one: Feast, two: Feast) -> list:
     return feasts
 
 
+BLESSED_VIRGIN = 2  # digit 4 of `nobility`: the person of a feast
+
+
+def same_person(one: Feast, two: Feast) -> bool:
+    """DA.4.7: two feasts, or a feast and an octave, of the same Person.
+
+    The data names a person only by kind (`nobility` digit 4: 8 is every
+    confessor bishop), so only the Blessed Virgin, one Person, can be told
+    here. Our Lady on Saturday is no feast of hers. Not told: Ss. Peter and
+    Paul (the Commemoration of St Paul within their octave), St Joseph and the
+    Baptist, whose feasts do not meet in the data; the Lord, whose feasts are
+    "diverse mysteries" and keep their commemoration (the exception of
+    DA.4.7).
+    """
+    return (all(len(f.nobility) > 3 and f.nobility[3] == BLESSED_VIRGIN
+                and f.id != "lady_saturday" for f in (one, two)))
+
+
 def commemorate(feast: Feast, commemoration: Feast) -> Feast:
+    # DA.4.7: of two feasts or an octave of the same Person, the nobler is
+    # kept and the commemoration of the other is omitted. What the other held
+    # still stays with the day
+    omit = same_person(feast, commemoration)
+    if omit:
+        record(feast.date, "occurrence", "omitted", feast.id,
+               commemoration.id, ("DA.4.7",))
     # Create a lightweight dictionary representation for the commemoration
     com_data = {
         "id": commemoration.id,
@@ -31,8 +56,9 @@ def commemorate(feast: Feast, commemoration: Feast) -> Feast:
     }
 
     # Append to the list instead of fixed slots
-    feast.commemorations.append(
-        Commemoration(commemoration.id, feast=commemoration))
+    if not omit:
+        feast.commemorations.append(
+            Commemoration(commemoration.id, feast=commemoration))
 
     # If the commemorated feast had its own commemorations, absorb them?
     # Logic in old code was feast.com_2 = commemoration.com_1

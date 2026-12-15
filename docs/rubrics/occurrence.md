@@ -65,6 +65,7 @@ calendar names the replacement itself.
 | The octave day of Corpus Christi (`NOT.13`, `DA.3.2`) | `rank()` |
 | The nobler office | `nobility()` in `rank.py`, from the six `nobility` numbers |
 | The universal primary I class before any particular feast; a Dedication, Title or principal Patron yields only to it (`DA.2.1`, the caution) | `caution()` in `rank.py`, ahead of the numbers ([nobility.md](nobility.md)) |
+| Two feasts, or a feast and an octave, of the same Person: the commemoration of the other is omitted (`DA.4.7`). Read as: whenever the table would commemorate one office under the other, both of Our Lady (`same_person()`; Our Lady on Saturday is not a feast of hers). Changes 22 August (Immaculate Heart over the octave day of the Assumption, all calendars) and 25 March on the Friday of Passion Week (the Annunciation no longer commemorates the Seven Sorrows). `DA.4.7` says the two feasts "cannot be transferred", which the Annunciation can; read here as the case where one is commemorated, since the other is then not transferred | `commemorate()` in `rank.py` |
 | Transfer to a later day | `transfer()` in `rank.py`; offered again in `cal_merger()` in `main.py` and at the end of `rank()` |
 | Days a transfer must skip (`DA.4.3`) | `free_for_transfer()` in `rank.py`, checked by `rank()` before the table: a Sunday, a I or II class Double, a privileged vigil. The other excluding offices are left to the table, which sends the feast on. All Souls goes to the 3rd regardless (`DA.4.6`) |
 | Octaves of sanctoral feasts | `find_octave()` in `main.py` |
@@ -87,7 +88,14 @@ calendar names the replacement itself.
 
 ## Not implemented, or not checked
 
-- `DA.4.7` (same Person), `DA.4.8`, `DA.5` (perpetual impediment), `DA.3.5`.
+- `DA.5` (perpetual impediment).
+- `DA.4.7` is done only for the Blessed Virgin (below). Not done: the feast
+  taking "the rite and privileges of the octave" when it is of a lower rite (no
+  such meeting in the data), and any Person but Our Lady: the data holds a kind
+  of person, not the Person (`nobility` digit 4), so Ss. Peter and Paul with the
+  Commemoration of St Paul (30 June, still commemorating the octave) are not
+  told. The Lord's feasts keep their commemoration, as `DA.4.7` excepts
+  "mysteria Domini diversa".
 - The `NOT` entries, except where the table itself gives their result, and the
   octave day of Corpus Christi in `NOT.13`.
 - `DA.2.1` is not yet cited for a tie-break (only for its opening caution): the

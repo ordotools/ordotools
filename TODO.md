@@ -265,7 +265,15 @@ Before the rules, so that each rule is checked against the whole calendar.
   `free_for_transfer()` refuses All Souls; tested in `tests/test_trace.py`. No
   calendar's result changed; the 2 Nov / 3 Nov omission of the All Saints octave
   now cites `DA.4.6` rather than `DA.7.3`.
-- [ ] `DA.4.7` two feasts of the same Person
+- [x] `DA.4.7` two feasts of the same Person
+  - Done 2026-12-15 for Our Lady only (`same_person()` in `rank.py`; the data
+    names a kind of person, not the Person): her commemoration is omitted
+    under another of her feasts. 208 days in 1900-2100 change (Roman): 22 Aug,
+    Immaculate Heart no longer commemorates the octave day of the Assumption
+    (201), and 25 March on a Friday of Passion Week no longer commemorates the
+    Seven Sorrows (7). Sample years: 114 days (unchanged). Left open, in
+    `occurrence.md`: Ss. Peter and Paul with St Paul; the lower-rite feast taking
+    the octave's rite. `tests/test_same_person.py`.
 - [ ] `DA.4.8` octave days of the Holy Name and Holy Family
 - [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
 - [ ] The `NOT` entries, except where the table already gives their result
