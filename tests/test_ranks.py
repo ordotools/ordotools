@@ -62,7 +62,8 @@ CLASSES = {
            thomae transfiguratione visitatione immaculaticordis
            1700 1800""",
     # TAB.duplicia-majora-primaria, of the Lord
-    11: "HolyFamily",
+    # (the Exaltation and the Dedication keep a minor Sunday: DA.4.2, NOT.10)
+    11: "HolyFamily exaltationecrucis dedicationesetripauli",
     # NOT.9: the Friday after the Ascension octave is read with the days within
     # a common octave (18); vigils of Epiphany are read as a minor Sunday
     12: "V_Epiphany",
@@ -94,15 +95,7 @@ CLASSES = {rank: ids.split() for rank, ids in CLASSES.items()}
 
 # Known wrong, repair deferred: id -> (rank it has, rank of its class, why).
 # Every entry is tested to be still wrong.
-EXCEPTIONS = {
-    "exaltationecrucis": (10, 11, "TAB.duplicia-majora-secundaria: a Greater "
-                          "Double of the Lord, `rank_verbose` `d II cl`. At 11 "
-                          "the table gives a minor Sunday the office; DA.4.2 "
-                          "and NOT.10 keep the feast. Needs that exception"),
-    "dedicationesetripauli": (10, 11, "TAB.duplicia-majora-primaria, and a "
-                              "Dedication is a feast of the Lord (DA.9.1): as "
-                              "exaltationecrucis"),
-}
+EXCEPTIONS = {}
 
 # In the data but never put on a day by `Temporal()`, so they reach no cell: the
 # Sunday within the Epiphany octave is always the Holy Family (`HolyFamily`),

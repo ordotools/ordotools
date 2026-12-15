@@ -282,7 +282,7 @@ Before the rules, so that each rule is checked against the whole calendar.
   first moves a feast on its own day; a local one (not in the Roman Breviary)
   then counts its octave from the day kept. No calendar has such a feast, so no
   result changes (sample years: 114 days, unchanged). `tests/test_perpetual_octave.py`.
-- [ ] The `NOT` entries, except where the table already gives their result
+- [x] The `NOT` entries, except where the table already gives their result
   - `DA.4.2`, `NOT.10`: a feast of nine lessons of the Lord (not its octave day)
     keeps a minor Sunday. Then `exaltationecrucis` and `dedicationesetripauli`
     can move from rank 10 `d II cl` to rank 11 `dm` (rite digit 3 in
@@ -290,6 +290,11 @@ Before the rules, so that each rule is checked against the whole calendar.
     a feast of the Lord, `DA.9.1`). Remove them from `EXCEPTIONS` in
     `tests/test_ranks.py`. Check the Dedication of St Mary ad Nives (person 2)
     again too.
+  - Done 2026-12-15: `is_greater_feast_of_the_lord()` in `rank.py`; both feasts
+    are rank 11 `dm`, `EXCEPTIONS` is empty. Only the rank number changes (201
+    days each, in all 8 calendars); office and commemorations are as before.
+    St Mary ad Nives is not of the Lord, so it stays. Sample years: 114 days
+    (unchanged). `tests/test_lord_on_sunday.py`; see `occurrence.md`.
 - [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
   implemented. Against a common octave day `nobility` would decide, and for the
   octave. No calendar in the data has an octave that reaches the Friday.

@@ -217,17 +217,22 @@ a day in 1900-2100, so they decide nothing.
 in `EXCEPTIONS` of `tests/test_ranks.py` with the rank it has now:
 
 - **The Exaltation of the Cross and the Dedication of the Basilicas of Peter and
-  Paul** are `d II cl`, rank 10. `TAB.duplicia-majora-secundaria` and
+  Paul** (corrected 2026-12-15): `TAB.duplicia-majora-secundaria` and
   `TAB.duplicia-majora-primaria` list them as Greater Doubles, as Divinum
   Officium does (`Duplex majus`); the Dedication is also a feast of the Lord
-  (`DA.9.1`, and Divinum Officium's `Festum Domini`), so both are rank 11. At 11
-  the table gives a minor Sunday the office, against `DA.4.2` ("quodvis Festum
-  novem Lectionum Domini") and `NOT.10`. Rank 10 gives the right result on those
-  Sundays (261 days each in the 9 calendars together, 1900-2100), and neither is ever
-  transferred, omits an octave day or is displaced in the data. Needs the
-  feasts of the Lord to be recognised in `_rank()` (the `NOT` item of TODO.md).
-  The same applies to the Dedication of St Mary ad Nives, rank 14 and person 2:
-  Divinum Officium gives it no `Festum Domini`, so it is left.
+  (`DA.9.1`). They are now `dm`, rank 11, rite digit 3. At 11 the table would
+  give a minor Sunday the office, against `DA.4.2` ("quodvis Festum novem
+  Lectionum Domini", not its octave day) and `NOT.10`, so `_rank()` makes an
+  exception (`is_greater_feast_of_the_lord()`): the feast keeps the Sunday, which
+  is commemorated, citing `DA.4.2` and `NOT.10`. The feasts are named, since the
+  data's `nobility` digit 4 names the Apostles for the Dedication. Only the rank
+  number changes in the 8 calendars, 1900-2100 (201 days each, both feasts): the
+  office and its commemorations were already right. The exception covers only
+  rank 11 (Sundays within privileged octaves, rank 9, are excepted by the same
+  paragraph). The Dedication of St Mary ad Nives, rank 14 and person 2, is not
+  of the Lord (Divinum Officium gives it no `Festum Domini`), so it is left;
+  Octave days of the Lord (`NOT.10`, privileged in the universal Church) are
+  excluded by `DA.4.2` itself and left to the table.
 - **Easter Monday and Tuesday, and the Triduum** are rank 1, the column of a
   Sunday of the I class. `TAB.duplicia-i-classis-primaria` lists them as primary
   Doubles of the I class and `TAB.feriae-privilegiatae` (and the I order octave)

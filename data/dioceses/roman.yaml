@@ -4278,8 +4278,8 @@ feasts:
   name_translations:
     la: In Exaltatione S Crucis
   date: 09-14
-  rank_verbose: d II cl
-  rank_numeric: 10
+  rank_verbose: dm
+  rank_numeric: 11
   color: red
   office_type: false
   mass_properties:
@@ -4289,7 +4289,7 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:  # docs/rubrics/nobility.md
-  - 2
+  - 3
   - 2
   - 6
   - 1
@@ -5485,8 +5485,8 @@ feasts:
   name_translations:
     la: In Dedicatione Basilicarum Ss Petri et Pauli App
   date: 11-18
-  rank_verbose: d II cl
-  rank_numeric: 10
+  rank_verbose: dm
+  rank_numeric: 11
   color: white
   office_type: false
   mass_properties:
@@ -5496,7 +5496,7 @@ feasts:
     preface: de Apostolis
   commemorations: []
   nobility:  # docs/rubrics/nobility.md
-  - 2
+  - 3
   - 2
   - 6
   - 5

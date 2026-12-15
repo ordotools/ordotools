@@ -196,6 +196,23 @@ def is_double_i_or_ii(feast: Feast) -> bool:
     return feast.rank_verbose.startswith("d") and "I cl" in feast.rank_verbose
 
 
+def is_minor_sunday(feast: Feast) -> bool:
+    """A Sunday per annum (rank 12; not within a privileged octave, rank 9)."""
+    return is_sunday(feast) and feast.rank_numeric == 12
+
+
+# Rank 11 is the Greater Doubles of the Lord (TAB.duplicia-majora-primaria). The
+# Dedication of the Basilicas of Peter and Paul is a feast of the Lord by DA.9.1
+# though its `nobility` digit 4 names the Apostles. HolyFamily is a Sunday.
+LORD_AT_11 = ("exaltationecrucis", "dedicationesetripauli")
+
+
+def is_greater_feast_of_the_lord(feast: Feast) -> bool:
+    """DA.4.2: a feast of nine lessons of the Lord, not an octave day (the
+    octave days are rank 13 and 4, so never rank 11)."""
+    return feast.rank_numeric == 11 and feast.id in LORD_AT_11
+
+
 def is_vigil(feast: Feast) -> bool:
     """The word "v", not the letter: "d, mtv" is a Double."""
     return "v" in feast.rank_verbose.split()
@@ -399,6 +416,16 @@ def _rank(dynamic: Feast, static: Feast):
             record(b.date, "occurrence", "commemorated", b.id, a.id,
                    ("NOT.13", "DA.3.2"))
             ranked = commemorate(b, a)
+
+    # DA.4.2, NOT.10, an exception to the table: a feast of nine lessons of the
+    # Lord (not its octave day) keeps a minor Sunday, which is commemorated.
+    # The table (a Greater Double against column 15) would give the Sunday the
+    # office.
+    for a, b in ((dynamic, static), (static, dynamic)):
+        if ranked is None and is_greater_feast_of_the_lord(a) and is_minor_sunday(b):
+            record(a.date, "occurrence", "commemorated", a.id, b.id,
+                   ("DA.4.2", "NOT.10"))
+            ranked = commemorate(a, b)
 
     # Major ferias and vigils
     if ranked is not None:
