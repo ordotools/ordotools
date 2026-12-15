@@ -211,6 +211,10 @@ Everything after this reads rank and `nobility`.
 Before the rules, so that each rule is checked against the whole calendar.
 
 - [ ] **Missing data:** the one feast of Hispaniae (31 July) has no id and is not built.
+  Blocked: the entry is an unnamed placeholder (empty name, `dm` rank 14, a copy of the
+  template) and no source here says which feast it is: nothing on Hispaniae in
+  `docs/rubrics/`, nor in Divinum Officium's `Kalendaria`, `Tempora` or `Transfer`
+  tables (31 July is St Ignatius, already `ignatii`). It needs the author to name the feast.
 - [ ] **Missing data:** the Vigil of St Bartholomew (23 August, with St Philip
   Benizi). Divinum Officium's 1888 calendar has it; check it under this regime.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
