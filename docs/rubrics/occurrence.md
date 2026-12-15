@@ -158,10 +158,63 @@ corrected on 2026-12-14:
   asks for the word `v` (`is_vigil()` in `rank.py`).
 - 150 weekdays after Pentecost were labelled `sd` at rank 23. They are `feria`.
 
+### Rank numbers against the Tabellae (audited 2026-12-15)
+
+Every office of the data (about a thousand entries) was placed in its class by
+[tabellae.md](tabellae.md), and its `rank_numeric` compared with the row and the
+column that `_rank()` reads for it. `tests/test_ranks.py` holds the lists. The
+cells the 9 calendars reach in 1900-2100 were also collected from the decisions
+(one row and one column per citation) and read against the same classes: no
+feria is read as the `Vigilia` row, no vigil as a feria.
+
+| Class (`TAB.*`) | Rank | Result |
+|---|---|---|
+| Sundays of the I and II class | 1, 8 | right |
+| Primary Doubles of the I class | 2, 5, 6 | right; St Melanius 6 → 5 (principal Patron, DA.9), no day changes |
+| Ferias, vigils and days within the I order octaves | 3 | right |
+| Octave day of a II order octave | 4 | the Epiphany's was 13 (the common octave day column); now 4 as Corpus Christi's. No day changes: nothing meets it on 13 January in any calendar |
+| Days within a II order octave | 9 | right. `D_Pent_2` is the Sunday within the Corpus Christi octave: rank 9, not 12, because `DA.4.2` excepts Sundays within privileged octaves from the feasts those octaves forbid |
+| Doubles of the II class | 10 | right, except two (below) |
+| Greater Doubles | 11, 13, 14 | right, except two (below) |
+| Minor Sundays and the Vigil of Epiphany | 12 | right |
+| Days within a III order or common octave | 17, 18 | right |
+| Doubles, Semidoubles | 15, 16 | follow `rank_verbose` |
+| Major ferias, vigils; simple octave days; Our Lady on Saturday; Simples; ferias | 19, 20, 21, 22, 23 | right |
+
+Not reached: `D_Epiphany`, `D_HolyFamily` and `p_Ascension_f6` are never put on
+a day in 1900-2100, so they decide nothing.
+
+**Wrong, and left wrong (the correct rank gives a wrong result today).** Each is
+in `EXCEPTIONS` of `tests/test_ranks.py` with the rank it has now:
+
+- **The Exaltation of the Cross and the Dedication of the Basilicas of Peter and
+  Paul** are `d II cl`, rank 10. `TAB.duplicia-majora-secundaria` and
+  `TAB.duplicia-majora-primaria` list them as Greater Doubles, as Divinum
+  Officium does (`Duplex majus`); the Dedication is also a feast of the Lord
+  (`DA.9.1`, and Divinum Officium's `Festum Domini`), so both are rank 11. At 11
+  the table gives a minor Sunday the office, against `DA.4.2` ("quodvis Festum
+  novem Lectionum Domini") and `NOT.10`. Rank 10 gives the right result on those
+  Sundays (261 days each in the 9 calendars together, 1900-2100), and neither is ever
+  transferred, omits an octave day or is displaced in the data. Needs the
+  feasts of the Lord to be recognised in `_rank()` (the `NOT` item of TODO.md).
+  The same applies to the Dedication of St Mary ad Nives, rank 14 and person 2:
+  Divinum Officium gives it no `Festum Domini`, so it is left.
+- **Easter Monday and Tuesday, and the Triduum** are rank 1, the column of a
+  Sunday of the I class. `TAB.duplicia-i-classis-primaria` lists them as primary
+  Doubles of the I class and `TAB.feriae-privilegiatae` (and the I order octave)
+  as privileged days, which is column 14 (rank 3, as `8Pent_f2` already is).
+  Rank 1 gives the Sunday column to a Simple (711 uncited commemorations of a
+  Simple on Easter Monday and Tuesday, in the 9 calendars together) and, in Rennes, to octave days of the local feasts (a
+  commemoration, which is right). At rank 3 the cell for a day within a common
+  octave is 0, and an octave day (St Patrick's, Australia) would take Holy
+  Thursday: needs `DA.3.5` (below, "A day within an octave displaces a Holy Week
+  feria").
+
 ### What the check does not cover
 
 Paragraphs were compared with outcomes only where the code cites them
 (`DA.4.1`-`DA.4.4`, `DA.4.6`, `RG.5.1`, `RG.8.1`,
-`TAB.octavae-iii-ordinis`). The table cell is
-cited as the code applies it; whether the rank numbers put each feast in the
-right cell has not been audited.
+`TAB.octavae-iii-ordinis`). The table cell is cited as the code applies it. The
+rank numbers were audited against the class lists, not the order in which
+`rank_verbose` was written: the rite of each Double, Semidouble and Simple (rank
+15, 16, 22) is checked only against its own label.

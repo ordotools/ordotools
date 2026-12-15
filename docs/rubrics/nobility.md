@@ -120,8 +120,8 @@ transferred one skips it (`DA.4.3`). Ss. Peter and Paul in Rennes are still the
 universal feast (rank 2), so against the Sacred Heart the caution is silent and
 the digits decide.
 
-**Open:** St Melanius, principal Patron, has rank 6 (see below), so the caution
-treats him as any other particular feast. No meeting in January depends on it.
+St Melanius, principal Patron, is rank 5 since 2026-12-15, so the caution now
+treats him as a Patron. No meeting in January depends on it.
 
 The caution governs the order of transfer too. The queue in `cal_merger()`
 sorts by `rank_numeric` first, which puts 2 before 5 and 5 before 6 and 7. The
@@ -169,9 +169,12 @@ That these feasts are proper rests on no rubric and no record of the diocese
 
 **Open:**
 
-- St Melanius is principal Patron but has `rank_numeric` 6, not 5. St Patrick
-  has 5, the class of a principal Patron or Title, yet rest digit 2. One of each
-  pair is wrong.
+- St Melanius, principal Patron, was `rank_numeric` 6 and is now 5 (2026-12-15,
+  [occurrence.md](occurrence.md)). St Patrick has 5, the class of a principal
+  Patron or Title, yet rest digit 2: he is patron of Ireland, not of the
+  dioceses that keep him. Which of the two is wrong needs the author.
+- `8_Epiphany` has octave digit 6 where `8_CorpusChristi` has 2; a II order
+  octave day has the feast's octave (`DA.2.1` b). Not changed (rank only).
 - `DA.2.2` also counts Sundays, ferias, vigils and privileged octaves as proper
   everywhere. Only the universal primary I class is so treated; no meeting in
   the data reaches the others, which earlier digits decide.

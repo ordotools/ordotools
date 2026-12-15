@@ -116,6 +116,16 @@ the 9 calendars, 1900-2100: no real meeting needs it, so it is tested with
 offices built by hand. St Melanius (rank 6) is not yet counted as a principal
 Patron. Sample years: 34 days (unchanged).
 
+Done 2026-12-15: every office's rank checked against the class lists of
+`tabellae.md` (`tests/test_ranks.py`; [occurrence.md](docs/rubrics/occurrence.md)).
+Two ranks corrected, no day's result changes in any of the 9 calendars,
+1900-2100 (only the number itself: 201 days of `8_Epiphany` in each, and St
+Melanius's day in Rennes): the octave day of the Epiphany is rank 4 (a II order
+octave, as Corpus Christi's), not 13, and St Melanius, principal Patron, is rank
+5, not 6. Sample years: 34 days (unchanged). Left wrong, since the right rank
+gives a wrong result until a rule is implemented: see the `NOT` and `DA.3.5`
+items below.
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -175,7 +185,10 @@ Everything after this reads rank and `nobility`.
   `is_primary_double_i_universal` treats it as the universal feast.
   Since 2026-12-15 the Sacred Heart takes that day (`DA.2.1` b, rest and octave
   digits), so another example is needed.
-- [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
+- [x] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
+  Done 2026-12-15, see Done above. Two Greater Doubles (the Exaltation of the
+  Cross, the Dedication of the Basilicas of Peter and Paul) and the Easter and
+  Triduum days are left at a wrong rank: `tests/test_ranks.py` `EXCEPTIONS`.
 
 ## 3. Cite what the corrected data decides
 
@@ -199,6 +212,9 @@ Before the rules, so that each rule is checked against the whole calendar.
 `DA.3.5` comes before the Holy Week feria; the trace fixes come before anything prints citations.
 
 - [ ] `DA.3.5` octaves omitted in certain seasons
+  - Then `8Easter_f2`, `8Easter_f3` and `de_Palm_f5`, `_f6`, `_fs` can move from
+    rank 1 to 3 (the privileged column, not the Sunday of the I class); see
+    `EXCEPTIONS` in `tests/test_ranks.py`.
 - [ ] **A day within an octave displaces a Holy Week feria** with no rule (local
   calendars: St Patrick, St Hermenegild in Rennes). The feria is lost and so is
   its commemoration (St Gabriel). Needs `DA.3.5`.
@@ -210,6 +226,13 @@ Before the rules, so that each rule is checked against the whole calendar.
 - [ ] `DA.4.8` octave days of the Holy Name and Holy Family
 - [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
 - [ ] The `NOT` entries, except where the table already gives their result
+  - `DA.4.2`, `NOT.10`: a feast of nine lessons of the Lord (not its octave day)
+    keeps a minor Sunday. Then `exaltationecrucis` and `dedicationesetripauli`
+    can move from rank 10 `d II cl` to rank 11 `dm` (rite digit 3 in
+    `nobility`; both are Greater Doubles in the Tabellae, and the Dedication is
+    a feast of the Lord, `DA.9.1`). Remove them from `EXCEPTIONS` in
+    `tests/test_ranks.py`. Check the Dedication of St Mary ad Nives (person 2)
+    again too.
 - [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
   implemented. Against a common octave day `nobility` would decide, and for the
   octave. No calendar in the data has an octave that reaches the Friday.

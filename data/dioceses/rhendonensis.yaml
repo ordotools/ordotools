@@ -57,7 +57,7 @@ feasts:
     fr: S Melaine
   date: 01-19
   rank_verbose: d I cl cum Oct communi
-  rank_numeric: 6
+  rank_numeric: 5
   color: white
   office_type: false
   mass_properties:
