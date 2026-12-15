@@ -295,9 +295,12 @@ Before the rules, so that each rule is checked against the whole calendar.
     days each, in all 8 calendars); office and commemorations are as before.
     St Mary ad Nives is not of the Lord, so it stays. Sample years: 114 days
     (unchanged). `tests/test_lord_on_sunday.py`; see `occurrence.md`.
-- [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
+- [x] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
   implemented. Against a common octave day `nobility` would decide, and for the
   octave. No calendar in the data has an octave that reaches the Friday.
+  - Done 2026-12-15: `_rank()` keeps the Friday and commemorates the octave day
+    (`NOT.9`); tested with made-up offices, `tests/test_friday_after_ascension_octave.py`.
+    No result changes; sample years: 114 days (unchanged).
 - [ ] **Simple octaves** (`DA.3.4`): a sanctoral one would get days within the
   octave and a wrong octave day (`expand_octaves`). No current data reaches it;
   it needs a local calendar to test (octave day rank 20, simple rite).

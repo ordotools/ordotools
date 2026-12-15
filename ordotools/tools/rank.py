@@ -70,6 +70,7 @@ def commemorate(feast: Feast, commemoration: Feast) -> Feast:
 
 
 transferred_feasts = []
+FRIDAY_AFTER_ASCENSION_OCTAVE = "de_Easter_6_f6"
 ALL_SOULS = "commemorationeomniumfideliumdefunctorum"
 
 
@@ -426,6 +427,17 @@ def _rank(dynamic: Feast, static: Feast):
             record(a.date, "occurrence", "commemorated", a.id, b.id,
                    ("DA.4.2", "NOT.10"))
             ranked = commemorate(a, b)
+
+    # NOT.9, an exception to the table: the Friday after the Ascension octave
+    # has the privileges of a day within a common octave, "sed haec illis
+    # praefertur". Against such a day the table (row and column 18) has no
+    # answer; the Friday is kept and the octave is commemorated.
+    for a, b in ((dynamic, static), (static, dynamic)):
+        if (ranked is None and a.id == FRIDAY_AFTER_ASCENSION_OCTAVE
+                and b.rank_numeric == 18 and is_day_in_octave(b)):
+            record(a.date, "occurrence", "commemorated", a.id, b.id, ("NOT.9",))
+            ranked = commemorate(a, b)
+            break
 
     # Major ferias and vigils
     if ranked is not None:

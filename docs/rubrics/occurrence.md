@@ -63,6 +63,7 @@ calendar names the replacement itself.
 | A commemoration stays with its day when the office holding it is omitted or moved, and is ranked again against the office kept (`RG.9.1`, `RG.9.2`, the table) | `release()` |
 | The Friday after the Ascension octave (`NOT.9`) | its `rank_numeric` 18 in `temporal_cycle.yaml`; cited by `supporting()` |
 | The octave day of Corpus Christi (`NOT.13`, `DA.3.2`) | `rank()` |
+| The Friday after the Ascension octave is preferred to a day within a common octave (`NOT.9`): the Friday is kept, the octave commemorated. No calendar reaches it | `_rank()` |
 | The nobler office | `nobility()` in `rank.py`, from the six `nobility` numbers |
 | The universal primary I class before any particular feast; a Dedication, Title or principal Patron yields only to it (`DA.2.1`, the caution) | `caution()` in `rank.py`, ahead of the numbers ([nobility.md](nobility.md)) |
 | Two feasts, or a feast and an octave, of the same Person: the commemoration of the other is omitted (`DA.4.7`). Read as: whenever the table would commemorate one office under the other, both of Our Lady (`same_person()`; Our Lady on Saturday is not a feast of hers). Changes 22 August (Immaculate Heart over the octave day of the Assumption, all calendars) and 25 March on the Friday of Passion Week (the Annunciation no longer commemorates the Seven Sorrows). `DA.4.7` says the two feasts "cannot be transferred", which the Annunciation can; read here as the case where one is commemorated, since the other is then not transferred | `commemorate()` in `rank.py` |
