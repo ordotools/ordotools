@@ -1,7 +1,8 @@
 from ordotools.tools.feast import Feast
 from ordotools.tools.feast import Commemoration
 from ordotools.tools.tables import OCCURRENCE, OCC_COLUMNS, OCC_ROWS
-from ordotools.tools.trace import PENDING, TRACE, record
+from dataclasses import replace
+from ordotools.tools.trace import PENDING, TRACE, basis_for, record
 import logging
 import re
 
@@ -358,6 +359,9 @@ def rank(dynamic: Feast, static: Feast):
     result = _rank(dynamic, static)
     if result is not None:
         for office in (dynamic, static):
+            if office is not result:
+                handed_over(office, result)
+        for office in (dynamic, static):
             if (office is not result
                     and office.id not in {c.id for c in result.commemorations}
                     and not displaced_by_no_rule(office, result.date)):
@@ -374,6 +378,20 @@ def rank(dynamic: Feast, static: Feast):
         if f.id in PENDING and f.id not in {q.id for q in transferred_feasts}:
             placed(f, other, result)
     return result
+
+
+def handed_over(office: Feast, result: Feast) -> None:
+    """An office that won earlier on this day (a transferred office then took
+    the day) is no longer the day's: what it decided is recorded for `result`.
+    The table cell was for `office`, so it is dropped; only RG.5.1, which rests
+    on the feria alone, stands for any feast."""
+    records = TRACE.get(result.date, [])
+    for i, d in enumerate(records):
+        if d.stage == "occurrence" and d.winner == office.id:
+            cited = (d.citations if d.citations == ("RG.5.1",)
+                     and result.rank_numeric not in (19, 23) else ())
+            records[i] = replace(d, winner=result.id, citations=cited,
+                                 basis=basis_for(cited), no_rule=False)
 
 
 def placed(feast: Feast, other: Feast, result: Feast) -> None:

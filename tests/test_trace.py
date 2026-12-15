@@ -196,7 +196,7 @@ def test_days_in_octaves_are_not_semidouble_feasts():
 def test_the_sacred_heart_octave_is_of_the_iii_order():
     # TAB.octavae-iii-ordinis: read in the "infra III ordinis" column, as the
     # days within the Christmas and Ascension octaves are
-    [d] = on(1943, 7, 3, "2_in_8_SacredHeart", "commemorated")
+    [d] = on(1946, 7, 3, "6_in_8_SacredHeart", "commemorated")
     assert d.citations == ("OCC[Semiduplex, infra III ordinis]",)
 
 

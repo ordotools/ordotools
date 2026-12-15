@@ -316,7 +316,13 @@ Before the rules, so that each rule is checked against the whole calendar.
   repeated (`tests/test_same_person.py`); no calendar result changes (snapshots
   and the 114 sample-year days unchanged). Other rules of occurrence are not
   applied to them.
-- [ ] Some in-between decision records name an office that is not the day's final one.
+- [x] Some in-between decision records name an office that is not the day's final one.
+  Done: when a transferred office takes the day from the one that had won it,
+  `handed_over()` (`rank.py`) gives that office's earlier records to the final
+  one. RG.5.1 (a feria yields) is kept; a table cell for the first office is
+  dropped, so the carried commemoration has no citation (`undecided`)
+  (`tests/test_in_between_records.py`). No day's result changes (snapshots and
+  the 114 sample-year days unchanged).
 - [ ] `unplaced` records do not carry `moved_from`.
 - [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).
 - [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
