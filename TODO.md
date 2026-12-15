@@ -91,7 +91,9 @@ Test noise and stray files stay out of commits, and citing an omission stops cha
 
 - [x] Running the tests rewrites `tests/performance_history.json`.
   The file is still written locally, but is now untracked and ignored.
-- [ ] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
+- [x] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
+  Deleted and ignored: `]` and 13,553 `.fuse_hidden` files (424 MB), all
+  committed in `9e4025f`, which still holds them in history.
 - [ ] A holder omitted by an uncited decision keeps its commemorations
   (`omitted_without_rule`), so citing an omission can change a result: diff all
   calendars after adding such a citation.
