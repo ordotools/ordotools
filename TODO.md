@@ -338,8 +338,14 @@ Before the rules, so that each rule is checked against the whole calendar.
 
 ## 6. Build the Office
 
-- [ ] **Concurrence** (Vespers of one day against the next): `CONC`, `DA.6`, `RG.11`, `NOT`. The table is transcribed; no code uses it.
+- [x] **Concurrence** (Vespers of one day against the next): `CONC`, `DA.6`, `RG.11`, `NOT`. The table is transcribed; no code uses it.
   - `NOT.9` also gives the Friday after the Ascension octave, and the Vigil of Pentecost, the privileges of a day within a common octave.
+  Done 2026-12-15: `concurrence(preceding, following)` in `concurrence.py`, with
+  `NOT.9`, `DA.6.2`/`NOT.10`, `DA.6.4`, `RG.11.2/3/8/9`, `NOT.12`, `NOT.15`;
+  `tests/test_concurrence.py`. Not called by the calendar, so no result changes
+  (snapshot unchanged). Left out (`NOT.11`, `NOT.13`, `NOT.14`, `RG.11.6`,
+  `RG.11.7`, the Triduum) and undecided cases: see
+  [concurrence.md](docs/rubrics/concurrence.md).
 - [ ] **Commemorations:** order per `DA.7.5`; which Hours per `DA.7` and `RG.9`.
 - [ ] **Office lines of the ordo:**
   - rank and colour

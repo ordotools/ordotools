@@ -19,7 +19,7 @@ Occurrence codes:
     7  Office of the nobler, commemoration of the other
     8  Office of the nobler, translation of the other
 
-Concurrence codes (not yet applied by any code):
+Concurrence codes (applied by concurrence.py):
     0  no such concurrence is possible
     1  all of the following, nothing of the preceding
     2  all of the preceding, nothing of the following

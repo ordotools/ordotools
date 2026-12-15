@@ -14,7 +14,8 @@ The sources the calendar and the ordo are built on, and how they are cited.
 `†` marks a correction of a scanning error. Corrections in the `DA`/`RG` files
 are explained in [editorial_notes.md](editorial_notes.md).
 
-Per stage: [occurrence.md](occurrence.md) (occurrence and transfer).
+Per stage: [occurrence.md](occurrence.md) (occurrence and transfer),
+[concurrence.md](concurrence.md) (Vespers of one day against the next).
 
 ## Which source wins
 
