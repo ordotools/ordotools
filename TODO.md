@@ -368,7 +368,9 @@ Before the rules, so that each rule is checked against the whole calendar.
   (sample years: 114 days, unchanged). What is left or undecided: see
   [office_lines.md](docs/rubrics/office_lines.md).
 - [x] Keep the Mass orations (ids `999xx`) out of the Office commemorations when printing.
-- [ ] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
+- [x] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
+  `ordo_latex()` / `python -m ordotools.tools.ordo_latex YEAR OUT.tex [--proof]`;
+  see [ordo_latex.md](docs/rubrics/ordo_latex.md) (Mass lines left out). No calendar result changes.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
 
 ## 7. Later
