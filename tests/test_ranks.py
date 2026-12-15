@@ -60,7 +60,7 @@ CLASSES = {
            maternitatebmv matthaei matthiae nativitatebmv philippijacobi
            purificatione sacratissimirosarii septemdolorum simonisjudae
            thomae transfiguratione visitatione immaculaticordis
-           1700 1800""",
+           mariaevirginisreginae 1700 1800""",
     # TAB.duplicia-majora-primaria, of the Lord
     # (the Exaltation and the Dedication keep a minor Sunday: DA.4.2, NOT.10)
     11: "HolyFamily exaltationecrucis dedicationesetripauli",

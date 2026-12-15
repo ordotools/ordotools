@@ -2194,10 +2194,33 @@ feasts:
   - 1
   - 0
 
+- id: mariaevirginisreginae
+  name_translations:
+    la: B Mariæ Virginis Reginæ
+    en: Queenship of the Blessed Virgin Mary
+  date: 05-31
+  rank_verbose: d II cl
+  rank_numeric: 10
+  color: white
+  office_type: false
+  mass_properties:
+    introit: Gaudeamus
+    gloria: true
+    credo: true
+    preface: de B Maria Virg
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 2
+  - 2
+  - 0
+
 - id: angelaemarciciae
   name_translations:
     la: S Angelæ Mariciæ V
-  date: 05-31  # the Queenship (1954) moved her to 1 June in 1955
+  date: 06-01
   rank_verbose: d
   rank_numeric: 15
   color: white
