@@ -67,8 +67,10 @@ Queenship is transferred; on 6 July the Sacred Heart octave day takes the day
 from the patron's on 5 (`DA.2.1` b, the octave digit). Sample years: 34 days
 (unchanged).
 
-**Start here:** correct the `nobility` values that differ from their
-definitions (under "Next").
+**Start here:** the unchecked items below are in order of execution: take the
+first `- [ ]` from the top. If it cannot be done (it needs the author, or a
+source that cannot be found), leave it unchecked, add an indented `Blocked:` line
+saying why, and take the next one without such a line.
 
 ## How to check
 
@@ -78,83 +80,90 @@ definitions (under "Next").
 
 ## Rules for all of this work
 
+- A wrong result needs its rule checked against the Latin first.
 - Very detailed documentation: Markdown, and a comment citing the rule where the code applies it.
 - A citation is recorded when the code decides. No supporting rule means `undecided`; never borrow a nearby one.
 - A change to results gets its own test, then `python -m tests.snapshot write`. Read the differences first (`dump YEAR` before and after).
 
-## Next: fix wrong results
+## 1. Make overnight runs safe
 
-Each needs its rule checked against the Latin first.
+Test noise and stray files stay out of commits, and citing an omission stops changing results.
 
-- [x] **Ascension octave ranks:** `in_8_Ascension_*` and `8_Chritmas_f6` are 17.
-- [x] **Sacred Heart octave days** are 17, so a I or II class Double commemorates them.
-- [x] **`nobility` data** for the universal calendar (sources in `nobility.md`; some values are judgement calls).
-- [x] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
-- [x] **Persons below the Evangelists** (`nobility` digits 6-12) compare as equal.
-- [ ] **A principal Patron or Dedication yields to the universal primary I class**
-  (`DA.2.1`, the caution): not enforced. In Rennes, Ss. Peter and Paul keep the
-  day from the Sacred Heart (29 June 1962). Enforce it only after the duplicate
-  below is solved, or Rennes' Peter and Paul is transferred beside itself.
+- [ ] Running the tests rewrites `tests/performance_history.json`.
+- [ ] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
+- [ ] A holder omitted by an uncited decision keeps its commemorations
+  (`omitted_without_rule`), so citing an omission can change a result: diff all
+  calendars after adding such a citation.
+
+## 2. Correct the data that decides precedence
+
+Everything after this reads rank and `nobility`.
+
+- [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
+- [ ] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
 - [ ] **A local feast does not replace the universal one:** in Rennes Ss. Peter
   and Paul (and its octave) commemorates itself, and every Australian calendar
   commemorates `patricii` under its own St Patrick. Needs a way to name the
   replaced feast (replacing by date would drop St Gregory under another feast).
   Do it before correcting Peter and Paul's rest digit or primary/secondary: the
   two copies would then tie, and argument order would decide 29 June.
-- [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
-  instituted in 1954, and St Angela Merici is on 1 June, her later date.
-- [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
-- [x] **Document the six `nobility` numbers** against `DA.2.1`-`DA.2.2`: [docs/rubrics/nobility.md](docs/rubrics/nobility.md).
-- [x] **Primary/secondary is compared before personal dignity** (`DA.2.1` c, d).
-- [ ] **Cite `DA.2.1` on tie-breaks**, once the data agrees with it. Concurrence also needs "of the Lord" and "same Person".
-- [ ] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
 - [ ] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including the rest digit of Peter and Paul, the Baptist, St Joseph and the Sacred Heart (`TAB.festa-feriata`), and primary/secondary 3 on older entries.
-- [x] **Octave day of Corpus Christi** yields to primary Doubles of the I class (`NOT.13`) and is commemorated (`DA.3.2`). The rest of `NOT.13` is not implemented.
-- [x] **Transfers (`DA.4.3`)** skip a Sunday, a I or II class Double and a privileged vigil.
-- [ ] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
-- [x] **Rogation days:** the Wednesday (Vigil of the Ascension) is now commemorated; the Monday already was, and the Tuesday is rightly omitted.
-- [x] **Octave of a transferred feast** is counted from its proper day (`DA.4.8`).
-- [x] **`*_oct_7` is the octave day** of a common octave and is ranked as one.
-- [ ] **Simple octaves** (`DA.3.4`): a sanctoral one would get days within the
-  octave and a wrong octave day (`expand_octaves`). No current data reaches it;
-  it needs a local calendar to test (octave day rank 20, simple rite).
 - [ ] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
-- [x] **Commemorations gained on the day** stay there when the office is transferred.
-- [ ] **A commemoration noted in a feast's own data** still travels with a
-  transferred feast (`RG.10.9`); no current data reaches it.
-- [x] **Commemorations that vanish** when the office holding them is omitted or moved.
+- [ ] **A principal Patron or Dedication yields to the universal primary I class**
+  (`DA.2.1`, the caution): not enforced. In Rennes, Ss. Peter and Paul keep the
+  day from the Sacred Heart (29 June 1962). Enforce it only after the duplicate
+  below is solved, or Rennes' Peter and Paul is transferred beside itself.
+- [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
+
+## 3. Cite what the corrected data decides
+
+- [ ] **Cite `DA.2.1` on tie-breaks**, once the data agrees with it. Concurrence also needs "of the Lord" and "same Person".
+- [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
+- [ ] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
+
+## 4. Add missing data
+
+Before the rules, so that each rule is checked against the whole calendar.
+
+- [ ] **Missing data:** the one feast of Hispaniae (31 July) has no id and is not built.
+- [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
+- [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
+  instituted in 1954, and St Angela Merici is on 1 June, her later date.
+
+## 5. Finish occurrence and transfer
+
+`DA.3.5` comes before the Holy Week feria; the trace fixes come before anything prints citations.
+
+- [ ] `DA.3.5` octaves omitted in certain seasons
 - [ ] **A day within an octave displaces a Holy Week feria** with no rule (local
   calendars: St Patrick, St Hermenegild in Rennes). The feria is lost and so is
   its commemoration (St Gabriel). Needs `DA.3.5`.
-- [ ] **Commemorations absorbed from a commemorated office** are copied to the
-  holder without being ranked against it (`commemorate()`).
-- [x] **Friday after the Ascension octave** ranks as a day within a common octave
-  (`NOT.9`, occurrence).
-- [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
-  implemented. Against a common octave day `nobility` would decide, and for the
-  octave. No calendar in the data has an octave that reaches the Friday.
-- [x] **All Souls** commemorates nothing (`DA.7.3`).
 - [ ] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
   transferred feasts of any rite): as rank 15 it loses to a greater Double in the
   table, and `free_for_transfer()` lets a transferred feast land on it. No
   universal feast does this; local calendars are untested.
-- [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
-- [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
-- [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
-- [ ] **Missing data:** the one feast of Hispaniae (31 July) has no id and is not built.
-- [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
-- [ ] **Sample-year test fails:** 29 of 64 years, 34 days.
-
-Rules not implemented at all:
-
 - [ ] `DA.4.7` two feasts of the same Person
 - [ ] `DA.4.8` octave days of the Holy Name and Holy Family
 - [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
-- [ ] `DA.3.5` octaves omitted in certain seasons
 - [ ] The `NOT` entries, except where the table already gives their result
+- [ ] **It is preferred to those days** (`NOT.9`, *haec illis praefertur*): not
+  implemented. Against a common octave day `nobility` would decide, and for the
+  octave. No calendar in the data has an octave that reaches the Friday.
+- [ ] **Simple octaves** (`DA.3.4`): a sanctoral one would get days within the
+  octave and a wrong octave day (`expand_octaves`). No current data reaches it;
+  it needs a local calendar to test (octave day rank 20, simple rite).
+- [ ] **A commemoration noted in a feast's own data** still travels with a
+  transferred feast (`RG.10.9`); no current data reaches it.
+- [ ] **Commemorations absorbed from a commemorated office** are copied to the
+  holder without being ranked against it (`commemorate()`).
+- [ ] Some in-between decision records name an office that is not the day's final one.
+- [ ] `unplaced` records do not carry `moved_from`.
+- [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).
+- [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
+- [ ] **Sample-year test fails:** 29 of 64 years, 34 days.
 
-## Then: build the Office
+## 6. Build the Office
 
 - [ ] **Concurrence** (Vespers of one day against the next): `CONC`, `DA.6`, `RG.11`, `NOT`. The table is transcribed; no code uses it.
   - `NOT.9` also gives the Friday after the Ascension octave, and the Vigil of Pentecost, the privileges of a day within a common octave.
@@ -169,15 +178,13 @@ Rules not implemented at all:
   - Compline A or B
   - seasonal hymn doxology notes
   - `(mtv)`, *mutatur tertius versus* (cited as `supplied`)
-- [ ] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
 - [ ] Keep the Mass orations (ids `999xx`) out of the Office commemorations when printing.
+- [ ] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
 
-## Later
+## 7. Later
 
-- [ ] **Mass**, as a second stage, from the Missal rubrics.
-- [ ] **Local propers:** a way to enter a church's Dedication (and its octave), Title and Patron, and the proper of a place (`DA.9`). The sample ordo cannot be reproduced without it.
-- [ ] **Martyrology notes** (`In Mart in 1 loco`).
+- [ ] The transfer queue, Fidelium list and decision trace are module globals: not safe for concurrent builds.
 - [ ] **Fidelium oration** (`commemorations.fidelium`, a Mass oration): on the
   first free feria of a month it replaces the second seasonal oration. It never
   replaces a real commemoration (measured in all 7 calendars, 1900-2100);
@@ -185,16 +192,30 @@ Rules not implemented at all:
   never runs (`strftime("%w") == 1` compares a string with a number), and the
   Friday after the Ascension octave gets no seasonal orations (gap between
   `easter_season_end` and `pentecost_season_start`).
+- [ ] **Local propers:** a way to enter a church's Dedication (and its octave), Title and Patron, and the proper of a place (`DA.9`). The sample ordo cannot be reproduced without it.
+- [ ] **Martyrology notes** (`In Mart in 1 loco`).
+- [ ] **Mass**, as a second stage, from the Missal rubrics.
 
-## Small things
+## Finished
 
-- [ ] A holder omitted by an uncited decision keeps its commemorations
-  (`omitted_without_rule`), so citing an omission can change a result: diff all
-  calendars after adding such a citation.
-- [ ] Some in-between decision records name an office that is not the day's final one.
-- [ ] `unplaced` records do not carry `moved_from`.
-- [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).
-- [ ] The transfer queue, Fidelium list and decision trace are module globals: not safe for concurrent builds.
-- [ ] Running the tests rewrites `tests/performance_history.json`.
-- [ ] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
-- [ ] Branch `breviary-rubrics` is not merged or pushed.
+- [x] **Ascension octave ranks:** `in_8_Ascension_*` and `8_Chritmas_f6` are 17.
+- [x] **Sacred Heart octave days** are 17, so a I or II class Double commemorates them.
+- [x] **`nobility` data** for the universal calendar (sources in `nobility.md`; some values are judgement calls).
+- [x] **`nobility` data for the local dioceses**, with `DA.2.2`(e).
+- [x] **Persons below the Evangelists** (`nobility` digits 6-12) compare as equal.
+- [x] **Document the six `nobility` numbers** against `DA.2.1`-`DA.2.2`: [docs/rubrics/nobility.md](docs/rubrics/nobility.md).
+- [x] **Primary/secondary is compared before personal dignity** (`DA.2.1` c, d).
+- [x] **Octave day of Corpus Christi** yields to primary Doubles of the I class (`NOT.13`) and is commemorated (`DA.3.2`). The rest of `NOT.13` is not implemented.
+- [x] **Transfers (`DA.4.3`)** skip a Sunday, a I or II class Double and a privileged vigil.
+- [x] **Rogation days:** the Wednesday (Vigil of the Ascension) is now commemorated; the Monday already was, and the Tuesday is rightly omitted.
+- [x] **Octave of a transferred feast** is counted from its proper day (`DA.4.8`).
+- [x] **`*_oct_7` is the octave day** of a common octave and is ranked as one.
+- [x] **Commemorations gained on the day** stay there when the office is transferred.
+- [x] **Commemorations that vanish** when the office holding them is omitted or moved.
+- [x] **Friday after the Ascension octave** ranks as a day within a common octave
+  (`NOT.9`, occurrence).
+- [x] **All Souls** commemorates nothing (`DA.7.3`).
+
+## Not for the loop
+
+- Branch `breviary-rubrics` is not merged or pushed (the author's decision).
