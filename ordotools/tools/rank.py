@@ -217,15 +217,15 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
     return tuple(cited)
 
 
-def omitted_without_rule(office: Feast, date) -> bool:
+def displaced_by_no_rule(office: Feast, date) -> bool:
     """Then nothing is really decided, and its commemorations are left alone.
     In the local calendars a day within an octave displaces a Holy Week feria
-    this way (DA.3.5 is not implemented); releasing the feria's commemoration
-    would give a Double the Office on Monday of Holy Week. The test is the
-    missing citation, so citing such an omission can change a result.
+    this way (the table cell is empty and DA.3.5 is not implemented); releasing
+    the feria's commemoration would give a Double the Office on Monday of Holy
+    Week. Citations are not read: they explain a result and never change one.
     """
-    return any(r.loser == office.id and r.outcome == "omitted"
-               and not r.citations for r in TRACE.get(date, ()))
+    return any(r.loser == office.id and r.no_rule
+               for r in TRACE.get(date, ()))
 
 
 def release(office: Feast, winner: Feast) -> Feast:
@@ -272,7 +272,7 @@ def rank(dynamic: Feast, static: Feast):
         for office in (dynamic, static):
             if (office is not result
                     and office.id not in {c.id for c in result.commemorations}
-                    and not omitted_without_rule(office, result.date)):
+                    and not displaced_by_no_rule(office, result.date)):
                 result = release(office, result)
     # DA.7.3: All Souls commemorates no occurring feast or office, which is
     # omitted if it cannot be transferred (on the 3rd too, DA.4.6). Done here
@@ -461,16 +461,18 @@ def _rank(dynamic: Feast, static: Feast):
             # RG.8.1: no Office of Our Lady on Saturday when an office of nine
             # lessons or a vigil occurs. The table shows this as an empty cell
             # (code 0), so the paragraph alone is cited.
-            if (ranking_result == 0 and loser.id == "lady_saturday"
-                    and (winner.rank_verbose.startswith(("d", "sd"))
-                         or "v" in winner.rank_verbose.split())):
+            saturday = (ranking_result == 0 and loser.id == "lady_saturday"
+                        and (winner.rank_verbose.startswith(("d", "sd"))
+                             or "v" in winner.rank_verbose.split()))
+            if saturday:
                 cited = ("RG.8.1",)
             # RG.9.2: a Simple on a vigil is only commemorated. The table has
             # no vigil column, so its "Feria major" cell would mislead.
             if (outcome == "commemorated" and loser.rank_numeric == 22
                     and "v" in winner.rank_verbose.split()):
                 cited = ("RG.9.2",)
-            record(winner.date, "occurrence", outcome, winner.id, loser.id, cited)
+            record(winner.date, "occurrence", outcome, winner.id, loser.id, cited,
+                   no_rule=ranking_result == 0 and not saturday)
 
         def transferred(winner, loser):
             decided("transferred", winner, loser)

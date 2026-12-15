@@ -31,6 +31,9 @@ class Decision:
     citations: tuple
     basis: str  # source, Part B only, uncertain, supplied, undecided
     moved_from: Optional[datetime] = None
+    # the table cell was empty and no named rule filled it (see release() in
+    # rank.py). Set where the office is ranked, never worked out from citations
+    no_rule: bool = False
 
 
 TRACE: dict = {}  # date -> [Decision]
@@ -55,8 +58,8 @@ def basis_for(citations) -> str:
 
 
 def record(date, stage, outcome, winner, loser, citations=(), moved_from=None,
-           basis=None) -> None:
+           basis=None, no_rule=False) -> None:
     citations = tuple(citations)
     TRACE.setdefault(date, []).append(Decision(
         stage, outcome, winner, loser, citations,
-        basis or basis_for(citations), moved_from))
+        basis or basis_for(citations), moved_from, no_rule))

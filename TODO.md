@@ -94,9 +94,12 @@ Test noise and stray files stay out of commits, and citing an omission stops cha
 - [x] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
   Deleted and ignored: `]` and 13,553 `.fuse_hidden` files (424 MB), all
   committed in `9e4025f`, which still holds them in history.
-- [ ] A holder omitted by an uncited decision keeps its commemorations
+- [x] A holder omitted by an uncited decision keeps its commemorations
   (`omitted_without_rule`), so citing an omission can change a result: diff all
   calendars after adding such a citation.
+  Now `displaced_by_no_rule`: the empty table cell marks the decision
+  (`Decision.no_rule`) and citations are not read. All 9 calendars are unchanged
+  for 1900-2100. The only such holders are Holy Week ferias (`DA.3.5`, below).
 
 ## 2. Correct the data that decides precedence
 

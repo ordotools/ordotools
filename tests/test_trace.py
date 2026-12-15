@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from ordotools import LiturgicalCalendar
+from ordotools.tools import rank as rank_module
 from ordotools.tools.feast import Feast
 from ordotools.tools.rank import precedence, rank, transferred_feasts
 from ordotools.tools.trace import DAGGER, PENDING, TRACE
@@ -458,3 +459,23 @@ def test_no_release_when_no_rule_displaced_the_holder():
     # feria with no rule; the feria's St Benedict must not take the Office
     feast, _, _ = day_of(1910, 3, 21, "Ad Melbournensis")
     assert feast.id != "benedicti"
+
+
+@pytest.mark.parametrize("year, diocese", [(1910, "Ad Melbournensis"),
+                                           (1908, "D. Rhendonensis")])
+def test_citing_an_omission_changes_no_result(monkeypatch, year, diocese):
+    # a citation explains a result, it must not decide one. Here every uncited
+    # omission is given a dummy citation
+    def results():
+        return [(f.date, f.id, [c.id for c in f.commemorations])
+                for f in LiturgicalCalendar(year, diocese, "la").build()]
+
+    def cite(date, stage, outcome, winner, loser, citations=(), **kwargs):
+        if outcome == "omitted":
+            citations = citations or ("TEST",)
+        record(date, stage, outcome, winner, loser, citations, **kwargs)
+
+    record = rank_module.record
+    uncited = results()
+    monkeypatch.setattr(rank_module, "record", cite)
+    assert results() == uncited
