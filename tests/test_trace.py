@@ -676,3 +676,20 @@ def test_a_tie_broken_by_the_characters_cites_da_2_1(one, two, cited):
 def test_a_tie_with_no_data_is_not_cited():
     _, d = meet(("a", 15, (0,) * 6), ("b", 15, (0,) * 6))
     assert d.citations == () and d.basis == "undecided"
+
+
+def test_a_vigil_over_a_per_annum_feria_cites_rg_6_1():
+    """RG.6.1: the Office is of the vigil. 727 such days in 1900-2100 had no
+    citation; RG.6.5 excepts only temporal vigils, which meet no such feria."""
+    vigils = {"vigiliajacobi", "vigiliaassumptionis", "vigiliaomniumsanctorum",
+              "vigiliasimonisjudae", "bigiliaandreae",
+              "vigilianativitatisjoannisbaptistae"}
+    seen = 0
+    for year in range(1900, 2101):
+        cal, _ = built(year)
+        for _, d in everything(cal):
+            if (d.winner in vigils and d.outcome == "omitted"
+                    and d.loser != "lady_saturday"):  # RG.8.1, cited already
+                seen += 1
+                assert d.citations == ("RG.6.1",) and not d.no_rule, d
+    assert seen == 727

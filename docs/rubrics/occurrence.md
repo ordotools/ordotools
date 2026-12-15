@@ -129,12 +129,22 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 
 | Winner | Loser | Outcome | Count | Example |
 |---|---|---|---|---|
-| 19 `v` | 23 `feria` | omitted | 727 | 1900-07-24: `vigiliajacobi` / `de_Pent_7_f3` |
+| (none) | | | | The 727 vigils over a feria are now cited (`RG.6.1`). |
 
 Notes on the table:
 
-- A vigil over an ordinary weekday: `RG.6.1` looks like the rule, but it has
-  not been verified and the code does not cite it.
+- A vigil over an ordinary weekday (727 days in 1900-2100, e.g. 1900-07-24
+  `vigiliajacobi` over `de_Pent_7_f3`) cites `RG.6.1`, verified 2026-12-15
+  against the Latin: "De Vigilia fit Officium in omnibus Vigiliis per annum ...
+  ubi in Kalendario adnotatur haec vox Vigilia", so the Office is the vigil's
+  (`RG.6.4`: the psalter of the feria, three lessons from the homily) and the
+  feria is not said. The table cell is empty, so the code cites the paragraph
+  alone, as for `RG.8.1`. The six vigils that meet a per annum feria are those
+  of James, the Assumption, All Saints, Simon and Jude, Andrew and the Baptist.
+  `RG.6.5` excepts the vigils of Pentecost, the Nativity, the Epiphany and the
+  Ascension, which are temporal and never meet such a feria. The qualifier
+  "que jejunantur" is not checked: `fasting.py` knows nothing of vigils, and
+  the data marks every vigil in the Calendar the same way. No result changes.
 - Equal ranks are settled by the [nobility](nobility.md) numbers or by nothing
   at all. `DA.2.1` is never cited.
 

@@ -496,8 +496,17 @@ def _rank(dynamic: Feast, static: Feast):
             if (outcome == "commemorated" and loser.rank_numeric == 22
                     and is_vigil(winner)):
                 cited = ("RG.9.2",)
+            # RG.6.1: on a vigil noted in the Calendar the Office is of the
+            # vigil, over an ordinary feria; the table cell is empty. Only
+            # the vigils per annum meet one (Pentecost, Christmas, the
+            # Epiphany and the Ascension, excepted by RG.6.5, are temporal).
+            vigil_over_feria = (ranking_result == 0 and is_vigil(winner)
+                                and loser.rank_numeric == 23)
+            if vigil_over_feria:
+                cited = ("RG.6.1",)
             record(winner.date, "occurrence", outcome, winner.id, loser.id, cited,
-                   no_rule=ranking_result == 0 and not saturday)
+                   no_rule=ranking_result == 0 and not saturday
+                   and not vigil_over_feria)
 
         def transferred(winner, loser):
             decided("transferred", winner, loser)

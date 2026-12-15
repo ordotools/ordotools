@@ -196,7 +196,10 @@ Everything after this reads rank and `nobility`.
   Done 2026-12-15: `nobility()` cites `DA.2.1` (digits 1-5) or `DA.2.2` (digit 6
   only) beside the cell; no day's result changes (snapshot unchanged). Concurrence
   has no code yet; noted in `nobility.md`.
-- [ ] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
+- [x] **Vigil over weekday:** verify `RG.6.1` and cite it (about 700 `undecided` records).
+  Done 2026-12-15: 727 records cite `RG.6.1`; no result changes (snapshot
+  unchanged); `tests/test_trace.py`. The "fasted" qualifier is not checked
+  (see `occurrence.md`).
 - [ ] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
 
 ## 4. Add missing data
