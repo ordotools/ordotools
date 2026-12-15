@@ -93,6 +93,14 @@ commemorated (decided 2026-12-14, following the text of `DA.2.1`). Divinum
 Officium and the sample years keep the Seven Sorrows. **Open:** a special rubric
 may let it outrank them; none has been found.
 
+A tie broken by the characters cites `DA.2.1` (digits 1 to 5), or `DA.2.2` when
+only digit 6 differs, beside the table cell (since 2026-12-15). Only feasts with
+data are cited. In 1900-2100 the 33 ties (all in the universal calendar) are
+decided by digits that agree with the text (rest, octave, primary or secondary).
+**Concurrence** has no code yet; when it does, it needs two more things: whether
+the office is of the Lord, and whether the two have the same Person, and must
+leave digit 6 out.
+
 ## The caution that opens `DA.2.1`
 
 Before the characters, `DA.2.1` sets a caution: the primary Doubles of the I

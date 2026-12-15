@@ -358,7 +358,8 @@ def test_the_caution_is_silent_between_universal_feasts():
     # the secondary feast (which has the better octave digit in this pair)
     kept, d = meet(("annuntiatione", 2, (1, 2, 6, 2, 1, 0)),
                    ("pretiosissimisanguinis", 2, (1, 1, 4, 1, 2, 0)))
-    assert kept == "pretiosissimisanguinis" and "DA.2.1" not in d.citations
+    # (cited as DA.2.1 all the same, as a tie-break)
+    assert kept == "pretiosissimisanguinis" and d.citations[-1] == "DA.2.1"
 
 
 def test_a_dedication_is_still_ranked_by_the_table():
@@ -417,7 +418,7 @@ def test_primary_comes_before_personal_dignity():
                              (1902, 21, "benedicti")):
         [d] = on(year, 3, day, "SevenSorrows", "commemorated")
         assert d.winner == saint
-        assert d.citations == ("OCC[Duplex majus, Duplex majus]",)
+        assert d.citations == ("OCC[Duplex majus, Duplex majus]", "DA.2.1")
 
 
 def test_st_joseph_still_outranks_the_seven_sorrows():
@@ -658,3 +659,20 @@ def test_every_replaced_feast_exists():
     replaced = [f["replaces"] for feasts in data.values() for f in feasts
                 if "replaces" in f]
     assert len(replaced) == 7 and set(replaced) <= universal
+
+
+@pytest.mark.parametrize("one, two, cited", [
+    # digits 1 to 5 decide: DA.2.1 (a) to (d)
+    (("a", 15, (4, 2, 6, 8, 1, 0)), ("b", 15, (5, 2, 6, 7, 1, 0)), "DA.2.1"),
+    (("a", 15, (4, 2, 6, 8, 2, 0)), ("b", 15, (4, 2, 6, 7, 1, 0)), "DA.2.1"),
+    # only digit 6 differs: DA.2.2 (e)
+    (("a", 15, (4, 2, 6, 8, 1, 1)), ("b", 15, (4, 2, 6, 8, 1, 0)), "DA.2.2"),
+])
+def test_a_tie_broken_by_the_characters_cites_da_2_1(one, two, cited):
+    _, d = meet(one, two)
+    assert d.citations[-1] == cited and d.basis == "source"
+
+
+def test_a_tie_with_no_data_is_not_cited():
+    _, d = meet(("a", 15, (0,) * 6), ("b", 15, (0,) * 6))
+    assert d.citations == () and d.basis == "undecided"

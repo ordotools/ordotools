@@ -124,12 +124,18 @@ def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
         # zeros means the feast has no data at all, and then nothing was really
         # decided, unless by the caution, which does not read the numbers.
         known = any(one.nobility) and any(two.nobility)
+        # DA.2.1 (a) to (d) are the first five digits of precedence(); (e) is
+        # the last, DA.2.2. The data agrees with them (nobility.md,
+        # tests/test_nobility.py), so a tie broken by the characters cites
+        # them. The caution is DA.2.1 too and comes first.
+        cites = ("DA.2.1",) if cautioned else ()
+        if known and not cautioned:
+            cites = ("DA.2.2",) if decisive == len(keys[0]) - 1 else ("DA.2.1",)
         record(winner.date, "occurrence",
                "commemorated" if handler == 7 else "transferred",
                winner.id, loser.id,
-               (cell if known or cautioned else ())
-               + (("DA.2.1",) if cautioned else ()))
-    for first, second in zip(*keys):
+               (cell if known or cautioned else ()) + cites)
+    for decisive, (first, second) in enumerate(zip(*keys)):
         if first < second:
             if handler == 7:
                 decided(one, two)
