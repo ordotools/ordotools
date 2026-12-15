@@ -225,8 +225,14 @@ Before the rules, so that each rule is checked against the whole calendar.
   Antoninus, as in the sample. St Boniface needed no change: a Simple gives way to
   a Double of the I class and the sample ordo only names him in the heading, with
   no commemoration (tested). Only 10 May changed in the snapshot.
-- [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
+- [x] **The Queenship of Our Lady (31 May) is in the calendar** but was
   instituted in 1954, and St Angela Merici is on 1 June, her later date.
+  Removed `mariaevirginisreginae` and moved St Angela Merici to 31 May (as
+  Divinum Officium's 1888 calendar, which also commemorates St Petronilla there;
+  she is not in the database yet). Test `test_angela_merici_is_on_31_may...`.
+  Sample years: 114 days (was 34): the sample ordo is of the later calendar,
+  with the Queenship on 31 May and Angela on 1 June, so it disagrees on those days.
+  Results not forced.
 
 ## 5. Finish occurrence and transfer
 

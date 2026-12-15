@@ -729,3 +729,14 @@ def test_a_simple_is_dropped_on_the_ascension():
     day, commemorations, decisions = day_of(2026, 5, 14)
     assert day.id == "Ascension" and "bonifatii" not in commemorations
     assert [d.loser for d in decisions] == ["bonifatii"]
+
+
+def test_angela_merici_is_on_31_may_and_the_queenship_is_not_kept():
+    """The Queenship was instituted in 1954 (first kept 1955), outside this
+    regime; until then St Angela Merici had 31 May (Divinum Officium's 1888
+    calendar). 31 May 1904 is a Tuesday after Pentecost."""
+    day, _, _ = day_of(1904, 5, 31)
+    assert day.id == "angelaemarciciae"
+    assert day_of(1904, 6, 1)[0].id != "angelaemarciciae"
+    ids = {f.id for f in built(1904)[1]}
+    assert "mariaevirginisreginae" not in ids

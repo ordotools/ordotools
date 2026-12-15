@@ -59,7 +59,7 @@ CLASSES = {
            maternitatebmv matthaei matthiae nativitatebmv philippijacobi
            purificatione sacratissimirosarii septemdolorum simonisjudae
            thomae transfiguratione visitatione immaculaticordis
-           mariaevirginisreginae 1700 1800""",
+           1700 1800""",
     # TAB.duplicia-majora-primaria, of the Lord
     11: "HolyFamily",
     # NOT.9: the Friday after the Ascension octave is read with the days within

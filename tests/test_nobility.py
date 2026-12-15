@@ -37,7 +37,7 @@ SECONDARY = set("""
     mbvmercede apparitionemichaelisarch cathedraepetri cathedrapetri
     conversiopauli commemorationepauli joannisanteportamlatinam
     impressionestigmatumfrancisci inventionestephani immaculaticordis
-    mariaevirginisreginae 200 1800
+    200 1800
 """.split())
 
 # Sundays, ferias and vigils are neither primary nor secondary. D_Epiphany,
