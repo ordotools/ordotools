@@ -703,3 +703,13 @@ def test_two_waiting_transfers_the_more_solemn_goes_first(year, philip, mark):
     days = {f.id: f.date for f in built(year)[1]}
     assert (days["philippijacobi"].month, days["philippijacobi"].day) == (5, philip)
     assert (days["marci"].month, days["marci"].day) == (5, mark)
+
+
+def test_the_vigil_of_bartholomew_is_commemorated_with_st_philip_benizi():
+    """23 August has two entries: Philip Benizi (a Double) and the vigil, a
+    common vigil (DA.7.2), commemorated under a Double. On a Sunday (1908) the
+    vigil is anticipated to the Saturday (NOT.3, RG.6.1)."""
+    philip, commemorations, _ = day_of(1909, 8, 23)
+    assert philip.id == "philippibenitii" and "vigiliabartholomaei" in commemorations
+    assert "vigiliabartholomaei" in day_of(1908, 8, 22)[1]
+    assert "vigiliabartholomaei" not in day_of(1908, 8, 23)[1]

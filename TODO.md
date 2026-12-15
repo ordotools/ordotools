@@ -215,8 +215,11 @@ Before the rules, so that each rule is checked against the whole calendar.
   template) and no source here says which feast it is: nothing on Hispaniae in
   `docs/rubrics/`, nor in Divinum Officium's `Kalendaria`, `Tempora` or `Transfer`
   tables (31 July is St Ignatius, already `ignatii`). It needs the author to name the feast.
-- [ ] **Missing data:** the Vigil of St Bartholomew (23 August, with St Philip
+- [x] **Missing data:** the Vigil of St Bartholomew (23 August, with St Philip
   Benizi). Divinum Officium's 1888 calendar has it; check it under this regime.
+  Added `vigiliabartholomaei` (`v`, rank 19, as the other common vigils):
+  commemorated under St Philip Benizi on weekdays, anticipated to the Saturday
+  when 23 August is a Sunday. Sample years: 34 days (unchanged).
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
 - [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
   instituted in 1954, and St Angela Merici is on 1 June, her later date.
