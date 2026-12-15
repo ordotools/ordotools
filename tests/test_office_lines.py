@@ -154,3 +154,9 @@ def test_every_day_of_a_year_has_every_line():
                      "vespers", "compline"):
             line = getattr(o, name)
             assert line.text is not None and line.basis, (a.date, name)
+
+
+def test_office_commemorations_drop_mass_orations():
+    from ordotools.tools.commemorations import office_commemorations
+    saint = feast("s", 8, "sd", coms=[feast("99907", 23, "feria"), feast("42", 8, "sd")])
+    assert [c.id for c in office_commemorations(saint)] == ["42"]

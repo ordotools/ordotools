@@ -367,7 +367,7 @@ Before the rules, so that each rule is checked against the whole calendar.
   `tests/test_office_lines.py`. Not called by the calendar, so no result changes
   (sample years: 114 days, unchanged). What is left or undecided: see
   [office_lines.md](docs/rubrics/office_lines.md).
-- [ ] Keep the Mass orations (ids `999xx`) out of the Office commemorations when printing.
+- [x] Keep the Mass orations (ids `999xx`) out of the Office commemorations when printing.
 - [ ] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
 

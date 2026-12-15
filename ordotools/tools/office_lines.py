@@ -19,6 +19,7 @@ from ordotools.tools.concurrence import (
     DI, DII, DMAJ, DMIN, EPIPHANY_VIGIL, FERIA, FRIDAY_AFTER_ASCENSION_OCTAVE,
     INFRA_COMM, INFRA_PRIV, LADY, OCT_COMM, OCT_PRIV, SD, SEASONAL_FERIAS,
     SIMPLE, SUNDAY, VIGIL_OF_PENTECOST, classify, concurrence, octave_of)
+from ordotools.tools.commemorations import office_commemorations
 from ordotools.tools.feast import Feast
 from ordotools.tools.helpers import days, easter
 from ordotools.tools.trace import basis_for
@@ -145,9 +146,7 @@ def _commemorated(day: Feast) -> list:
     """The offices commemorated with `day` (not the Mass orations 999xx, nor
     what has no office), in the order of DA.7.5."""
     offices = []
-    for c in day.commemorations:
-        if str(c.id).startswith("999"):
-            continue
+    for c in office_commemorations(day):
         o = _office(c, day.date)
         if o is not None:
             offices.append(o)
