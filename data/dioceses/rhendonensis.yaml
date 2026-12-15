@@ -466,12 +466,19 @@ feasts:
   - 1
 
 - id: 2100
+  replaces: petripauli
   name_translations:
     la: Ss Petri et Pauli Aa Titul Eccl Cathedr et Patr Princ Civitatis Rhedonensis
+    en: Sts. Peter and Paul, App.
     fr: S Pierre et S Paul, Titulaires de la Cathedrale, et Patrons Principaux de la Ville de Rennes
+  infra_oct_name:
+    la: Ss Petri et Pauli App
+    en: Sts. Peter and Paul, App.
+    fr: S Pierre et S Paul
   date: 06-29
   rank_verbose: d I cl cum Oct communis
-  rank_numeric: 5
+  # still the universal Church's primary Double of the I class (NOT.13, DA.2.2 e)
+  rank_numeric: 2
   color: red
   office_type: false
   mass_properties:

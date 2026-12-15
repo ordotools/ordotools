@@ -29,6 +29,30 @@ Rank 17 (`*_in_8_SacredHeart`, `in_8_Ascension_*`, `S_8_Ascension`,
   Oct. communem`, as `TAB.octavae-iii-ordinis` prefers it only to what a common
   octave is preferred to. In 1900-2100 the universal calendar never does this.
 
+## A local feast that replaces a universal one
+
+Some local feasts are not a second office but the universal feast kept at a
+higher rank or with local titles: Ss. Peter and Paul in Rennes, St Patrick in
+Australia. The local entry names the universal one in its data:
+
+```yaml
+- id: 2100
+  replaces: petripauli
+```
+
+`get_feasts_for_date()` (`repositories/feasts_repo.py`) then leaves the named
+feast, and so its octave, out of that diocese's calendar. It is named by id and
+not found by date: St Paul of Leon shares 12 March with St Gregory, who stays.
+This is how the data is modelled, not an occurrence decision, so nothing is
+recorded or cited.
+
+The replacing entry carries its own rank. Where the feast replaced is a primary
+Double of the I class of the universal Church it keeps `rank_numeric` 2
+(`NOT.13` and `DA.2.2` e read that rank), as Peter and Paul does in Rennes.
+
+A country's entries are not merged into its dioceses, so each Australian
+calendar names the replacement itself.
+
 ## What applies each rule
 
 | Rule | Code |

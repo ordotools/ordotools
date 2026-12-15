@@ -3,6 +3,7 @@ country: Universal
 feasts:
 
 - id: australiapatricii
+  replaces: patricii
   name_translations:
     la: S Patricii EC
     en: St. Patrick, BpC

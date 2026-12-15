@@ -80,6 +80,25 @@ Done 2026-12-14: the days within the Ascension and Corpus Christi octaves have
 rite digit 5 (`sd`, `RG.2.1`) instead of the old 9. No result changes in any
 calendar, 1900-2100. Sample years: 34 days (unchanged).
 
+Done 2026-12-15: a local feast can name the universal one it replaces
+(`replaces`), which then leaves that calendar with its octave. In the six
+Australian calendars `patricii` is no longer commemorated on 17 March (201 days
+each). In Rennes the universal Peter and Paul no longer doubles the local one,
+nor is transferred beside it; 1164 days in 1900-2100 change:
+
+- 205 change office: 151 on 30 June (St Paul is back), 38 on 3 July (St Leo II),
+  8 on 30 June (Sacred Heart octave day), 4 on 30 June (Corpus Christi octave
+  and its octave day), 4 on 29 June (`2100` instead of `petripauli`).
+- 197 change only their rank number (29 June).
+- 762 only lose a duplicate `petripauli_oct_*` commemoration.
+
+The local entry takes rank 2 (still the universal primary I class, `NOT.13`)
+and gains `infra_oct_name`, so its octave stays named (839 unnamed days before,
+526 now, all from other octaves). From 28 June to 7 July Rennes now matches the
+Roman calendar except 29-30 June in years like 1962, where its Peter and Paul
+keeps the day from the Sacred Heart, as before. Roman and Hispaniae are
+unchanged. Sample years: 34 days (unchanged).
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -120,19 +139,21 @@ Everything after this reads rank and `nobility`.
 
 - [x] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [x] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
-- [ ] **A local feast does not replace the universal one:** in Rennes Ss. Peter
+- [x] **A local feast does not replace the universal one:** in Rennes Ss. Peter
   and Paul (and its octave) commemorates itself, and every Australian calendar
   commemorates `patricii` under its own St Patrick. Needs a way to name the
   replaced feast (replacing by date would drop St Gregory under another feast).
   Do it before correcting Peter and Paul's rest digit or primary/secondary: the
   two copies would then tie, and argument order would decide 29 June.
+  Local entries now say `replaces: <id>` (see `occurrence.md`).
 - [ ] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including the rest digit of Peter and Paul, the Baptist, St Joseph and the Sacred Heart (`TAB.festa-feriata`), and primary/secondary 3 on older entries.
 - [ ] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
 - [ ] **A principal Patron or Dedication yields to the universal primary I class**
   (`DA.2.1`, the caution): not enforced. In Rennes, Ss. Peter and Paul keep the
-  day from the Sacred Heart (29 June 1962). Enforce it only after the duplicate
-  below is solved, or Rennes' Peter and Paul is transferred beside itself.
+  day from the Sacred Heart (29 June 1962).
+  Re-check this example: Rennes' Peter and Paul is now rank 2, so
+  `is_primary_double_i_universal` treats it as the universal feast.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 
 ## 3. Cite what the corrected data decides

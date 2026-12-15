@@ -3,6 +3,7 @@ country: australiae
 feasts:
 
 - id: rockpatricii
+  replaces: patricii
   name_translations:
     la: S Patricii EC
     en: St. Patrick, BpC

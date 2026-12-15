@@ -529,3 +529,59 @@ def test_a_double_on_a_sunday_is_not_anticipated_like_a_vigil():
     assert "philippibenitii" in day_of(1908, 8, 23)[1]
     saturday, commemorations, _ = day_of(1908, 8, 22)
     assert "philippibenitii" not in [saturday.id, *commemorations]
+
+
+AUSTRALIAN = ["Australiae", "D. Bathursten", "D. Lismoren", "D. Maitlanden",
+              "Ad Melbournensis", "D. Rockhamptonen"]
+
+
+def offices_and_commemorations(year, diocese):
+    """date -> ids of the office said and of everything commemorated"""
+    return {f.date: [f.id, *(str(c.id) for c in f.commemorations)]
+            for f in LiturgicalCalendar(year, diocese, "la").build()}
+
+
+@pytest.mark.parametrize("year", [1962, 2000])
+def test_rennes_peter_and_paul_replaces_the_universal_feast_and_octave(year):
+    days = offices_and_commemorations(year, "D. Rhendonensis")
+    assert days[datetime(year, 6, 29)][0] == "2100"
+    assert [i for ids in days.values() for i in ids
+            if i.startswith("petripauli")] == []
+
+
+def test_the_replacing_feast_keeps_the_universal_rank():
+    # NOT.13: in 2000 the octave day of Corpus Christi is 29 June, and yields
+    # to Peter and Paul as a primary Double of the I class of the universal
+    # Church, which it still is under the local titles
+    days = offices_and_commemorations(2000, "D. Rhendonensis")
+    assert days[datetime(2000, 6, 29)][:2] == ["2100", "8_CorpusChristi"]
+
+
+@pytest.mark.parametrize("diocese", AUSTRALIAN)
+def test_australian_st_patrick_replaces_the_universal_one(diocese):
+    days = offices_and_commemorations(1962, diocese)
+    assert [i for ids in days.values() for i in ids
+            if i == "patricii" or i.startswith("patricii_")] == []
+
+
+def test_a_replacement_is_by_name_not_by_date():
+    # Rennes keeps St Paul of Leon on 12 March; St Gregory is not replaced
+    days = offices_and_commemorations(1962, "D. Rhendonensis")
+    assert {"1100", "gregoriii"} <= set(days[datetime(1962, 3, 12)])
+
+
+def test_the_replacing_octave_is_named():
+    for year in (1962, 2000):
+        for f in LiturgicalCalendar(year, "D. Rhendonensis", "la").build():
+            if f.id.startswith("2100"):
+                assert f.name, (f.date, f.id)
+
+
+def test_every_replaced_feast_exists():
+    # a misspelt id would silently keep both copies
+    data = {p.stem: yaml.safe_load(p.read_text("utf-8"))["feasts"]
+            for p in ROOT.glob("data/*/*.yaml")}
+    universal = {f["id"] for f in data["roman"]}
+    replaced = [f["replaces"] for feasts in data.values() for f in feasts
+                if "replaces" in f]
+    assert len(replaced) == 7 and set(replaced) <= universal

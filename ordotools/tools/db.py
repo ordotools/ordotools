@@ -56,7 +56,8 @@ def init_db(conn: sqlite3.Connection):
             mass_properties TEXT, -- JSON string
             alt_mass_properties TEXT, -- JSON string
             nobility TEXT, -- JSON list
-            commemorations TEXT -- JSON list
+            commemorations TEXT, -- JSON list
+            replaces TEXT -- id of the universal feast a local one stands for
         )
     """)
 
