@@ -581,7 +581,7 @@ feasts:
     en: Maundy Thursday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: white
   office_type: false
   mass_properties:
@@ -604,7 +604,7 @@ feasts:
     en: Good Friday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: black
   office_type: false
   mass_properties:
@@ -627,7 +627,7 @@ feasts:
     en: Holy Saturday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: purple
   office_type: false
   mass_properties:
@@ -672,7 +672,7 @@ feasts:
     la: Feria II infra Oct. Paschæ
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: white
   office_type: false
   mass_properties:
@@ -695,7 +695,7 @@ feasts:
     la: Feria III infra Oct. Paschæ
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: white
   office_type: false
   mass_properties:

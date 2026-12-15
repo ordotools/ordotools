@@ -120,7 +120,9 @@ These are recorded with no citation where no rule supports them.
 - **A day within an octave displaces a Holy Week feria** (local calendars, St
   Patrick and others): the table has no cell, so nothing is cited, and the
   feria and whatever it commemorated (St Gabriel, 1902-03-24) stay as they
-  fall. `DA.3.5` (octaves omitted in certain seasons) is not implemented. This
+  fall. `DA.3.5` (octaves omitted in certain seasons) is now implemented for octaves
+  outside the Roman Breviary (St Patrick's no longer reaches Lent), so no
+  current data meets this case; the rest of this paragraph still holds. This
   is the exception to the release of commemorations: where the cell is empty and
   no named rule fills it, the decision is marked `no_rule` and the loser keeps
   what it holds. The mark does not depend on citations. A loser omitted for any

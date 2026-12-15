@@ -40,6 +40,21 @@ class FeastsRepository:
         )
         return [self._row_to_dict(row) for row in cursor.fetchall()]
 
+    def in_roman_breviary(self, feast_id: str) -> bool:
+        """DA.3.5 speaks of octaves "quae non sunt in Breviario Romano". A
+        feast of the Roman calendar has its octave there, and so has a local
+        feast that replaces a feast with an octave (Rennes' Peter and Paul); a
+        local feast that replaces one without (St Patrick) does not.
+        """
+        return self.conn.execute(
+            """
+            SELECT 1 FROM feasts f
+            LEFT JOIN feast_date_assignments a ON a.feast_id = f.id
+            LEFT JOIN dioceses d ON a.diocese_id = d.id
+            LEFT JOIN feasts r ON r.id = f.replaces
+            WHERE f.id = ? AND (d.name_english = 'Roman' OR r.rank_verbose LIKE '%Oct%')
+            """, (feast_id,)).fetchone() is not None
+
     def _row_to_dict(self, row: sqlite3.Row) -> Dict:
         """Convert new schema row to dictionary with parsed JSON."""
         return {

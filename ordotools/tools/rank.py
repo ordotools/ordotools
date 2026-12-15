@@ -245,7 +245,8 @@ def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
 def displaced_by_no_rule(office: Feast, date) -> bool:
     """Then nothing is really decided, and its commemorations are left alone.
     In the local calendars a day within an octave displaces a Holy Week feria
-    this way (the table cell is empty and DA.3.5 is not implemented); releasing
+    this way (the table cell is empty; DA.3.5 now omits such octaves in Lent,
+    but the cell is still empty for a Roman octave); releasing
     the feria's commemoration would give a Double the Office on Monday of Holy
     Week. Citations are not read: they explain a result and never change one.
     """

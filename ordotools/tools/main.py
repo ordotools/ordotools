@@ -1,7 +1,7 @@
 from ordotools.tools.commemorations import seasonal_commemorations, MONTH
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
-from ordotools.tools.helpers import days, leap_year
+from ordotools.tools.helpers import days, easter, leap_year
 from ordotools.tools.rank import is_vigil, precedence, rank
 from ordotools.tools.rank import transferred_feasts as transfers
 from ordotools.tools.temporal import Temporal
@@ -90,13 +90,27 @@ class LiturgicalCalendar:
             octave += (new_feast,)
         return octave
 
+    def octave_omitted(self, date) -> bool:
+        """DA.3.5: from 17 December to Christmas, from Ash Wednesday to Low
+        Sunday and from the Vigil of Pentecost to Trinity, all inclusive."""
+        pentecost = easter(self.year) + days(49)
+        return ((date.month == 12 and 17 <= date.day <= 25)
+                or easter(self.year) - days(46) <= date <= easter(self.year) + days(7)
+                or pentecost - days(1) <= date <= pentecost + days(7))
+
     def find_octave(self, calendar: list) -> list:
+        repo = FeastsRepository()
         temporal_ids = list(self.temporal_map.values())
         calendar_map = {f.date: f for f in calendar}
         for feast in calendar:
             # if it has an octave and is not in the termporal cycle
             if feast.is_octave and feast.id not in temporal_ids:
                 octave_days = self.expand_octaves(feast)
+                # DA.3.5: nothing is done of an octave outside the Roman
+                # Breviary in those seasons
+                if not repo.in_roman_breviary(feast.id):
+                    octave_days = tuple(d for d in octave_days
+                                        if not self.octave_omitted(d.date))
                 for oct_day in octave_days:
                     if oct_day.date in calendar_map:
                         winner = rank(oct_day, calendar_map[oct_day.date])

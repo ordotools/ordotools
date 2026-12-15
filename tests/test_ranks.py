@@ -36,7 +36,8 @@ CLASSES = {
           StJoseph petripauli omniumsanctorum 2100 pretiosissimisanguinis""",
     # TAB.feriae-privilegiatae, TAB.vigiliae-i-classis, TAB.octavae-i-ordinis:
     # the column "Feria privilegiata, Vigilia I cl. vel dies infra Oct. I ord."
-    3: """de_AshWed de_Palm_f2 de_Palm_f3 de_Palm_f4 8Easter_f4 8Easter_f5
+    3: """de_AshWed de_Palm_f2 de_Palm_f3 de_Palm_f4 de_Palm_f5 de_Palm_f6
+          de_Palm_fs 8Easter_f2 8Easter_f3 8Easter_f4 8Easter_f5
           8Easter_f6 WhitSaturday Ember_Pent_4 Ember_Pent_6 Ember_Pent_s
           8Pent_f2 8Pent_f3 8Pent_f5 V_Christmas DV_Christmas V_Pentecost""",
     # TAB.octavae-ii-ordinis: the octave day
@@ -94,14 +95,6 @@ CLASSES = {rank: ids.split() for rank, ids in CLASSES.items()}
 # Known wrong, repair deferred: id -> (rank it has, rank of its class, why).
 # Every entry is tested to be still wrong.
 EXCEPTIONS = {
-    "8Easter_f2": (1, 3, "TAB.octavae-i-ordinis: a day within, not a Sunday. "
-                   "At 3 it would be a different column, see de_Palm_f5"),
-    "8Easter_f3": (1, 3, "as 8Easter_f2"),
-    "de_Palm_f5": (1, 3, "TAB.feriae-privilegiatae. At 3 the table cell for a "
-                   "day within an octave (DA.3.5, not implemented) is empty and "
-                   "the octave day would take the day"),
-    "de_Palm_f6": (1, 3, "as de_Palm_f5"),
-    "de_Palm_fs": (1, 3, "as de_Palm_f5"),
     "exaltationecrucis": (10, 11, "TAB.duplicia-majora-secundaria: a Greater "
                           "Double of the Lord, `rank_verbose` `d II cl`. At 11 "
                           "the table gives a minor Sunday the office; DA.4.2 "

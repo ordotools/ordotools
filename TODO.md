@@ -238,10 +238,19 @@ Before the rules, so that each rule is checked against the whole calendar.
 
 `DA.3.5` comes before the Holy Week feria; the trace fixes come before anything prints citations.
 
-- [ ] `DA.3.5` octaves omitted in certain seasons
+- [x] `DA.3.5` octaves omitted in certain seasons
   - Then `8Easter_f2`, `8Easter_f3` and `de_Palm_f5`, `_f6`, `_fs` can move from
     rank 1 to 3 (the privileged column, not the Sunday of the I class); see
     `EXCEPTIONS` in `tests/test_ranks.py`.
+  - Done 2026-12-15: `octave_omitted()` in `main.py`; an octave not in the Roman
+    Breviary (`FeastsRepository.in_roman_breviary`: a local feast that replaces
+    one without an octave, as St Patrick) loses its days from 17-25 December,
+    Ash Wednesday to Low Sunday, Vigil of Pentecost to Trinity.
+    Only `Australiae` changes (1169 days: St Patrick's octave in Lent, 18-24
+    March, all 201 years); the 5 Holy Week and Easter days are rank 3, only the
+    number changes (`tests/test_octave_seasons.py`). Sample years: 114 days
+    (unchanged). The Holy Week feria item below no longer arises with current
+    data, but the table cell is still empty.
 - [ ] **A day within an octave displaces a Holy Week feria** with no rule (local
   calendars: St Patrick, St Hermenegild in Rennes). The feria is lost and so is
   its commemoration (St Gabriel). Needs `DA.3.5`.
