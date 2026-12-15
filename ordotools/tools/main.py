@@ -78,9 +78,15 @@ class LiturgicalCalendar:
                 elif any(nobility):
                     nobility = (5, 2, 6, *nobility[3:])
             else:
-                # ponytail: wrong for a simple octave (DA.3.4); no current
-                # sanctoral data reaches this, see TODO.md
-                new_rank_n, new_rank_v = 18 if i < 6 else 13, "sd"
+                # DA.3.4: a simple octave (of a Double of the II class) is
+                # kept on the octave day only, "nil autem fit de eis infra
+                # Octavam", under simple rite: rank 20 (TAB.octavae-simplices)
+                if i < 7:
+                    continue
+                new_rank_n, new_rank_v = 20, "s"
+                # rite 6 (s), not a day of rest, octave digit 5 (simple)
+                if any(nobility):
+                    nobility = (6, 2, 5, *nobility[3:])
 
             new_feast = Feast(
                 id=f"{feast.id}_oct_{i}",

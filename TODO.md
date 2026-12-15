@@ -301,9 +301,10 @@ Before the rules, so that each rule is checked against the whole calendar.
   - Done 2026-12-15: `_rank()` keeps the Friday and commemorates the octave day
     (`NOT.9`); tested with made-up offices, `tests/test_friday_after_ascension_octave.py`.
     No result changes; sample years: 114 days (unchanged).
-- [ ] **Simple octaves** (`DA.3.4`): a sanctoral one would get days within the
-  octave and a wrong octave day (`expand_octaves`). No current data reaches it;
-  it needs a local calendar to test (octave day rank 20, simple rite).
+- [x] **Simple octaves** (`DA.3.4`): `expand_octaves` now gives nothing within
+  the octave and an octave day of rank 20, rite `s`, nobility (6, 2, 5, ...)
+  (`tests/test_octave_simple.py`). No calendar has one, no result changes
+  (sample years still 114 days).
 - [ ] **A commemoration noted in a feast's own data** still travels with a
   transferred feast (`RG.10.9`); no current data reaches it.
 - [ ] **Commemorations absorbed from a commemorated office** are copied to the
