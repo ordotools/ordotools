@@ -392,6 +392,7 @@ class Temporal:
         pentecost_date = self.easter + weeks(7)
         last_pent = self.lastadvent - weeks(4)
         y = {pentecost_date: 'Pentecost'}
+        self.displaced_sundays = {}
 
         # Pre-calculate pentecost week dates
         pentecost_weekdays = [pentecost_date + days(fer-1) for fer in range(2, 8)]
@@ -430,6 +431,10 @@ class Temporal:
             if is_last_sunday_october:
                 chK = "ChristKing"
                 sunday = f'Pent_{x}'
+                # the Sunday this feast displaces (DA.7.1 commemorates it)
+                shown = (f'Epiph_{resumed[sunday_date]}_{x}'
+                         if sunday_date in resumed else sunday)
+                self.displaced_sundays[sunday_date] = f"D_{shown}"
             elif sunday_date == last_pent:
                 sunday = f"UltPent_{x}"  # TODO: if the final 23rd, 24th anti.
             elif sunday_date in resumed:
@@ -444,6 +449,7 @@ class Temporal:
             for d, date in enumerate(week_dates):
                 if x == 1 and d == 0:
                     y[date] = "Trinity"
+                    self.displaced_sundays[date] = "D_Pent_1"  # DA.7.1
                 elif x == 1 and d >= 4:
                     if d > 4:
                         y[date] = f"{corpuschristi_count}_in_8_CorpusChristi"

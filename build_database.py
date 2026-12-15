@@ -27,6 +27,10 @@ def build_from_yaml(data_dir="data"):
     conn = get_connection()
     cur = conn.cursor()
 
+    # a database built before `replaces` existed has no such column
+    if "replaces" not in [c[1] for c in cur.execute("PRAGMA table_info(feasts)")]:
+        cur.execute("ALTER TABLE feasts ADD COLUMN replaces TEXT")
+
     print("🧹 Clearing existing data...")
     cur.execute("PRAGMA foreign_keys = OFF")
     for table in [
@@ -103,8 +107,8 @@ def build_from_yaml(data_dir="data"):
                 cur.execute("""
                     INSERT OR IGNORE INTO feasts
                     (id, rank_verbose, rank_numeric, color, office_type,
-                    mass_properties, nobility, commemorations)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    mass_properties, nobility, commemorations, replaces)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
                     str(f_id),
                     feast['rank_verbose'],
@@ -113,7 +117,8 @@ def build_from_yaml(data_dir="data"):
                     str(feast.get('office_type', 'False')),
                     json.dumps(feast.get('mass_properties')),
                     json.dumps(feast.get('nobility', [])),
-                    json.dumps(feast.get('commemorations', []))
+                    json.dumps(feast.get('commemorations', [])),
+                    feast.get('replaces')
                 ))
 
                 f_type = 'temporal' if is_temporal else 'sanctoral'

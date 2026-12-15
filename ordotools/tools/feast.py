@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Dict
+from typing import Dict, Optional
 from typing import List
 # from typing import Optional
 from typing import Union
@@ -19,6 +19,12 @@ class Feast:
     mass_properties: Dict = field(default_factory=dict)
     alt_mass_properties: Dict = field(default_factory=dict)
     nobility: List[int] = field(default_factory=list)
+
+    # the day the office was impeded, if it was transferred; `date` moves on
+    proper_date: Optional[datetime] = None
+    # DA.5: impeded by a fixed office on its own day, so in every year (set by
+    # LiturgicalCalendar.build)
+    perpetual: bool = False
 
     # Commemorations are now a list of dictionaries
     commemorations: List[Dict] = field(default_factory=list)
@@ -56,6 +62,9 @@ class Feast:
 class Commemoration:
     id: str
     name: str = ""
+    # the office itself, kept so that it can be ranked again if its holder is
+    # omitted or moved; None when the commemoration came with a feast's data
+    feast: object = field(default=None, repr=False, compare=False)
 
 # NOTE: this is the old stuff from the refactor
 # from datetime import datetime

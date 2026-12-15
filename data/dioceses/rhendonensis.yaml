@@ -18,12 +18,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
+  - 1
 
 - id: 200
   name_translations:
@@ -41,12 +41,12 @@ feasts:
     preface: de B Maria Virg (et te in Festivitatae)
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 3
+  - 2
+  - 6
+  - 2
+  - 2
+  - 1
 
 - id: 300
   name_translations:
@@ -57,7 +57,7 @@ feasts:
     fr: S Melaine
   date: 01-19
   rank_verbose: d I cl cum Oct communi
-  rank_numeric: 6
+  rank_numeric: 5
   color: white
   office_type: false
   mass_properties:
@@ -68,11 +68,11 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
   - 1
+  - 4
   - 8
   - 1
-  - 0
+  - 1
 
 - id: 400
   name_translations:
@@ -90,12 +90,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 500
   name_translations:
@@ -113,12 +113,12 @@ feasts:
     preface:
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 11
+  - 1
+  - 1
 
 - id: 600
   name_translations:
@@ -136,12 +136,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 700
   name_translations:
@@ -159,12 +159,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 800
   name_translations:
@@ -182,12 +182,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 5
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 900
   name_translations:
@@ -205,12 +205,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
+  - 1
 
 - id: 1000
   name_translations:
@@ -228,12 +228,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
+  - 1
 
 - id: 1100
   name_translations:
@@ -251,12 +251,12 @@ feasts:
     preface: Apostolis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 1200
   name_translations:
@@ -274,12 +274,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 1300
   name_translations:
@@ -297,12 +297,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 1400
   name_translations:
@@ -320,12 +320,12 @@ feasts:
     preface: Dedicatione
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 2
+  - 4
+  - 1
+  - 1
+  - 1
 
 - id: 1500
   name_translations:
@@ -343,12 +343,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 1600
   name_translations:
@@ -366,12 +366,12 @@ feasts:
     preface: Sanctis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 3
+  - 2
+  - 6
+  - 8
+  - 1
+  - 1
 
 - id: 1700
   name_translations:
@@ -389,12 +389,12 @@ feasts:
     preface: Sanctis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 2
+  - 2
+  - 6
+  - 12
+  - 1
+  - 1
 
 - id: 1800
   name_translations:
@@ -416,8 +416,8 @@ feasts:
   - 2
   - 6
   - 2
-  - 3
-  - 0
+  - 2
+  - 1
 
 - id: 1900
   name_translations:
@@ -435,12 +435,12 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 12
+  - 1
+  - 1
 
 - id: 2000
   name_translations:
@@ -458,20 +458,27 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 4
+  - 2
+  - 6
+  - 11
+  - 1
+  - 1
 
 - id: 2100
+  replaces: petripauli
   name_translations:
     la: Ss Petri et Pauli Aa Titul Eccl Cathedr et Patr Princ Civitatis Rhedonensis
+    en: Sts. Peter and Paul, App.
     fr: S Pierre et S Paul, Titulaires de la Cathedrale, et Patrons Principaux de la Ville de Rennes
+  infra_oct_name:
+    la: Ss Petri et Pauli App
+    en: Sts. Peter and Paul, App.
+    fr: S Pierre et S Paul
   date: 06-29
   rank_verbose: d I cl cum Oct communis
-  rank_numeric: 5
+  # still the universal Church's primary Double of the I class (NOT.13, DA.2.2 e)
+  rank_numeric: 2
   color: red
   office_type: false
   mass_properties:
@@ -481,12 +488,12 @@ feasts:
     preface: Apostolis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 1
+  - 4
+  - 5
+  - 1
+  - 1
 
 # - id: 200
 #   name_translations:
