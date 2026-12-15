@@ -79,6 +79,15 @@ def transfer(feast: Feast, transferred: Feast) -> Feast:
     # transferred.date += days(1)  # this will mess up the merge function
     # DA.4.8: find_octave() still counts from here after `date` has moved
     transferred.proper_date = transferred.proper_date or transferred.date
+    # RG.10.9: a commemoration noted in the feast's own data (one with no
+    # office of its own, see release()) is not transferred with it; it is made
+    # on its own day, here, in the office that impeded the feast.
+    # ponytail: not ranked against `feast`, as commemorate() does not either
+    # (TODO.md); no current data reaches this
+    stay = [c for c in transferred.commemorations if not c.feast]
+    transferred.commemorations[:] = [c for c in transferred.commemorations if c.feast]
+    held = {str(c.id) for c in feast.commemorations}
+    feast.commemorations.extend(c for c in stay if str(c.id) not in held)
     if transferred_feasts:
         for i, transfer in enumerate(transferred_feasts):
             if transferred.id == transfer.id:

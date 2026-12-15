@@ -305,8 +305,10 @@ Before the rules, so that each rule is checked against the whole calendar.
   the octave and an octave day of rank 20, rite `s`, nobility (6, 2, 5, ...)
   (`tests/test_octave_simple.py`). No calendar has one, no result changes
   (sample years still 114 days).
-- [ ] **A commemoration noted in a feast's own data** still travels with a
+- [x] **A commemoration noted in a feast's own data** still travels with a
   transferred feast (`RG.10.9`); no current data reaches it.
+  Done: `transfer()` leaves it with the office that impeded the feast
+  (`tests/test_transfer_commemoration.py`); no calendar result changes.
 - [ ] **Commemorations absorbed from a commemorated office** are copied to the
   holder without being ranked against it (`commemorate()`).
 - [ ] Some in-between decision records name an office that is not the day's final one.
