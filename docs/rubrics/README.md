@@ -15,7 +15,8 @@ The sources the calendar and the ordo are built on, and how they are cited.
 are explained in [editorial_notes.md](editorial_notes.md).
 
 Per stage: [occurrence.md](occurrence.md) (occurrence and transfer),
-[concurrence.md](concurrence.md) (Vespers of one day against the next).
+[concurrence.md](concurrence.md) (Vespers of one day against the next),
+[commemorations.md](commemorations.md) (their order and Hours).
 
 ## Which source wins
 

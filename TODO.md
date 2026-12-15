@@ -346,7 +346,12 @@ Before the rules, so that each rule is checked against the whole calendar.
   (snapshot unchanged). Left out (`NOT.11`, `NOT.13`, `NOT.14`, `RG.11.6`,
   `RG.11.7`, the Triduum) and undecided cases: see
   [concurrence.md](docs/rubrics/concurrence.md).
-- [ ] **Commemorations:** order per `DA.7.5`; which Hours per `DA.7` and `RG.9`.
+- [x] **Commemorations:** order per `DA.7.5`; which Hours per `DA.7` and `RG.9`.
+  Done 2026-12-15: `order()` and `hours()` in `commemoration_order.py`;
+  `tests/test_commemoration_order.py`. Not called by the calendar, so no result
+  changes. Undecided cases (a Simple or vigil on a Double II class, a major
+  Sunday on one, the Circumcision) and what is left: see
+  [commemorations.md](docs/rubrics/commemorations.md).
 - [ ] **Office lines of the ordo:**
   - rank and colour
   - psalm scheme: A festive (Sunday, `DA.1.2`), B weekday (`DA.1.3`)
