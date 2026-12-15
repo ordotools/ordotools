@@ -372,6 +372,7 @@ Before the rules, so that each rule is checked against the whole calendar.
   `ordo_latex()` / `python -m ordotools.tools.ordo_latex YEAR OUT.tex [--proof]`;
   see [ordo_latex.md](docs/rubrics/ordo_latex.md) (Mass lines left out). No calendar result changes.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
+  Blocked: Divinum Officium could not be started or reached in the unattended run (preflight.sh, which needs Colima and Docker, and a request to `localhost:8080` were both refused), so no year could be cross-checked; run `bash preflight.sh` from the skill, then the skill on `ordo_latex` output, on the author's Mac.
 
 ## 7. Later
 
