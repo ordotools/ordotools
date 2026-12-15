@@ -143,9 +143,11 @@ Counts are from `ordotools.sqlite3`, universal and local feasts together.
 
 - **Local feasts** that meet a universal one on digit 6 are few. Most are
   decided earlier, often by the universal feast's digit 5 still being 3.
-- **Rite digits:** 8 and 9 were renumbered to 6 and 7 as marked, except 14
-  `sd` offices still marked `# RENUMBER ... check`.
-- **Rite digit does not match `rank_verbose`**: for example 4 (`d`) on 16 `sd`.
+- **Rite digits:** 8 and 9 were renumbered to 6 and 7 as marked. The last 14,
+  the days within the Ascension and Corpus Christi octaves, are `sd` and took
+  5, not 6 or 7 (`RG.2.1`: days within an octave are semidouble; 2026-12-14, no
+  result changed). Only their rite digit was touched.
+- **Rite digit does not match `rank_verbose`**: for example 4 (`d`) on 11 `sd`.
   The 7 `sd` with 1 are days within an octave, which take the feast's digits.
 - **Rest digit against `TAB.festa-feriata`:** the Nativity of John the Baptist,
   Ss. Peter and Paul, St Joseph (19 March) and the Sacred Heart ("feriatis

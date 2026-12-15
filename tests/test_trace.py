@@ -238,6 +238,25 @@ def test_every_universal_office_has_nobility_data():
                 and (not f.get("nobility") or 0 in f["nobility"][:5])] == []
 
 
+def test_days_in_the_ascension_and_corpus_christi_octaves_have_rite_sd():
+    # RG.2.1: the Office is semidouble on days within octaves (nobility digit 5)
+    data = yaml.safe_load(
+        (ROOT / "data/temporal/temporal_cycle.yaml").read_text("utf-8"))
+    ids = [f"in_8_Ascension_{n}" for n in range(1, 8)]
+    ids += [f"{n}_in_8_CorpusChristi" for n in range(2, 9)]
+    assert {f["id"]: f["nobility"][0] for f in data["feasts"]
+            if f.get("id") in ids} == dict.fromkeys(ids, 5)
+
+
+def test_every_rite_digit_is_in_the_scale():
+    # docs/rubrics/nobility.md: 1-7; 8 and 9 are the old numbering
+    feasts = [f for p in ROOT.glob("data/*/*.yaml")
+              for f in yaml.safe_load(p.read_text("utf-8"))["feasts"]]
+    assert [f.get("id") for f in feasts
+            if "999" not in str(f.get("id", 999))
+            and f.get("nobility") and f["nobility"][0] > 7] == []
+
+
 def test_every_local_feast_has_nobility_data():
     # Hispaniae's one entry has no id and is not built (TODO.md)
     local = [f for p in ROOT.glob("data/*/*.yaml")

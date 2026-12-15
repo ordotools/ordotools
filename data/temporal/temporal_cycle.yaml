@@ -4757,7 +4757,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4779,7 +4779,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4801,7 +4801,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4823,7 +4823,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4845,7 +4845,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4867,7 +4867,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4889,7 +4889,7 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4912,7 +4912,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4935,7 +4935,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4958,7 +4958,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -4981,7 +4981,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -5004,7 +5004,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -5027,7 +5027,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13
@@ -5050,7 +5050,7 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9  # RENUMBER 9 -> 6 or 7, check: rank_verbose is 'sd'
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
   - 13

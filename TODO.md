@@ -76,6 +76,10 @@ on a Sunday St Philip is commemorated that day (not on the Saturday), and on a
 weekday they lose the seasonal orations. Their decisions are now cited. Sample
 years: 34 days (unchanged).
 
+Done 2026-12-14: the days within the Ascension and Corpus Christi octaves have
+rite digit 5 (`sd`, `RG.2.1`) instead of the old 9. No result changes in any
+calendar, 1900-2100. Sample years: 34 days (unchanged).
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -115,7 +119,7 @@ Test noise and stray files stay out of commits, and citing an omission stops cha
 Everything after this reads rank and `nobility`.
 
 - [x] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
-- [ ] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
+- [x] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
 - [ ] **A local feast does not replace the universal one:** in Rennes Ss. Peter
   and Paul (and its octave) commemorates itself, and every Australian calendar
   commemorates `patricii` under its own St Patrick. Needs a way to name the
