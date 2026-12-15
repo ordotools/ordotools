@@ -142,7 +142,8 @@ class LiturgicalCalendar:
         for feast in transfers:  # transferred but never given a day
             moved_from = trace.PENDING.pop(feast.id, None)
             if moved_from:
-                trace.record(moved_from, "transfer", "unplaced", None, feast.id)
+                trace.record(moved_from, "transfer", "unplaced", None, feast.id,
+                             moved_from=moved_from)
         for feast in calendar:
             # rank() ranks a displaced holder's commemorations again, except
             # where no rule displaced it: those vanish, so say so, with no rule

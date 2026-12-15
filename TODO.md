@@ -323,7 +323,9 @@ Before the rules, so that each rule is checked against the whole calendar.
   dropped, so the carried commemoration has no citation (`undecided`)
   (`tests/test_in_between_records.py`). No day's result changes (snapshots and
   the 114 sample-year days unchanged).
-- [ ] `unplaced` records do not carry `moved_from`.
+- [x] `unplaced` records do not carry `moved_from`.
+  Now they do (`_trace_leftovers`, `main.py`); no result changes
+  (`test_unplaced_record_carries_moved_from`, `tests/test_trace.py`).
 - [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).
 - [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
 - [ ] **Sample-year test fails:** 29 of 64 years, 34 days.

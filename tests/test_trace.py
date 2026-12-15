@@ -769,3 +769,18 @@ def test_all_souls_excludes_any_occurring_feast_da_4_6():
 def test_a_transferred_feast_is_not_placed_on_all_souls_da_4_6():
     _, souls, _ = all_souls_against(10, "d")
     assert not rank_module.free_for_transfer(souls)
+
+
+def test_unplaced_record_carries_moved_from():
+    TRACE.clear()
+    PENDING.clear()
+    transferred_feasts.clear()
+    date = datetime(2026, 1, 15)
+    f = Feast(id="a", date=datetime(2026, 1, 20), rank_numeric=10,
+              rank_verbose="d", color="white")
+    transferred_feasts.append(f)
+    PENDING["a"] = date
+    LiturgicalCalendar(2026, "Roman", "la")._trace_leftovers([], set())
+    [d] = TRACE[date]
+    assert (d.outcome, d.loser, d.moved_from) == ("unplaced", "a", date)
+    transferred_feasts.clear()
