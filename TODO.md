@@ -251,9 +251,12 @@ Before the rules, so that each rule is checked against the whole calendar.
     number changes (`tests/test_octave_seasons.py`). Sample years: 114 days
     (unchanged). The Holy Week feria item below no longer arises with current
     data, but the table cell is still empty.
-- [ ] **A day within an octave displaces a Holy Week feria** with no rule (local
+- [x] **A day within an octave displaces a Holy Week feria** with no rule (local
   calendars: St Patrick, St Hermenegild in Rennes). The feria is lost and so is
   its commemoration (St Gabriel). Needs `DA.3.5`.
+  Done 2026-12-15 by `DA.3.5` above: no calendar, 1900-2100, has a decision with
+  no rule now (`tests/test_octave_seasons.py`). Roman octaves never reach Holy
+  Week and local ones are omitted, so the empty table cell is never met.
 - [ ] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
   transferred feasts of any rite): as rank 15 it loses to a greater Double in the
   table, and `free_for_transfer()` lets a transferred feast land on it. No

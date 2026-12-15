@@ -27,6 +27,18 @@ def test_which_octaves_are_in_the_roman_breviary():
     assert not repo.in_roman_breviary("australiapatricii")  # replaces a Simple
 
 
+def test_no_day_within_an_octave_displaces_a_holy_week_feria():
+    # DA.3.5 omits an octave outside the Roman Breviary through Lent, and no
+    # Roman octave reaches Holy Week, so the empty cell is never met: no
+    # decision in any calendar is left without a rule
+    for diocese in ("Roman", "Australiae", "Ad Melbournensis", "D. Rhendonensis"):
+        for year in range(1900, 2101):
+            cal = LiturgicalCalendar(year, diocese, "la")
+            cal.build()
+            stray = [d for ds in cal.decisions.values() for d in ds if d.no_rule]
+            assert not stray, (diocese, year, stray)
+
+
 def test_st_patricks_octave_is_omitted_in_lent_in_australia():
     for year in range(1900, 2101):
         ids = {f.id for f in LiturgicalCalendar(year, "Australiae", "la").build()}
