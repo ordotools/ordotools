@@ -58,8 +58,8 @@ Digit 4 keeps each person, but `precedence()` compares 6 to 12 as equal
 (decided 2026-12-14): `DA.2.1`(d) orders persons only down to the Evangelists.
 13, no person, stays below them.
 
-Common values: feria `(7, 2, 6, 13, 3, 0)`, confessor `(4, 2, 6, 8, 3, 0)`,
-martyr `(5, 2, 6, 7, 3, 0)`.
+Common values: feria `(7, 2, 6, 13, 3, 0)`, confessor (double)
+`(4, 2, 6, 8, 1, 0)`, martyr (semidouble) `(5, 2, 6, 7, 1, 0)`.
 
 A feast need not have a nobility. In the data this is written as all zeros.
 
@@ -83,8 +83,8 @@ St Joseph, the Apostles, the Evangelists. Values 6-12 are compared as equal. The
 with Joseph (4) and Apostles with Evangelists (5), where the text puts the first
 of each pair higher.
 
-In 1900-2100 `nobility()` breaks 194 ties (universal calendar): 105 by rite, 2 by
-day of rest, 75 by octave, 12 by primary or secondary. The sort of the transfer
+In 1900-2100 `nobility()` breaks 33 ties (universal calendar, counted
+2026-12-15): 19 by octave, 12 by primary or secondary, 2 by day of rest. The sort of the transfer
 queue in `cal_merger()` (`main.py`) uses the same order.
 
 The 12 are the Seven Sorrows of Passiontide (secondary) meeting St Benedict or
@@ -106,9 +106,12 @@ as noblest.
 | 3 octave | `cum Oct ...`; octave days and days within an octave take the feast's |
 | 1, 2 of a generated octave day | rite 3 (`dm`, `DA.3.3`) and rest 2, whatever the feast has (`expand_octaves()`); days within still keep the feast's, a known gap (`DA.3.3`, `DA.2.1` b; see TODO.md) |
 | 4 person | the title; 13 for Sundays, ferias, All Souls and the Vigil of All Saints |
-| 5 primary | `TAB.*-secundaria` for 2; Sundays, ferias and vigils 3; otherwise 1 |
+| 5 primary | `TAB.*-secundaria` for 2; Sundays, ferias and vigils 3; otherwise 1, octave days and days within an octave included |
 
-Judgement calls, resting on no rubric (`supplied`): St Mary Magdalene and
+Judgement calls, resting on no rubric (`supplied`): All Saints has person 13
+(no one person, as its Vigil) and Our Lady on Saturday 2; `D_Epiphany`,
+`D_HolyFamily`, `D_StThomas` and `D_StSylvester` are treated as offices of a
+feast, not as Sundays (primary 1); St Mary Magdalene and
 St Martha are 12, not 6 (disciples); St Timothy is 7 (martyr); the Immaculate
 Heart and the Queenship of Our Lady are secondary as special titles
 (`TAB.alia-festa-secundaria`); Passiontide Sundays are semidouble, person 13.
@@ -139,19 +142,28 @@ That these feasts are proper rests on no rubric and no record of the diocese
 
 ## Where the data differs from these definitions
 
-Counts are from `ordotools.sqlite3`, universal and local feasts together.
+Corrected 2026-12-15, and held by `tests/test_nobility.py` (digits 1, 2, 3 and 5
+of every office in the YAML; digit 4 only for the entries named there):
 
+| Digit | What was wrong |
+|---|---|
+| 1 rite | did not match `rank_verbose` (`sd` as 4, `s` as 4 or 5, `dm` as 4, `d` as 5); the days within the Sacred Heart octave are 5 (`RG.2.1`); Monday and Tuesday of Holy Week are ferias (7) |
+| 2 rest | 2 where `TAB.festa-feriata` gives 1: the Nativity of John the Baptist, Ss. Peter and Paul, St Joseph (19 March and the Solemnity), the Sacred Heart, the Annunciation |
+| 3 octave | St Joseph (19 March) had 4: the octave is the Solemnity's (`TAB.octavae-communes`) |
+| 4 person | All Saints 3 (Angels); Our Lady on Saturday 13; days within the Epiphany, St Joseph, Ascension and Corpus Christi octaves 13 |
+| 5 primary | 3 (neither) on feasts, octave days and days within those octaves; the Stigmata of St Francis is secondary |
+
+In 1900-2100 only Rennes changes: the Sacred Heart now takes 29 June from Ss.
+Peter and Paul (`DA.2.1` b), which are transferred (10 days).
+
+**Open:**
+
+- **Days within an octave labelled `feria`** (`8_Epiph_f*`, `*_in_8_StJoseph`):
+  their rite digit follows the label (7), not `RG.2.1`.
+- **Octave digit of days within the Sacred Heart octave**, and of
+  `S_8_Ascension`, is 3, though `DA.2.1`(b) does not count the octave there
+  (the other Ascension and the Corpus Christi days have 6).
+- **Simple octaves** (`TAB.octavae-simplices`): the Nativity of Our Lady, St
+  Lawrence and others have digit 6, as their `rank_verbose` names no octave.
 - **Local feasts** that meet a universal one on digit 6 are few. Most are
-  decided earlier, often by the universal feast's digit 5 still being 3.
-- **Rite digits:** 8 and 9 were renumbered to 6 and 7 as marked. The last 14,
-  the days within the Ascension and Corpus Christi octaves, are `sd` and took
-  5, not 6 or 7 (`RG.2.1`: days within an octave are semidouble; 2026-12-14, no
-  result changed). Only their rite digit was touched.
-- **Rite digit does not match `rank_verbose`**: for example 4 (`d`) on 11 `sd`.
-  The 7 `sd` with 1 are days within an octave, which take the feast's digits.
-- **Rest digit against `TAB.festa-feriata`:** the Nativity of John the Baptist,
-  Ss. Peter and Paul, St Joseph (19 March) and the Sacred Heart ("feriatis
-  aequiparatum") have 2 where the list gives 1.
-- **Primary or secondary** is still 3 (neither) on most offices that already had
-  values, including ones `TAB` calls primary or secondary.
-- **Person:** `omniumsanctorum` has 3 (Angels).
+  decided earlier.

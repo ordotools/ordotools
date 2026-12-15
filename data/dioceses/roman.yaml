@@ -45,7 +45,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: paulieremitae
@@ -68,7 +68,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: marcelli
@@ -91,7 +91,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: antonii
@@ -114,7 +114,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: cathedraepetri
@@ -155,11 +155,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 5
+  - 6
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: fabianisebastiani
@@ -178,11 +178,11 @@ feasts:
     preface: de Apostolis
   commemorations: []
   nobility:
-  - 5
+  - 4
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: agnetis
@@ -201,11 +201,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 5
+  - 4
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: vincentiianastasii
@@ -227,7 +227,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: raymundipenafort
@@ -246,11 +246,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: timothei
@@ -315,11 +315,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 5
+  - 4
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: joannischrysostomi
@@ -342,7 +342,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: petrinolasci
@@ -365,7 +365,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: franciscisalesii
@@ -388,7 +388,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: martinae
@@ -411,7 +411,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: joannisbosco
@@ -434,7 +434,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: ignatiiem
@@ -453,11 +453,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 5
+  - 4
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: purificatione
@@ -503,7 +503,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: antreaecorsini
@@ -526,7 +526,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: agathae
@@ -549,7 +549,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: titi
@@ -572,7 +572,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: romualdi
@@ -595,7 +595,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joannismatha
@@ -618,7 +618,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: curillialexandrini
@@ -641,7 +641,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: scholasticae
@@ -710,7 +710,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: valentini
@@ -733,7 +733,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: faustinijovitae
@@ -755,7 +755,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: simonis
@@ -778,7 +778,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: cathedrapetri
@@ -824,7 +824,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: matthiae
@@ -869,7 +869,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: casimiri
@@ -888,11 +888,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: perpetuaefelicitatis
@@ -915,7 +915,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: thomaeaquino
@@ -938,7 +938,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joannisadeo
@@ -961,7 +961,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: franciscaeromanae
@@ -1007,7 +1007,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: gregoriii
@@ -1030,7 +1030,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: patricii
@@ -1053,7 +1053,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: curiliihierosolymitani
@@ -1076,7 +1076,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: josephisponsi
@@ -1095,9 +1095,9 @@ feasts:
     preface: De Sancto Ioseph
   commemorations: []
   nobility:
-  - 2
-  - 2
-  - 4
+  - 1
+  - 1
+  - 6
   - 4
   - 1
   - 0
@@ -1165,7 +1165,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
+  - 1
   - 6
   - 2
   - 1
@@ -1191,7 +1191,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joanniscapistrano
@@ -1209,11 +1209,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: franciscidepaula
@@ -1235,7 +1235,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: isidori
@@ -1258,7 +1258,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: vincentiiferrerii
@@ -1281,7 +1281,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: leonis
@@ -1304,7 +1304,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: hermenegildi
@@ -1327,7 +1327,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: justini
@@ -1395,7 +1395,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: soteriscaii
@@ -1529,7 +1529,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: paulicruce
@@ -1552,7 +1552,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: petri
@@ -1644,7 +1644,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: inventionecrucis
@@ -1713,7 +1713,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joannisanteportamlatinam
@@ -1804,7 +1804,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: antonini
@@ -1827,7 +1827,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: neriachilleidomitialae
@@ -1849,7 +1849,7 @@ feasts:
   - 2
   - 6
   - 7
-  - 3
+  - 1
   - 0
 
 - id: robertibellarmino
@@ -1872,7 +1872,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bonifatii
@@ -1918,7 +1918,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: ubaldi
@@ -1937,11 +1937,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: paschalisbaylon
@@ -1964,7 +1964,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: benantii
@@ -2008,7 +2008,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bernardinisenensis
@@ -2026,11 +2026,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: gregoriivii
@@ -2053,7 +2053,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: philippinerii
@@ -2076,7 +2076,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bedaevenerabilis
@@ -2099,7 +2099,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: augustini
@@ -2122,7 +2122,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: mariaemagdalenaedepazzis
@@ -2257,7 +2257,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bonifatiiem
@@ -2303,7 +2303,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: primietfeliciani
@@ -2393,7 +2393,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: antoniidepadua
@@ -2416,7 +2416,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: basiliimagni
@@ -2439,7 +2439,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: vitimodesticrescentiae
@@ -2483,7 +2483,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: julianaefalconeriis
@@ -2550,7 +2550,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: paulini
@@ -2573,7 +2573,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: vigilianativitatisjoannisbaptistae
@@ -2618,7 +2618,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
+  - 1
   - 4
   - 4
   - 1
@@ -2643,7 +2643,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joannispauli
@@ -2711,7 +2711,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
+  - 1
   - 4
   - 5
   - 1
@@ -2828,7 +2828,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: curillimethodii
@@ -2851,7 +2851,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: elisabethr
@@ -2919,7 +2919,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joannisgualberti
@@ -2942,7 +2942,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: anacleti
@@ -2987,7 +2987,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: hentriciimp
@@ -3006,11 +3006,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: commemorationemontecarmelo
@@ -3051,11 +3051,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: camillidelellis
@@ -3078,7 +3078,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: vincentiipaulo
@@ -3101,7 +3101,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: hieronymiaemiliani
@@ -3123,7 +3123,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: praxedis
@@ -3295,11 +3295,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: marthae
@@ -3361,11 +3361,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 3
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: petrivincula
@@ -3409,7 +3409,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: inventionestephani
@@ -3449,11 +3449,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 3
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: dedicationemariaenives
@@ -3519,7 +3519,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: curiacilargismaragdi
@@ -3563,7 +3563,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: laurentii
@@ -3743,7 +3743,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: agapiti
@@ -3787,7 +3787,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bernardi
@@ -3875,7 +3875,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bartholomaei
@@ -3915,11 +3915,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: zephrini
@@ -3963,7 +3963,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: augustiniecd
@@ -3985,7 +3985,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: decollationejoannisbaptistae
@@ -4051,7 +4051,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: aegidii
@@ -4069,11 +4069,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 6
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: stephani
@@ -4091,11 +4091,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: piix
@@ -4117,7 +4117,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: laurentiijustianiani
@@ -4135,11 +4135,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: nativitatebmv
@@ -4205,7 +4205,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: protihycinthi
@@ -4338,7 +4338,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 2
   - 0
 
 - id: josephicupertino
@@ -4360,7 +4360,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: januariisociorum
@@ -4448,7 +4448,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: lini
@@ -4602,7 +4602,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: remigii
@@ -4620,11 +4620,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 6
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: angelorum
@@ -4686,11 +4686,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 3
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: placidisociorum
@@ -4734,7 +4734,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: sacratissimirosarii
@@ -4800,7 +4800,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: francisciborgiae
@@ -4818,11 +4818,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: maternitatebmv
@@ -4862,11 +4862,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: callistii
@@ -4998,7 +4998,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: joanniscantii
@@ -5020,7 +5020,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: hilarionis
@@ -5038,11 +5038,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 6
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: raphaelis
@@ -5199,7 +5199,7 @@ feasts:
   - 1
   - 1
   - 4
-  - 3
+  - 13
   - 1
   - 0
 
@@ -5258,7 +5258,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: dedicationesalvatoris
@@ -5302,7 +5302,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: martini
@@ -5324,7 +5324,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: martinii
@@ -5364,11 +5364,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: josaphat
@@ -5390,7 +5390,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: albertimagni
@@ -5412,7 +5412,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: gertrudis
@@ -5452,11 +5452,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: dedicationesetripauli
@@ -5522,7 +5522,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: praesentatione
@@ -5610,7 +5610,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: catharinae
@@ -5654,7 +5654,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: bigiliaandreae
@@ -5738,11 +5738,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 4
+  - 3
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: petrichrysologi
@@ -5764,7 +5764,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: sabbae
@@ -5808,7 +5808,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: ambrosii
@@ -5830,7 +5830,7 @@ feasts:
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: conceptioneimmaculata
@@ -5896,11 +5896,11 @@ feasts:
     preface: de B Maria Virg
   commemorations: []
   nobility:
-  - 4
+  - 5
   - 2
   - 6
   - 8
-  - 3
+  - 1
   - 0
 
 - id: luciae

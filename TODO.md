@@ -99,6 +99,12 @@ Roman calendar except 29-30 June in years like 1962, where its Peter and Paul
 keeps the day from the Sacred Heart, as before. Roman and Hispaniae are
 unchanged. Sample years: 34 days (unchanged).
 
+Done 2026-12-15: `nobility` values agree with their definitions (230 digits on
+172 entries; `tests/test_nobility.py`). Only Rennes changes: the Sacred Heart
+takes 29 June from Ss. Peter and Paul (`DA.2.1` b), which move to the 30th
+(10 days in 1900-2100: 29 and 30 June in 5 years). Sample years: 34 days
+(unchanged). Left open in `nobility.md`.
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -146,7 +152,7 @@ Everything after this reads rank and `nobility`.
   Do it before correcting Peter and Paul's rest digit or primary/secondary: the
   two copies would then tie, and argument order would decide 29 June.
   Local entries now say `replaces: <id>` (see `occurrence.md`).
-- [ ] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including the rest digit of Peter and Paul, the Baptist, St Joseph and the Sacred Heart (`TAB.festa-feriata`), and primary/secondary 3 on older entries.
+- [x] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including the rest digit of Peter and Paul, the Baptist, St Joseph and the Sacred Heart (`TAB.festa-feriata`), and primary/secondary 3 on older entries.
 - [ ] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
 - [ ] **A principal Patron or Dedication yields to the universal primary I class**
@@ -154,6 +160,8 @@ Everything after this reads rank and `nobility`.
   day from the Sacred Heart (29 June 1962).
   Re-check this example: Rennes' Peter and Paul is now rank 2, so
   `is_primary_double_i_universal` treats it as the universal feast.
+  Since 2026-12-15 the Sacred Heart takes that day (`DA.2.1` b, rest and octave
+  digits), so another example is needed.
 - [ ] **Audit rank numbers against [tabellae.md](docs/rubrics/tabellae.md)**: whether each feast reaches the right table cell has not been checked.
 
 ## 3. Cite what the corrected data decides

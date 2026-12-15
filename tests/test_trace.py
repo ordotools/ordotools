@@ -541,12 +541,21 @@ def offices_and_commemorations(year, diocese):
             for f in LiturgicalCalendar(year, diocese, "la").build()}
 
 
-@pytest.mark.parametrize("year", [1962, 2000])
-def test_rennes_peter_and_paul_replaces_the_universal_feast_and_octave(year):
+@pytest.mark.parametrize("year, day", [(1962, 30), (2000, 29)])
+def test_rennes_peter_and_paul_replaces_the_universal_feast_and_octave(year, day):
     days = offices_and_commemorations(year, "D. Rhendonensis")
-    assert days[datetime(year, 6, 29)][0] == "2100"
+    assert days[datetime(year, 6, day)][0] == "2100"
     assert [i for ids in days.values() for i in ids
             if i.startswith("petripauli")] == []
+
+
+def test_the_sacred_heart_takes_29_june_from_peter_and_paul():
+    # DA.2.1(b): both are kept as days of rest (TAB.festa-feriata, the Sacred
+    # Heart "feriatis aequiparatum"), and a III order octave is greater than a
+    # common one. Peter and Paul is transferred
+    days = offices_and_commemorations(1962, "D. Rhendonensis")
+    assert days[datetime(1962, 6, 29)][0] == "SacredHeart"
+    assert days[datetime(1962, 6, 30)][0] == "2100"
 
 
 def test_the_replacing_feast_keeps_the_universal_rank():

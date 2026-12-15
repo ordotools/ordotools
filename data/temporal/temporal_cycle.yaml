@@ -228,7 +228,7 @@ feasts:
   - 2
   - 6
   - 1
-  - 3
+  - 1
   - 0
 
 - id: D_Epiphany
@@ -522,11 +522,11 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:
-  - 6
+  - 7
   - 2
   - 6
   - 13
-  - 1
+  - 3
   - 0
 
 - id: de_Palm_f3
@@ -545,11 +545,11 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:
-  - 6
+  - 7
   - 2
   - 6
   - 13
-  - 1
+  - 3
   - 0
 
 - id: de_Palm_f4
@@ -822,7 +822,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
+  - 1
   - 4
   - 4
   - 1
@@ -959,7 +959,7 @@ feasts:
   - 2
   - 3
   - 1
-  - 3
+  - 1
   - 0
 
 - id: p_Ascension_f6
@@ -1362,7 +1362,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
+  - 1
   - 3
   - 1
   - 1
@@ -2846,8 +2846,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f3
@@ -2870,8 +2870,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f4
@@ -2894,8 +2894,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f5
@@ -2918,8 +2918,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f6
@@ -2942,8 +2942,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f7
@@ -2966,8 +2966,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: Septuagesima
@@ -4760,8 +4760,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_2
@@ -4782,8 +4782,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_3
@@ -4804,8 +4804,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_4
@@ -4826,8 +4826,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_5
@@ -4848,8 +4848,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_6
@@ -4870,8 +4870,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_7
@@ -4892,8 +4892,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 2_in_8_CorpusChristi
@@ -4915,8 +4915,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 3_in_8_CorpusChristi
@@ -4938,8 +4938,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 4_in_8_CorpusChristi
@@ -4961,8 +4961,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 5_in_8_CorpusChristi
@@ -4984,8 +4984,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 6_in_8_CorpusChristi
@@ -5007,8 +5007,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 7_in_8_CorpusChristi
@@ -5030,8 +5030,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_in_8_CorpusChristi
@@ -5053,8 +5053,8 @@ feasts:
   - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 2_in_8_SacredHeart
@@ -5072,7 +5072,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5094,7 +5094,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5116,7 +5116,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5138,7 +5138,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5160,7 +5160,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5182,7 +5182,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5204,7 +5204,7 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
+  - 5
   - 2
   - 3
   - 1
@@ -5229,8 +5229,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 3_in_8_StJoseph
@@ -5251,8 +5251,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 4_in_8_StJoseph
@@ -5273,8 +5273,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 5_in_8_StJoseph
@@ -5295,8 +5295,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 6_in_8_StJoseph
@@ -5317,8 +5317,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 7_in_8_StJoseph
@@ -5339,8 +5339,8 @@ feasts:
   - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: D_Pent_4
@@ -16802,7 +16802,7 @@ feasts:
   - 6
   - 2
   - 6
-  - 13
+  - 2
   - 3
   - 0
 
