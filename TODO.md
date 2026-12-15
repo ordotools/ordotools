@@ -257,10 +257,14 @@ Before the rules, so that each rule is checked against the whole calendar.
   Done 2026-12-15 by `DA.3.5` above: no calendar, 1900-2100, has a decision with
   no rule now (`tests/test_octave_seasons.py`). Roman octaves never reach Holy
   Week and local ones are omitted, so the empty table cell is never met.
-- [ ] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
+- [x] **All Souls can still be displaced** (`DA.4.6`, it excludes occurring and
   transferred feasts of any rite): as rank 15 it loses to a greater Double in the
   table, and `free_for_transfer()` lets a transferred feast land on it. No
   universal feast does this; local calendars are untested.
+  Done: `_rank()` omits any occurring office (a Sunday excepted) and
+  `free_for_transfer()` refuses All Souls; tested in `tests/test_trace.py`. No
+  calendar's result changed; the 2 Nov / 3 Nov omission of the All Saints octave
+  now cites `DA.4.6` rather than `DA.7.3`.
 - [ ] `DA.4.7` two feasts of the same Person
 - [ ] `DA.4.8` octave days of the Holy Name and Holy Family
 - [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)

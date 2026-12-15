@@ -477,7 +477,8 @@ def test_all_souls_commemorates_nothing(year, day):
     assert souls.commemorations == []
     last = [d for date, d in everything(cal)
             if date == souls.date and d.loser and "omniumsanctorum_oct" in d.loser]
-    assert (last[-1].outcome, last[-1].citations) == ("omitted", ("DA.7.3",))
+    # DA.4.6 now excludes it outright, before the table can commemorate it
+    assert (last[-1].outcome, last[-1].citations) == ("omitted", ("DA.4.6",))
 
 
 @pytest.mark.parametrize("year, date, winner, loser", [
@@ -740,3 +741,31 @@ def test_angela_merici_is_on_31_may_and_the_queenship_is_not_kept():
     assert day_of(1904, 6, 1)[0].id != "angelaemarciciae"
     ids = {f.id for f in built(1904)[1]}
     assert "mariaevirginisreginae" not in ids
+
+
+def all_souls_against(other_rank, other_verbose):
+    TRACE.clear()
+    PENDING.clear()
+    transferred_feasts.clear()
+    date = datetime(2026, 11, 2)  # a Monday
+    souls = Feast(id=ALL_SOULS, date=date, rank_numeric=15, rank_verbose="d",
+                  color="black")
+    other = Feast(id="x", date=date, rank_numeric=other_rank,
+                  rank_verbose=other_verbose, color="white")
+    return date, souls, other
+
+
+def test_all_souls_excludes_any_occurring_feast_da_4_6():
+    # a Double of the II class (rank 10) would beat rank 15 in the table
+    for swap in (False, True):
+        date, souls, other = all_souls_against(10, "d II cl")
+        won = rank(*((other, souls) if swap else (souls, other)))
+        assert won.id == ALL_SOULS and not won.commemorations
+        [d] = TRACE[date]
+        assert (d.outcome, d.winner, d.loser, d.citations) == (
+            "omitted", ALL_SOULS, "x", ("DA.4.6",))
+
+
+def test_a_transferred_feast_is_not_placed_on_all_souls_da_4_6():
+    _, souls, _ = all_souls_against(10, "d")
+    assert not rank_module.free_for_transfer(souls)

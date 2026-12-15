@@ -277,6 +277,7 @@ def free_for_transfer(resident: Feast) -> bool:
     which sends it back to the queue.
     """
     return (resident.date.weekday() != 6
+            and resident.id != ALL_SOULS  # DA.4.6: excludes transferred feasts
             and not is_double_i_or_ii(resident)
             and "Vig privil" not in resident.rank_verbose)
 
@@ -353,6 +354,14 @@ def _rank(dynamic: Feast, static: Feast):
             # DA.4.6: All Souls on a Sunday gives way and goes to the 3rd
             ranked = move(b, a, lambda w, x: record(
                 w.date, "occurrence", "transferred", w.id, x.id, ("DA.4.6",)))
+            break
+
+    # DA.4.6: All Souls excludes every other occurring feast, of any rite
+    # (only a Sunday, above, is excepted); the other office is omitted
+    for a, b in ((dynamic, static), (static, dynamic)):
+        if ranked is None and a.id == ALL_SOULS and b.id != ALL_SOULS:
+            record(a.date, "occurrence", "omitted", a.id, b.id, ("DA.4.6",))
+            ranked = a
             break
 
     # NOT.13, an exception to the table: the octave day of Corpus Christi yields
