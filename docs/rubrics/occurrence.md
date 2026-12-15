@@ -102,11 +102,18 @@ Every case below is what the code does today. None of it has been changed.
 
 These are recorded with no citation where no rule supports them.
 
-- **Order of two waiting transfers**: `cal_merger()` offers the nobler first, so
-  in 1943 and 2011 Ss. Philip and James (a day of rest, `TAB.festa-feriata`) are
-  placed before St Mark, whose day was impeded first. `DA.2.1` names the order
-  of transfer among its uses, which supports the code; the sample ordo places
-  St Mark first.
+- **Order of two waiting transfers** (explained, not a fault): `cal_merger()`
+  offers the nobler first, so in 1943 and 2011 Ss. Philip and James (a day of
+  rest, `TAB.festa-feriata`; St Mark is not listed) are placed before St Mark,
+  whose day was impeded first. `RG.10.7` says the more solemn is transferred
+  and celebrated first, and only if they are equal the one whose day came
+  first; `DA.2.1`(b) (cessation from work) is what makes Philip and James more
+  solemn, and it names the order of transfer among its uses. The sample ordo
+  places St Mark first (1943: 4 May Mark, 5 May Philip and James; 2011 likewise
+  on 2 and 4 May), which is the "equal" order of `RG.10.7`: it does not count
+  the rest day. No rule found supports that, so the code stays and those two
+  years stay as differences in the sample-year test.
+  `test_two_waiting_transfers_the_more_solemn_goes_first` pins this.
 - **Seven Sorrows of Passiontide** now yields to St Benedict and St Gabriel, as
   `DA.2.1`(c) reads; the sample years and Divinum Officium keep it. A special
   rubric may exist (see [nobility.md](nobility.md)).

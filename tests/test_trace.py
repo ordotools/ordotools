@@ -693,3 +693,13 @@ def test_a_vigil_over_a_per_annum_feria_cites_rg_6_1():
                 seen += 1
                 assert d.citations == ("RG.6.1",) and not d.no_rule, d
     assert seen == 727
+
+
+@pytest.mark.parametrize("year, philip, mark", [(1943, 4, 5), (2011, 2, 4)])
+def test_two_waiting_transfers_the_more_solemn_goes_first(year, philip, mark):
+    """RG.10.7, DA.2.1(b): Ss. Philip and James (a day of rest,
+    TAB.festa-feriata) is placed before St Mark (not), though Mark was impeded
+    first. The sample ordo places Mark first in 1943 and 2011."""
+    days = {f.id: f.date for f in built(year)[1]}
+    assert (days["philippijacobi"].month, days["philippijacobi"].day) == (5, philip)
+    assert (days["marci"].month, days["marci"].day) == (5, mark)

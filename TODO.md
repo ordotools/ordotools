@@ -200,7 +200,11 @@ Everything after this reads rank and `nobility`.
   Done 2026-12-15: 727 records cite `RG.6.1`; no result changes (snapshot
   unchanged); `tests/test_trace.py`. The "fasted" qualifier is not checked
   (see `occurrence.md`).
-- [ ] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
+- [x] **Order of two waiting transfers:** the nobler is placed first (`DA.2.1`); the sample ordo has St Mark before Ss. Philip and James. Explain the sample.
+  Done 2026-12-15: the code follows `RG.10.7` (more solemn first; Philip and
+  James keep a day of rest, Mark does not). The sample uses the "equal" order
+  (the day impeded first); no rule supports that. No result changes;
+  `test_two_waiting_transfers_the_more_solemn_goes_first`; see `occurrence.md`.
 
 ## 4. Add missing data
 
