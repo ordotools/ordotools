@@ -110,6 +110,12 @@ Done 2026-12-15: the generated days within a sanctoral octave have their own
 day's result changes in any of the 9 calendars, 1900-2100. Sample years: 34 days
 (unchanged).
 
+Done 2026-12-15: the caution of `DA.2.1` is enforced where the table asks which
+office is nobler (`caution()` in `rank.py`). No day or decision changes in any of
+the 9 calendars, 1900-2100: no real meeting needs it, so it is tested with
+offices built by hand. St Melanius (rank 6) is not yet counted as a principal
+Patron. Sample years: 34 days (unchanged).
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -162,7 +168,7 @@ Everything after this reads rank and `nobility`.
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
   Done in `expand_octaves()`; the temporal Sacred Heart days are still open
   (`nobility.md`).
-- [ ] **A principal Patron or Dedication yields to the universal primary I class**
+- [x] **A principal Patron or Dedication yields to the universal primary I class**
   (`DA.2.1`, the caution): not enforced. In Rennes, Ss. Peter and Paul keep the
   day from the Sacred Heart (29 June 1962).
   Re-check this example: Rennes' Peter and Paul is now rank 2, so

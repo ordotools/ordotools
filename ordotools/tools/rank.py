@@ -93,20 +93,43 @@ def precedence(feast: Feast) -> tuple:
     return digits + (PROPER[proper],)
 
 
+def caution(feast: Feast) -> int:
+    """The caution that opens DA.2.1, smaller being preferred: the primary
+    Doubles of the I class of the universal Church go before any particular
+    feast (0); the Dedication and Title of one's own church, the principal
+    Patron and the Title and holy Founder of an Order (rank 5) yield only to
+    those (1); everything else (2) is left to the characters. It only says
+    which is nobler, so it acts where the table asks that (codes 7 and 8):
+    Sundays and privileged days keep their places in the table.
+    """
+    if is_primary_double_i_universal(feast):
+        return 0
+    return 1 if feast.rank_numeric == 5 else 2
+
+
 def nobility(one: Feast, two: Feast, handler: int, cell: tuple) -> Feast:
     """Table codes 7 and 8: the office of the nobler. `cell` is the citation."""
     logging.debug(f"Ranking by nobility between {one.id} and {two.id}")
+    # digit 6 is 0 for the universal Church's feasts. The caution speaks of
+    # particular ones, so between two universal feasts it does not apply
+    cautioned = (caution(one) != caution(two)
+                 and any(f.nobility[5] for f in (one, two)))
+    keys = [((caution(f),) if cautioned else ()) + precedence(f)
+            for f in (one, two)]
 
     def decided(winner, loser):
         # The rubric for "nobler" is DA.2.1; the six numbers are defined in
-        # docs/rubrics/nobility.md. Only the table cell is cited, because the
-        # data does not yet fully match DA.2.1. All zeros means the feast has
-        # no data at all, and then nothing was really decided.
+        # docs/rubrics/nobility.md. Where the characters decide, only the table
+        # cell is cited, because the data does not yet fully match DA.2.1. All
+        # zeros means the feast has no data at all, and then nothing was really
+        # decided, unless by the caution, which does not read the numbers.
         known = any(one.nobility) and any(two.nobility)
         record(winner.date, "occurrence",
                "commemorated" if handler == 7 else "transferred",
-               winner.id, loser.id, cell if known else ())
-    for first, second in zip(precedence(one), precedence(two)):
+               winner.id, loser.id,
+               (cell if known or cautioned else ())
+               + (("DA.2.1",) if cautioned else ()))
+    for first, second in zip(*keys):
         if first < second:
             if handler == 7:
                 decided(one, two)

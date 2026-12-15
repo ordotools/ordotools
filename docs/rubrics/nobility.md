@@ -93,6 +93,41 @@ commemorated (decided 2026-12-14, following the text of `DA.2.1`). Divinum
 Officium and the sample years keep the Seven Sorrows. **Open:** a special rubric
 may let it outrank them; none has been found.
 
+## The caution that opens `DA.2.1`
+
+Before the characters, `DA.2.1` sets a caution: the primary Doubles of the I
+class of the universal Church are preferred to any particular feast, and the
+Dedication and Title of one's own church, the principal Patron of the place and
+the Title and holy Founder of an Order yield **only** to those. `caution()` in
+`rank.py` puts this ahead of the six digits, in `nobility()`:
+
+| Office | Told apart by |
+|---|---|
+| Universal primary Double of the I class | `is_primary_double_i_universal()`: rank 2, not the Precious Blood |
+| Dedication, Title, principal Patron, Founder | `rank_numeric` 5 |
+| Everything else | the six digits alone |
+
+It only says which office is nobler, so it acts only where the table asks that
+(codes 7 and 8). Sundays and privileged ferias, vigils and octaves keep their
+places in the table. A decision it makes between a particular feast and another
+office cites `DA.2.1`; between two universal feasts it says nothing and is not
+cited.
+
+In 1900-2100 no calendar has a meeting that it changes, so it is tested with
+offices built by hand (`tests/test_trace.py`). The Rennes Dedication (6 April)
+meets no universal primary Double of the I class on its own day, and a
+transferred one skips it (`DA.4.3`). Ss. Peter and Paul in Rennes are still the
+universal feast (rank 2), so against the Sacred Heart the caution is silent and
+the digits decide.
+
+**Open:** St Melanius, principal Patron, has rank 6 (see below), so the caution
+treats him as any other particular feast. No meeting in January depends on it.
+
+The caution governs the order of transfer too. The queue in `cal_merger()`
+sorts by `rank_numeric` first, which puts 2 before 5 and 5 before 6 and 7. The
+one gap is the Precious Blood (rank 2, outside the caution), which would be
+placed ahead of a waiting Patron; no data reaches that.
+
 ## How the universal values were set (2026-12-13)
 
 Every office of `roman.yaml` and `temporal_cycle.yaml` that had a 0 in positions

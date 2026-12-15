@@ -313,6 +313,60 @@ def test_local_octave_day_yields_to_the_sacred_heart_octave_day():
     assert feast.id == "8_SacredHeart" and "2100_oct_7" in commemorations
 
 
+def meet(one, two):
+    """rank() two offices on one weekday; each is (id, rank_numeric, nobility).
+    Built by hand: no calendar in the data brings these together."""
+    TRACE.clear()
+    PENDING.clear()
+    transferred_feasts.clear()
+    date = datetime(2026, 4, 13)
+    a, b = (Feast(id=i, date=date, rank_numeric=number, rank_verbose="d I cl",
+                  color="white", nobility=digits, commemorations=[])
+            for i, number, digits in (one, two))
+    winner = rank(a, b)
+    [d] = TRACE[date]
+    return winner.id, d
+
+
+ANNUNCIATION = ("annuntiatione", 2, (1, 1, 6, 2, 1, 0))
+PRECIOUS_BLOOD = ("pretiosissimisanguinis", 2, (1, 2, 6, 1, 2, 0))
+# the local entries have digit 6 = 1, proper
+DEDICATION = ("dedication", 5, (1, 2, 4, 1, 1, 1))
+LOCAL = ("local", 6, (1, 1, 4, 8, 1, 1))  # nobler by its digits than either
+
+
+@pytest.mark.parametrize("one, two, winner", [
+    # DA.2.1, the caution: the universal primary I class is preferred to any
+    # particular feast, whatever its rest or octave
+    (LOCAL, ANNUNCIATION, "annuntiatione"),
+    (("dedication", 5, (1, 1, 4, 1, 1, 1)), ANNUNCIATION, "annuntiatione"),
+    # and a Dedication, Title or principal Patron yields to nothing else
+    (DEDICATION, LOCAL, "dedication"),
+    (DEDICATION, ("pretiosissimisanguinis", 2, (1, 1, 4, 1, 2, 0)),
+     "dedication"),
+])
+def test_the_caution_of_da_2_1(one, two, winner):
+    for pair_ in ((one, two), (two, one)):
+        kept, d = meet(*pair_)
+        assert kept == winner
+        assert d.outcome == "transferred"
+        assert d.citations[-1] == "DA.2.1"
+
+
+def test_the_caution_is_silent_between_universal_feasts():
+    # it speaks of particular feasts, so here the characters decide, even for
+    # the secondary feast (which has the better octave digit in this pair)
+    kept, d = meet(("annuntiatione", 2, (1, 2, 6, 2, 1, 0)),
+                   ("pretiosissimisanguinis", 2, (1, 1, 4, 1, 2, 0)))
+    assert kept == "pretiosissimisanguinis" and "DA.2.1" not in d.citations
+
+
+def test_a_dedication_is_still_ranked_by_the_table():
+    # the caution only says who is nobler: a privileged feria still wins
+    kept, d = meet(DEDICATION, ("de_Palm_f2", 3, (7, 2, 6, 13, 3, 0)))
+    assert kept == "de_Palm_f2" and "DA.2.1" not in d.citations
+
+
 def test_a_day_within_a_iii_order_octave_is_read_in_its_own_column():
     for day, winner, loser, cell in (
             ((1900, 5, 25), "gregoriivii", "in_8_Ascension_2", "Duplex minus"),
