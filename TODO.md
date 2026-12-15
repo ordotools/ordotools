@@ -309,8 +309,13 @@ Before the rules, so that each rule is checked against the whole calendar.
   transferred feast (`RG.10.9`); no current data reaches it.
   Done: `transfer()` leaves it with the office that impeded the feast
   (`tests/test_transfer_commemoration.py`); no calendar result changes.
-- [ ] **Commemorations absorbed from a commemorated office** are copied to the
+- [x] **Commemorations absorbed from a commemorated office** are copied to the
   holder without being ranked against it (`commemorate()`).
+  Done: each is now ranked against the holder for `DA.4.7` (same Person
+  omitted and recorded), and the holder itself or one already held is not
+  repeated (`tests/test_same_person.py`); no calendar result changes (snapshots
+  and the 114 sample-year days unchanged). Other rules of occurrence are not
+  applied to them.
 - [ ] Some in-between decision records name an office that is not the day's final one.
 - [ ] `unplaced` records do not carry `moved_from`.
 - [ ] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).

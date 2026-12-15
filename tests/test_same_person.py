@@ -40,6 +40,26 @@ def test_the_lord_keeps_the_commemoration_of_a_different_mystery():
     assert found
 
 
+def test_absorbed_commemorations_are_ranked_against_the_holder():
+    from ordotools.tools import rank
+    from ordotools.tools.feast import Commemoration, Feast
+
+    def office(id, nobility=(0, 0, 0, 0, 0, 0), coms=()):
+        return Feast(id=id, date=datetime(2026, 5, 1), rank_numeric=3,
+                     rank_verbose="d", color="w", nobility=nobility,
+                     commemorations=list(coms))
+    other = office("lady2", (0, 0, 0, 2, 0, 0))
+    saint = office("saint")
+    low = office("low", coms=[Commemoration("lady2", feast=other),
+                              Commemoration("saint", feast=saint),
+                              Commemoration("noted"),
+                              Commemoration("holder")])
+    holder = office("holder", (0, 0, 0, 2, 0, 0),coms=[Commemoration("saint", feast=saint)])
+    rank.commemorate(holder, low)
+    # same Person omitted; the duplicate and the holder itself not repeated
+    assert [c.id for c in holder.commemorations] == ["saint", "low", "noted"]
+
+
 def test_a_saint_who_is_not_our_lady_is_commemorated_as_before():
     # the vigil of St Bartholomew is not of the Person of Immaculate Heart
     feast, _ = day(2026, 8, 22)

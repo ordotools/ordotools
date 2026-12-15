@@ -60,11 +60,19 @@ def commemorate(feast: Feast, commemoration: Feast) -> Feast:
         feast.commemorations.append(
             Commemoration(commemoration.id, feast=commemoration))
 
-    # If the commemorated feast had its own commemorations, absorb them?
-    # Logic in old code was feast.com_2 = commemoration.com_1
-    if commemoration.commemorations:
-        for c in commemoration.commemorations:
-            feast.commemorations.append(c)
+    # What the commemorated office held is ranked against the holder as well:
+    # DA.4.7 omits one of the same Person, and the holder itself or one
+    # already held is not repeated. One noted in data (no office) is kept
+    held = {str(c.id) for c in feast.commemorations} | {str(feast.id)}
+    for c in commemoration.commemorations:
+        if str(c.id) in held:
+            continue
+        if c.feast and same_person(feast, c.feast):
+            record(feast.date, "occurrence", "omitted", feast.id, c.id,
+                   ("DA.4.7",))
+            continue
+        feast.commemorations.append(c)
+        held.add(str(c.id))
 
     return feast
 
