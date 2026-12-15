@@ -498,6 +498,21 @@ def _rank(dynamic: Feast, static: Feast):
             else:
                 one, two = dynamic, static
 
+    elif (d == 21 and s >= 22) or (s == 21 and d == 22):
+        # Our Lady on Saturday against a Simple or an ordinary feria. (A feria
+        # against her as `dynamic` is the d == 23 branch below.)
+        lady, other = (dynamic, static) if d == 21 else (static, dynamic)
+        ranked = lady
+        if other.rank_numeric == 23:
+            # RG.5.1, as below: an ordinary feria gives way
+            record(lady.date, "occurrence", "omitted", lady.id, other.id,
+                   ("RG.5.1",) if yields_as_ordinary_feria(other, lady) else ())
+        else:
+            # RG.8.1: "De Festo autem Simplici, in Sabbato occurrente, fit
+            # tantum commemoratio"; the Office is of Our Lady
+            record(lady.date, "occurrence", "commemorated", lady.id, other.id,
+                   ("RG.8.1",))
+            ranked = commemorate(lady, other)
     elif d == 21:  # Our Lady Saturday
         if s < 22:
             ranked = static
