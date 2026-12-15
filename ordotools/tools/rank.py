@@ -35,7 +35,29 @@ def same_person(one: Feast, two: Feast) -> bool:
                 and f.id != "lady_saturday" for f in (one, two)))
 
 
+# TAB.duplicia-i-classis-primaria: the primary feasts of the Lord of the I class
+# of the universal Church (Christmas, Epiphany, Easter with the three days
+# before and two after, Ascension, Pentecost with two days after, Trinity,
+# Corpus Christi, the Sacred Heart, Christ the King)
+PRIMARY_LORD = frozenset("""
+    Christmas Epiphany de_Palm_f5 de_Palm_f6 de_Palm_fs Easter 8Easter_f2
+    8Easter_f3 Ascension Pentecost 8Pent_f2 8Pent_f3 Trinity CorpusChristi
+    SacredHeart ChristKing""".split())
+# Doubles, Semidoubles and Simples: what DA.7.1 does not commemorate "extra
+# Festa primaria Domini I classis". A Sunday, a privileged octave, the Vigil of
+# Epiphany and a major feria (ranks 1-4, 8, 9, 12, 17, 19) still are.
+NOT_COMMEMORATED_ON_PRIMARY = frozenset((5, 6, 7, 10, 11, 13, 14, 15, 16, 20, 22))
+
+
 def commemorate(feast: Feast, commemoration: Feast) -> Feast:
+    # DA.7.1: on a primary feast of the Lord of the I class nothing is
+    # commemorated of a Double, Semidouble or Simple. The impeded office is
+    # omitted, with what it held
+    if (feast.id in PRIMARY_LORD
+            and commemoration.rank_numeric in NOT_COMMEMORATED_ON_PRIMARY):
+        record(feast.date, "occurrence", "omitted", feast.id,
+               commemoration.id, ("DA.7.1",))
+        return feast
     # DA.4.7: of two feasts or an octave of the same Person, the nobler is
     # kept and the commemoration of the other is omitted. What the other held
     # still stays with the day

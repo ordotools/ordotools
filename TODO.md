@@ -372,7 +372,15 @@ Before the rules, so that each rule is checked against the whole calendar.
   `ordo_latex()` / `python -m ordotools.tools.ordo_latex YEAR OUT.tex [--proof]`;
   see [ordo_latex.md](docs/rubrics/ordo_latex.md) (Mass lines left out). No calendar result changes.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
-  Blocked: Divinum Officium could not be started or reached in the unattended run (preflight.sh, which needs Colima and Docker, and a request to `localhost:8080` were both refused), so no year could be cross-checked; run `bash preflight.sh` from the skill, then the skill on `ordo_latex` output, on the author's Mac.
+  Started 2026-12-15 (2027, Roman): `ordotools/tools/crosscheck_do.py`, findings in
+  [crosscheck_do.md](docs/rubrics/crosscheck_do.md). Divinum Officium was reachable
+  from the shell. 6 rank and 84 commemoration differences, most of them a missing
+  Simple. Leads: the Thursday within the Pentecost octave is `d I cl`, and a saint is
+  commemorated on Easter, Ascension, Pentecost and Corpus Christi. Left open:
+  Fixed the same day: the Thursday in the Pentecost octave (`sd`) and no saint on
+  a primary feast of the Lord of the I class (`DA.7.1`; 1410 days in 1900-2100).
+  Left open: Sunday commemorated on Trinity and Christ the King, the rest of the
+  83 differences, then Matins and Vespers, then other years.
 
 ## 7. Later
 

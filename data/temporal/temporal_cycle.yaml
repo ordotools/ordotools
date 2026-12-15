@@ -1145,7 +1145,7 @@ feasts:
   name_translations:
     la: Feria V infra Oct. Pentecostes
   date: 00-00
-  rank_verbose: d I cl
+  rank_verbose: sd
   rank_numeric: 3
   color: red
   office_type: feria
@@ -1157,7 +1157,7 @@ feasts:
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
   nobility:  # docs/rubrics/nobility.md
-  - 1
+  - 5
   - 2
   - 1
   - 1
