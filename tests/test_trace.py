@@ -421,6 +421,21 @@ def test_primary_comes_before_personal_dignity():
         assert d.citations == ("OCC[Duplex majus, Duplex majus]", "DA.2.1")
 
 
+def test_seven_sorrows_loses_only_by_cited_rule_no_special_rubric():
+    # Looked for 2026-12-15: no special rubric in docs/rubrics makes the Seven
+    # Sorrows of Passiontide outrank St Benedict or St Gabriel (the texts name
+    # it only for the Prime responsory verse, RG). So it is commemorated by
+    # them, every time with a citation.
+    winners = set()
+    for year in range(1900, 2101):
+        cal, _ = built(year)
+        for _, d in everything(cal):
+            if d.loser == "SevenSorrows" and d.outcome == "commemorated":
+                winners.add(d.winner)
+                assert d.citations, (year, d)
+    assert {"benedicti", "gabrielisarch"} <= winners
+
+
 def test_st_joseph_still_outranks_the_seven_sorrows():
     [d] = on(2027, 3, 19, "SevenSorrows", "commemorated")
     assert d.winner == "josephisponsi"

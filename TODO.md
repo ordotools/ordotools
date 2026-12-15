@@ -329,7 +329,8 @@ Before the rules, so that each rule is checked against the whole calendar.
 - [x] `rank()` returns nothing, and records nothing, for Our Lady on Saturday against a rank of 22 or more (not reached with real data).
   Now kept with the Simple commemorated (`RG.8.1`), or the feria omitted (`RG.5.1`),
   whichever side is `dynamic` (`tests/test_lady_saturday.py`); no calendar result changes.
-- [ ] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
+- [x] **Look again at the Seven Sorrows of Passiontide.** It yields to St Benedict and St Gabriel by `DA.2.1`(c), but a special rubric may make it outrank them (though not a feast like St Joseph, 19 March 2027). None found yet; Divinum Officium and the sample years keep the Seven Sorrows (1902, 1961, 1972, 2092 mismatch for this reason).
+  Searched `docs/rubrics` (DA, RG, NOT, TAB) again on 2026-12-15: the Seven Sorrows is named only in `TAB` (secondary Greater Double) and in the RG Prime responsory verse; no special rubric lets it outrank St Benedict or St Gabriel. Kept as `DA.2.1`(c) reads (`test_seven_sorrows_loses_only_by_cited_rule_no_special_rubric`); no result changes. Sample years: 114 days (unchanged).
 - [ ] **Sample-year test fails:** 29 of 64 years, 34 days.
 
 ## 6. Build the Office
