@@ -3,6 +3,7 @@ import pytest
 import time
 import os
 import json
+import subprocess
 from statistics import mean
 from ordotools import LiturgicalCalendar
 
@@ -212,3 +213,10 @@ def test_performance():
 
     # The test should pass regardless of performance results
     assert True
+
+
+def test_performance_history_is_ignored():
+    """The benchmark rewrites its history on every run, so git must not track it."""
+    # check-ignore fails for a tracked file, even one matched by .gitignore
+    subprocess.run(["git", "check-ignore", "-q", PERFORMANCE_HISTORY_FILE],
+                   cwd=os.path.dirname(__file__), check=True)

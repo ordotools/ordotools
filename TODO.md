@@ -89,7 +89,8 @@ saying why, and take the next one without such a line.
 
 Test noise and stray files stay out of commits, and citing an omission stops changing results.
 
-- [ ] Running the tests rewrites `tests/performance_history.json`.
+- [x] Running the tests rewrites `tests/performance_history.json`.
+  The file is still written locally, but is now untracked and ignored.
 - [ ] Stray files: `]` in the repository root and `ordotools/.fuse_hidden*`.
 - [ ] A holder omitted by an uncited decision keeps its commemorations
   (`omitted_without_rule`), so citing an omission can change a result: diff all

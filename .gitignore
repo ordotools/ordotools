@@ -169,3 +169,4 @@ cython_debug/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,python,latex
 .sample_years_last.json
+tests/performance_history.json
