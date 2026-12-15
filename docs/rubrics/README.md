@@ -16,7 +16,8 @@ are explained in [editorial_notes.md](editorial_notes.md).
 
 Per stage: [occurrence.md](occurrence.md) (occurrence and transfer),
 [concurrence.md](concurrence.md) (Vespers of one day against the next),
-[commemorations.md](commemorations.md) (their order and Hours).
+[commemorations.md](commemorations.md) (their order and Hours),
+[office_lines.md](office_lines.md) (the lines of the ordo).
 
 ## Which source wins
 

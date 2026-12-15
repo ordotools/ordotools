@@ -352,7 +352,7 @@ Before the rules, so that each rule is checked against the whole calendar.
   changes. Undecided cases (a Simple or vigil on a Double II class, a major
   Sunday on one, the Circumcision) and what is left: see
   [commemorations.md](docs/rubrics/commemorations.md).
-- [ ] **Office lines of the ordo:**
+- [x] **Office lines of the ordo:**
   - rank and colour
   - psalm scheme: A festive (Sunday, `DA.1.2`), B weekday (`DA.1.3`)
   - Matins line: Nocturns, lessons, ninth lesson
@@ -362,6 +362,11 @@ Before the rules, so that each rule is checked against the whole calendar.
   - Compline A or B
   - seasonal hymn doxology notes
   - `(mtv)`, *mutatur tertius versus* (cited as `supplied`)
+
+  Done 2026-12-15: `office_lines(day, following)` in `office_lines.py`;
+  `tests/test_office_lines.py`. Not called by the calendar, so no result changes
+  (sample years: 114 days, unchanged). What is left or undecided: see
+  [office_lines.md](docs/rubrics/office_lines.md).
 - [ ] Keep the Mass orations (ids `999xx`) out of the Office commemorations when printing.
 - [ ] **Ordo output** in LaTeX, in the layout of `~/ordo-sisters/main.tex`, with a switch for a proof copy that prints citations and basis beside each line.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
