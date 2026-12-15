@@ -372,16 +372,23 @@ Before the rules, so that each rule is checked against the whole calendar.
   `ordo_latex()` / `python -m ordotools.tools.ordo_latex YEAR OUT.tex [--proof]`;
   see [ordo_latex.md](docs/rubrics/ordo_latex.md) (Mass lines left out). No calendar result changes.
 - [ ] Cross-check a full year against local Divinum Officium and the rubric-checker skill.
-  Started 2026-12-15 (2027, Roman): `ordotools/tools/crosscheck_do.py`, findings in
-  [crosscheck_do.md](docs/rubrics/crosscheck_do.md). Divinum Officium was reachable
-  from the shell. 6 rank and 84 commemoration differences, most of them a missing
-  Simple. Leads: the Thursday within the Pentecost octave is `d I cl`, and a saint is
-  commemorated on Easter, Ascension, Pentecost and Corpus Christi. Left open:
-  Fixed the same day: the Thursday in the Pentecost octave (`sd`) and no saint on
-  a primary feast of the Lord of the I class (`DA.7.1`; 1410 days in 1900-2100).
-  Trinity and Christ the King now commemorate their Sunday (`DA.7.1`, 402 days).
-  The Christmas octave days (26-31 December) and the Holy Family now commemorate
-  theirs (1350 days). Left open: the rest of the 74 differences, then Matins and Vespers, then other years.
+  **Where we left off (2026-12-15):** only 2027, Roman, Lauds and rank. Run
+  `env/bin/python -m ordotools.tools.crosscheck_do 2027` (Divinum Officium must answer
+  at `localhost:8080`, version *Divino Afflatu - 1954*; it was reachable from the
+  shell). 74 differences are left (was 90), in [crosscheck_do.md](docs/rubrics/crosscheck_do.md).
+  Fixed so far: the Thursday in the Pentecost octave (`sd`); no saint on a primary
+  feast of the Lord (`DA.7.1`); Trinity and Christ the King commemorate their Sunday;
+  the Christmas octave days (26-31 December) and the Holy Family commemorate theirs.
+  Next, in this order:
+  1. The remaining octave cases: the Simple octave day of St John (3 January), the
+     octave of St Joseph (18 April), and the Easter, Pentecost, Corpus Christi and
+     Sacred Heart octaves under a Sunday (9 May, 30 May, 6 June).
+  2. Missing Simples and minor saints (about 55 days, e.g. St Maurus 15 January): the
+     sample ordos print none, so **the author decides** whether to add them.
+  3. Matins and Vespers (`scrape_do.py` takes `--hours M,L,V`; `crosscheck_do.py`
+     reads Lauds only), then other years (2026, 2028, a leap year, a late Easter).
+  Open and not a bug: 15 August (we commemorate the Sunday, DO none), 23 August
+  (the Vigil of St Bartholomew, added on purpose), 5 June (the 1954 Queenship).
 
 ## 7. Later
 
