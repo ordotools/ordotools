@@ -274,7 +274,9 @@ Before the rules, so that each rule is checked against the whole calendar.
     Seven Sorrows (7). Sample years: 114 days (unchanged). Left open, in
     `occurrence.md`: Ss. Peter and Paul with St Paul; the lower-rite feast taking
     the octave's rite. `tests/test_same_person.py`.
-- [ ] `DA.4.8` octave days of the Holy Name and Holy Family
+- [x] `DA.4.8` octave days of the Holy Name and Holy Family
+  Done 2026-12-15: counted from the feast as kept (`FROM_THE_FEAST`); no calendar
+  has either octave, so no result changes. Sample years: 114 days (unchanged).
 - [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
 - [ ] The `NOT` entries, except where the table already gives their result
   - `DA.4.2`, `NOT.10`: a feast of nine lessons of the Lord (not its octave day)

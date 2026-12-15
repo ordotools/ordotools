@@ -9,6 +9,10 @@ from ordotools.tools import trace
 from ordotools.tools.repositories.feasts_repo import FeastsRepository
 from ordotools.tools.repositories.translations_repo import TranslationsRepository
 
+# DA.4.8: octaves counted from the feast as kept, not from its proper day. No
+# calendar has either octave (no data, and find_octave skips temporal ids)
+FROM_THE_FEAST = ("SNameJesus", "SNameJesu_8_Ste", "HolyFamily", "D_HolyFamily")
+
 
 class LiturgicalCalendar:
 
@@ -49,7 +53,10 @@ class LiturgicalCalendar:
         octave = ()
         # DA.4.8: the octave day of a transferred feast stays on its own day;
         # the days within are counted with it (the paragraph does not say so)
-        start = feast.proper_date or feast.date
+        # ...except the octaves of the Holy Name and the Holy Family, "per octo
+        # dies ab ipso Festo computandos", from the day it is kept
+        start = feast.date if feast.id in FROM_THE_FEAST else (
+            feast.proper_date or feast.date)
         for i in range(1, 8):
             new_date = start + days(i)
             if new_date <= feast.date:  # no octave before or on the feast
