@@ -30,7 +30,10 @@ class LiturgicalCalendar:
         self.year = year
         self.diocese = diocese
         self.language = language
-        self.temporal_map = Temporal(self.year).get_temporal_calendar
+        temporal = Temporal(self.year)
+        self.temporal_map = temporal.get_temporal_calendar
+        # date -> id of the Sunday a feast of the Lord displaces (Trinity, Christ the King)
+        self.displaced_sundays = temporal.displaced_sundays
         # date -> [trace.Decision], filled by build()
         self.decisions = {}
 
@@ -193,6 +196,14 @@ class LiturgicalCalendar:
             if data:
                 stored.update(str(c["id"]) for c in data["commemorations"] or ())
                 full_calendar_map[date] = self._hydrate_feast(date, data)
+        # DA.7.1: "In occurrentia fit Commemoratio de Dominica qualibet", also on
+        # a primary feast of the Lord of the I class (Trinity, Christ the King)
+        for date, sunday_id in self.displaced_sundays.items():
+            holder = full_calendar_map[date]
+            sunday = self._hydrate_feast(date, repo.get_feast(sunday_id))
+            holder.commemorations.append(Commemoration(sunday.id, feast=sunday))
+            trace.record(date, "occurrence", "commemorated", holder.id,
+                         sunday.id, ("DA.7.1",))
 
         def cal_merger():
             for date in sorted(full_calendar_map):

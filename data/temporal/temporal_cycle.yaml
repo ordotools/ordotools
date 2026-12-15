@@ -1255,6 +1255,28 @@ feasts:
   - 1
   - 0
 
+- id: D_Pent_1
+  name_translations:
+    la: Dominica I post Pentecosten
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 12
+  color: green
+  office_type: dominica
+  mass_properties:
+    introit: Domine, in tua misericordia
+    gloria: true
+    credo: true
+    preface: de Trinitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
+  - 0
+
 - id: D_Pent_2
   name_translations:
     la: Dominica infra Oct. Ssmi Corporis Christi

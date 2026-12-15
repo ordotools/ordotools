@@ -48,10 +48,17 @@ not an authority.
   Pentecost and two days after, Trinity, Corpus Christi, Sacred Heart); nothing
   else changes. 2027 now has 83 differences, was 90.
 
+## Fixed 2026-12-15 (second)
+
+- Trinity and Christ the King commemorate the Sunday they displace (`DA.7.1`,
+  "In occurrentia fit Commemoratio de Dominica qualibet", before the exception
+  "extra Festa primaria"). `Temporal.displaced_sundays` names it; the Sunday I
+  after Pentecost (`D_Pent_1`) is new data. For Christ the King it is the Sunday
+  resumed from Epiphany when there is one (31 October 2027: `D_Epiph_4_24`).
+  402 days in 1900-2100 gain it (201 each), nothing else changes. 2027: 81
+  differences. `tests/test_displaced_sunday.py`.
+
 ## Still open after the fix
 
-- Trinity (23 May) and Christ the King (31 October) on a Sunday: DO commemorates
-  the Sunday, we nothing. `DA.7.1` commemorates "Dominica qualibet" in occurrence;
-  to check against the Latin.
 - The Holy Family (10 January) and the Sunday within the Christmas octave
   (30 December): DO commemorates the octave and the Sunday, we nothing.

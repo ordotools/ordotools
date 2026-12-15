@@ -379,8 +379,8 @@ Before the rules, so that each rule is checked against the whole calendar.
   commemorated on Easter, Ascension, Pentecost and Corpus Christi. Left open:
   Fixed the same day: the Thursday in the Pentecost octave (`sd`) and no saint on
   a primary feast of the Lord of the I class (`DA.7.1`; 1410 days in 1900-2100).
-  Left open: Sunday commemorated on Trinity and Christ the King, the rest of the
-  83 differences, then Matins and Vespers, then other years.
+  Trinity and Christ the King now commemorate their Sunday (`DA.7.1`, 402 days).
+  Left open: the rest of the 81 differences, then Matins and Vespers, then other years.
 
 ## 7. Later
 
