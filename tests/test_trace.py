@@ -7,9 +7,11 @@ import pytest
 import yaml
 
 from ordotools import LiturgicalCalendar
+from ordotools.tools.db import get_connection
 from ordotools.tools import rank as rank_module
 from ordotools.tools.feast import Feast
-from ordotools.tools.rank import precedence, rank, transferred_feasts
+from ordotools.tools.rank import (is_vigil, precedence, rank,
+                                  transferred_feasts)
 from ordotools.tools.trace import DAGGER, PENDING, TRACE
 from tests.test_citations import DOCS, citation_exists
 
@@ -88,7 +90,7 @@ def records_for(year, loser):
 
 
 def test_ordinary_weekday_yields_to_a_feast_under_rg_5_1():
-    # labelled "sd" in the data, but it is a per annum feria all the same
+    # a per annum feria yields to any feast in the Calendar
     [(_, d)] = [r for r in records_for(1900, "de_Pent_4_f5")]
     assert d.citations == ("RG.5.1",)
 
@@ -178,11 +180,9 @@ def test_corpus_christi_octave_day_yields_to_primary_doubles_of_the_i_class():
         assert d.citations == ("NOT.13", "DA.3.2") and d.basis == "source"
 
 
-def test_a_double_in_the_vigil_slot_is_not_cited_as_a_vigil():
-    cal, _ = built(2026)
-    records = [d for _, d in everything(cal)
-               if "philippibenitii" in (d.winner, d.loser)]
-    assert records and all(not d.citations for d in records)
+def test_st_philip_benizi_is_cited_as_a_double():
+    _, _, [d, *_] = day_of(1908, 8, 23)
+    assert d.loser == "philippibenitii" and "DA.4.4" in d.citations
 
 
 def test_days_in_octaves_are_not_semidouble_feasts():
@@ -479,3 +479,34 @@ def test_citing_an_omission_changes_no_result(monkeypatch, year, diocese):
     uncited = results()
     monkeypatch.setattr(rank_module, "record", cite)
     assert results() == uncited
+
+
+@pytest.mark.parametrize("where", [
+    # the class of vigils and major ferias holds no Double
+    "rank_numeric = 19 AND rank_verbose LIKE 'd%'",
+    # the class of ferias holds nothing labelled semidouble
+    "rank_numeric = 23 AND rank_verbose != 'feria'",
+    # TAB.duplicia-ii-classis-primaria: a feast of the II class
+    "id = 'Circumcision' AND rank_numeric != 10",
+])
+def test_offices_are_in_the_rank_their_label_names(where):
+    conn = get_connection()
+    rows = conn.execute(f"SELECT id FROM feasts WHERE {where}").fetchall()
+    conn.close()
+    assert [r[0] for r in rows] == []
+
+
+@pytest.mark.parametrize("label, vigil", [
+    ("v", True), ("d, mtv", False), ("sd, mtv", False),
+])
+def test_a_vigil_is_the_word_v_not_the_letter(label, vigil):
+    office = Feast(id="x", date=datetime(1900, 1, 1), rank_numeric=19,
+                   rank_verbose=label, color="white")
+    assert is_vigil(office) is vigil
+
+
+def test_a_double_on_a_sunday_is_not_anticipated_like_a_vigil():
+    # 23 August 1908 is a Sunday: St Philip Benizi is commemorated on it
+    assert "philippibenitii" in day_of(1908, 8, 23)[1]
+    saturday, commemorations, _ = day_of(1908, 8, 22)
+    assert "philippibenitii" not in [saturday.id, *commemorations]

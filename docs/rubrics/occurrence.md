@@ -104,32 +104,34 @@ Ranks are the `rank_numeric` and `rank_verbose` of each office.
 
 | Winner | Loser | Outcome | Count | Example |
 |---|---|---|---|---|
-| 19 `v` | 23 `sd` | omitted | 639 | 1900-07-24: `vigiliajacobi` / `de_Pent_7_f3` |
-| 19 `d, mtv` | 23 `sd` | omitted | 143 | 1900-08-23: `philippibenitii` / `de_Pent_11_f5` |
-| 19 `v` | 23 `feria` | omitted | 88 | 1900-11-29: `bigiliaandreae` / `de_UltPent_25_f5` |
-| 19 `v` | 22 `s` | omitted | 57 | 1901-10-26: `vigiliasimonisjudae` / `evaristi` |
-| 18 `sd` | 22 `s` | omitted | 29 | 1900-08-18: `assumptione_oct_3` / `agapiti` |
-| 10 `d II cl` | 19 `d, mtv` | commemorated | 29 | 1903-08-22: `immaculaticordis` / `philippibenitii` |
+| 19 `v` | 23 `feria` | omitted | 727 | 1900-07-24: `vigiliajacobi` / `de_Pent_7_f3` |
 
 Notes on the table:
 
-- A vigil or a rank-19 office over an ordinary weekday: `RG.6.1` looks like the
-  rule, but it has not been verified and the code does not cite it. Rank 19 with
-  `d, mtv` is a data oddity (a Double in the vigil class).
+- A vigil over an ordinary weekday: `RG.6.1` looks like the rule, but it has
+  not been verified and the code does not cite it.
 - Equal ranks are settled by the [nobility](nobility.md) numbers or by nothing
   at all. `DA.2.1` is never cited.
-- Some weekdays with rank 23 are labelled `sd` in the data (150 of them).
 
-### Ranks that do not fit their table label
+### Ranks and their table labels
 
-A cell citation names the class of the rank number, which is not always the
-class of the feast:
+A cell citation names the class of the rank number. Three misplacements were
+corrected on 2026-12-14:
 
-- Rank 3 (table: privileged feria, I class vigil, day in a I order octave) also
-  holds the Circumcision (`d II cl`). The rank list in
-  [nobility.md](nobility.md) puts it there; no rubric has been checked for it.
-- Rank 19 (major feria or vigil) also holds Doubles labelled `d, mtv`.
-- Rank 23 (ferias) also holds offices labelled `sd`.
+- The Circumcision (`d II cl`) was rank 3, the class of privileged ferias and
+  vigils. It is rank 10: `TAB.duplicia-ii-classis-primaria` lists it as a
+  primary Double of the II class. **Unverified:** `RG.10.1` names 1 January
+  among the days from which an occurring Double is transferred, which may be
+  why the wiki put it in rank 3. At rank 10 the table would give the day to a
+  Double of the I class and move the Circumcision. Whether `DA` and its table
+  supersede `RG.10.1` here has not been checked (`DA.4.3` also excludes "other
+  Offices that exclude such feasts"). No calendar has a feast on 1 January, so
+  no result depends on it.
+- St Philip Benizi (`d, mtv`) was rank 19, major feria or vigil, and its cells
+  were left uncited. They are a Double, rank 15. The vigil test also read the
+  `v` of `mtv`, so on a Sunday they were anticipated to the Saturday; it now
+  asks for the word `v` (`is_vigil()` in `rank.py`).
+- 150 weekdays after Pentecost were labelled `sd` at rank 23. They are `feria`.
 
 ### What the check does not cover
 

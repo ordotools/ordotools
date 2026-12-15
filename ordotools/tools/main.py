@@ -2,7 +2,7 @@ from ordotools.tools.commemorations import seasonal_commemorations, MONTH
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
 from ordotools.tools.helpers import days, leap_year
-from ordotools.tools.rank import precedence, rank
+from ordotools.tools.rank import is_vigil, precedence, rank
 from ordotools.tools.rank import transferred_feasts as transfers
 from ordotools.tools.temporal import Temporal
 from ordotools.tools import trace
@@ -158,7 +158,7 @@ class LiturgicalCalendar:
                     s_feast = self._hydrate_feast(date, s_data)
                     # a vigil falling on a Sunday is anticipated to the Saturday
                     if (s_feast.rank_numeric == 19
-                            and "v" in s_feast.rank_verbose.lower()
+                            and is_vigil(s_feast)
                             and date.weekday() == 6):
                         s_feast.date = date - days(1)
                     yield [s_feast, s_feast.date]

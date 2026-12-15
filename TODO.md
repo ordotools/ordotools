@@ -67,6 +67,15 @@ Queenship is transferred; on 6 July the Sacred Heart octave day takes the day
 from the patron's on 5 (`DA.2.1` b, the octave digit). Sample years: 34 days
 (unchanged).
 
+Done 2026-12-14: the Circumcision is rank 10 (`TAB.duplicia-ii-classis-primaria`;
+no result changes, nothing else falls on 1 January; `RG.10.1` may still protect
+the day against a I class Double, see `occurrence.md`), St Philip Benizi
+is a Double at rank 15, the rank 23 weekdays are labelled `feria`, and a vigil
+is the word `v`, not the letter. In all calendars only 22 and 23 August change:
+on a Sunday St Philip is commemorated that day (not on the Saturday), and on a
+weekday they lose the seasonal orations. Their decisions are now cited. Sample
+years: 34 days (unchanged).
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -105,7 +114,7 @@ Test noise and stray files stay out of commits, and citing an omission stops cha
 
 Everything after this reads rank and `nobility`.
 
-- [ ] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
+- [x] **Ranks in the wrong class:** Circumcision at rank 3 (the wiki rank list puts it there; no rubric checked), Doubles at rank 19, weekdays labelled `sd` at rank 23. A vigil test (`"v" in rank_verbose`) also matches `d, mtv`, so such a Double is anticipated from Sunday as if a vigil.
 - [ ] **Renumber rite digits:** 14 `sd` entries still marked `check`; the rest are done.
 - [ ] **A local feast does not replace the universal one:** in Rennes Ss. Peter
   and Paul (and its octave) commemorates itself, and every Australian calendar
@@ -133,6 +142,8 @@ Everything after this reads rank and `nobility`.
 Before the rules, so that each rule is checked against the whole calendar.
 
 - [ ] **Missing data:** the one feast of Hispaniae (31 July) has no id and is not built.
+- [ ] **Missing data:** the Vigil of St Bartholomew (23 August, with St Philip
+  Benizi). Divinum Officium's 1888 calendar has it; check it under this regime.
 - [ ] **Missing data:** Ss. Gordian and Epimachus (10 May) are not in the database. St Boniface (14 May) is dropped on Ascension 2026, and the sample ordo mentions him.
 - [ ] **The Queenship of Our Lady (31 May) is in the calendar** but was
   instituted in 1954, and St Angela Merici is on 1 June, her later date.

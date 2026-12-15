@@ -7,7 +7,7 @@ feasts:
     en: Circumcision
   date: 00-00
   rank_verbose: d II cl
-  rank_numeric: 3
+  rank_numeric: 10  # TAB.duplicia-ii-classis-primaria; see occurrence.md
   color: white
   office_type: festiva
   mass_properties:
@@ -5369,7 +5369,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5391,7 +5391,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5413,7 +5413,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5435,7 +5435,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5457,7 +5457,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5479,7 +5479,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5523,7 +5523,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5545,7 +5545,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5567,7 +5567,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5589,7 +5589,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5611,7 +5611,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5633,7 +5633,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5677,7 +5677,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5699,7 +5699,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5721,7 +5721,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5743,7 +5743,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5765,7 +5765,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5787,7 +5787,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5831,7 +5831,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5853,7 +5853,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5875,7 +5875,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5897,7 +5897,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5919,7 +5919,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5941,7 +5941,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5985,7 +5985,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6007,7 +6007,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6029,7 +6029,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6051,7 +6051,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6073,7 +6073,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6095,7 +6095,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6139,7 +6139,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6161,7 +6161,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6183,7 +6183,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6205,7 +6205,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6227,7 +6227,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6249,7 +6249,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6293,7 +6293,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6315,7 +6315,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6337,7 +6337,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6359,7 +6359,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6381,7 +6381,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6403,7 +6403,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6447,7 +6447,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6469,7 +6469,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6491,7 +6491,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6513,7 +6513,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6535,7 +6535,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6557,7 +6557,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6601,7 +6601,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6623,7 +6623,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6645,7 +6645,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6667,7 +6667,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6689,7 +6689,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6711,7 +6711,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6755,7 +6755,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6777,7 +6777,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6799,7 +6799,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6821,7 +6821,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6843,7 +6843,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6865,7 +6865,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6909,7 +6909,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6931,7 +6931,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6953,7 +6953,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6975,7 +6975,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6997,7 +6997,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7019,7 +7019,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7063,7 +7063,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7085,7 +7085,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7107,7 +7107,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7129,7 +7129,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7151,7 +7151,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7173,7 +7173,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7217,7 +7217,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7239,7 +7239,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7261,7 +7261,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7283,7 +7283,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7305,7 +7305,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7327,7 +7327,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7371,7 +7371,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7393,7 +7393,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7415,7 +7415,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7437,7 +7437,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7459,7 +7459,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7481,7 +7481,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7525,7 +7525,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7547,7 +7547,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7569,7 +7569,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7591,7 +7591,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7613,7 +7613,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7635,7 +7635,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7679,7 +7679,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7701,7 +7701,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7723,7 +7723,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7745,7 +7745,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7767,7 +7767,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7789,7 +7789,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7833,7 +7833,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7855,7 +7855,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7877,7 +7877,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7899,7 +7899,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7921,7 +7921,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7943,7 +7943,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7987,7 +7987,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8009,7 +8009,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8031,7 +8031,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8053,7 +8053,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8075,7 +8075,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8097,7 +8097,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8141,7 +8141,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8163,7 +8163,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8185,7 +8185,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8207,7 +8207,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8229,7 +8229,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8251,7 +8251,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8295,7 +8295,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8317,7 +8317,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8339,7 +8339,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8361,7 +8361,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8383,7 +8383,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8405,7 +8405,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8449,7 +8449,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8471,7 +8471,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8493,7 +8493,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8515,7 +8515,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8537,7 +8537,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8559,7 +8559,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8603,7 +8603,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8625,7 +8625,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8647,7 +8647,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8669,7 +8669,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8691,7 +8691,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8713,7 +8713,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8757,7 +8757,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8779,7 +8779,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8801,7 +8801,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8823,7 +8823,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8845,7 +8845,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8867,7 +8867,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8911,7 +8911,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8933,7 +8933,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8955,7 +8955,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8977,7 +8977,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8999,7 +8999,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9021,7 +9021,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9065,7 +9065,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9087,7 +9087,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9109,7 +9109,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9131,7 +9131,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9153,7 +9153,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9175,7 +9175,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica

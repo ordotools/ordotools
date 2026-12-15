@@ -12,7 +12,7 @@ These are the classes of the rows and columns of the tables in
 
 1. Sunday of the I class
 2. Primary Doubles of the I class of the universal Church
-3. The Circumcision; Ash Wednesday; the ferias of Holy Week; days within the
+3. Ash Wednesday; the ferias of Holy Week; days within the
    octaves of Easter and Pentecost; the Vigils of Christmas and Pentecost
 4. Octave day of an octave of the II order
 5. Dedication and Title of one's own church; principal Patron of the place;
@@ -21,7 +21,8 @@ These are the classes of the rows and columns of the tables in
 7. Secondary Doubles of the I class of the place
 8. Sunday of the II class
 9. Days within an octave of the II order
-10. Doubles of the II class
+10. Doubles of the II class, with the Circumcision
+    (`TAB.duplicia-ii-classis-primaria`; the wiki list put it in 3)
 11. Greater Doubles of Our Lord
 12. Minor Sundays, and the Vigil of Epiphany
 13. Octave day of a III order or common octave (greater double)
@@ -146,8 +147,6 @@ Counts are from `ordotools.sqlite3`, universal and local feasts together.
   `sd` offices still marked `# RENUMBER ... check`.
 - **Rite digit does not match `rank_verbose`**: for example 4 (`d`) on 16 `sd`.
   The 7 `sd` with 1 are days within an octave, which take the feast's digits.
-  150 of the `sd` with 7 are rank 23 weekdays, apparently ferias mislabelled
-  `sd`.
 - **Rest digit against `TAB.festa-feriata`:** the Nativity of John the Baptist,
   Ss. Peter and Paul, St Joseph (19 March) and the Sacred Heart ("feriatis
   aequiparatum") have 2 where the list gives 1.

@@ -141,14 +141,18 @@ def is_double_i_or_ii(feast: Feast) -> bool:
     return feast.rank_verbose.startswith("d") and "I cl" in feast.rank_verbose
 
 
+def is_vigil(feast: Feast) -> bool:
+    """The word "v", not the letter: "d, mtv" is a Double."""
+    return "v" in feast.rank_verbose.split()
+
+
 def yields_as_ordinary_feria(feria: Feast, winner: Feast) -> bool:
     """RG.5.1: a per annum feria is said only when no Double, Semidouble,
     Simple, octave or Our Lady's Saturday Office falls on it. The ferias of
     Advent are excluded: the same paragraph requires their commemoration, so
     it cannot justify dropping them. Of the Rogations it names only the Monday
     (rank 19, never dropped), so the Tuesday is an ordinary feria. (Lent, Ember
-    and vigil days do not have rank 23.) Some weekdays are labelled "sd" in
-    the data, so the test is on the id, not the label.
+    and vigil days do not have rank 23.)
     """
     ordinary = feria.id == "Rogation_2" or (
         feria.id.startswith("de_") and not feria.id.startswith("de_Advent"))
@@ -165,14 +169,6 @@ def is_primary_double_i_universal(feast: Feast) -> bool:
 def is_day_in_octave(feast: Feast) -> bool:
     """A day within an octave, or an octave day: not a feast of its own."""
     return bool(re.search(r"(^|_)8_|_oct_|in_8", feast.id))
-
-
-def unsupported(winner: Feast, loser: Feast, column: Feast, row: Feast) -> bool:
-    """True when citing the table cell would mislead, so nothing is cited."""
-    # rank 19 is the vigil and major feria class; some Doubles carry it, and a
-    # cell would then call them vigils
-    return any(f.rank_numeric == 19 and f.rank_verbose.startswith("d")
-               for f in (column, row))
 
 
 def supporting(code: int, one: Feast, two: Feast, row: int) -> tuple:
@@ -344,7 +340,7 @@ def _rank(dynamic: Feast, static: Feast):
         pass
     elif d == 19 or s == 19:
         if d == 19:
-            if "v" in dynamic.rank_verbose.lower():
+            if is_vigil(dynamic):
                 if s == 22:
                     one, two = static, dynamic
                 else:
@@ -352,7 +348,7 @@ def _rank(dynamic: Feast, static: Feast):
             else:
                 one, two = static, dynamic
         elif s == 19:
-            if "v" in static.rank_verbose.lower():
+            if is_vigil(static):
                 # RG.9.2: a Simple on a vigil is only commemorated. The table
                 # has no Simple column, so the Simple is read as the row, as in
                 # the d == 19 branch above.
@@ -457,19 +453,19 @@ def _rank(dynamic: Feast, static: Feast):
 
         def decided(outcome, winner, loser):
             cited = (cell + supporting(ranking_result, one, two, row)
-                     if cell and not unsupported(winner, loser, two, one) else ())
+                     if cell else ())
             # RG.8.1: no Office of Our Lady on Saturday when an office of nine
             # lessons or a vigil occurs. The table shows this as an empty cell
             # (code 0), so the paragraph alone is cited.
             saturday = (ranking_result == 0 and loser.id == "lady_saturday"
                         and (winner.rank_verbose.startswith(("d", "sd"))
-                             or "v" in winner.rank_verbose.split()))
+                             or is_vigil(winner)))
             if saturday:
                 cited = ("RG.8.1",)
             # RG.9.2: a Simple on a vigil is only commemorated. The table has
             # no vigil column, so its "Feria major" cell would mislead.
             if (outcome == "commemorated" and loser.rank_numeric == 22
-                    and "v" in winner.rank_verbose.split()):
+                    and is_vigil(winner)):
                 cited = ("RG.9.2",)
             record(winner.date, "occurrence", outcome, winner.id, loser.id, cited,
                    no_rule=ranking_result == 0 and not saturday)
@@ -494,8 +490,7 @@ def _rank(dynamic: Feast, static: Feast):
         elif ranking_result == 6:  # second, the first transferred
             ranked = move(two, one, transferred)
         elif ranking_result in (7, 8):  # the nobler; other kept or moved
-            ranked = nobility(one, two, ranking_result,
-                              () if unsupported(one, two, two, one) else cell)
+            ranked = nobility(one, two, ranking_result, cell)
         else:  # 0: the table says this cannot occur, so it decides nothing
             decided("omitted", one, two)
             ranked = one  # NOTE: might sometimes be invalid
