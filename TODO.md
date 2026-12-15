@@ -380,7 +380,8 @@ Before the rules, so that each rule is checked against the whole calendar.
   Fixed the same day: the Thursday in the Pentecost octave (`sd`) and no saint on
   a primary feast of the Lord of the I class (`DA.7.1`; 1410 days in 1900-2100).
   Trinity and Christ the King now commemorate their Sunday (`DA.7.1`, 402 days).
-  Left open: the rest of the 81 differences, then Matins and Vespers, then other years.
+  The Christmas octave days (26-31 December) and the Holy Family now commemorate
+  theirs (1350 days). Left open: the rest of the 74 differences, then Matins and Vespers, then other years.
 
 ## 7. Later
 

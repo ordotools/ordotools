@@ -1,10 +1,11 @@
+from datetime import datetime
 import threading
 
 from ordotools.tools.commemorations import seasonal_commemorations, MONTH
 from ordotools.tools.feast import Feast, Commemoration
 # from ordotools.tools.fasting import friday_abstinence, Fasting
 from ordotools.tools.helpers import days, easter, leap_year
-from ordotools.tools.rank import is_vigil, precedence, rank
+from ordotools.tools.rank import commemorate, is_vigil, precedence, rank
 from ordotools.tools.rank import transferred_feasts as transfers
 from ordotools.tools.temporal import Temporal
 from ordotools.tools import trace
@@ -179,6 +180,42 @@ class LiturgicalCalendar:
                 trace.record(feast.date, "occurrence", "commemorated", feast.id,
                              cid, basis="supplied" if cid in stored else None)
 
+    def octave_day_commemorations(self, calendar: list) -> list:
+        """The days within the Christmas and Epiphany octaves are temporal, so
+        find_octave() does not make them; when another office keeps the day, the
+        day within the octave is commemorated: a privileged octave (DA.7.1,
+        DA.7.2 "de die infra Octavam privilegiatam"; RG.7 for the Doubles and
+        Semidoubles below the II class). The Holy Family, which keeps the Sunday
+        within the Epiphany octave, commemorates the Sunday too (RG.9.3, DA.7.1).
+        Which days are commemorated was read from Divinum Officium, not from a
+        paragraph that says so (docs/rubrics/crosscheck_do.md)."""
+        repo = FeastsRepository()
+        epiphany = datetime(self.year, 1, 6)
+        try:
+            for feast in calendar:
+                d = feast.date
+                if d.month == 12 and 26 <= d.day <= 31:
+                    own = f"8_Chritmas_f{d.day - 24}"
+                    others = [own]
+                elif feast.id == "HolyFamily":
+                    own = f"8_Epiph_f{(d - epiphany).days + 1}"
+                    others = (["D_Epiph_1"] if d.weekday() == 6 else []) + [own]  # DA.7.5: Sunday first
+                else:
+                    continue
+                if feast.id == own or feast.id.startswith("8_Chritmas"):
+                    continue
+                for other in others:
+                    data = repo.get_feast(other)
+                    if data is None:
+                        continue
+                    octave_day = self._hydrate_feast(d, data)
+                    trace.record(d, "occurrence", "commemorated", feast.id,
+                                 octave_day.id, ("DA.7.1",) if other == "D_Epiph_1" else ())
+                    commemorate(feast, octave_day)
+        finally:
+            repo.conn.close()
+        return calendar
+
     def build(self) -> list:
         with _BUILD_LOCK:
             return self._build()
@@ -259,6 +296,7 @@ class LiturgicalCalendar:
         calendar_list = sorted(
             full_calendar_map.values(), key=lambda x: x.date
         )
+        calendar_list = self.octave_day_commemorations(calendar_list)
         calendar_list = self.find_octave(calendar_list)
         calendar_list = seasonal_commemorations(calendar_list, self.year)
         names = TranslationsRepository().get_translations(self.language)

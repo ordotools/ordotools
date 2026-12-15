@@ -1688,6 +1688,116 @@ feasts:
   - 3
   - 0
 
+- id: 8_Chritmas_f2
+  name_translations:
+    la: Diei II infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
+  - 0
+
+- id: 8_Chritmas_f3
+  name_translations:
+    la: Diei III infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
+  - 0
+
+- id: 8_Chritmas_f4
+  name_translations:
+    la: Diei IV infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
+  - 0
+
+- id: 8_Chritmas_f5
+  name_translations:
+    la: Diei V infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
+  - 0
+
+- id: 8_Chritmas_f7
+  name_translations:
+    la: Diei VII infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
+  - 0
+
 - id: 8_Chritmas_f6
   name_translations:
     la: Diei VI infra Octavam Nativitatis

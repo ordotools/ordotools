@@ -81,7 +81,8 @@ CLASSES = {
     # TAB.octavae-iii-ordinis: days within
     17: """2_in_8_SacredHeart 3_in_8_SacredHeart 4_in_8_SacredHeart
            5_in_8_SacredHeart 6_in_8_SacredHeart 7_in_8_SacredHeart
-           8_in_8_SacredHeart 8_Chritmas_f6 S_8_Ascension in_8_Ascension_1
+           8_in_8_SacredHeart 8_Chritmas_f2 8_Chritmas_f3 8_Chritmas_f4
+           8_Chritmas_f5 8_Chritmas_f6 8_Chritmas_f7 S_8_Ascension in_8_Ascension_1
            in_8_Ascension_2 in_8_Ascension_3 in_8_Ascension_4 in_8_Ascension_5
            in_8_Ascension_6 in_8_Ascension_7""",
     # TAB.octavae-communes: days within; NOT.9 for the Friday

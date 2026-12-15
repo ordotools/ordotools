@@ -58,7 +58,21 @@ not an authority.
   402 days in 1900-2100 gain it (201 each), nothing else changes. 2027: 81
   differences. `tests/test_displaced_sunday.py`.
 
+## Fixed 2026-12-15 (third)
+
+- A day within the Christmas octave is commemorated by the office that keeps 26-31
+  December (St Stephen, St John, the Innocents, St Thomas, the Sunday reposita on
+  the 30th, St Sylvester): `DA.7.2` names "de die infra Octavam privilegiatam" for
+  a Double of the II class, `RG.7` the commemoration of the octave under a
+  Double. New data `8_Chritmas_f2-f5`, `f7` (the existing `f6` keeps its spelling).
+- The Holy Family (the Sunday within the Epiphany octave) commemorates that
+  Sunday (`RG.9.3`, `DA.7.1`) and the day within the octave, in that order
+  (`DA.7.5`).
+- `LiturgicalCalendar.octave_day_commemorations()` does both. Which days it
+  commemorates was taken from Divinum Officium, not from a paragraph saying so:
+  the Hours it is said at are undecided. Changes 1350 days in 1900-2100 (26-31
+  December and the Holy Family, nothing else); 2027: 74 differences, was 81.
+  `tests/test_octave_day_commemorations.py`.
+
 ## Still open after the fix
 
-- The Holy Family (10 January) and the Sunday within the Christmas octave
-  (30 December): DO commemorates the octave and the Sunday, we nothing.
