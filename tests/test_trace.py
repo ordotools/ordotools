@@ -394,6 +394,16 @@ def test_the_octave_day_of_a_common_octave_is_a_greater_double():
     assert ranks["7"] == (13, "dm")
 
 
+def test_days_within_a_common_octave_have_their_own_nobility():
+    # DA.3.3: semidouble (5) on the days within. DA.2.1(b): the octave (4)
+    # counts on the feast and the octave day only. Not days of rest either
+    cal = LiturgicalCalendar(2025, "Roman", "la")
+    john = next(f for f in cal.build() if f.id == "nativitatejoannisbaptistae")
+    nobility = {f.id[-1]: tuple(f.nobility) for f in cal.expand_octaves(john)}
+    assert [nobility[i] for i in "123456"] == [(5, 2, 6, 4, 1, 0)] * 6
+    assert nobility["7"] == (3, 2, 4, 4, 1, 0)
+
+
 def test_a_common_octave_day_yields_to_the_sacred_heart_octave_day():
     # DA.3.1, DA.2.1: both are greater doubles; the III order octave is nobler
     # than the common one of Ss. Peter and Paul

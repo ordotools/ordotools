@@ -63,6 +63,11 @@ class LiturgicalCalendar:
                 # not a day of rest, whatever the feast is. All zeros: unknown
                 if i == 7 and any(nobility):
                     nobility = (3, 2, *nobility[2:])
+                # DA.3.3: a day within is semidouble (5). DA.2.1(b): the octave
+                # counts on the feast and octave day only, "non vero in diebus
+                # infra Octavam" (6, none). Not a day of rest, as above
+                elif any(nobility):
+                    nobility = (5, 2, 6, *nobility[3:])
             else:
                 # ponytail: wrong for a simple octave (DA.3.4); no current
                 # sanctoral data reaches this, see TODO.md

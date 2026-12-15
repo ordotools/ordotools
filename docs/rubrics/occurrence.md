@@ -67,7 +67,7 @@ calendar names the replacement itself.
 | Transfer to a later day | `transfer()` in `rank.py`; offered again in `cal_merger()` in `main.py` and at the end of `rank()` |
 | Days a transfer must skip (`DA.4.3`) | `free_for_transfer()` in `rank.py`, checked by `rank()` before the table: a Sunday, a I or II class Double, a privileged vigil. The other excluding offices are left to the table, which sends the feast on. All Souls goes to the 3rd regardless (`DA.4.6`) |
 | Octaves of sanctoral feasts | `find_octave()` in `main.py` |
-| Rank of a common octave's days (`DA.3.3`) | `expand_octaves()`: days within are semidouble (rank 18), the octave day greater double (rank 13) |
+| Rank of a common octave's days (`DA.3.3`) | `expand_octaves()`: days within are semidouble (rank 18), the octave day greater double (rank 13). `nobility`: days within have rite 5, no day of rest and no octave (`DA.2.1` b) |
 | Octave of a transferred feast (`DA.4.8`) | `find_octave()`, from `Feast.proper_date`: the octave day stays put, and the days within are counted with it (the paragraph names only the octave day). Nothing of the octave is made before the feast is celebrated. Divinum Officium (Divino Afflatu) places the octave days the same way (checked 1 July 1943, 6 July 2068); a witness, not a citation |
 
 ## The Rogation days

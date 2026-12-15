@@ -73,7 +73,7 @@ concurrence.
 | Positions | `DA.2.1` | Agreement |
 |---|---|---|
 | 1 | (a) | Yes. |
-| 2, 3 | (b) | Yes, except that the octave counts only on the feast and the octave day, not on days within the octave. The data gives it to days within the octave too (Sacred Heart). |
+| 2, 3 | (b) | Yes. The octave counts only on the feast and the octave day: generated days within an octave have 6. The data still gives it to some temporal days (Sacred Heart, see Open). |
 | 4 | (d) | Yes. The data holds it before (c), so `precedence()` in `rank.py` compares position 5 first. |
 | 5 | (c) | Yes; compared before position 4. |
 | 6 | (e), `DA.2.2` | Yes. Compared last. It does not apply in concurrence, so concurrence code must leave it out. |
@@ -104,7 +104,8 @@ as noblest.
 | 1 rite | `rank_verbose`; a feria labelled `s` is 7 |
 | 2 rest | `TAB.festa-feriata`; Sundays 1. St Mark and St Luke are not listed |
 | 3 octave | `cum Oct ...`; octave days and days within an octave take the feast's |
-| 1, 2 of a generated octave day | rite 3 (`dm`, `DA.3.3`) and rest 2, whatever the feast has (`expand_octaves()`); days within still keep the feast's, a known gap (`DA.3.3`, `DA.2.1` b; see TODO.md) |
+| 1, 2 of a generated octave day | rite 3 (`dm`, `DA.3.3`) and rest 2, whatever the feast has (`expand_octaves()`) |
+| 1, 2, 3 of a generated day within an octave | rite 5 (`sd`, `DA.3.3`), rest 2 (as the octave day), octave 6 (`DA.2.1` b); digits 4 to 6 are the feast's (`expand_octaves()`) |
 | 4 person | the title; 13 for Sundays, ferias, All Souls and the Vigil of All Saints |
 | 5 primary | `TAB.*-secundaria` for 2; Sundays, ferias and vigils 3; otherwise 1, octave days and days within an octave included |
 

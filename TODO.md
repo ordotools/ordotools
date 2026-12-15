@@ -105,6 +105,11 @@ takes 29 June from Ss. Peter and Paul (`DA.2.1` b), which move to the 30th
 (10 days in 1900-2100: 29 and 30 June in 5 years). Sample years: 34 days
 (unchanged). Left open in `nobility.md`.
 
+Done 2026-12-15: the generated days within a sanctoral octave have their own
+`nobility`: rite 5 (`DA.3.3`), not a day of rest, no octave (`DA.2.1` b). No
+day's result changes in any of the 9 calendars, 1900-2100. Sample years: 34 days
+(unchanged).
+
 **Start here:** the unchecked items below are in order of execution: take the
 first `- [ ]` from the top. If it cannot be done (it needs the author, or a
 source that cannot be found), leave it unchecked, add an indented `Blocked:` line
@@ -153,8 +158,10 @@ Everything after this reads rank and `nobility`.
   two copies would then tie, and argument order would decide 29 June.
   Local entries now say `replaces: <id>` (see `occurrence.md`).
 - [x] **Correct `nobility` values** that differ from their definitions (listed in `nobility.md`), including the rest digit of Peter and Paul, the Baptist, St Joseph and the Sacred Heart (`TAB.festa-feriata`), and primary/secondary 3 on older entries.
-- [ ] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
+- [x] **Days within a sanctoral octave keep the feast's `nobility`:** `DA.3.3`
   makes them `sd` (rite 5), and `DA.2.1`(b) does not count the octave there.
+  Done in `expand_octaves()`; the temporal Sacred Heart days are still open
+  (`nobility.md`).
 - [ ] **A principal Patron or Dedication yields to the universal primary I class**
   (`DA.2.1`, the caution): not enforced. In Rennes, Ss. Peter and Paul keep the
   day from the Sacred Heart (29 June 1962).
