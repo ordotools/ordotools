@@ -22,6 +22,9 @@ class Feast:
 
     # the day the office was impeded, if it was transferred; `date` moves on
     proper_date: Optional[datetime] = None
+    # DA.5: impeded by a fixed office on its own day, so in every year (set by
+    # LiturgicalCalendar.build)
+    perpetual: bool = False
 
     # Commemorations are now a list of dictionaries
     commemorations: List[Dict] = field(default_factory=list)

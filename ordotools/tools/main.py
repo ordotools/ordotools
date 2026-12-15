@@ -49,13 +49,15 @@ class LiturgicalCalendar:
             vespers={}, compline={}
         )
 
-    def expand_octaves(self, feast: Feast) -> tuple:
+    def expand_octaves(self, feast: Feast, perpetual_local: bool = False) -> tuple:
         octave = ()
         # DA.4.8: the octave day of a transferred feast stays on its own day;
         # the days within are counted with it (the paragraph does not say so)
         # ...except the octaves of the Holy Name and the Holy Family, "per octo
         # dies ab ipso Festo computandos", from the day it is kept
-        start = feast.date if feast.id in FROM_THE_FEAST else (
+        # DA.5.6: a local feast perpetually impeded and re-placed takes its
+        # octave with it, "octavo die post celebratum Festum"
+        start = feast.date if feast.id in FROM_THE_FEAST or perpetual_local else (
             feast.proper_date or feast.date)
         for i in range(1, 8):
             new_date = start + days(i)
@@ -112,7 +114,10 @@ class LiturgicalCalendar:
         for feast in calendar:
             # if it has an octave and is not in the termporal cycle
             if feast.is_octave and feast.id not in temporal_ids:
-                octave_days = self.expand_octaves(feast)
+                # DA.5.6: proper to a nation, diocese or order (not in the
+                # Roman Breviary); a universal feast keeps its octave day
+                octave_days = self.expand_octaves(
+                    feast, feast.perpetual and not repo.in_roman_breviary(feast.id))
                 # DA.3.5: nothing is done of an octave outside the Roman
                 # Breviary in those seasons
                 if not repo.in_roman_breviary(feast.id):
@@ -163,6 +168,7 @@ class LiturgicalCalendar:
         stored = set()  # commemorations that come with a feast's own data
         repo = FeastsRepository()
         full_calendar_map = {}
+        temporal_ids = set(self.temporal_map.values())
         for date, feast_id in self.temporal_map.items():
             data = repo.get_feast(feast_id)
             if data:
@@ -197,7 +203,16 @@ class LiturgicalCalendar:
                     yield [transferred, date]
         for sanctoral, date in cal_merger():
             # print(f"\r[Processing] {date}".ljust(10), end="", flush=True)
-            winner = rank(dynamic=sanctoral, static=full_calendar_map[date])
+            static = full_calendar_map[date]
+            winner = rank(dynamic=sanctoral, static=static)
+            # DA.5: first moved by a fixed office on its own day (not a Sunday
+            # or other temporal office, nor a feast already moved here) is
+            # impeded in every year. A fixed temporal office such as Christmas
+            # is not counted (no local feast meets one)
+            for moved, held in ((sanctoral, static), (static, sanctoral)):
+                if (moved.proper_date == date and held.id not in temporal_ids
+                        and not held.proper_date):
+                    moved.perpetual = True
             if isinstance(winner, list):
                 anticipated = winner[1]
                 last_feast = next(reversed(full_calendar_map.values()))

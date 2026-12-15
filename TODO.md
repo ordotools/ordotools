@@ -277,7 +277,11 @@ Before the rules, so that each rule is checked against the whole calendar.
 - [x] `DA.4.8` octave days of the Holy Name and Holy Family
   Done 2026-12-15: counted from the feast as kept (`FROM_THE_FEAST`); no calendar
   has either octave, so no result changes. Sample years: 114 days (unchanged).
-- [ ] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
+- [x] `DA.5` perpetual impediment (`DA.5.6`: a local feast moved this way takes its octave with it; today it would stay on the proper days)
+  Done 2026-12-15 for `DA.5.6`: `Feast.perpetual` is set when a fixed office
+  first moves a feast on its own day; a local one (not in the Roman Breviary)
+  then counts its octave from the day kept. No calendar has such a feast, so no
+  result changes (sample years: 114 days, unchanged). `tests/test_perpetual_octave.py`.
 - [ ] The `NOT` entries, except where the table already gives their result
   - `DA.4.2`, `NOT.10`: a feast of nine lessons of the Lord (not its octave day)
     keeps a minor Sunday. Then `exaltationecrucis` and `dedicationesetripauli`

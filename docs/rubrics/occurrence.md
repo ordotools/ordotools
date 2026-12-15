@@ -69,6 +69,7 @@ calendar names the replacement itself.
 | Transfer to a later day | `transfer()` in `rank.py`; offered again in `cal_merger()` in `main.py` and at the end of `rank()` |
 | Days a transfer must skip (`DA.4.3`) | `free_for_transfer()` in `rank.py`, checked by `rank()` before the table: a Sunday, a I or II class Double, a privileged vigil. The other excluding offices are left to the table, which sends the feast on. All Souls goes to the 3rd regardless (`DA.4.6`) |
 | Octaves of the Holy Name and the Holy Family (`DA.4.8`) | `FROM_THE_FEAST` in `main.py`: counted from the day the feast is kept, not its proper day, "even if that is observed outside a Sunday". No calendar has either octave (neither is in the data, and `find_octave()` skips temporal feasts), so no day changes; `tests/test_octave_holy_name.py` |
+| A local feast perpetually impeded takes its octave with it (`DA.5.6`, last sentence) | `build()` in `main.py` sets `Feast.perpetual` when a feast is first moved by a fixed (sanctoral) office on its own day, not by a Sunday or other temporal office, and not on a day already holding a moved feast. `find_octave()` then counts the octave from the day the feast is kept, as for `DA.4.8`'s Holy Name, when the feast is not in the Roman Breviary (`in_roman_breviary()`). A universal feast keeps its octave day on its proper day (first sentences of `DA.5.6`). No calendar has such a feast, so no result changes; `tests/test_perpetual_octave.py` uses made-up data. Not done: a fixed temporal office (Christmas) as the impediment; the rest of `DA.5` (`DA.5.1`-`DA.5.4`: re-placing, `DA.5.5` is `DA.4.7`) |
 | Octaves of sanctoral feasts | `find_octave()` in `main.py` |
 | Rank of a common octave's days (`DA.3.3`) | `expand_octaves()`: days within are semidouble (rank 18), the octave day greater double (rank 13). `nobility`: days within have rite 5, no day of rest and no octave (`DA.2.1` b) |
 | Octave of a transferred feast (`DA.4.8`) | `find_octave()`, from `Feast.proper_date`: the octave day stays put, and the days within are counted with it (the paragraph names only the octave day). Nothing of the octave is made before the feast is celebrated. Divinum Officium (Divino Afflatu) places the octave days the same way (checked 1 July 1943, 6 July 2068); a witness, not a citation |
@@ -89,7 +90,7 @@ calendar names the replacement itself.
 
 ## Not implemented, or not checked
 
-- `DA.5` (perpetual impediment).
+- `DA.5` (perpetual impediment) beyond `DA.5.6`'s octave of a local feast.
 - `DA.4.7` is done only for the Blessed Virgin (below). Not done: the feast
   taking "the rite and privileges of the octave" when it is of a lower rite (no
   such meeting in the data), and any Person but Our Lady: the data holds a kind
