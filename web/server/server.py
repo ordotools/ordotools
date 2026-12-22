@@ -61,16 +61,33 @@ _GZ = {}
 _GZ_LOCK = threading.Lock()
 
 
-def gz_cache(fs, mtime):
-    """The gzipped bytes of a file, kept until the file changes."""
+def gz_cache(fs, key):
+    """The gzipped bytes of a file, kept until the file changes (key: mtime and size). A file that
+    changed while it was read (a sync rewriting web/) is served but not cached."""
     with _GZ_LOCK:
         hit = _GZ.get(fs)
-        if hit and hit[0] == mtime:
+        if hit and hit[0] == key:
             return hit[1]
-    data = gzip.compress(open(fs, 'rb').read(), compresslevel=6, mtime=0)
-    with _GZ_LOCK:
-        _GZ[fs] = (mtime, data)
+    raw = open(fs, 'rb').read()
+    data = gzip.compress(raw, compresslevel=6, mtime=0)
+    st = os.stat(fs)
+    if (st.st_mtime_ns, st.st_size) == key and len(raw) == key[1]:
+        with _GZ_LOCK:
+            _GZ[fs] = (key, data)
     return data
+
+
+def accepts_gzip(header):
+    """True when Accept-Encoding allows gzip (gzip;q=0 refuses it)."""
+    for part in (header or '').split(','):
+        bits = [b.strip() for b in part.split(';')]
+        if bits[0].lower() in ('gzip', '*'):
+            q = next((b[2:] for b in bits[1:] if b.lower().startswith('q=')), '1')
+            try:
+                return float(q) > 0
+            except ValueError:
+                return True
+    return False
 
 
 PATH_RE = re.compile(r'^[^/\x00-\x1f]{1,200}(/[^/\x00-\x1f]{1,200})*$')   # ids like 2026-12-13_name:daniel
@@ -371,14 +388,14 @@ class Handler(SimpleHTTPRequestHandler):
         """Text files go out gzipped (when the browser accepts it) with an ETag, and a 304 when unchanged.
         The IDE's data alone is 2.7 MB of JSON; gzip makes every first load several times lighter."""
         st = os.stat(fs)
-        etag = '"%x-%x"' % (st.st_mtime_ns, st.st_size)
+        gz = accepts_gzip(self.headers.get('Accept-Encoding'))
+        etag = '"%x-%x%s"' % (st.st_mtime_ns, st.st_size, '-gz' if gz else '')   # two bodies, two tags
         if etag in (self.headers.get('If-None-Match') or ''):
             self.send_response(304)
             self.send_header('ETag', etag)
             self.end_headers()
             return None
-        gz = 'gzip' in (self.headers.get('Accept-Encoding') or '')
-        body = gz_cache(fs, st.st_mtime_ns) if gz else open(fs, 'rb').read()
+        body = gz_cache(fs, (st.st_mtime_ns, st.st_size)) if gz else open(fs, 'rb').read()
         self.send_response(200)
         self.send_header('Content-Type', self.guess_type(fs))
         self.send_header('Content-Length', str(len(body)))

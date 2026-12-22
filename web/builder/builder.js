@@ -42,7 +42,7 @@
   /* Open questions (web/builder/DUBIA.md): a field ruled by a provisional answer carries a small
      "provisional" tag whose tooltip quotes the answer in use, instead of a bare D-code. */
   let DUBIA = {};
-  const prov = code => `<span class="prov" tabindex="0" title="${esc(`Provisional answer (${code} in DUBIA.md): ${DUBIA[code] || 'see DUBIA.md'}`)}">provisional</span>`;
+  const prov = code => { const t = `Provisional answer (${code} in DUBIA.md): ${DUBIA[code] || 'see DUBIA.md'}`; return `<span class="prov" tabindex="0" role="note" aria-label="${esc('provisional. ' + t)}" data-tip="${esc(t)}">provisional</span>` };
   async function loadDubia() {
     try {
       const t = await (await fetch('DUBIA.md')).text();
@@ -431,7 +431,8 @@
         const band = p ? (p.fill || CFG.palette.bands[p.kind].fill) : '';
         cells.push(`<span class="yd${v.holyday ? ' hd' : ''}${v.fast ? ' fd' : ''}${E.days[d] ? ' ed' : ''}${d === TODAY ? ' today' : ''}" data-go="${d}" title="${esc(nice(d) + ': ' + v.name + (p ? ' · ' + (p.label || CFG.palette.bands[p.kind].label) : ''))}"${band ? ` style="background:${esc(band)}"` : ''}>${+d.slice(8)}<i style="background:${VEST[v.color] || '#ccc'}"></i></span>`);
       }
-      return `<section class="ym"><h3><button type="button" class="linkish" data-month="${y}-${pad(i + 1)}">${ml.charAt(0) + ml.slice(1).toLowerCase()}</button></h3><div class="yg" aria-hidden="true">${['D', 'F2', 'F3', 'F4', 'F5', 'F6', 'S'].map(w => `<span class="yw">${w}</span>`).join('')}${cells.join('')}</div></section>`;
+      const marks = span(first, last).map(d => { const v = dayView(d), f = [v.holyday ? 'holy day' : '', v.fast ? 'fast' : '', E.days[d] ? 'edited' : ''].filter(Boolean); return f.length ? `${+d.slice(8)} ${v.name} (${f.join(', ')})` : '' }).filter(Boolean);
+      return `<section class="ym"><p class="sr-only">${esc(marks.length ? 'Marked days: ' + marks.join('; ') : 'No marked days')}</p><h3><button type="button" class="linkish" data-month="${y}-${pad(i + 1)}">${ml.charAt(0) + ml.slice(1).toLowerCase()}</button></h3><div class="yg" aria-hidden="true">${['D', 'F2', 'F3', 'F4', 'F5', 'F6', 'S'].map(w => `<span class="yw">${w}</span>`).join('')}${cells.join('')}</div></section>`;
     }).join('');
     const legend = [...kinds].map(k => `<span><i style="background:${esc(CFG.palette.bands[k].fill)}"></i>${esc(CFG.palette.bands[k].label)}</span>`).join('')
       + '<span><i class="lg-fd"></i>fast</span><span><b>12</b> Sunday or holy day</span><span><i class="lg-ed"></i>edited</span><span>bar: vestment colour</span>';
@@ -468,7 +469,8 @@
   function setSel(dates, anchor) { flush(); SEL = new Set(dates); if (anchor !== undefined) ANCHOR = anchor; paintSel(); renderPanel(); renderSelBar() }
   function paintSel() {
     renderSelBar();
-    document.querySelectorAll('[data-date]').forEach(el => { const on = SEL.has(el.dataset.date); el.classList.toggle('sel', on); el.setAttribute('aria-selected', String(on)); el.classList.toggle('focus', el.dataset.date === FOCUS && el.classList.contains('day')) });
+    document.querySelectorAll('[data-date]').forEach(el => { const on = SEL.has(el.dataset.date); el.classList.toggle('sel', on); el.setAttribute('aria-selected', String(on)); el.classList.toggle('focus', el.dataset.date === FOCUS && el.classList.contains('day')); if (el.classList.contains('day')) el.tabIndex = el.dataset.date === FOCUS ? 0 : -1 });
+    if (!document.querySelector('.day[tabindex="0"]')) { const f = document.querySelector('.day:not(.out)'); if (f) f.tabIndex = 0 }
   }
   function focusDay(d, { keepSel } = {}) {
     flush();
@@ -509,7 +511,7 @@
     if (!SEL.has(d)) setSel([d], d); FOCUS = d; paintSel();
     openMenuFor(SEL.size > 1 ? 'multi' : 'day', ev.clientX, ev.clientY);
   });
-  $('page').addEventListener('dblclick', ev => { const d = dayFrom(ev.target); if (d) { UI.panel = true; UI.open.feast = true; saveUI(); render() } });
+  $('page').addEventListener('dblclick', ev => { const d = dayFrom(ev.target); if (d) openPanel('feast') });
   $('page').addEventListener('keydown', ev => {
     const th = ev.target.closest && ev.target.closest('th[data-wd]');
     if (th && (ev.key === 'ContextMenu' || (ev.shiftKey && ev.key === 'F10'))) { ev.preventDefault(); const r = th.getBoundingClientRect(); openMenuFor('weekday', r.left + 10, r.bottom, +th.dataset.wd); return }
@@ -1065,7 +1067,7 @@
     const mo = ev.target.closest('[data-month]'); if (mo && UI.view === 'year') { UI.month = mo.dataset.month; UI.view = 'grid'; saveUI(); render(); return }
     const g = ev.target.closest('.yd[data-go]'); if (g) { UI.month = g.dataset.go.slice(0, 7); UI.view = 'grid'; saveUI(); render().then(() => { setSel([g.dataset.go], g.dataset.go); focusDay(g.dataset.go) }) }
   });
-  $('page').addEventListener('change', ev => { if (ev.target.id === 'only-ed') { UI.editedOnly = ev.target.checked; saveUI(); render() } });
+  $('page').addEventListener('change', ev => { if (ev.target.id === 'only-ed') { UI.editedOnly = ev.target.checked; saveUI(); render().then(() => { const c = $('only-ed'); c && c.focus() }) } });
   $('selbar').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.month) { UI.month = b.dataset.month; saveUI(); render(); return }

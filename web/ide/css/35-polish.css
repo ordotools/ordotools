@@ -25,3 +25,7 @@
 .steps-live li.now i{border-color:var(--rubric);border-top-color:transparent;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.steps-live li.now i{animation:none;border-top-color:var(--rubric)}}
+
+/* Landmarks (S8): the tab panels sit in one <main> that takes no box of its own; the page's h1 is for screen readers */
+main.panels{display:contents}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

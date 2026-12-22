@@ -72,7 +72,7 @@ typography:
     lineHeight: 1.3
     letterSpacing: "0.09em"
   typeset:
-    fontFamily: "IM Fell English, EB Garamond, Georgia, serif"
+    fontFamily: "IM Fell English, IM Fell English SC, EB Garamond, Georgia, serif"
     fontSize: "1.06rem"
     fontWeight: 400
     lineHeight: 1.5

@@ -80,7 +80,7 @@
   function ST(k,def){ const d=TextStore.get(k); return d&&d.text!=null&&(d.orig==null||d.orig===def)?d.text:def }
   const plainST=(k,def)=>stripHtml(renderText(ST(k,def),true));
   function sfHtml(k,def,tag,cls,inline){ inline=inline!==false;
-    return '<'+tag+' class="dk-sf'+(cls?' '+cls:'')+'" contenteditable="true" spellcheck="true" role="textbox" aria-label="Edit text" data-sk="'+esc(k)+'" data-inline="'+(inline?1:0)+'" data-orig="'+esc(def)+'">'+renderText(ST(k,def),inline)+'</'+tag+'>' }
+    return '<'+tag+' class="dk-sf'+(cls?' '+cls:'')+'" contenteditable="true" spellcheck="true"'+(/^h[1-6]$/.test(tag)?'':' role="textbox" aria-label="Edit text"')+' data-sk="'+esc(k)+'" data-inline="'+(inline?1:0)+'" data-orig="'+esc(def)+'">'+renderText(ST(k,def),inline)+'</'+tag+'>' }
   const LIT_INTRO='In the Roman rite as it stood before the reforms of 1955, the colour of the vestments follows the office of the day. Every feast and day in the YAML data carries one, and each such entry below is marked with its colour and Latin name.';
   const COVER={eyebrow:'Ordotools',title:'Ordotools',sub:'Code Documentation',lede:'How the traditional Ordo generator is built, and what every file and every segment of code does, set out chapter by chapter. The text of each segment is shared with its note beside the code: change it here or there and both update.'};
   const COLOPHON='A. M. D. G. et B. V. M. H.';
@@ -91,7 +91,7 @@
   function markOverview(sec,id){
     sec.querySelectorAll(OV_LEAVES).forEach((el,i)=>{
       const k='ov:'+id+':'+i, orig=htmlToText(el.innerHTML);
-      el.classList.add('dk-sf'); el.setAttribute('contenteditable','true'); el.setAttribute('spellcheck','true'); el.setAttribute('role','textbox'); el.setAttribute('aria-label','Edit text');
+      el.classList.add('dk-sf'); el.setAttribute('contenteditable','true'); el.setAttribute('spellcheck','true'); if (!/^H[1-6]$/.test(el.tagName)) { el.setAttribute('role','textbox'); el.setAttribute('aria-label','Edit text') }
       el.dataset.sk=k; el.dataset.inline='1'; el.dataset.orig=orig;
       const v=ST(k,orig); if(v!==orig) el.innerHTML=renderText(v,true);
     });

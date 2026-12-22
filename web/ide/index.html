@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ordotools Architecture Map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=UnifrakturMaguntia&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap">
 <link rel="stylesheet" href="../shared/font-fallbacks.css">
@@ -49,7 +49,7 @@
 </head>
 <body>
 <nav class="topbar" aria-label="Open views"><div class="topbar-in">
-  <span class="brand"><span class="x" aria-hidden="true">&#x2720;</span>Ordotools</span>
+  <h1 class="sr-only">Ordotools Master IDE</h1><span class="brand"><span class="x" aria-hidden="true">&#x2720;</span>Ordotools</span>
   <div class="tabstrip" role="tablist" aria-label="Views" id="tabstrip">
     <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Structure</button>
     <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false">Reference</button>
@@ -66,7 +66,7 @@
   <button type="button" class="gh-top pu-top" id="pu-top" aria-label="Push drafts to GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3"/><path d="M4 7l4-4 4 4"/></svg><span>Push</span><b class="n" id="pu-top-n"></b></button>
   <button type="button" class="who" id="who"><span class="who-n">&nbsp;</span><span class="who-m">&nbsp;</span></button>
 </div></nav>
-<main id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+<section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
 <div class="wrap">
 <header class="tp">
   <div class="ribbons" aria-hidden="true"><i style="--rb:var(--lc-white);--h:64px"></i><i style="--rb:var(--lc-red);--h:88px"></i><i style="--rb:var(--lc-green);--h:74px"></i><i style="--rb:var(--lc-violet);--h:96px"></i><i style="--rb:var(--lc-black);--h:58px"></i></div>
@@ -220,7 +220,7 @@
 
 </div>
 
-</main>
+</section>
 <section id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
 <div class="refbar"><div class="subtabs-ref" role="tablist" aria-label="Reference sections" id="ref-subtabs"><button type="button" role="tab" id="st-pipeline" data-sec="pipeline" aria-controls="pipeline" aria-selected="false" tabindex="-1">Build steps <span class="n"></span></button><button type="button" role="tab" id="st-precedence" data-sec="precedence" aria-controls="precedence" aria-selected="false" tabindex="-1">Occurrence table <span class="n"></span></button><button type="button" role="tab" id="st-model" data-sec="model" aria-controls="model" aria-selected="false" tabindex="-1">Data model <span class="n"></span></button><button type="button" role="tab" id="st-findings" data-sec="findings" aria-controls="findings" aria-selected="false" tabindex="-1">Integrity <span class="n"></span></button><button type="button" role="tab" id="st-routes" data-sec="routes" aria-controls="routes" aria-selected="false" tabindex="-1">Call routes <span class="n"></span></button><button type="button" role="tab" id="st-modules" data-sec="modules" aria-controls="modules" aria-selected="false" tabindex="-1">Modules <span class="n"></span></button></div></div>
 <div class="wrap refwrap">

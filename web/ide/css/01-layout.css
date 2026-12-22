@@ -4,7 +4,7 @@
   --accent:#5b3f8c;            /* violet: the engine */
   --green:#2f6b4f; --gold:#9a7316; --rose:#b0507a; --red:#b3261e; --slate:#6b7080;
   --f-engine:#ece6f6; --f-rubric:#e3efe8; --f-data:#f5edd8; --f-build:#f6e6ee; --f-legacy:#eceef2; --f-broken:#f9e3e1;
-  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --display:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --body:"IBM Plex Sans","IBM Plex Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
@@ -20,7 +20,7 @@
   color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
 .wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
-h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;line-height:1.2}
 h1{font-size:2.3rem}
 h2{font-size:1.6rem}
 h3{font-size:1.1rem}
