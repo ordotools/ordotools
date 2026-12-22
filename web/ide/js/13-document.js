@@ -99,7 +99,7 @@
   const litChip=(c)=>c?'<span class="lit lit-'+litKey(c)+'" title="Liturgical colour: '+LIT[c].en+'"><i aria-hidden="true"></i>'+LIT[c].la+'</span>':'';
   function colourKeyHtml(){ const c=litCounts();
     return sfHtml('lit:intro',LIT_INTRO,'p')
-      +'<dl class="dk-litkey">'+LIT_USE.map(([k,use])=>'<div><dt><span class="lit lit-'+k+'"><i aria-hidden="true"></i></span><b>'+LIT[k].la+'</b><span>'+LIT[k].en+(c[k]?' \u00b7 '+c[k]+' entr'+(c[k]===1?'y':'ies'):'')+'</span></dt>'+sfHtml('lit:use:'+k,use,'dd')+'</div>').join('')+'</dl>' }
+      +'<dl class="dk-litkey">'+LIT_USE.map(([k,use])=>'<div><dt><span class="lit lit-'+k+'"><i aria-hidden="true"></i></span><b>'+LIT[k].la+'</b><span>'+LIT[k].en+(c[k]?' \u00b7 '+c[k]+' entr'+(c[k]===1?'y':'ies'):'')+'</span></dt>'+'<dd>'+sfHtml('lit:use:'+k,use,'div')+'</dd>'+'</div>').join('')+'</dl>' }
   const anchorId=(p,k)=>'dk-'+p.replace(/[^A-Za-z0-9]/g,'_')+(k==null?'':'--'+k);
 
   /* ---------- reading and writing one block (file summary or note) ---------- */

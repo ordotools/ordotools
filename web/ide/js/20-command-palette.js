@@ -120,3 +120,4 @@
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); CP.el && !CP.el.hidden ? cpClose() : cpOpen(); return }
     if (e.key === '?' && !e.ctrlKey && !e.metaKey && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) { e.preventDefault(); cpKeys() }
   });
+

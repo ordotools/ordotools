@@ -1,0 +1,18 @@
+/* Stage 3 polish under DESIGN.md (review I3, I4, I6) */
+/* The 14 Pixel Floor: captions and notes */
+.small{font-size:.875rem}
+/* The title page folds to a strip once you have read it; the toggle brings it back */
+#panel-overview header.tp.folded{padding:14px 20px;gap:10px}
+#panel-overview header.tp.folded .lede,#panel-overview header.tp.folded .colores,#panel-overview header.tp.folded .ihs,#panel-overview header.tp.folded .ribbons{display:none}
+#panel-overview header.tp.folded h1{font-size:1.9rem}
+#panel-overview header.tp.folded .tp-head{padding-right:0}
+#panel-overview header.tp.folded .facts{border-top:0;padding-top:0}
+.tp-fold{position:absolute;right:14px;bottom:10px;font:600 .8rem var(--body);color:var(--rubric);background:none;border:0;padding:4px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#panel-overview header.tp:not(.folded) .tp-fold{bottom:12px}
+.tp-fold:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.tp-fold{display:none}}
+
+/* long code names wrap on narrow screens instead of widening the page */
+.how code,.ref-wrap code,#panel-ref td code{overflow-wrap:anywhere}
+/* the current entry of the documentation contents: ink on the rubric band, readable in both themes */
+#dk-toc a.cur .tl{color:var(--fg);font-weight:600}
