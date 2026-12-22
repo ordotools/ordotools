@@ -157,6 +157,8 @@ Applies to every page under `web/`: the start page, the Master IDE (`web/ide/`),
 
 The pages read like a Roman Missal printed before 1955. Black carries the text, red carries the rubrics: what to do, where you are, what matters now. Gilt is kept for ornament, and the page is warm vellum, never cold white. The liturgy is the subject, so its own vocabulary is the decoration: the six vestment colours, Latin headings, the cross pattée (✠), the IHS emblem and ribbon markers. Nothing is ornament for its own sake.
 
+**The Atelier layer (chosen by Daniel, 22 December 2026).** Under the paper lies a faint engraving: an IHS sunburst drawn as guilloché, like the plate of a sacristy certificate. The tools float over it as glass, so the engraving shows through them, softened. The work itself (the calendar sheet, the IDE's reading pages) stays paper. Motion is calm and material: tools unveil like a veil lifted from an altar, and views change by a fine sand dissolve. The aim is a page that rests the eyes: lower contrast at the edges, full contrast where the reading is.
+
 These are tools people work in, so the Missal shows in the paper, the red and the type, while the controls stay familiar. Buttons look like buttons, tabs like tabs, and forms behave as browsers expect. The Missal frames the work; it never makes a control harder to recognise.
 
 The one exception is the seminary calendar sheet in the builder. It reproduces the seminary's own printed calendars, inks included, and follows its own rules (see *The Sheet Is the Seminary's* rule).
@@ -237,22 +239,29 @@ Pages centre a column of at most 1080px (`.wrap`) with 16px side gutters (more w
 
 Breakpoints are structural, not fluid: at 900px work views stack (code, then notes; sheet, then panel), and at 560px ribbons and ornaments shrink. Text sizes are fixed rem values; nothing scales with the viewport.
 
-The top bar is sticky, on `--page`, and closed by a double rule in rubric (3px double, 55% rubric).
+The top bar is sticky, made of glass (see *Elevation & Depth*), and closed by a double rule in rubric (3px double, 55% rubric). Content scrolls under it and shows through, blurred.
 
 ## Elevation & Depth
 
-The pages are flat paper: depth comes from the vellum-to-page step and hairlines, not shadows.
+The work is flat paper: depth comes from the vellum-to-page step and hairlines. The tools float above it as glass.
+
+**Three layers, back to front:**
+1. **The engraving** (`web/shared/atelier.js`): an IHS sunburst guilloché fixed behind the page, drawn as SVG line work in `--gilt` at 5–7% opacity (night: 8%), on screen only. It never moves: no rotation, drift or parallax (a moving full-page background tires the eyes).
+2. **The paper**: the calendar sheet, the IDE's documents, cards. Opaque, unchanged.
+3. **The glass** (`.atl-glass`): the top bars, the builder's edit panel, menus, the Go to palette, the dock, dialogs and the selection bar. Fill `--page` at 72% (night 70%), `backdrop-filter: blur(18px) saturate(1.5)`, a 1px light top edge (light catching the material), a hairline border and a soft lift `0 10px 30px rgba(60,40,10,.10)`. Bigger surfaces read as thicker: the panel and palette blur 24px, menus 16px. A faint highlight follows the pointer across a glass surface (devices with hover only).
 
 **Shadow vocabulary** (overlays only):
 - `0 12px 32px rgba(0,0,0,.2)`: menus, popovers, dialogs, the note editor.
 - `0 2px 10px rgba(0,0,0,.18)`: toasts.
 - The title page's framed panel: an inset double rubric rule (`inset 0 0 0 17.2px var(--rubric)` between page-coloured bands), the one decorative depth on the site.
 
-**The Paper Has No Shadow Rule.** Cards, panels and sections never cast a shadow; only things that float over the page do.
+**The Paper Has No Shadow Rule.** Cards, panels and sections of the work never cast a shadow; only glass that floats over the page does.
+
+**The Glass Is for Tools Rule.** Glass is only for chrome that floats over the work: bars, panels, menus, palettes, docks, dialogs. Never for the calendar sheet, documents, code, tables or cards, and never glass on glass (a menu over the panel is solid `--page`). Text on glass is Plex Sans at weight 500 or more and must pass WCAG AA against the lightest thing that can show through it. `prefers-reduced-transparency` and `prefers-contrast: more` make every glass surface solid `--page` with a `--hair` border; print shows none of it.
 
 ## Shapes
 
-Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for panels and menus, 10px for large cards, a full pill for status chips. The title page is square-cornered and framed by double rules, like a printed page. The calendar sheet has no radius at all: it is a printed grid with black rules.
+Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for panels and menus, 10px for large cards, a full pill for status chips. Glass tools are a little softer, like polished glass: 10px for menus, the selection bar and the module popover, 12px for the edit panel, 14px for dialogs and the Go to palette; bars that span the page stay square. The title page is square-cornered and framed by double rules, like a printed page. The calendar sheet has no radius at all: it is a printed grid with black rules.
 
 ## Components
 
@@ -274,6 +283,15 @@ Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for
 
 **Builder tools.** The toolbar, menus and edit panel take the Missal look: `--vellum` ground, `--page` panels, `--rubric` accents, Plex Sans controls. The sheet keeps its own inks and fonts.
 
+## Motion
+
+Motion follows `.agents/ui-motion.yml` (Preset A with M6, T4, L2, E3, plus D5 limited to the glass tools, chosen 22 December 2026).
+
+- **Unveil (toolkit).** On first load the top bar's tools, and the edit panel whenever it opens, are revealed top-down by a lifting veil: `clip-path: inset(0 0 100% 0 round r)` to `inset(0 round r)`, with the glass materialising (blur 0 → full) and the controls following 30ms apart, 420ms, `cubic-bezier(.22,1,.36,1)`. Closing reverses in 200ms. Opened from the keyboard: instant.
+- **Sand dissolve (views).** Changing view (Month, List, Year), month by a click, or IDE tab: the new view appears grain by grain through a fine noise mask that fills over 460ms (9 steps), while the old one settles 4px and fades. A keyboard or repeated action (arrow keys, Page Up/Down) changes at once.
+- **Timing.** Repeated controls stay at 120–200ms; only these two page-level moments may take up to 500ms.
+- **Reduced motion.** No unveil, no sand: views cross-fade in 150ms. The engraving and glass stay (they do not move).
+
 ## Do's and Don'ts
 
 ### Do:
@@ -287,7 +305,8 @@ Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for
 - **Don't** add a second red, or use the vestment colours as decoration.
 - **Don't** set gold text in `--gilt` (#a8822a); use `--gilt-deep`.
 - **Don't** use blackletter or Garamond for buttons, tabs, inputs or numbers.
-- **Don't** give cards or panels shadows, gradients or glows.
+- **Don't** give cards or content panels shadows, gradients or glows; glass tools take the one glass lift above.
+- **Don't** animate the engraving, or add glass to the work itself.
 - **Don't** print interaction marks: selection, focus and the edited corner stay on screen.
 - **Don't** apply the site palette or fonts to the calendar sheet.
 

@@ -51,7 +51,7 @@
   }
   /* Motion (.agents/ui-motion.yml: Preset A + M6, T4, L2, E3). Keyboard-started actions get no
      animation, and reduced motion gets none (review-animations: frequency and accessibility). */
-  let viaPointer = false;
+  let viaPointer = false, panelWas = null;   // panelWas: null until the first render (the first paint is unveiled by the header's own reveal)
   document.addEventListener('pointerdown', () => { viaPointer = true }, true);
   document.addEventListener('keydown', () => { viaPointer = false }, true);
   const calm = () => !viaPointer || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -331,6 +331,7 @@
     await Promise.all([loadYear(y - 1), loadYear(y), loadYear(y + 1)]);
     $('month-pick').value = UI.month;
     document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === UI.view)));
+    if (UI.panel && panelWas === false) { const ins = calm(); requestAnimationFrame(() => Atelier.unveil($('panel'), { instant: ins, items: '.ptabs [role=tab], details > summary' })) } panelWas = UI.panel;
     $('layout').classList.toggle('closed', !UI.panel); $('panel-toggle').setAttribute('aria-expanded', String(UI.panel));
     $('undo').disabled = !UNDO.length; $('redo').disabled = !REDO.length;
     const Y = YEARS[y];
@@ -1077,15 +1078,15 @@
 
   /* ---------- toolbar ---------- */
   function shiftMonth(n) { if (UI.view === 'year') n *= 12; shiftMonth0(n) }
-  function shiftMonth0(n) { const [y, m] = UI.month.split('-').map(Number), t = y * 12 + (m - 1) + n; UI.month = `${Math.floor(t / 12)}-${pad(t % 12 + 1)}`; saveUI(); render() }
+  function shiftMonth0(n) { const [y, m] = UI.month.split('-').map(Number), t = y * 12 + (m - 1) + n; UI.month = `${Math.floor(t / 12)}-${pad(t % 12 + 1)}`; saveUI(); return Atelier.sand($('page'), () => render(), { instant: calm() }) }
   $('prev').addEventListener('click', () => shiftMonth(-1));
   $('next').addEventListener('click', () => shiftMonth(1));
-  $('today').addEventListener('click', () => { UI.month = TODAY.slice(0, 7); saveUI(); render().then(() => focusDay(TODAY)) });
+  $('today').addEventListener('click', () => { const same = UI.month === TODAY.slice(0, 7); UI.month = TODAY.slice(0, 7); saveUI(); Atelier.sand($('page'), () => render(), { instant: calm() || same }).then(() => focusDay(TODAY)) });
   $('month-pick').addEventListener('change', ev => { if (ev.target.value) { UI.month = ev.target.value; saveUI(); render() } });
-  const viewTo = v => { UI.view = v; UI.viewChosen = true; saveUI(); if (document.startViewTransition && !calm()) document.startViewTransition(() => render()); else render() };
+  const viewTo = v => { if (UI.view === v) return; UI.view = v; UI.viewChosen = true; saveUI(); Atelier.sand($('page'), () => render(), { instant: calm() }) };
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => viewTo(b.dataset.view)));
   $('dock').addEventListener('click', () => { UI.panel = true; UI.panelChosen = true; saveUI(); render().then(() => { const t = document.querySelector('[data-ptab][aria-selected="true"]'); t && t.focus() }) });
-  $('panel-toggle').addEventListener('click', () => { UI.panel = !UI.panel; UI.panelChosen = true; saveUI(); render() });
+  $('panel-toggle').addEventListener('click', () => { UI.panelChosen = true; if (UI.panel) { Atelier.veil($('panel'), { instant: calm() }).then(() => { UI.panel = false; saveUI(); render() }) } else { UI.panel = true; saveUI(); render() } });
   $('find').addEventListener('click', () => openPalette(false)); if (/Mac|iPhone|iPad/.test(navigator.platform)) $('find').querySelector('kbd').textContent = '⌘K';
   $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
   $('print').addEventListener('click', () => { const v = UI.view; if (v !== 'grid') { UI.view = 'grid'; render().then(() => { window.print(); UI.view = v; render() }) } else window.print() });

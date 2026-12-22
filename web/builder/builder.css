@@ -301,3 +301,13 @@ main { min-width: 0; }
 
 /* the spaced month title breaks only between the month and the year */
 .mtitle .nw { white-space: nowrap; }
+
+/* Stage G: the Atelier layer (DESIGN.md). Glass tools over the IHS engraving; the sheet stays paper. */
+.top.atl-glass { border-bottom-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.panel.atl-glass { border-color: color-mix(in srgb, var(--line) 70%, transparent); border-radius: 12px; }
+.panel.atl-glass .ptabs { background: color-mix(in srgb, var(--surface) 82%, transparent); }
+.panel.atl-glass details { border-bottom-color: color-mix(in srgb, var(--line) 75%, transparent); }
+.selbar.atl-glass { box-shadow: inset 0 0 0 1px var(--sel), inset 0 1px 0 var(--atl-edge), var(--atl-lift); border-radius: 10px; }
+.menu.atl-glass { border-radius: 10px; border-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.dialog.atl-glass { border-radius: 14px; }
+.dock.atl-glass { border-color: color-mix(in srgb, var(--line) 70%, transparent); }

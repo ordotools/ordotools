@@ -1,0 +1,72 @@
+/* The Atelier layer (DESIGN.md, Elevation & Depth and Motion; chosen by Daniel 22 December 2026).
+   1. .atl-engraving  a static IHS sunburst guilloché behind the page (drawn by atelier.js)
+   2. the paper        unchanged
+   3. .atl-glass      glass for the tools only: bars, edit panel, menus, palette, dock, dialogs
+   Each page maps its own tokens: the variables below fall back across the pages' names
+   (--page / --surface, --hair / --line / --rule, --gilt). */
+
+:root {
+  --atl-page: var(--page, var(--surface, #fffdf8));
+  --atl-hair: var(--hair, var(--line, var(--rule, #e3d9c6)));
+  --atl-gilt: var(--gilt, #a8822a);
+  --atl-fill: 72%;
+  --atl-edge: rgba(255, 255, 255, .7);
+  --atl-lift: 0 10px 30px rgba(60, 40, 10, .10), 0 1px 2px rgba(60, 40, 10, .06);
+  --atl-sheen: rgba(255, 255, 255, .38);
+  --atl-engrave: .07;
+  --atl-ease: cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --atl-fill: 70%; --atl-edge: rgba(255, 255, 255, .09); --atl-lift: 0 12px 34px rgba(0, 0, 0, .38), 0 1px 2px rgba(0, 0, 0, .3); --atl-sheen: rgba(255, 240, 210, .07); --atl-engrave: .085; }
+}
+:root[data-theme="dark"] { --atl-fill: 70%; --atl-edge: rgba(255, 255, 255, .09); --atl-lift: 0 12px 34px rgba(0, 0, 0, .38), 0 1px 2px rgba(0, 0, 0, .3); --atl-sheen: rgba(255, 240, 210, .07); --atl-engrave: .085; }
+
+/* 1. The engraving: fixed, behind everything, never moves (apple-design §14: no moving full-page backgrounds) */
+.atl-engraving { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+.atl-engraving svg { position: absolute; left: 50%; top: var(--atl-engrave-y, 56px); width: max(1500px, 130vmax); height: auto; transform: translate(-50%, -50%); opacity: var(--atl-engrave); color: var(--atl-gilt); }
+.atl-engraving .rub { color: var(--rubric, var(--accent, #a3172a)); }
+
+/* 3. Glass. Bigger surfaces read as thicker (--atl-blur per surface). */
+.atl-glass {
+  --atl-blur: 18px;
+  background: color-mix(in srgb, var(--atl-page) calc(var(--atl-fill) + var(--atl-thicken, 0%)), transparent) !important;
+  -webkit-backdrop-filter: blur(var(--atl-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--atl-blur)) saturate(1.5);
+  box-shadow: inset 0 1px 0 var(--atl-edge), var(--atl-lift);
+  position: relative;
+}
+.atl-glass.atl-thick { --atl-blur: 24px; --atl-thicken: 10%; }   /* bigger surfaces read as thicker, and hold long text */
+.atl-glass.atl-thin { --atl-blur: 14px; }
+/* text on glass: a little heavier, as vibrancy asks */
+.atl-glass :is(button, .btn, label, summary) { font-weight: 500; }
+/* a faint highlight that follows the pointer (devices with hover; set by atelier.js) */
+.atl-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--atl-sheen), transparent 70%); }
+@media (hover: hover) { .atl-glass.atl-lit::after { opacity: 1; } }
+
+/* glass on glass is never allowed: anything glass inside glass becomes solid page */
+.atl-glass .atl-glass { background: var(--atl-page) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* No glass where it cannot be drawn, or is not wanted */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .atl-glass { background: var(--atl-page) !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .atl-glass { background: var(--atl-page) !important; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px var(--atl-hair); }
+  .atl-glass::after { display: none; }
+  .atl-engraving { display: none; }
+}
+@media print {
+  .atl-engraving { display: none !important; }
+  .atl-glass { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .atl-glass::after { display: none !important; }
+}
+
+/* Unveil: the veil is drawn by atelier.js (WAAPI); this only keeps a closed panel's content still */
+.atl-unveiling { will-change: clip-path; }
+
+/* Sand dissolve: atelier.js writes the @keyframes (noise masks) into #atl-sand-css */
+::view-transition-group(atl-sand) { animation-duration: 460ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(atl-sand), ::view-transition-new(atl-sand) { animation: none !important; }
+}

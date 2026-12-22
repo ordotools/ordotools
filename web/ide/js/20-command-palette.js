@@ -39,7 +39,7 @@
       ['← →', 'Move between open file tabs (on a tab)'], ['Enter', 'Open the code reference or note in focus'], ['Ctrl/Cmd+Enter', 'Save the note or text being edited'],
       ['Ctrl/Cmd+B, I, E', 'Bold, italic, code in the documentation editor'], ['Esc', 'Close a pop-up, menu or editor']];
     let d = $('keys-dlg');
-    if (!d) { d = document.createElement('dialog'); d.id = 'keys-dlg'; d.className = 'keys-dlg'; d.setAttribute('aria-labelledby', 'keys-h'); document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close() }) }
+    if (!d) { d = document.createElement('dialog'); d.id = 'keys-dlg'; d.className = 'keys-dlg atl-glass atl-thick'; d.setAttribute('aria-labelledby', 'keys-h'); document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close() }) }
     d.innerHTML = `<div class="keys-in"><h2 id="keys-h">Keyboard shortcuts</h2><dl>${K.map(([k, v]) => `<dt>${k.split(', ').map(x => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(v)}</dd>`).join('')}</dl><form method="dialog"><button class="btn">Close</button></form></div>`;
     d.showModal();
   }
@@ -48,7 +48,7 @@
   function cpName() {
     let cur = ''; try { cur = localStorage.getItem('ordo.name') || '' } catch (e) {}
     let d = $('name-dlg');
-    if (!d) { d = document.createElement('dialog'); d.id = 'name-dlg'; d.className = 'keys-dlg'; d.setAttribute('aria-labelledby', 'name-h'); document.body.appendChild(d) }
+    if (!d) { d = document.createElement('dialog'); d.id = 'name-dlg'; d.className = 'keys-dlg atl-glass atl-thick'; d.setAttribute('aria-labelledby', 'name-h'); document.body.appendChild(d) }
     d.innerHTML = `<form method="dialog" class="keys-in"><h2 id="name-h">Your name</h2><label class="fld">As it appears in the history of changes<input type="text" id="name-in" maxlength="80" autocomplete="name" value="${esc(cur)}"></label><div class="row"><button class="btn pri" value="ok">Save</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form>`;
     d.onclose = () => { if (d.returnValue !== 'ok') return; try { localStorage.setItem('ordo.name', $('name-in').value.trim().slice(0, 80)) } catch (e) {} location.reload() };
     d.showModal(); $('name-in').select();

@@ -37,7 +37,7 @@
   }
   function build() {
     P.el = document.createElement('div'); P.el.className = 'op-wrap'; P.el.hidden = true;
-    P.el.innerHTML = '<div class="op" role="dialog" aria-modal="true" aria-label="Go to"><input type="text" class="op-q" role="combobox" aria-expanded="true" aria-controls="op-list" aria-autocomplete="list" spellcheck="false" autocomplete="off"><ul class="op-list" id="op-list" role="listbox" aria-label="Results"></ul><p class="op-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p></div>';
+    P.el.innerHTML = '<div class="op atl-glass atl-thick" role="dialog" aria-modal="true" aria-label="Go to"><input type="text" class="op-q" role="combobox" aria-expanded="true" aria-controls="op-list" aria-autocomplete="list" spellcheck="false" autocomplete="off"><ul class="op-list" id="op-list" role="listbox" aria-label="Results"></ul><p class="op-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p></div>';
     document.body.appendChild(P.el);
     P.q = P.el.querySelector('.op-q'); P.list = P.el.querySelector('.op-list');
     P.q.addEventListener('input', filter);

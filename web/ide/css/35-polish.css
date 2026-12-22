@@ -29,3 +29,9 @@
 /* Landmarks (S8): the tab panels sit in one <main> that takes no box of its own; the page's h1 is for screen readers */
 main.panels{display:contents}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Atelier layer (DESIGN.md): glass for the top bar, dialogs and the module popover; the reading stays paper */
+.topbar.atl-glass{border-bottom-color:color-mix(in srgb,var(--rubric) 50%,transparent)}
+dialog.atl-glass::backdrop{background:color-mix(in srgb,var(--fg) 16%,transparent)}
+#od-dialog.atl-glass,.keys-dlg.atl-glass{border-radius:14px;border-color:color-mix(in srgb,var(--rule) 70%,transparent)}
+.modpop.atl-glass{border-radius:10px}

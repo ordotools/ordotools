@@ -35,3 +35,21 @@
     };
     window.addEventListener('hashchange', go); setTimeout(go, 0);
   })();
+
+  /* Atelier (DESIGN.md, Motion): a view tab chosen with the pointer changes through a sand dissolve;
+     from the keyboard it changes at once. The click is held, then replayed inside the transition. */
+  (() => {
+    if (!window.Atelier) return;
+    let viaPointer = false;
+    document.addEventListener('pointerdown', () => { viaPointer = true }, true);
+    document.addEventListener('keydown', () => { viaPointer = false }, true);
+    const shown = () => document.querySelector('main.panels > [role="tabpanel"]:not([hidden])');
+    const strip = document.querySelector('.topbar');
+    strip && strip.addEventListener('click', ev => {
+      if (!ev.isTrusted || !viaPointer || Atelier.reduced()) return;
+      const t = ev.target.closest('[role="tab"]'); if (!t || ev.target.closest('.x') || t.getAttribute('aria-selected') === 'true') return;
+      const from = shown(); if (!from) return;
+      ev.stopImmediatePropagation(); ev.preventDefault();
+      Atelier.sand(from, () => { t.click() }, { after: shown });
+    }, true);
+  })();
