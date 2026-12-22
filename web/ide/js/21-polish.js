@@ -15,3 +15,14 @@
     const fix = root => root.querySelectorAll && root.querySelectorAll('.scroll:not([tabindex])').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'region'); if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Scrollable table') });
     fix(document); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches('.scroll')) fix(n.parentElement); fix(n) } }))).observe(document.body, { childList: true, subtree: true });
   })();
+
+  /* Deep links from the other pages: #open=<path>[:line], #sym=<path>:<qualified name>, #ordo=<YYYY-MM-DD> */
+  (() => {
+    const go = () => {
+      const h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^(open|sym|ordo)=(.+)$/); if (!m) return;
+      if (m[1] === 'open') { const [p, l] = m[2].split(/:(?=\d+$)/); openFile(p, l ? { line: +l } : {}) }
+      else if (m[1] === 'sym') { const i = m[2].lastIndexOf('.py:'), p = m[2].slice(0, i + 3), q = m[2].slice(i + 4), s = SYMS.find(x => x.p === p && x.q === q); if (s) openFile(p, { line: s.s }); else openFile(p) }
+      else { const [y, mo, d] = m[2].split('-').map(Number); if (!y) return; showCheck(); ckPick('ordo'); odShow(new Date(y, mo - 1, d)); const open = () => { if (OD.shown && OD.shown.map && OD.shown.map[m[2]]) odOpenDay(m[2]); else if (OD.busy) setTimeout(open, 400) }; setTimeout(open, 300) }
+    };
+    window.addEventListener('hashchange', go); setTimeout(go, 0);
+  })();

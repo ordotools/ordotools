@@ -125,7 +125,7 @@
     const t=odEl('od-dtitle'); t.textContent=d.name; t.className='c-'+(OD_COLORS[(d.color||'').toLowerCase()]||'');
     const row=(l,v)=>v?'<dt>'+l+'</dt><dd>'+v+'</dd>':'';
     odEl('od-dbody').innerHTML=row('Rank',esc(d.rank)+(d.rankn!=null?' <code>('+esc(d.rankn)+')</code>':''))+row('Colour',esc(d.color))+row('Commemorations',(d.coms||[]).map(esc).join(', '))+row('Mass',odMass(d))
-      +row('Within the octave',esc(d.octave))+row('Fasting',[d.fast&&'Fast',d.abst&&'Abstinence'].filter(Boolean).join(' \u00b7 '))+row('Feast id','<code>'+esc(d.id)+'</code>');
+      +row('Within the octave',esc(d.octave))+row('Fasting',[d.fast&&'Fast',d.abst&&'Abstinence'].filter(Boolean).join(' \u00b7 '))+row('Feast id','<code>'+esc(d.id)+'</code>')+row('Calendar builder','<a href="../builder/#date='+key+'" target="ordotools-builder">Open this day in the seminary calendar \u2197</a>');
     const dlg=odEl('od-dialog'); try{ dlg.showModal() }catch(_){ dlg.setAttribute('open','') }
   }
   odEl('od-month').addEventListener('click',e=>{ const el=e.target.closest('[data-date]'); if(el) odOpenDay(el.dataset.date) });

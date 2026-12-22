@@ -40,7 +40,7 @@ function header(M){
    + '<div class="metaline"><span>Architecture measured at <b class="mono">' + esc(S.snapshot.commit) + '</b> (' + esc(S.snapshot.committed) + ', v' + esc(S.snapshot.version) + ')</span>'
    + (S.accuracy ? '<span>Ordo accuracy <b>' + S.accuracy.sample.pct.toFixed(2) + '%</b> of sample days at <b class="mono">' + esc(S.accuracy.commit) + '</b></span>' : '')
    + (last ? '<span>Plan last saved <b>' + esc(last) + '</b></span>' : '') + '</div>'
-   + '<nav class="quick" aria-label="Working pages"><a href="' + esc(S.links.hub) + '" target="_blank" rel="noopener"><span class="sym">←</span>Ordotools Collab</a><a href="' + esc(S.links.ide) + '" target="_blank" rel="noopener"><span class="sym">✠</span>Master IDE ↗</a></nav>'
+   + '<nav class="quick" aria-label="Working pages"><a href="' + esc(S.links.hub) + '" target="_blank" rel="noopener"><span class="sym">←</span>Ordotools Collab</a><a href="' + esc(S.links.ide) + '" target="_blank" rel="noopener"><span class="sym">✠</span>Master IDE ↗</a><a href="../builder/" target="_blank" rel="noopener"><span class="sym">✠</span>Calendar builder ↗</a></nav>'
    + '</div></div></header>';
 }
 

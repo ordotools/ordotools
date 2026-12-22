@@ -25,6 +25,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .status { min-height: 1.45em; }
 .top { background: var(--surface); border-bottom: 3px double color-mix(in srgb, var(--accent) 55%, var(--line)); position: sticky; top: 0; z-index: 20; }
 .top-in { max-width: 1500px; margin: 0 auto; padding: 12px 16px 10px; display: grid; gap: 6px; }
+.crumbs { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.apps { display: flex; gap: 14px; font-size: 13px; }
+.apps a { color: var(--muted); text-decoration: none; }
+.apps a:hover, .apps a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.code-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.code-links a { color: var(--accent); }
 .crumb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; font-weight: 600; }
 h1 { margin: 0; font: 400 28px/1.15 "UnifrakturMaguntia", "EB Garamond", Georgia, serif; letter-spacing: .01em; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

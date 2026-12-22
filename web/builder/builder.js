@@ -732,7 +732,9 @@
       + row('Edits on this day', o ? Object.entries(o).map(([k, x]) => k + ': ' + (Array.isArray(x) ? x.join('; ') : x)).join(' · ') : 'none')
       + row('Drawn as', `${v.name} · ${v.rank}${v.stars ? ' · ' + starStr(v.stars) : ''}`)
       + row('Rules applied', [v.holyday && 'Sunday or holy day of obligation (D1)', v.fast && 'fast (D11)', v.ab && (v.ab === 2 ? 'abstinence' : 'partial abstinence (D5)'), v.cls ? 'class day ' + classCount(d).n + ' (D10)' : 'no class'].filter(Boolean).join(' · '))
-      + `</dl><p class="hint" style="font-size:12px;color:var(--muted)">How the engine weighed occurrence, concurrence and transfers is not exposed by build() yet; this shows its result and every edit on top of it.</p><div class="acts" style="display:flex;justify-content:flex-end"><button type="button" class="btn" data-ok>Close</button></div></div>`;
+      + `</dl><p class="hint" style="font-size:12px;color:var(--muted)">How the engine weighed occurrence, concurrence and transfers is not exposed by build() yet; this shows its result and every edit on top of it.</p>`
+      + `<p class="hint" style="margin:10px 0 4px">Where the engine decides, in the Master IDE:</p><ul class="code-links">${[['build()', 'ordotools/tools/main.py:LiturgicalCalendar.build'], ['rank()', 'ordotools/tools/rank.py:rank'], ['transfer()', 'ordotools/tools/rank.py:transfer'], ['add_commemorations()', 'ordotools/tools/commemorations.py:add_commemorations']].map(([l, s]) => `<li><a href="../ide/#sym=${encodeURIComponent(s)}" target="ordotools-ide">${l}</a></li>`).join('')}<li><a href="../ide/#ordo=${d}" target="ordotools-ide">This day in the IDE's Ordo</a></li></ul>`
+      + `<div class="acts" style="display:flex;justify-content:flex-end"><button type="button" class="btn" data-ok>Close</button></div></div>`;
     openDialog('Why this feast? · ' + nice(d), body, done => dlg.querySelector('[data-ok]').addEventListener('click', () => done(null)));
   }
   function pickFeast(d) {
@@ -1031,7 +1033,10 @@
     // on a phone, start in the list and with the panel closed, unless the person chose otherwise before
     if (matchMedia('(max-width: 700px)').matches) { if (!UI.viewChosen) UI.view = 'list'; if (!UI.panelChosen) UI.panel = false }
     await openStore();
-    await render();
+    // #date=YYYY-MM-DD (from the IDE's Ordo) opens that month with the day selected
+    const deep = () => { const m = location.hash.match(/date=(\d{4}-\d{2}-\d{2})/); if (m) { UI.month = m[1].slice(0, 7); saveUI(); render().then(() => { setSel([m[1]], m[1]); focusDay(m[1]) }); return true } return false };
+    window.addEventListener('hashchange', deep);
+    await render(); deep();
   })();
   window.__builder = { get E() { return E }, get state() { return { DIRTY, missed, pending } }, dayView, fastRule, classCount, render };   // for tests
 })();
