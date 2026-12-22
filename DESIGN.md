@@ -30,6 +30,7 @@ colors:
   state-error: "#b3261e"
   selection: "#2a6fd6"
   edited-mark: "#c99a2e"
+  sheet-paper: "#ffffff"
   sheet-red: "#ff0000"
   sheet-green: "#008000"
   sheet-blue: "#004d7f"
@@ -140,7 +141,7 @@ components:
     rounded: "{rounded.pill}"
     padding: "3px 10px"
   sheet-day:
-    backgroundColor: "#ffffff"
+    backgroundColor: "{colors.sheet-paper}"
     textColor: "{colors.sheet-black}"
     typography: "{typography.sheet-body}"
     rounded: "0"
@@ -185,7 +186,7 @@ A rubricated page: warm paper, near-black ink, one liturgical red, a little gold
 
 ### Tertiary
 - **Gilt** (`--gilt`, #a8822a; night #d4ad55): fleurons, the emblem, ornament rules and the edited-day corner. 3.5:1 on page: never for text.
-- **Deep Gilt** (`--gilt-deep`, #7a5c14; new, not yet in the CSS): gold-toned text and tags (6.1:1 on page).
+- **Deep Gilt** (`--gilt-deep`, #7a5c14): gold-toned text and tags (6.1:1 on page).
 
 ### Liturgical colours (data)
 `--lc-white` #fbf8f0, `--lc-red` #b3192b, `--lc-green` #2f6b3f, `--lc-violet` #5b3a86, `--lc-rose` #d48aa3, `--lc-black` #1a1715, each drawn with an `--lc-edge` (#cdbfa3) outline so white and black stay visible. Used for vestment swatches, ribbons and a day's colour.
@@ -195,7 +196,7 @@ A rubricated page: warm paper, near-black ink, one liturgical red, a little gold
 - **Selection** (#2a6fd6, with a 14% wash): the builder's selected days and every focus ring in the builder. Interaction only; it never prints.
 
 ### The calendar sheet (builder only)
-The inks read from the seminary's own PDFs (D8 in `web/builder/DUBIA.md`): red #ff0000, green #008000, blue #004d7f, black #000000, rose #d56480, grey #333333, and the fast-day fill #fcbdfd. Period bands keep their colours from `web/builder/config.json`.
+The sheet is printed on white paper (#ffffff) in the inks read from the seminary's own PDFs (D8 in `web/builder/DUBIA.md`): red #ff0000, green #008000, blue #004d7f, black #000000, rose #d56480, grey #333333, and the fast-day fill #fcbdfd. Period bands keep their colours from `web/builder/config.json`.
 
 ### Named Rules
 **The One Rubric Rule.** There is one red, `--rubric` #a3172a. A second red on a page is a bug, except the vestment red, which is data, and the sheet's inks.
@@ -293,13 +294,15 @@ Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for
 
 ## Converging
 
-The pages were built before this file. These differences are to be removed, page by page:
+The pages were built before this file. Brought into line on 22 December 2026:
+
+- Dashboard and start page: vellum, page and ink neutrals, one `--rubric` #a3172a (night #e46a74), the heraldic tokens of the dashboard emblem renamed to `--rubric`, `--gilt`, `--gilt-deep`, `--hair`, `--ink-2`, and IBM Plex Sans, IBM Plex Mono and EB Garamond with blackletter titles.
+- Builder tools: vellum, page and rubric, IBM Plex Sans, a blackletter title and the double rubric rule under the top bar. The sheet is unchanged.
+- IDE: the History tab's gold tag in `--gilt-deep`; the Push box text in Body at 14px.
+
+Still to converge:
 
 | Page | Now | Target |
 | --- | --- | --- |
-| Dashboard, start page | red #a3122a (`--rubric`, dashboard `--gules` #b0182f) | `--rubric` #a3172a |
-| Builder tools | grey ground #eef0f3, white panels, red #7a1424 | `--vellum`, `--page`, `--rubric` (the sheet unchanged) |
-| Dashboard | Source Sans 3, JetBrains Mono, Spectral | IBM Plex Sans, IBM Plex Mono, EB Garamond |
-| Dashboard | heraldic tokens (`--or`, `--argent`, `--gules`) | `--gilt`, `--hair`, `--rubric` |
-| IDE, History tab | gold text in `--gilt` (2.7:1) | `--gilt-deep` |
-| IDE, Push box | 11.8px serif text | Body, 14px or more |
+| IDE | notes and captions in `.small` at .78rem | 14px (The 14 Pixel Floor), checking the layouts that use it |
+| Builder sheet | days of the next and previous month at 1.29:1 | readable grey (`#6b6b6b`), or left blank in print |

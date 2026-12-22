@@ -1,19 +1,20 @@
 /* Seminary Calendar Builder.
    The calendar sheet copies the four seminary PDFs (colours read from the files: see config.json);
-   the tools around it (toolbar, menus, panel) are plain and quiet so the sheet stays the point. */
+   the tools around it (toolbar, menus, panel) follow DESIGN.md (the Rubricated Missal): vellum,
+   page, ink and one rubric red, with IBM Plex Sans for controls. The sheet keeps the PDFs' inks. */
 :root {
-  --bg: #eef0f3; --surface: #ffffff; --ink: #1b1e26; --muted: #5d6372; --line: #d8dbe2; --accent: #7a1424;
+  --bg: #f7f3ea; --surface: #fffdf8; --ink: #1c1814; --muted: #6b6255; --line: #e3d9c6; --accent: #a3172a;   /* vellum, page, ink, ink-2, hair, rubric */
   --sel: #2a6fd6; --sel-soft: rgba(42, 111, 214, .14); --edited: #c99a2e;
   --p-red: #ff0000; --p-green: #008000; --p-blue: #004d7f; --p-black: #000000; --p-rose: #d56480; --p-grey: #333333;
   --fast: #fcbdfd;
   --serif: "Didot", "Bodoni 72", "Bodoni Moda", "Libre Bodoni", Georgia, "Times New Roman", serif;
   --title: "Throhand Ink", "IM Fell English", "Cormorant Garamond", Georgia, serif;
-  --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Heading, Body and UI fonts can be swapped from the edit panel (Fonts): see fonts.json */
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15171c; --surface: #1d2027; --ink: #e8eaef; --muted: #9ea4b2; --line: #30343e; --accent: #f08a9a; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #15171c; --surface: #1d2027; --ink: #e8eaef; --muted: #9ea4b2; --line: #30343e; --accent: #f08a9a; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15120f; --surface: #1d1915; --ink: #ece5d6; --muted: #a69d8c; --line: #352e25; --accent: #e46a74; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #15120f; --surface: #1d1915; --ink: #ece5d6; --muted: #a69d8c; --line: #352e25; --accent: #e46a74; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--ui); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -21,10 +22,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
 /* toolbar */
-.top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.top { background: var(--surface); border-bottom: 3px double color-mix(in srgb, var(--accent) 55%, var(--line)); position: sticky; top: 0; z-index: 20; }
 .top-in { max-width: 1500px; margin: 0 auto; padding: 12px 16px 10px; display: grid; gap: 6px; }
 .crumb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; font-weight: 600; }
-h1 { margin: 0; font: 600 22px/1.2 Georgia, serif; }
+h1 { margin: 0; font: 400 28px/1.15 "UnifrakturMaguntia", "EB Garamond", Georgia, serif; letter-spacing: .01em; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .bar .sp { flex: 1; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -33,7 +34,7 @@ h1 { margin: 0; font: 600 22px/1.2 Georgia, serif; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
 .btn:disabled { opacity: .45; cursor: default; }
-.btn.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .btn.danger { color: #b3261e; }
 .fld-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .fld-inline input { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: var(--surface); }
@@ -104,7 +105,7 @@ main { min-width: 0; }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid #0003; vertical-align: -1px; margin-right: 4px; }
 
 /* context menu */
-.menu { position: fixed; z-index: 60; min-width: 230px; max-width: min(340px, calc(100vw - 16px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 34px rgba(0,0,0,.22); padding: 6px; font-size: 14px; }
+.menu { position: fixed; z-index: 60; min-width: 230px; max-width: min(340px, calc(100vw - 16px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 34px rgba(0,0,0,.22); padding: 6px; font-size: 14px; }
 .menu .mh { padding: 6px 10px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; display: grid; gap: 2px; }
 .menu .mh b { font-weight: 600; }
 .menu .mh span { font-size: 12px; color: var(--muted); }
@@ -115,7 +116,7 @@ main { min-width: 0; }
 .menu .mi .arr { color: var(--muted); }
 .menu .mi:disabled { opacity: .45; cursor: default; }
 .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 2px; }
-.menu .sub { position: absolute; top: -6px; left: calc(100% - 4px); min-width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 34px rgba(0,0,0,.22); padding: 6px; display: none; }
+.menu .sub { position: absolute; top: -6px; left: calc(100% - 4px); min-width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 34px rgba(0,0,0,.22); padding: 6px; display: none; }
 .menu li.open > .sub { display: block; }
 .menu li.open { z-index: 2; }
 .menu .sub { z-index: 3; }
@@ -123,7 +124,7 @@ main { min-width: 0; }
 .menu .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; border: 1px solid #0003; }
 
 /* panel */
-.panel { position: sticky; top: 120px; max-height: calc(100vh - 136px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.panel { position: sticky; top: 120px; max-height: calc(100vh - 136px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .panel-in { display: grid; }
 .panel details { border-bottom: 1px solid var(--line); }
 .panel summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
