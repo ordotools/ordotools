@@ -1,0 +1,395 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-22T19:52:35.752660+00:00",
+ "title": "Design System: Ordotools",
+ "extensions": {
+  "colorMeta": {
+   "vellum": {
+    "role": "neutral",
+    "displayName": "Vellum",
+    "canonical": "#f7f3ea",
+    "tonalRamp": [
+     "#312a1c",
+     "#5c4b23",
+     "#816931",
+     "#a6873f",
+     "#c7ab6b",
+     "#dccaa3",
+     "#ede4cf",
+     "#f6f4ef"
+    ]
+   },
+   "page": {
+    "role": "neutral",
+    "displayName": "Page",
+    "canonical": "#fffdf8",
+    "tonalRamp": [
+     "#3d300f",
+     "#805b00",
+     "#b28000",
+     "#e6a400",
+     "#ffc533",
+     "#ffdb80",
+     "#ffecbd",
+     "#faf6eb"
+    ]
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "Lamp-black Ink",
+    "canonical": "#1c1814",
+    "tonalRamp": [
+     "#2a2622",
+     "#4a4035",
+     "#68594a",
+     "#867360",
+     "#aa9988",
+     "#cabfb5",
+     "#e3ded8",
+     "#f4f2f1"
+    ]
+   },
+   "ink-soft": {
+    "role": "neutral",
+    "displayName": "Faded Ink",
+    "canonical": "#6b6255",
+    "tonalRamp": [
+     "#292724",
+     "#474138",
+     "#635b4f",
+     "#807566",
+     "#a59b8d",
+     "#c7c1b8",
+     "#e2dfda",
+     "#f3f2f1"
+    ]
+   },
+   "hairline": {
+    "role": "neutral",
+    "displayName": "Hairline",
+    "canonical": "#e3d9c6",
+    "tonalRamp": [
+     "#2e291e",
+     "#55462a",
+     "#78633b",
+     "#9a7f4c",
+     "#bca476",
+     "#d5c6aa",
+     "#e9e1d3",
+     "#f5f3f0"
+    ]
+   },
+   "rubric": {
+    "role": "primary",
+    "displayName": "Missal Rubric",
+    "canonical": "#a3172a",
+    "tonalRamp": [
+     "#38151a",
+     "#70101d",
+     "#9c1628",
+     "#c91c34",
+     "#e64c61",
+     "#ef8f9c",
+     "#f7c5cc",
+     "#f8ecee"
+    ]
+   },
+   "rubric-wash": {
+    "role": "primary",
+    "displayName": "Rubric Wash",
+    "canonical": "#f6e3e3",
+    "tonalRamp": [
+     "#321a1a",
+     "#601f1f",
+     "#872b2b",
+     "#ae3838",
+     "#cd6565",
+     "#e09f9f",
+     "#efcdcd",
+     "#f6eeee"
+    ]
+   },
+   "gilt": {
+    "role": "tertiary",
+    "displayName": "Gilt",
+    "canonical": "#a8822a",
+    "tonalRamp": [
+     "#342c18",
+     "#664f19",
+     "#8f6e24",
+     "#b88e2e",
+     "#d6b15c",
+     "#e6ce99",
+     "#f2e6ca",
+     "#f7f4ee"
+    ]
+   },
+   "gilt-deep": {
+    "role": "tertiary",
+    "displayName": "Deep Gilt",
+    "canonical": "#7a5c14",
+    "tonalRamp": [
+     "#372d16",
+     "#6e5312",
+     "#997419",
+     "#c59520",
+     "#e2b750",
+     "#edd291",
+     "#f6e8c6",
+     "#f8f5ed"
+    ]
+   },
+   "state-good": {
+    "role": "state",
+    "displayName": "Good",
+    "canonical": "#2f6b4f",
+    "tonalRamp": [
+     "#1d2f27",
+     "#275941",
+     "#367c5c",
+     "#469f76",
+     "#71c19c",
+     "#a6d8c1",
+     "#d1ebdf",
+     "#eff5f2"
+    ]
+   },
+   "state-error": {
+    "role": "state",
+    "displayName": "Error",
+    "canonical": "#b3261e",
+    "tonalRamp": [
+     "#371816",
+     "#6d1712",
+     "#99201a",
+     "#c52a21",
+     "#e25850",
+     "#ed9792",
+     "#f5c9c6",
+     "#f8eded"
+    ]
+   },
+   "selection": {
+    "role": "state",
+    "displayName": "Selection",
+    "canonical": "#2a6fd6",
+    "tonalRamp": [
+     "#172336",
+     "#15376b",
+     "#1d4d96",
+     "#2563c0",
+     "#548bde",
+     "#94b7ea",
+     "#c7d9f4",
+     "#edf1f7"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "blackletter": {
+    "displayName": "Blackletter",
+    "purpose": "Brand and page titles only."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section headings."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Panel and card titles."
+   },
+   "prose": {
+    "displayName": "Prose",
+    "purpose": "Reading text, 68ch at most."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Interface text (default)."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Eyebrows and column heads, uppercase."
+   },
+   "typeset": {
+    "displayName": "Typeset",
+    "purpose": "The typeset documentation (Document and PDF tabs)."
+   },
+   "code": {
+    "displayName": "Code",
+    "purpose": "Code, paths, hashes, rank codes."
+   },
+   "sheet-body": {
+    "displayName": "Sheet Body",
+    "purpose": "The seminary calendar sheet (builder default; selectable)."
+   },
+   "sheet-title": {
+    "displayName": "Sheet Title",
+    "purpose": "The sheet month title."
+   }
+  },
+  "shadows": [
+   {
+    "name": "overlay",
+    "value": "0 12px 32px rgba(0,0,0,.2)",
+    "purpose": "Menus, popovers, dialogs, the note editor."
+   },
+   {
+    "name": "toast",
+    "value": "0 2px 10px rgba(0,0,0,.18)",
+    "purpose": "Toasts."
+   }
+  ],
+  "motion": [
+   {
+    "name": "quick",
+    "value": "120ms ease",
+    "purpose": "Hover and focus feedback, small moves (observed .12s)."
+   },
+   {
+    "name": "settle",
+    "value": "180-200ms ease",
+    "purpose": "Panels and widths (observed .18s, .2s). State changes only."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "stack",
+    "value": "900px"
+   },
+   {
+    "name": "compact",
+    "value": "560px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Button",
+   "kind": "button",
+   "refersTo": "button",
+   "description": "Quiet default action.",
+   "html": "<button class=\"ds-btn\">Copy patch</button>",
+   "css": ".ds-btn{font:500 .8rem \"IBM Plex Sans\",system-ui,sans-serif;padding:5px 10px;border:1px solid #e3d9c6;border-radius:4px;background:#fffdf8;color:#1c1814;cursor:pointer}.ds-btn:hover{border-color:#6b6255}.ds-btn:focus-visible{outline:2px solid #a3172a;outline-offset:2px}.ds-btn:active{background:#f7f3ea}"
+  },
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "The one primary action of a view.",
+   "html": "<button class=\"ds-btn-pri\">Push to GitHub</button>",
+   "css": ".ds-btn-pri{font:600 .8rem \"IBM Plex Sans\",system-ui,sans-serif;padding:5px 10px;border:1px solid #a3172a;border-radius:4px;background:#a3172a;color:#fffdf8;cursor:pointer}.ds-btn-pri:hover{background:#8a1323}.ds-btn-pri:focus-visible{outline:2px solid #a3172a;outline-offset:2px}.ds-btn-pri:active{background:#741020}"
+  },
+  {
+   "name": "Tabs",
+   "kind": "nav",
+   "refersTo": "tab",
+   "description": "Top bar tabs with a rubric underline.",
+   "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Structure</button><button class=\"ds-tab\">Reference</button><button class=\"ds-tab\">Check</button></nav>",
+   "css": ".ds-tabs{display:flex;gap:4px;border-bottom:3px double #c99a9f;background:#fffdf8}.ds-tab{font:600 .9rem \"IBM Plex Sans\",system-ui,sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:#6b6255;padding:10px 12px;cursor:pointer}.ds-tab:hover{color:#1c1814}.ds-tab[aria-selected=\"true\"]{color:#1c1814;border-bottom-color:#a3172a}.ds-tab:focus-visible{outline:2px solid #a3172a;outline-offset:-2px}.ds-tab:active{color:#1c1814}"
+  },
+  {
+   "name": "Input",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "Text field with its label above.",
+   "html": "<label class=\"ds-fld\">Commit message<input class=\"ds-in\" placeholder=\"What the change does\"></label>",
+   "css": ".ds-fld{display:grid;gap:4px;font:400 .8rem \"IBM Plex Sans\",system-ui,sans-serif;color:#6b6255}.ds-in{font:400 .86rem \"IBM Plex Sans\",system-ui,sans-serif;background:#f7f3ea;color:#1c1814;border:1px solid #e3d9c6;border-radius:4px;padding:6px 8px}.ds-in:hover{border-color:#6b6255}.ds-in:focus-visible{outline:2px solid #a3172a;outline-offset:1px}.ds-in:active{border-color:#6b6255}"
+  },
+  {
+   "name": "Eyebrow and headline",
+   "kind": "custom",
+   "refersTo": "eyebrow",
+   "description": "Section opening: rubric label with a cross, then a Garamond headline.",
+   "html": "<div class=\"ds-open\"><p class=\"ds-eb\">✠ Structure</p><h2 class=\"ds-h\">Layered architecture</h2></div>",
+   "css": ".ds-open{border-bottom:1px solid #d9a6ad;padding-bottom:8px}.ds-eb{margin:0;font:600 .74rem \"IBM Plex Sans\",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a3172a}.ds-h{margin:6px 0 0;font:500 1.6rem/1.2 \"EB Garamond\",Georgia,serif;color:#1c1814}"
+  },
+  {
+   "name": "Status pill",
+   "kind": "chip",
+   "refersTo": "status-pill",
+   "description": "Live state in the top bar: dot plus word.",
+   "html": "<span class=\"ds-pill\"><i></i>Live</span>",
+   "css": ".ds-pill{display:inline-flex;align-items:center;gap:6px;font:600 .8rem \"IBM Plex Sans\",system-ui,sans-serif;color:#2f6b4f;background:#fffdf8;border:1px solid #9cc2ad;border-radius:999px;padding:3px 10px}.ds-pill i{width:8px;height:8px;border-radius:50%;background:#2f6b4f}"
+  },
+  {
+   "name": "Callout",
+   "kind": "card",
+   "refersTo": "callout",
+   "description": "A bounded note on the page, flat with a hairline.",
+   "html": "<div class=\"ds-call\"><strong>Changed in the last sync</strong><p>12 files, commit ea118c2.</p></div>",
+   "css": ".ds-call{background:#fffdf8;border:1px solid #e3d9c6;border-radius:6px;padding:16px;font:400 .9rem \"IBM Plex Sans\",system-ui,sans-serif;color:#1c1814}.ds-call strong{font:500 1.1rem \"EB Garamond\",Georgia,serif}.ds-call p{margin:6px 0 0;color:#6b6255}"
+  },
+  {
+   "name": "Calendar day",
+   "kind": "custom",
+   "refersTo": "sheet-day",
+   "description": "One day box of the seminary sheet, in its PDF inks.",
+   "html": "<div class=\"ds-day\"><b>8</b><span class=\"ds-f\">IN CONCEPTIONE IMMACULATA BMV</span><span class=\"ds-r\"> d I cl</span><em>De ea</em></div>",
+   "css": ".ds-day{width:140px;min-height:120px;border:1px solid #000;padding:4px 6px;background:#fff;font:400 13px/1.2 Didot,\"Bodoni Moda\",Georgia,serif;color:#000;display:flex;flex-direction:column;gap:2px}.ds-day b{font-size:15px}.ds-f{color:#ff0000}.ds-r{color:#ff0000;font-size:11px}.ds-day em{font-size:11px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Rubricated Missal",
+  "overview": "The pages read like a Roman Missal printed before 1955. Black carries the text, red carries the rubrics: what to do, where you are, what matters now. Gilt is kept for ornament, and the page is warm vellum, never cold white. The liturgy is the subject, so its own vocabulary is the decoration: the six vestment colours, Latin headings, the cross pattée (✠), the IHS emblem and ribbon markers. Nothing is ornament for its own sake.\n\nThese are tools people work in, so the Missal shows in the paper, the red and the type, while the controls stay familiar. Buttons look like buttons, tabs like tabs, and forms behave as browsers expect. The Missal frames the work; it never makes a control harder to recognise.\n\nThe one exception is the seminary calendar sheet in the builder. It reproduces the seminary's own printed calendars, inks included, and follows its own rules (see *The Sheet Is the Seminary's* rule).",
+  "keyCharacteristics": [
+   "Warm vellum ground (`--vellum`) with a lighter page (`--page`) for panels and cards",
+   "One red, the rubric (`--rubric`), for headings' markers, the active state and primary actions",
+   "Gilt (`--gilt`) for ornament only; text that must be read in gold uses `--gilt-deep`",
+   "Blackletter for page titles and the brand, Garamond for reading, a plain sans for controls and data",
+   "Liturgical colours appear as data (a day's vestment), never as decoration",
+   "A matching night version of every colour, chosen by the system setting"
+  ],
+  "rules": [
+   {
+    "name": "The One Rubric Rule",
+    "body": "There is one red, `--rubric` #a3172a. A second red on a page is a bug, except the vestment red, which is data, and the sheet's inks.",
+    "section": "colors"
+   },
+   {
+    "name": "The Gilt Is Not Text Rule",
+    "body": "`--gilt` decorates. Anything a person must read in gold uses `--gilt-deep`.",
+    "section": "colors"
+   },
+   {
+    "name": "The Colour Is Not the Message Rule",
+    "body": "A state (passed, failed, edited, fasting) is never shown by colour alone: it also has a word, an icon or a mark.",
+    "section": "colors"
+   },
+   {
+    "name": "The Three Voices Rule",
+    "body": "Blackletter names, Garamond reads, Plex works. A button, tab, input or number is never set in Garamond, Fell or blackletter. Fell belongs to the typeset book alone.",
+    "section": "typography"
+   },
+   {
+    "name": "The 14 Pixel Floor",
+    "body": "No running text below 14px. Labels may go to .74rem only in uppercase with tracking.",
+    "section": "typography"
+   },
+   {
+    "name": "The Paper Has No Shadow Rule",
+    "body": "Cards, panels and sections never cast a shadow; only things that float over the page do.",
+    "section": "elevation"
+   },
+   {
+    "name": "The Sheet Is the Seminary's Rule",
+    "body": "Inside the calendar sheet, the seminary's PDFs decide: their inks, their fast fill, their layout, the builder's chosen fonts. Everywhere else, this file decides.",
+    "section": "components"
+   }
+  ],
+  "dos": [
+   "**Do** take every colour from the tokens above (`--vellum`, `--page`, `--ink`, `--ink-2`, `--hair`, `--rubric`, `--gilt`, `--lc-*`) and give each a night value.",
+   "**Do** keep reading text in EB Garamond at 68ch at most, and controls in IBM Plex Sans.",
+   "**Do** mark state with words or icons as well as colour.",
+   "**Do** keep the sheet faithful to the seminary's printed calendars: inks, fast fill, layout and the fonts chosen in the builder.",
+   "**Do** use Latin where the liturgy does (headings, weekday names, *De ea*), with the English beside it where a reader needs it."
+  ],
+  "donts": [
+   "**Don't** add a second red, or use the vestment colours as decoration.",
+   "**Don't** set gold text in `--gilt` (#a8822a); use `--gilt-deep`.",
+   "**Don't** use blackletter or Garamond for buttons, tabs, inputs or numbers.",
+   "**Don't** give cards or panels shadows, gradients or glows.",
+   "**Don't** print interaction marks: selection, focus and the edited corner stay on screen.",
+   "**Don't** apply the site palette or fonts to the calendar sheet."
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+# Motion choice for the web pages (ai-skills-library ui-motion-catalog), chosen by Daniel 2026-12-22.
+preset: A            # Quiet Polish: U1, U2, U3, T2, T3, T5, M8, L1, L3, E1
+add: [M6, T4, L2, E3]  # command palette, origin-aware menus, live step lists, highlight of changed days
+exclude: [M1, M3, P2, G1, G2, G3, G4, G5, G6]   # theme clash (push-back, gooey, squash) and no GSAP scenes
+limited:
+  D5: "Layered glass on the tools only (bars, edit panel, menus, palette, dock, dialogs) over a static IHS guilloché; no radial glow, no grain overlay. Chosen by Daniel 2026-12-22."
+custom:
+  unveil: "Toolkit reveal: clip-path veil lifting top-down + glass materialising, 420ms, controls 30ms apart; close 200ms; instant from the keyboard."
+  sand: "View change by a fine noise-mask dissolve over 460ms (9 steps); keyboard and repeated actions are instant; reduced motion = 150ms cross-fade."
+notes: "DESIGN.md (the Rubricated Missal, Atelier layer) wins on timing: 120ms quick, 180-200ms settle; unveil and sand may take up to 500ms. Motion is screen-only and never prints; every option has a prefers-reduced-motion path."

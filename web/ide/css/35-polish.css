@@ -1,0 +1,37 @@
+/* Stage 3 polish under DESIGN.md (review I3, I4, I6) */
+/* The 14 Pixel Floor: captions and notes */
+.small{font-size:.875rem}
+/* The title page folds to a strip once you have read it; the toggle brings it back */
+#panel-overview header.tp.folded{padding:14px 20px;gap:10px}
+#panel-overview header.tp.folded .lede,#panel-overview header.tp.folded .colores,#panel-overview header.tp.folded .ihs,#panel-overview header.tp.folded .ribbons{display:none}
+#panel-overview header.tp.folded h1{font-size:1.9rem}
+#panel-overview header.tp.folded .tp-head{padding-right:0}
+#panel-overview header.tp.folded .facts{border-top:0;padding-top:0}
+.tp-fold{position:absolute;right:14px;bottom:10px;font:600 .8rem var(--body);color:var(--rubric);background:none;border:0;padding:4px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#panel-overview header.tp:not(.folded) .tp-fold{bottom:12px}
+.tp-fold:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.tp-fold{display:none}}
+
+/* long code names wrap on narrow screens instead of widening the page */
+.how code,.ref-wrap code,#panel-ref td code{overflow-wrap:anywhere}
+/* the current entry of the documentation contents: ink on the rubric band, readable in both themes */
+#dk-toc a.cur .tl{color:var(--fg);font-weight:600}
+/* L2: live steps of a Sync or Push job (motion: only the current step's dot, and not when reduced) */
+.steps-live{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem}
+.steps-live li{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.steps-live li.now{color:var(--fg);font-weight:600}
+.steps-live i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.steps-live li.done i{background:var(--lc-green);border-color:var(--lc-green)}
+.steps-live li.now i{border-color:var(--rubric);border-top-color:transparent;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.steps-live li.now i{animation:none;border-top-color:var(--rubric)}}
+
+/* Landmarks (S8): the tab panels sit in one <main> that takes no box of its own; the page's h1 is for screen readers */
+main.panels{display:contents}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Atelier layer (DESIGN.md): glass for the top bar, dialogs and the module popover; the reading stays paper */
+.topbar.atl-glass{border-bottom-color:color-mix(in srgb,var(--rubric) 50%,transparent)}
+dialog.atl-glass::backdrop{background:color-mix(in srgb,var(--fg) 16%,transparent)}
+#od-dialog.atl-glass,.keys-dlg.atl-glass{border-radius:14px;border-color:color-mix(in srgb,var(--rule) 70%,transparent)}
+.modpop.atl-glass{border-radius:10px}

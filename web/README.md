@@ -65,6 +65,7 @@ stylesheet is a `<link>` in `index.html`.
 | Sync with GitHub: a claude.ai scheduled task started through Claude Code Remote, relayed by the owner's open page | A server job: fetch, merge `origin/master`, run `update_from_master.sh`, commit (and push with `ORDO_SYNC_PUSH=1`) |
 | Push to GitHub: the same scheduled task | A server job running `ide/tools/push.py` in a separate clone (`ORDO_PUSH_REPO`); it marks the drafts it sent and syncs after a push to master |
 | The dashboard republishing itself | `PUT /api/state/dashboard` writes `dashboard/data/state.json` |
+| (new) The calendar builder's edits | One document per edited day (`builder-days/<date>`) and per list (`builder-parts/<key>`) in the same database, live in every open page; without the server, in that browser |
 
 Dropped: the scheduled-task trigger and its hourly fallback, the owner's page relaying other
 editors' requests, claude.ai permission checks, the prompt composer's "new chat" and "drafting

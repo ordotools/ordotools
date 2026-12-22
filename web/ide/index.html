@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ordotools Architecture Map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=UnifrakturMaguntia&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap">
+<link rel="stylesheet" href="../shared/font-fallbacks.css">
+<link rel="stylesheet" href="../shared/atelier.css">
 <link rel="stylesheet" href="css/00-base.css">
 <link rel="stylesheet" href="css/01-layout.css">
 <link rel="stylesheet" href="css/02-pipeline.css">
@@ -42,10 +44,13 @@
 <link rel="stylesheet" href="css/31-ordo.css">
 <link rel="stylesheet" href="css/32-check-subtabs-and-ordo.css">
 <link rel="stylesheet" href="css/33-doc-emblems.css">
+<link rel="stylesheet" href="../shared/palette.css">
+<link rel="stylesheet" href="css/34-command-palette.css">
+<link rel="stylesheet" href="css/35-polish.css">
 </head>
 <body>
-<nav class="topbar" aria-label="Open views"><div class="topbar-in">
-  <span class="brand"><span class="x" aria-hidden="true">&#x2720;</span>Ordotools</span>
+<nav class="topbar atl-glass" aria-label="Open views" data-atl-unveil=".brand, .tab, .ftab, #cp-open, #who"><div class="topbar-in">
+  <h1 class="sr-only">Ordotools Master IDE</h1><span class="brand"><span class="x" aria-hidden="true">&#x2720;</span>Ordotools</span>
   <div class="tabstrip" role="tablist" aria-label="Views" id="tabstrip">
     <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Structure</button>
     <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false">Reference</button>
@@ -56,11 +61,13 @@
     <div class="ftabs" id="ftabs"></div>
     <span class="tabhint" id="tabhint">Files you open appear here</span>
   </div>
+  <button type="button" class="cp-open" id="cp-open" aria-label="Go to a file, function, note or command (Ctrl+K or Cmd+K)"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>Ctrl+K</kbd></button>
   <button type="button" class="sync-pill" id="sync-pill" aria-label="Sync status: open the history of changes"><i aria-hidden="true"></i><span>Connecting</span></button>
   <button type="button" class="gh-top" id="gh-top" aria-label="Sync with GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg><span>Sync with GitHub</span></button>
   <button type="button" class="gh-top pu-top" id="pu-top" aria-label="Push drafts to GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3"/><path d="M4 7l4-4 4 4"/></svg><span>Push</span><b class="n" id="pu-top-n"></b></button>
+  <button type="button" class="who" id="who"><span class="who-n">&nbsp;</span><span class="who-m">&nbsp;</span></button>
 </div></nav>
-<main id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+<section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
 <div class="wrap">
 <header class="tp">
   <div class="ribbons" aria-hidden="true"><i style="--rb:var(--lc-white);--h:64px"></i><i style="--rb:var(--lc-red);--h:88px"></i><i style="--rb:var(--lc-green);--h:74px"></i><i style="--rb:var(--lc-violet);--h:96px"></i><i style="--rb:var(--lc-black);--h:58px"></i></div>
@@ -83,7 +90,7 @@
   <h2>Layered architecture</h2>
   <p>The runtime is a short stack: a single entry class, a handful of rubric modules, two repositories and one SQLite file. Everything else either produces that SQLite file at build time or belongs to an earlier design that the database has moved past.</p>
   <div class="scroll">
-  <svg viewBox="0 0 1080 700" role="img" aria-label="Layer diagram of ordotools">
+  <svg viewBox="0 0 1080 700" role="group" aria-label="Layer diagram of ordotools: each box opens its code">
     <defs>
       <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg)"/></marker>
       <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"/></marker>
@@ -214,7 +221,7 @@
 
 </div>
 
-</main>
+</section>
 <section id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
 <div class="refbar"><div class="subtabs-ref" role="tablist" aria-label="Reference sections" id="ref-subtabs"><button type="button" role="tab" id="st-pipeline" data-sec="pipeline" aria-controls="pipeline" aria-selected="false" tabindex="-1">Build steps <span class="n"></span></button><button type="button" role="tab" id="st-precedence" data-sec="precedence" aria-controls="precedence" aria-selected="false" tabindex="-1">Occurrence table <span class="n"></span></button><button type="button" role="tab" id="st-model" data-sec="model" aria-controls="model" aria-selected="false" tabindex="-1">Data model <span class="n"></span></button><button type="button" role="tab" id="st-findings" data-sec="findings" aria-controls="findings" aria-selected="false" tabindex="-1">Integrity <span class="n"></span></button><button type="button" role="tab" id="st-routes" data-sec="routes" aria-controls="routes" aria-selected="false" tabindex="-1">Call routes <span class="n"></span></button><button type="button" role="tab" id="st-modules" data-sec="modules" aria-controls="modules" aria-selected="false" tabindex="-1">Modules <span class="n"></span></button></div></div>
 <div class="wrap refwrap">
@@ -448,7 +455,7 @@
     <ol class="od-month" id="od-month" aria-label="Calendar"></ol>
     <p class="od-status" id="od-status" role="status" aria-live="polite"></p>
     <details class="od-out" id="od-outbox"><summary>What <code>run.py</code> printed</summary><pre id="od-out"></pre></details>
-    <dialog id="od-dialog" aria-labelledby="od-dtitle"><div class="od-sheet"><form method="dialog"><button class="od-close" aria-label="Close">&times;</button></form><p class="od-ddate" id="od-ddate"></p><h2 id="od-dtitle"></h2><dl id="od-dbody"></dl></div></dialog>
+    <dialog id="od-dialog" class="atl-glass atl-thick" aria-labelledby="od-dtitle"><div class="od-sheet"><form method="dialog"><button class="od-close" aria-label="Close">&times;</button></form><p class="od-ddate" id="od-ddate"></p><h2 id="od-dtitle"></h2><dl id="od-dbody"></dl></div></dialog>
   </div>
 </div>
 </section>
@@ -539,10 +546,12 @@
   </div>
 </section>
 
-<div class="modpop" id="modpop" role="tooltip" hidden></div>
+<div class="modpop atl-glass atl-thin" id="modpop" role="tooltip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="../shared/atelier.js"></script>
 <script src="../shared/runtime.js"></script>
+<script src="../shared/palette.js"></script>
 <script src="../shared/boot.js" data-manifest="js/manifest.json"></script>
 </body>
 </html>

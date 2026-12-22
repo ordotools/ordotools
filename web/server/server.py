@@ -40,7 +40,7 @@ Jobs:
 
 Everything the server keeps (documents, assets, job logs, the push clone) is in web/server/var/.
 """
-import argparse, json, os, queue, re, secrets, shutil, sqlite3, subprocess, sys, tempfile, threading, time, traceback
+import argparse, gzip, io, json, os, queue, re, secrets, shutil, sqlite3, subprocess, sys, tempfile, threading, time, traceback
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlsplit
@@ -56,6 +56,40 @@ TOKEN, TRUST_PROXY = env('ORDO_TOKEN') or '', env('ORDO_TRUST_PROXY') == '1'
 PROXY_HEADER = env('ORDO_PROXY_HEADER', 'X-Forwarded-User')
 MAX_BODY, MAX_ASSET = 8 << 20, 25 << 20
 STATE_FILES = {'dashboard': os.path.join(WEB, 'dashboard', 'data', 'state.json')}
+COMPRESS = {'html', 'css', 'js', 'json', 'md', 'txt', 'svg', 'yaml', 'py', 'map'}
+_GZ = {}
+_GZ_LOCK = threading.Lock()
+
+
+def gz_cache(fs, key):
+    """The gzipped bytes of a file, kept until the file changes (key: mtime and size). A file that
+    changed while it was read (a sync rewriting web/) is served but not cached."""
+    with _GZ_LOCK:
+        hit = _GZ.get(fs)
+        if hit and hit[0] == key:
+            return hit[1]
+    raw = open(fs, 'rb').read()
+    data = gzip.compress(raw, compresslevel=6, mtime=0)
+    st = os.stat(fs)
+    if (st.st_mtime_ns, st.st_size) == key and len(raw) == key[1]:
+        with _GZ_LOCK:
+            _GZ[fs] = (key, data)
+    return data
+
+
+def accepts_gzip(header):
+    """True when Accept-Encoding allows gzip (gzip;q=0 refuses it)."""
+    for part in (header or '').split(','):
+        bits = [b.strip() for b in part.split(';')]
+        if bits[0].lower() in ('gzip', '*'):
+            q = next((b[2:] for b in bits[1:] if b.lower().startswith('q=')), '1')
+            try:
+                return float(q) > 0
+            except ValueError:
+                return True
+    return False
+
+
 PATH_RE = re.compile(r'^[^/\x00-\x1f]{1,200}(/[^/\x00-\x1f]{1,200})*$')   # ids like 2026-12-13_name:daniel
 
 
@@ -235,10 +269,20 @@ class Jobs:
         return r.stdout.strip()
 
     # ---- sync: fetch, merge master, refresh the pages
+    def steps(self, doc, done, now):
+        """L2: the real phases of a job, written to its request document as they happen."""
+        self.store.put(doc, {'steps': done, 'step': now}, merge=True)
+
     def sync(self, jid, log, who=None):
         git = lambda *a, **k: self.run(log, ['git'] + list(a), **k)
+        done = []
+        def step(now):
+            if getattr(step, 'cur', None): done.append(step.cur)
+            step.cur = now; self.steps('sync/request', done, now)
+        step('Fetching GitHub')
         branch = git('rev-parse', '--abbrev-ref', 'HEAD')
         git('fetch', 'origin')
+        step('Merging master')
         if git('rev-parse', '--verify', '--quiet', 'origin/' + branch, check=False):
             git('merge', '--no-edit', 'origin/' + branch)      # what the workflow or others committed to this branch
         master = git('rev-parse', 'origin/master')
@@ -249,12 +293,14 @@ class Jobs:
         fresh = merged or st.get('commit') != master
         result = 'no new commits'
         if fresh:
+            step('Refreshing the pages: code, notes, accuracy (a few minutes)')
             self.run(log, ['bash', 'web/update_from_master.sh'], env_extra={'ORDO_SYNC_BY': 'Sync with GitHub' + (', asked for by ' + who['name'] if who and who.get('name') else '')})
             git('add', 'web')
             if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=REPO).returncode:
                 git('-c', 'user.name=Ordotools server', '-c', 'user.email=ordotools@localhost', 'commit', '-m',
                     'Update the Master IDE and dashboard to ' + master[:7])
             if env('ORDO_SYNC_PUSH') == '1':
+                step('Pushing the refreshed pages')
                 git('push', 'origin', 'HEAD:' + branch)
             result = 'synced to ' + master[:7]
         subject = git('log', '-1', '--format=%s', master)
@@ -262,7 +308,8 @@ class Jobs:
         state = {'commit': master, 'short': master[:7], 'subject': subject, 'checked_at': t, 'last_result': result}
         state['synced_at'] = t if fresh else st.get('synced_at', t)
         self.store.put('sync/state', state)
-        self.store.put('sync/request', {'status': 'done', 'finished_at': t}, merge=True)
+        if getattr(step, 'cur', None): done.append(step.cur)
+        self.store.put('sync/request', {'status': 'done', 'finished_at': t, 'steps': done, 'step': None}, merge=True)
 
     # ---- push: run the request through push.py in a separate clone
     def push_clone(self, log):
@@ -274,7 +321,9 @@ class Jobs:
 
     def push(self, jid, log, req):
         self.store.put('push/state', {'at': req['at'], 'status': 'running', 'by_name': req.get('by_name', ''), 'started_at': now_ms(), 'files': req.get('files', [])})
+        self.steps('push/request', [], 'Preparing a clean copy of the repository')
         repo = self.push_clone(log)
+        self.steps('push/request', ['Preparing a clean copy of the repository'], 'Applying the drafts, rebuilding every year 1900-2100 and comparing the reference years (several minutes)')
         d = tempfile.mkdtemp(prefix='ordo-push-')
         try:
             rq, rp = os.path.join(d, 'request.json'), os.path.join(d, 'report.json')
@@ -328,7 +377,34 @@ class Handler(SimpleHTTPRequestHandler):
         if p.startswith('/server/') or '/.' in p:
             self.send_error(404)
             return None
+        fs = self.translate_path(self.path)
+        if os.path.isdir(fs):
+            fs = os.path.join(fs, 'index.html') if p.endswith('/') else fs
+        if os.path.isfile(fs) and fs.rsplit('.', 1)[-1].lower() in COMPRESS:
+            return self.send_text_file(fs)
         return super().send_head()
+
+    def send_text_file(self, fs):
+        """Text files go out gzipped (when the browser accepts it) with an ETag, and a 304 when unchanged.
+        The IDE's data alone is 2.7 MB of JSON; gzip makes every first load several times lighter."""
+        st = os.stat(fs)
+        gz = accepts_gzip(self.headers.get('Accept-Encoding'))
+        etag = '"%x-%x%s"' % (st.st_mtime_ns, st.st_size, '-gz' if gz else '')   # two bodies, two tags
+        if etag in (self.headers.get('If-None-Match') or ''):
+            self.send_response(304)
+            self.send_header('ETag', etag)
+            self.end_headers()
+            return None
+        body = gz_cache(fs, (st.st_mtime_ns, st.st_size)) if gz else open(fs, 'rb').read()
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(fs))
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('ETag', etag)
+        self.send_header('Vary', 'Accept-Encoding')
+        if gz:
+            self.send_header('Content-Encoding', 'gzip')
+        self.end_headers()
+        return io.BytesIO(body)
 
     def do_GET(self):
         self.route('GET') if self.path.startswith('/api/') else super().do_GET()
@@ -353,6 +429,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(data)
 
     def body(self, limit=MAX_BODY):
+        self._body_read = True
         n = int(self.headers.get('Content-Length') or 0)
         if n > limit:
             raise ApiError(413, 'too_large', 'The request is too large.')
@@ -383,6 +460,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     # ---- routes
     def route(self, method):
+        self._body_read = False   # one handler serves every request of a kept-alive connection
         u = urlsplit(self.path)
         q = {k: v[-1] for k, v in parse_qs(u.query).items()}
         p = u.path[len('/api/'):]
@@ -452,6 +530,10 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(200, JOBS.get(m.group(1)))
             raise ApiError(404, 'not_found', 'No such call.')
         except ApiError as e:
+            # a refused request may leave its body unread; it would be taken for the next request on
+            # this kept-alive connection, so close the connection after the reply
+            if not getattr(self, '_body_read', False) and int(self.headers.get('Content-Length') or 0):
+                self.close_connection = True
             self.reply(e.status, {'code': e.code, 'message': e.message})
         except (BrokenPipeError, ConnectionResetError):
             pass

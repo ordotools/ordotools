@@ -87,7 +87,7 @@ code.linked{cursor:pointer;color:var(--accent);text-decoration:underline;text-de
 .sym .f{color:var(--muted)}
 .sym.ext{border-color:color-mix(in srgb,var(--accent) 45%,var(--rule))}
 .sym.guess{border-style:dashed}
-.more{font:inherit;font-size:.74rem;border:0;background:none;color:var(--accent);cursor:pointer;padding:1px 4px}
+.more{font:inherit;font-size:.8rem;border:0;background:none;color:var(--accent);cursor:pointer;padding:1px 4px}
 .route{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;font-size:.76rem;padding-top:4px}
 .route .arr{color:var(--muted)}
 .route .self{font-family:var(--mono);font-size:.76rem;font-weight:600}

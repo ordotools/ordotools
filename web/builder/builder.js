@@ -8,8 +8,8 @@
  * Provisional answers to the open questions (DUBIA.md, D1-D11) live in config.json; the code
  * reads them from there and names the question wherever one is applied.
  *
- * Storage: this browser (localStorage), plus Export / Import of the edits as a JSON file.
- * Shared storage and sign-in come with the private server (porting plan, phases 1-2).
+ * Storage: the shared database of web/shared/runtime.js (on the server when the page is served by
+ * web/server/server.py, otherwise in this browser), plus Export / Import of the edits as a JSON file.
  */
 (() => {
   'use strict';
@@ -39,6 +39,23 @@
   const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const WD_LA = ['Dominica', 'Feria II', 'Feria III', 'Feria IV', 'Feria V', 'Feria VI', 'Sabbatum'];
   const WD_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  /* Open questions (web/builder/DUBIA.md): a field ruled by a provisional answer carries a small
+     "provisional" tag whose tooltip quotes the answer in use, instead of a bare D-code. */
+  let DUBIA = {};
+  const prov = code => { const t = `Provisional answer (${code} in DUBIA.md): ${DUBIA[code] || 'see DUBIA.md'}`; return `<span class="prov" tabindex="0" role="note" aria-label="${esc('provisional. ' + t)}" data-tip="${esc(t)}">provisional</span>` };
+  async function loadDubia() {
+    try {
+      const t = await (await fetch('DUBIA.md')).text();
+      for (const line of t.split('\n')) { const m = line.match(/^\|\s*(D\d+)\s*\|[^|]*\|([^|]*)\|/); if (m) DUBIA[m[1]] = m[2].replace(/`/g, '').trim() }
+    } catch (e) {}
+  }
+  /* Motion (.agents/ui-motion.yml: Preset A + M6, T4, L2, E3). Keyboard-started actions get no
+     animation, and reduced motion gets none (review-animations: frequency and accessibility). */
+  let viaPointer = false, panelWas = null;   // panelWas: null until the first render (the first paint is unveiled by the header's own reveal)
+  document.addEventListener('pointerdown', () => { viaPointer = true }, true);
+  document.addEventListener('keydown', () => { viaPointer = false }, true);
+  const calm = () => !viaPointer || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const nice = s => `${+s.slice(8)} ${MONTHS_EN[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
 
   /* ---------- settings and engine data ---------- */
@@ -57,19 +74,123 @@
 
   /* ---------- the layer of edits ---------- */
   const blank = () => ({ v: 1, days: {}, periods: [], birthdays: [], octaves: [], rules: [], observances: [], styles: [], settings: {} });
-  let E = Object.assign(blank(), lsGet(LS_EDITS) || {});
-  if (!Array.isArray(E.styles)) E.styles = [];
+  const PART_KEYS = ['periods', 'birthdays', 'octaves', 'rules', 'observances', 'styles', 'settings'];
+  const clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  let E = blank();
+
+  /* ---------- storage ----------
+     Each edited day is its own document (builder-days/<date>) and each list, and the settings, one
+     document (builder-parts/<key>, as {value}). A save writes only the days and parts that changed,
+     so two people or two tabs editing different days never overwrite each other, and changes made
+     elsewhere arrive live. P is what the database holds, as this page last read or wrote it.
+     Two people adding to the same list (birthdays, periods) at the same moment: the later save wins. */
+  let DB = null, MODE = 'local', P = blank(), pending = 0, missed = false, repaint = null;
+  const chain = {};   // the writes to one document go out one after the other (the server is threaded)
+  function changes(a, b) {
+    const days = [...new Set([...Object.keys(a.days), ...Object.keys(b.days)])].filter(d => !same(a.days[d], b.days[d]));
+    return { days, parts: PART_KEYS.filter(k => !same(a[k], b[k])) };
+  }
+  function pick(x, ch) {   // the changed days and parts of x; null = no edit on that day
+    const o = { days: {}, parts: {} };
+    for (const d of ch.days) o.days[d] = x.days[d] ? clone(x.days[d]) : null;
+    for (const k of ch.parts) o.parts[k] = clone(x[k]);
+    return o;
+  }
+  function apply(x, part) {
+    for (const [d, v] of Object.entries(part.days)) if (v) x.days[d] = clone(v); else delete x.days[d];
+    for (const [k, v] of Object.entries(part.parts)) x[k] = clone(v);
+  }
+  function write(path, data) {
+    const go = () => data === null ? DB.doc(path).delete() : DB.doc(path).set(data);
+    const p = (chain[path] || Promise.resolve()).catch(() => {}).then(go);
+    chain[path] = p; return p;
+  }
+  async function save() {   // true when everything reached the database
+    if (!DB) { const ok = lsSet(LS_EDITS, E); if (!ok) toast('Not saved: this browser blocks storage. Use Export to keep a copy.'); return ok }
+    const ch = changes(P, E);
+    if (!ch.days.length && !ch.parts.length) return true;
+    const writes = ch.days.map(d => write('builder-days/' + d, E.days[d] || null))
+      .concat(ch.parts.map(k => write('builder-parts/' + k, { value: E[k] })));
+    apply(P, pick(E, ch));
+    pending++;
+    let ok = true;
+    try { await Promise.all(writes) }
+    catch (e) {
+      ok = false;
+      toast('Not saved: ' + (e.code === 'not_writer' || e.code === 'not_signed_in' ? 'only editors can change the calendar' : (e.message || 'the database refused it')) + '. The page now shows what is saved; use Export to keep a copy of your own.');
+    }
+    finally { if (!--pending) { missed = false; refresh() } }   // after the last write (or a failed one): show what the database holds
+    return ok;
+  }
+  // while a panel field holds unsaved typing, a change from elsewhere waits, so the panel is not redrawn under it
+  const typing = () => { const a = document.activeElement; return !!DIRTY || !!(a && $('panel').contains(a) && a.matches('input:not([type=checkbox]):not([type=radio]),textarea') && a.value !== a.defaultValue) };
+  let FLASH = new Set();   // E3: days to mark once after the next drawing
+  function fromDB(key, value, force) {   // a change made elsewhere (or the echo of our own)
+    if (!force && (pending || typing())) { missed = true; return }
+    const cur = key === 'days' ? P.days : P[key];
+    if (same(cur, value)) return;
+    if (key === 'days') for (const d of new Set([...Object.keys(cur), ...Object.keys(value)])) if (!same(cur[d], value[d])) FLASH.add(d);
+    if (key === 'days') { P.days = clone(value); E.days = clone(value) } else { P[key] = clone(value); E[key] = clone(value) }
+    tidyParts(E);
+    clearTimeout(repaint); repaint = setTimeout(render, 60);
+  }
+  async function load() {
+    const sn = await DB.collection('builder-days').get(), days = {}, parts = {};
+    sn.docs.forEach(x => { days[x.id] = x.data() });
+    for (const k of PART_KEYS) { const d = await DB.doc('builder-parts/' + k).get(); if (d.exists) parts[k] = d.data().value }
+    return { days, parts };
+  }
+  async function refresh() {
+    if (typing()) { missed = true; return }
+    try { const { days, parts } = await load(); fromDB('days', days, true); for (const k of PART_KEYS) fromDB(k, k in parts ? parts[k] : blank()[k], true) }
+    catch (e) { missed = true }
+  }
+  async function openStore() {
+    try { MODE = await ordo.mode(); DB = await ordo.use('db') } catch (e) { DB = null }
+    let got = null;
+    if (DB) { try { got = await load() } catch (e) { DB = null; toast('The shared calendar could not be read (' + (e.message || e.code || 'error') + '); edits are kept in this browser only for now.') } }
+    if (!DB) { E = Object.assign(blank(), lsGet(LS_EDITS) || {}); tidyParts(E); return }   // no database: this browser only, as before
+    Object.assign(E, blank(), got.parts, { days: got.days }); tidyParts(E); P = clone(E);
+    // edits this browser kept before the shared database: moved in once when the database is empty,
+    // the old copy kept as a backup; otherwise left where they are and named
+    const old = lsGet(LS_EDITS);
+    if (old && !same(Object.assign(blank(), old), blank())) {
+      if (!Object.keys(got.days).length && !Object.keys(got.parts).length) {
+        Object.assign(E, blank(), old); tidyParts(E);
+        if (await save()) {
+          if (lsSet(LS_EDITS + '.backup', old)) { try { localStorage.removeItem(LS_EDITS) } catch (e) {} }
+          toast('The edits kept in this browser were moved to the ' + (MODE === 'server' ? 'shared calendar' : 'calendar database'));
+        }
+      } else toast('This browser also holds older edits that were not merged into the shared calendar (kept under ' + LS_EDITS + ').');
+    }
+    window.addEventListener('focusout', () => setTimeout(() => { if (missed && !pending && !typing()) { missed = false; refresh() } }));
+    DB.collection('builder-days').onSnapshot(sn2 => { const ds = {}; sn2.docs.forEach(x => { ds[x.id] = x.data() }); fromDB('days', ds) }, () => {});
+    for (const k of PART_KEYS) DB.doc('builder-parts/' + k).onSnapshot(d => fromDB(k, d.exists ? d.data().value : blank()[k]), () => {});
+  }
+  function tidyParts(x) { for (const k of PART_KEYS) if (k === 'settings' ? !x.settings || typeof x.settings !== 'object' || Array.isArray(x.settings) : !Array.isArray(x[k])) x[k] = blank()[k] }
   const UNDO = [], REDO = [];
-  let saved = true;
-  function save() { saved = lsSet(LS_EDITS, E); }
   function commit(label, fn) {
-    UNDO.push(JSON.stringify(E)); if (UNDO.length > 200) UNDO.shift(); REDO.length = 0;
-    fn(E); tidy(); save(); render(); if (label) toast(label + (saved ? '' : ' (not saved: this browser blocks storage; use Export)'));
+    const before = clone(E);
+    fn(E); tidy();
+    const ch = changes(before, E);
+    if (ch.days.length > 1) ch.days.forEach(d => FLASH.add(d));
+    if (ch.days.length || ch.parts.length) { UNDO.push({ before: pick(before, ch), after: pick(E, ch) }); if (UNDO.length > 200) UNDO.shift(); REDO.length = 0 }
+    save(); render(); if (label) toast(label);
   }
   function cleanStyle(x) { if (!x) return undefined; for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object' && !Array.isArray(v)) { for (const j of Object.keys(v)) if (v[j] === undefined || v[j] === '' || v[j] === null) delete v[j]; if (!Object.keys(v).length) delete x[k] } else if (v === undefined || v === '') delete x[k] } return Object.keys(x).length ? x : undefined }
-  function tidy() { if (E.settings.dayStyle) { E.settings.dayStyle = cleanStyle(E.settings.dayStyle); if (!E.settings.dayStyle) delete E.settings.dayStyle } for (const o of Object.values(E.days)) if (o.style) o.style = cleanStyle(o.style); for (const [d, o] of Object.entries(E.days)) { for (const k of Object.keys(o)) if (o[k] === undefined || o[k] === null || o[k] === '') delete o[k]; if (!Object.keys(o).length) delete E.days[d] } }
-  function undo() { if (!UNDO.length) return; REDO.push(JSON.stringify(E)); E = JSON.parse(UNDO.pop()); save(); render(); toast('Undone') }
-  function redo() { if (!REDO.length) return; UNDO.push(JSON.stringify(E)); E = JSON.parse(REDO.pop()); save(); render(); toast('Redone') }
+  function tidy() { tidyParts(E); if (E.settings.dayStyle) { E.settings.dayStyle = cleanStyle(E.settings.dayStyle); if (!E.settings.dayStyle) delete E.settings.dayStyle } for (const o of Object.values(E.days)) if (o.style) o.style = cleanStyle(o.style); for (const [d, o] of Object.entries(E.days)) { for (const k of Object.keys(o)) if (o[k] === undefined || o[k] === null || o[k] === '') delete o[k]; if (!Object.keys(o).length) delete E.days[d] } }
+  /* Undo and redo touch only the days and parts that step changed. A day or list someone else has
+     changed since is left as it is, and the toast says so. */
+  function step(from, to, done) {
+    const keep = { days: {}, parts: {} }; let skipped = 0;
+    for (const [d, v] of Object.entries(to.days)) if (same(E.days[d] || null, from.days[d])) keep.days[d] = v; else skipped++;
+    for (const [k, v] of Object.entries(to.parts)) if (same(E[k], from.parts[k])) keep.parts[k] = v; else skipped++;
+    apply(E, keep); save(); render();
+    toast(done + (skipped ? ` (${skipped} ${skipped === 1 ? 'day or list was' : 'days or lists were'} changed since by someone else and kept as they are)` : ''));
+  }
+  function undo() { if (!UNDO.length) return; const s = UNDO.pop(); REDO.push(s); step(s.after, s.before, 'Undone') }
+  function redo() { if (!REDO.length) return; const s = REDO.pop(); UNDO.push(s); step(s.before, s.after, 'Redone') }
   const ov = d => E.days[d] || (E.days[d] = {});
   const uid = () => Math.random().toString(36).slice(2, 9);
   const setting = (k, dflt) => (E.settings && E.settings[k] !== undefined ? E.settings[k] : dflt);
@@ -210,18 +331,22 @@
     await Promise.all([loadYear(y - 1), loadYear(y), loadYear(y + 1)]);
     $('month-pick').value = UI.month;
     document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === UI.view)));
+    if (UI.panel && panelWas === false) { const ins = calm(); requestAnimationFrame(() => Atelier.unveil($('panel'), { instant: ins, items: '.ptabs [role=tab], details > summary' })) } panelWas = UI.panel;
     $('layout').classList.toggle('closed', !UI.panel); $('panel-toggle').setAttribute('aria-expanded', String(UI.panel));
     $('undo').disabled = !UNDO.length; $('redo').disabled = !REDO.length;
     const Y = YEARS[y];
-    $('status').textContent = Y ? `Engine calendar: ${CFG.calendar.base} (provisional, D1) · built from master at ${Y.commit} · ${Object.keys(E.days).length} edited days, ${E.periods.length} periods, ${E.birthdays.length} birthdays · saved in this browser`
+    $('status').textContent = Y ? `Engine calendar: ${CFG.calendar.base} (provisional base calendar, see DUBIA.md D1) · built from master at ${Y.commit} · ${plural(Object.keys(E.days).length, 'edited day')}, ${plural(E.periods.length, 'period')}, ${plural(E.birthdays.length, 'birthday')} · ${!DB ? 'saved in this browser only' : MODE === 'server' ? 'shared: saved on the server for everyone' : 'saved in this browser (start web/server/server.py to share)'}`
       : `No engine data for ${y}: the builder has ${CFG.first_year}–${CFG.last_year}.`;
-    $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : listHTML(first, last);
+    $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : UI.view === 'year' ? yearHTML(y) : listHTML(first, last);
     $('page').classList.toggle('no-bd', !setting('printBirthdays', CFG.print.include_birthdays));
     document.querySelectorAll('.bd').forEach(b => b.classList.toggle('noprint', !setting('printBirthdays', CFG.print.include_birthdays)));
     $('foot').textContent = 'Right-click a day, a selection or a weekday heading for every option, or use the edit panel. Shift-click selects a range and Ctrl- or Cmd-click adds single days, in any month (the selection is kept when you change month); dragging selects across days; on a keyboard use the arrows and Shift+F10. Gold corner = edited day. Provisional rules are marked with their question (D1–D11) in DUBIA.md.';
     applyFonts();
     renderPanel();
     renderSelBar();
+    if (FLASH.size && !matchMedia('(prefers-reduced-motion: reduce)').matches) { for (const d of FLASH) { const el = document.querySelector(`.day[data-date="${d}"], .list tr[data-date="${d}"], .yd[data-go="${d}"]`); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash') } } }
+    FLASH = new Set();
+    const dock = $('dock'); if (dock) { dock.hidden = UI.panel; const n = SEL.size; dock.querySelector('span').textContent = n ? `Edit panel · ${n} day${n > 1 ? 's' : ''}` : 'Edit panel' }
   }
   /* ---------- date box style: per day, on top of a default for every day ----------
      style = { box: {font, size, lh, ls, pad, align, valign, bg, border, borderW, height},
@@ -265,7 +390,7 @@
       for (let k = 1; k <= 6 - dow(d); k++) if (classDay(add(d, k))) { lastOfWeek = false; break }
       cnt = lastOfWeek ? `<span class="cnt">${c.n}/${c.total} (${Math.round(100 * c.n / Math.max(1, c.total))}%)</span>` : `<span class="cnt">${c.n}</span>`;
     }
-    return `<div class="${cls}" data-date="${d}" tabindex="-1" role="gridcell" aria-selected="${SEL.has(d)}" aria-label="${esc(nice(d) + ': ' + (v.name || 'no data'))}"${boxStyle ? ` style="${esc(boxStyle)}"` : ''}>`
+    return `<div class="${cls}" data-date="${d}" tabindex="${d === (FOCUS && FOCUS.slice(0, 7) === UI.month ? FOCUS : UI.month + '-01') ? 0 : -1}" role="gridcell" aria-selected="${SEL.has(d)}" aria-label="${esc(nice(d) + ': ' + (v.name || 'no data'))}"${boxStyle ? ` style="${esc(boxStyle)}"` : ''}>`
       + `<div class="dn${N.pos ? ' pos-' + N.pos : ''}"><span class="n"${N.color ? ` style="color:${esc(N.color)}"` : ''}>${+d.slice(8)}</span><span class="icons">${icons}</span></div>`
       + `<div class="dc${B.valign ? ' v-' + B.valign : ''}${B.align ? ' al-' + B.align : ''}"${B.align ? ` style="text-align:${B.align}"` : ''}>${order.map(k => parts[k] || '').join('')}</div>`
       + cnt + '</div>';
@@ -288,18 +413,39 @@
   function gridHTML(y, m, first, last) {
     let start = add(first, -dow(first)); const weeks = [];
     while (start <= last) { weeks.push(Array.from({ length: 7 }, (_, k) => add(start, k))); start = add(start, 7) }
-    return `<h2 class="mtitle">${MONTHS_LA[m - 1].split('').join(' ')}  ${String(y).split('').join(' ')}</h2>`
+    return `<h2 class="mtitle" aria-label="${MONTHS_LA[m - 1]} ${y}"><span class="nw">${MONTHS_LA[m - 1].split('').join(' ')}</span> <span class="nw">${String(y).split('').join(' ')}</span></h2>`
       + `<table class="cal" role="grid" aria-label="${MONTHS_EN[m - 1]} ${y}"><thead><tr>${WD_LA.map((w, i) => `<th scope="col" data-wd="${i}" tabindex="0" title="Click to select every ${WD_EN[i]} of the month; right-click for more">${w}</th>`).join('')}</tr></thead><tbody>`
-      + weeks.map(w => `<tr class="days">${w.map(d => `<td>${cellHTML(d, d.slice(0, 7) === UI.month)}</td>`).join('')}</tr>${stripHTML(w, m)}`).join('')
+      + weeks.map(w => `<tr class="days">${w.map(d => `<td role="none">${cellHTML(d, d.slice(0, 7) === UI.month)}</td>`).join('')}</tr>${stripHTML(w, m)}`).join('')
       + '</tbody></table>';
   }
+  /* The year at a glance: twelve small months, each day tinted by its period and marked by its
+     vestment colour, fast and holy day; a month title opens that month, a day opens it selected. */
+  const VEST = { white: '#e9e2cf', red: '#b3192b', green: '#2f6b3f', purple: '#5b3a86', violet: '#5b3a86', pink: '#d48aa3', rose: '#d48aa3', black: '#1a1715', gold: '#a8822a' };
+  function yearHTML(y) {
+    if (!YEARS[y]) return `<p class="hint">No engine data for ${y}.</p>`;
+    const kinds = new Set();
+    const months = MONTHS_LA.map((ml, i) => {
+      const { first, last } = monthDays(`${y}-${pad(i + 1)}`), lead = dow(first), cells = [];
+      for (let k = 0; k < lead; k++) cells.push('<span class="yd blank"></span>');
+      for (const d of span(first, last)) {
+        const v = dayView(d), p = periodsOn(d)[0]; if (p) kinds.add(p.kind);
+        const band = p ? (p.fill || CFG.palette.bands[p.kind].fill) : '';
+        cells.push(`<span class="yd${v.holyday ? ' hd' : ''}${v.fast ? ' fd' : ''}${E.days[d] ? ' ed' : ''}${d === TODAY ? ' today' : ''}" data-go="${d}" title="${esc(nice(d) + ': ' + v.name + (p ? ' · ' + (p.label || CFG.palette.bands[p.kind].label) : ''))}"${band ? ` style="background:${esc(band)}"` : ''}>${+d.slice(8)}<i style="background:${VEST[v.color] || '#ccc'}"></i></span>`);
+      }
+      const marks = span(first, last).map(d => { const v = dayView(d), f = [v.holyday ? 'holy day' : '', v.fast ? 'fast' : '', E.days[d] ? 'edited' : ''].filter(Boolean); return f.length ? `${+d.slice(8)} ${v.name} (${f.join(', ')})` : '' }).filter(Boolean);
+      return `<section class="ym"><p class="sr-only">${esc(marks.length ? 'Marked days: ' + marks.join('; ') : 'No marked days')}</p><h3><button type="button" class="linkish" data-month="${y}-${pad(i + 1)}">${ml.charAt(0) + ml.slice(1).toLowerCase()}</button></h3><div class="yg" aria-hidden="true">${['D', 'F2', 'F3', 'F4', 'F5', 'F6', 'S'].map(w => `<span class="yw">${w}</span>`).join('')}${cells.join('')}</div></section>`;
+    }).join('');
+    const legend = [...kinds].map(k => `<span><i style="background:${esc(CFG.palette.bands[k].fill)}"></i>${esc(CFG.palette.bands[k].label)}</span>`).join('')
+      + '<span><i class="lg-fd"></i>fast</span><span><b>12</b> Sunday or holy day</span><span><i class="lg-ed"></i>edited</span><span>bar: vestment colour</span>';
+    return `<h2 class="mtitle" aria-label="${y}"><span class="nw">${String(y).split('').join(' ')}</span></h2><div class="year">${months}</div><p class="ylegend">${legend}</p>`;
+  }
   function listHTML(first, last) {
-    const rows = span(first, last).map(d => {
+    const rows = span(first, last).filter(d => !UI.editedOnly || E.days[d]).map(d => {
       const v = dayView(d);
       const flags = [v.holyday ? '✠' : '', v.fast ? 'fast' : '', v.ab === 2 ? 'abstinence' : v.ab === 1 ? 'partial abstinence' : '', v.cls ? 'class ' + classCount(d).n : '', ...v.periods.map(p => p.label || CFG.palette.bands[p.kind].label)].filter(Boolean).join(' · ');
       return `<tr class="${SEL.has(d) ? 'sel' : ''} ${v.fast ? 'fast' : ''}" data-date="${d}"><td>${WD_EN[dow(d)].slice(0, 3)} ${+d.slice(8)}</td><td><span class="swatch" style="background:${esc({ white: '#fff', red: '#c00', green: '#1a7a1a', purple: '#5b2a86', pink: '#e89ab5', black: '#111', gold: '#c9a227' }[v.color] || '#ccc')}" title="${esc(v.color)} vestments"></span>${esc(v.name)}${v.edited ? ' <small style="color:#a07a10">(edited)</small>' : ''}</td><td>${esc(rankLabel(v.rank))}${v.stars ? ' ' + starStr(v.stars) : ''}</td><td><i>${esc(v.comms.filter(x => x !== v.name).join('; '))}</i></td><td>${esc(flags)}</td><td>${esc([...v.notes, ...v.birthdays.map(b => `🎂 ${b.name} ${b.yob}`)].join('; '))}</td></tr>`;
     }).join('');
-    return `<h2 class="mtitle">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}  ${first.slice(0, 4).split('').join(' ')}</h2><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<h2 class="mtitle" aria-label="${MONTHS_LA[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}"><span class="nw">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}</span> <span class="nw">${first.slice(0, 4).split('').join(' ')}</span></h2><label class="row only-ed"><input type="checkbox" id="only-ed"${UI.editedOnly ? ' checked' : ''}> Edited days only</label><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   /* ---------- selection ---------- */
@@ -321,12 +467,14 @@
     bar.hidden = false;
     bar.innerHTML = `<span><b>${esc(selSummary(ds))}</b></span><span class="months">${[...m].map(([k, n]) => `<button type="button" class="mchip${k === UI.month ? ' on' : ''}" data-month="${k}" title="Show ${MONTHS_EN[+k.slice(5) - 1]} ${k.slice(0, 4)}">${MON_SHORT(+k.slice(5))} ${k.slice(0, 4)} <small>${n}</small></button>`).join('')}</span><span class="sp"></span><button type="button" class="mini" data-selact="menu">Options…</button><button type="button" class="mini" data-selact="clear">Clear selection</button>`;
   }
-  function setSel(dates, anchor) { SEL = new Set(dates); if (anchor !== undefined) ANCHOR = anchor; paintSel(); renderPanel(); renderSelBar() }
+  function setSel(dates, anchor) { flush(); SEL = new Set(dates); if (anchor !== undefined) ANCHOR = anchor; paintSel(); renderPanel(); renderSelBar() }
   function paintSel() {
     renderSelBar();
-    document.querySelectorAll('[data-date]').forEach(el => { const on = SEL.has(el.dataset.date); el.classList.toggle('sel', on); el.setAttribute('aria-selected', String(on)); el.classList.toggle('focus', el.dataset.date === FOCUS && el.classList.contains('day')) });
+    document.querySelectorAll('[data-date]').forEach(el => { const on = SEL.has(el.dataset.date); el.classList.toggle('sel', on); el.setAttribute('aria-selected', String(on)); el.classList.toggle('focus', el.dataset.date === FOCUS && el.classList.contains('day')); if (el.classList.contains('day')) el.tabIndex = el.dataset.date === FOCUS ? 0 : -1 });
+    if (!document.querySelector('.day[tabindex="0"]')) { const f = document.querySelector('.day:not(.out)'); if (f) f.tabIndex = 0 }
   }
   function focusDay(d, { keepSel } = {}) {
+    flush();
     if (d.slice(0, 7) !== UI.month) { UI.month = d.slice(0, 7); saveUI(); render().then(() => focusDay(d, { keepSel })); return }
     FOCUS = d; if (!keepSel) { SEL = new Set([d]); ANCHOR = d }
     paintSel(); renderPanel();
@@ -335,6 +483,7 @@
   let drag = null, press = null;
   function dayFrom(t) { const el = t.closest && t.closest('[data-date]'); return el ? el.dataset.date : null }
   $('page').addEventListener('pointerdown', ev => {
+    flush();
     const d = dayFrom(ev.target); if (!d || ev.button > 0) return;
     if (ev.pointerType === 'touch') { press = setTimeout(() => { press = null; if (!SEL.has(d)) setSel([d], d); FOCUS = d; paintSel(); const r = ev.target.closest('[data-date]').getBoundingClientRect(); openMenuFor('day', r.left + 20, r.top + 20) }, 550); return }
     FOCUS = d;
@@ -363,7 +512,7 @@
     if (!SEL.has(d)) setSel([d], d); FOCUS = d; paintSel();
     openMenuFor(SEL.size > 1 ? 'multi' : 'day', ev.clientX, ev.clientY);
   });
-  $('page').addEventListener('dblclick', ev => { const d = dayFrom(ev.target); if (d) { UI.panel = true; UI.open.feast = true; saveUI(); render() } });
+  $('page').addEventListener('dblclick', ev => { const d = dayFrom(ev.target); if (d) openPanel('feast') });
   $('page').addEventListener('keydown', ev => {
     const th = ev.target.closest && ev.target.closest('th[data-wd]');
     if (th && (ev.key === 'ContextMenu' || (ev.shiftKey && ev.key === 'F10'))) { ev.preventDefault(); const r = th.getBoundingClientRect(); openMenuFor('weekday', r.left + 10, r.bottom, +th.dataset.wd); return }
@@ -519,6 +668,7 @@
     return ul;
   }
   function openMenuFor(kind, x, y, wd) {
+    menu.getAnimations().forEach(a => a.cancel());   // interrupt-ui: a reopen starts from rest, never mid-animation
     menuReturn = document.activeElement;
     const items = kind === 'day' ? itemsDay() : kind === 'multi' ? itemsMulti() : itemsWeekday(wd);
     const head = items[0] && items[0].head ? items.shift() : null;
@@ -528,9 +678,13 @@
     const r = menu.getBoundingClientRect();
     menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+    if (!calm()) {   // T4: grow from the point clicked; closing snaps
+      menu.style.transformOrigin = `${x - parseFloat(menu.style.left)}px ${y - parseFloat(menu.style.top)}px`;
+      menu.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 140, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
     const f = menu.querySelector('.mi:not(:disabled)'); f && f.focus();
   }
-  function closeMenu() { if (menu.hidden) return; menu.hidden = true; menu.innerHTML = ''; if (menuReturn && menuReturn.focus) menuReturn.focus({ preventScroll: true }) }
+  function closeMenu() { if (menu.hidden) return; menu.getAnimations().forEach(a => a.cancel()); menu.hidden = true; menu.innerHTML = ''; if (menuReturn && menuReturn.focus) menuReturn.focus({ preventScroll: true }) }
   document.addEventListener('pointerdown', ev => { if (!menu.hidden && !menu.contains(ev.target)) closeMenu() }, true);
   window.addEventListener('blur', closeMenu); window.addEventListener('resize', closeMenu);
   document.addEventListener('scroll', closeMenu, true);
@@ -561,12 +715,40 @@
     });
   }
   scrim.addEventListener('click', () => dlgClose && dlgClose());
+  /* Ctrl/Cmd+K: go to a feast, a date or a command (web/shared/palette.js) */
+  async function paletteItems() {
+    await Promise.all(Array.from({ length: CFG.last_year - CFG.first_year + 1 }, (_, i) => loadYear(CFG.first_year + i)));
+    const go = d => () => { UI.month = d.slice(0, 7); if (UI.view === 'year') UI.view = 'grid'; saveUI(); render().then(() => { setSel([d], d); focusDay(d) }) };
+    const cmd = (label, hint, run) => ({ kind: 'Command', label, hint, run, top: true });
+    const out = [cmd('Month view', 'The calendar sheet', () => { UI.view = 'grid'; saveUI(); render() }), cmd('List view', 'Every day as a row', () => { UI.view = 'list'; saveUI(); render() }),
+      cmd('Year view', 'Twelve months at a glance', () => { UI.view = 'year'; saveUI(); render() }), cmd('Today', nice(TODAY), go(TODAY)),
+      cmd('Edited days only', 'The list filtered to the days with edits', () => { UI.view = 'list'; UI.editedOnly = true; saveUI(); render() }),
+      cmd('Print or save as PDF', '11 × 17 sheet', () => $('print').click()), cmd('Keyboard shortcuts', 'All keys', () => showKeys()),
+      cmd('Export edits', 'A JSON file of every edit', () => { UI.ptab = 'cal'; openPanel('settings') }), cmd('Open the Master IDE', 'The engine\'s code', () => { location.href = '../ide/' })];
+    for (const y of Object.keys(YEARS)) if (YEARS[y]) for (const d of Object.keys(YEARS[y].days)) {
+      const v = dayView(d), sunday = dow(d) === 0;
+      if (v.name && !/^(De ea|Feria)/.test(v.name)) out.push({ kind: E.days[d] ? 'Edited' : 'Feast', label: v.name, hint: `${WD_EN[dow(d)]} ${nice(d)} · ${v.rank} · ${d}`, run: go(d), boost: sunday ? .2 : 0 });
+    }
+    return out;
+  }
+  function openPalette(instant) {
+    OrdoPalette.open({ instant: instant === true, items: paletteItems, placeholder: 'Go to a feast (e.g. "Joseph 2027"), a date, or a command…', empty: 'Nothing matches. Try part of a feast name, a weekday or a year.', foot: 'dates too: 2027-03-19' });
+  }
+  function showKeys() {
+    const K = [['Click', 'Select a day'], ['Shift-click', 'Select a range from the last day clicked, in any month'], ['Ctrl/Cmd-click', 'Add or remove one day'], ['Ctrl/Cmd+Shift-click', 'Add a range'],
+      ['Arrows', 'Move between days'], ['Shift+arrows', 'Extend the selection'], ['Ctrl/Cmd+arrows', 'Move without selecting'], ['Space', 'Add or remove the day'], ['Ctrl/Cmd+A', 'Select the month'],
+      ['Ctrl/Cmd+K', 'Go to a feast, a date or a command'], ['Shift+F10 or the menu key', 'Open the day menu'], ['Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z', 'Undo, redo'], ['Esc', 'Clear the selection, close a menu'], ['?', 'This list']];
+    openDialog('Keys', `<dl class="keys">${K.map(([k, v]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(v)}</dd>`).join('')}</dl>`, () => dlg.querySelector('.x').focus());
+  }
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape' && dlgClose) { ev.preventDefault(); dlgClose(); return }
+    // Ctrl/Cmd+K works everywhere, the palette's own field included (it toggles)
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'k') { ev.preventDefault(); OrdoPalette.isOpen() ? OrdoPalette.close() : openPalette(true); return }
     if (dlgClose || !menu.hidden) return;
     if (ev.target.matches && ev.target.matches('input, textarea, select')) return;
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo() }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); redo() }
+    if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); showKeys() }
   });
   function ask({ title, fields, submit = 'Save', validate }) {
     const inp = f => {
@@ -611,7 +793,9 @@
       + row('Edits on this day', o ? Object.entries(o).map(([k, x]) => k + ': ' + (Array.isArray(x) ? x.join('; ') : x)).join(' · ') : 'none')
       + row('Drawn as', `${v.name} · ${v.rank}${v.stars ? ' · ' + starStr(v.stars) : ''}`)
       + row('Rules applied', [v.holyday && 'Sunday or holy day of obligation (D1)', v.fast && 'fast (D11)', v.ab && (v.ab === 2 ? 'abstinence' : 'partial abstinence (D5)'), v.cls ? 'class day ' + classCount(d).n + ' (D10)' : 'no class'].filter(Boolean).join(' · '))
-      + `</dl><p class="hint" style="font-size:12px;color:var(--muted)">How the engine weighed occurrence, concurrence and transfers is not exposed by build() yet; this shows its result and every edit on top of it.</p><div class="acts" style="display:flex;justify-content:flex-end"><button type="button" class="btn" data-ok>Close</button></div></div>`;
+      + `</dl><p class="hint" style="font-size:12px;color:var(--muted)">How the engine weighed occurrence, concurrence and transfers is not exposed by build() yet; this shows its result and every edit on top of it.</p>`
+      + `<p class="hint" style="margin:10px 0 4px">Where the engine decides, in the Master IDE:</p><ul class="code-links">${[['build()', 'ordotools/tools/main.py:LiturgicalCalendar.build'], ['rank()', 'ordotools/tools/rank.py:rank'], ['transfer()', 'ordotools/tools/rank.py:transfer'], ['add_commemorations()', 'ordotools/tools/commemorations.py:add_commemorations']].map(([l, s]) => `<li><a href="../ide/#sym=${encodeURIComponent(s)}" target="ordotools-ide">${l}</a></li>`).join('')}<li><a href="../ide/#ordo=${d}" target="ordotools-ide">This day in the IDE's Ordo</a></li></ul>`
+      + `<div class="acts" style="display:flex;justify-content:flex-end"><button type="button" class="btn" data-ok>Close</button></div></div>`;
     openDialog('Why this feast? · ' + nice(d), body, done => dlg.querySelector('[data-ok]').addEventListener('click', () => done(null)));
   }
   function pickFeast(d) {
@@ -750,29 +934,65 @@
   });
 
   /* ---------- edit panel ---------- */
-  function openPanel(sec) { UI.panel = true; UI.open[sec] = true; saveUI(); render().then(() => { const el = document.querySelector(`#panel details[data-sec="${sec}"]`); el && el.scrollIntoView({ block: 'nearest' }) }) }
-  function sec(id, title, count, body) { return `<details data-sec="${id}"${UI.open[id] ? ' open' : ''}><summary>${esc(title)}${count !== '' ? `<span class="c">${esc(count)}</span>` : ''}</summary><div class="pb">${body}</div></details>` }
+  function openPanel(sec) { UI.panel = true; UI.open[sec] = true; if (TAB_OF[sec]) UI.ptab = TAB_OF[sec]; saveUI(); render().then(() => { const el = document.querySelector(`#panel details[data-sec="${sec}"]`); el && el.scrollIntoView({ block: 'nearest' }) }) }
+  // the panel's three tabs; a section shows only in its own tab
+  const PTABS = [['day', 'Day'], ['style', 'Style'], ['cal', 'Calendar']];
+  const TAB_OF = { sel: 'day', feast: 'day', comms: 'day', mass: 'day', style: 'style', fonts: 'style', octaves: 'cal', periods: 'cal', people: 'cal', all: 'cal', settings: 'cal' };
+  const ptab = () => PTABS.some(t => t[0] === UI.ptab) ? UI.ptab : 'day';
+  function sec(id, title, count, body) { if (TAB_OF[id] && TAB_OF[id] !== ptab()) return ''; return `<details data-sec="${id}"${UI.open[id] ? ' open' : ''}><summary>${esc(title)}${count !== '' ? `<span class="c">${esc(count)}</span>` : ''}</summary><div class="pb">${body}</div></details>` }
+  /* The Feast, Mass and Settings forms save as soon as a field changes, on Enter, and before the
+     panel is drawn again (another day selected, a change arriving from elsewhere), so typing is
+     never lost. Undo takes a change back. */
+  const AUTOSAVE = { feast: 'feast-save', mass: 'mass-save', settings: 'settings-save' };
+  let DIRTY = null;
+  const autoSec = t => { const s = t.closest && t.closest('#panel details[data-sec]'); return s && AUTOSAVE[s.dataset.sec] && t.matches('input,select,textarea') ? s.dataset.sec : null };
+  function flush() {
+    if (!DIRTY) return;
+    const s = document.querySelector(`#panel details[data-sec="${DIRTY}"]`), b = s && s.querySelector(`[data-do="${AUTOSAVE[DIRTY]}"]`);
+    DIRTY = null; if (b) b.click();
+  }
+  $('panel').addEventListener('input', ev => { const k = autoSec(ev.target); if (k) DIRTY = k });
+  // After a change, wait for the focus to settle (Tab to the next field) before saving and redrawing.
+  // When the change came from pressing the pointer elsewhere, wait for that click to land first:
+  // a redraw between press and release would swallow the click (on Revert, Add, …).
+  let pressed = false;
+  document.addEventListener('pointerdown', () => { pressed = true }, true);
+  document.addEventListener('pointerup', () => { pressed = false; setTimeout(() => { const a = document.activeElement; if (!(a && autoSec(a))) flush() }) }, true);
+  $('panel').addEventListener('change', ev => { const k = autoSec(ev.target); if (k) { DIRTY = k; if (!pressed) setTimeout(flush) } });
+  $('panel').addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.matches('input:not([type=checkbox]):not([type=radio])')) return; const k = autoSec(ev.target); if (k) { ev.preventDefault(); DIRTY = k; flush() } });
   function renderPanel() {
     if (!CFG) return;
+    flush();
+    // keep the focus and caret in the same field when the panel is drawn again
+    const a = document.activeElement, keep = a && a.id && $('panel').contains(a) ? { id: a.id, s: a.selectionStart, e: a.selectionEnd } : null;
     const ds = selList(), one = ds.length === 1 ? ds[0] : (FOCUS && SEL.has(FOCUS) ? FOCUS : null), v = one ? dayView(one) : null, o = one ? (E.days[one] || {}) : {};
     const opt = (arr, cur) => arr.map(x => `<option${x === cur ? ' selected' : ''}>${esc(x)}</option>`).join('');
     let h = '';
     const rs = runs(ds);
-    h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? esc(selSummary(ds)) : 'Nothing selected: click a day.'}</p>${rs.length > 1 ? `<ul class="items">${rs.slice(0, 40).map(([a, z]) => `<li><span>${a === z ? nice(a) : `${nice(a)} to ${nice(z)}`}</span><span class="row"><button type="button" class="mini" data-do="sel-go" data-d="${a}">Show</button><button type="button" class="mini" data-do="sel-drop" data-a="${a}" data-z="${z}" aria-label="Remove from the selection">✕</button></span></li>`).join('')}${rs.length > 40 ? `<li><span>and ${rs.length - 40} more</span></li>` : ''}</ul>` : ''}<div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-add">Add them to the selection</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div><p class="hint">Shift-click: a range from the last day clicked, in any month. Ctrl- or Cmd-click: add or remove single days; the selection is kept when you change month. Ctrl/Cmd+Shift-click adds a range. Keyboard: Shift+arrows extends, Ctrl/Cmd+arrows moves without selecting, Space adds or removes the day, Ctrl/Cmd+A selects the month.</p>`);
-    h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label><div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f">Stars (D7)<select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f">Class<select id="pf-class"><option value="">By the rules (D10)</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f">Fast<select id="pf-fast"><option value="">By the rules (D11)</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><div class="row"><button type="button" class="btn pri" data-do="feast-save">Save</button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
+    h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? esc(selSummary(ds)) : 'Nothing selected: click a day.'}</p>${rs.length > 1 ? `<ul class="items">${rs.slice(0, 40).map(([a, z]) => `<li><span>${a === z ? nice(a) : `${nice(a)} to ${nice(z)}`}</span><span class="row"><button type="button" class="mini" data-do="sel-go" data-d="${a}">Show</button><button type="button" class="mini" data-do="sel-drop" data-a="${a}" data-z="${z}" aria-label="Remove from the selection">✕</button></span></li>`).join('')}${rs.length > 40 ? `<li><span>and ${rs.length - 40} more</span></li>` : ''}</ul>` : ''}<div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-add">Add them to the selection</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div><p class="hint">Shift-click selects a range, Ctrl- or Cmd-click adds single days. <button type="button" class="linkish" data-do="keys">All keys (?)</button></p>`);
+    h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label>${o.name !== undefined && v.eng ? `<p class="eng">Engine: ${esc(v.eng.name)}</p>` : ''}<div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f"><span>Stars ${prov('D7')}</span><select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f"><span>Class ${prov('D10')}</span><select id="pf-class"><option value="">By the rules</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f"><span>Fast ${prov('D11')}</span><select id="pf-fast"><option value="">By the rules</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><p class="hint">Changes are saved as you make them; Undo takes one back.</p><div class="row"><button type="button" data-do="feast-save" hidden></button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
     h += styleSection();
     h += sec('comms', 'Commemorations', one ? String(v.comms.length) : '', one ? `<ul class="items">${(o.comms || (v.eng ? v.eng.comms : [])).map((c, i, a) => `<li><span>${esc(c)}</span><span class="row"><button type="button" class="mini" data-do="cm-up" data-i="${i}"${i ? '' : ' disabled'} aria-label="Move up">↑</button><button type="button" class="mini" data-do="cm-down" data-i="${i}"${i < a.length - 1 ? '' : ' disabled'} aria-label="Move down">↓</button><button type="button" class="mini" data-do="cm-del" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('') || '<li><span>None</span></li>'}</ul><div class="row"><input type="text" id="pc-new" placeholder="Add a commemoration" style="flex:1"><button type="button" class="mini" data-do="cm-add">Add</button></div><p class="hint">Octave days added by your octaves appear on the calendar on top of this list.</p>` : '<p class="hint">Select one day.</p>');
     h += sec('octaves', 'Octaves', String(E.octaves.length), `<ul class="items">${E.octaves.map(oc => `<li><span>${esc(oc.name)}: ${nice(oc.start)} to ${nice(oc.end)}</span><span class="row"><button type="button" class="mini" data-do="oc-show" data-id="${oc.id}">Show</button><button type="button" class="mini" data-do="oc-del" data-id="${oc.id}">Remove</button></span></li>`).join('') || '<li><span>No octaves added. The engine’s own octaves are already in its days.</span></li>'}</ul>${one ? `<button type="button" class="mini" data-do="oc-add">Begin an octave on ${nice(one)}</button>` : ''}`);
-    h += sec('mass', 'Mass', '', one ? `<div class="row"><label class="row" style="font-size:13px"><input type="checkbox" id="pm-gloria"${v.mass.gloria ? ' checked' : ''}> Gloria</label><label class="row" style="font-size:13px"><input type="checkbox" id="pm-credo"${v.mass.credo ? ' checked' : ''}> Credo</label></div><label class="f">Introit<input type="text" value="${esc(v.mass.introit || '')}" disabled></label><label class="f">Preface<input type="text" id="pm-pref" value="${esc(v.mass.preface || '')}"></label><label class="f">From a Common<input type="text" id="pm-common" value="${esc(v.mass.common || '')}"></label><button type="button" class="btn" data-do="mass-save">Save Mass</button>` : '<p class="hint">Select one day.</p>');
+    h += sec('mass', 'Mass', '', one ? `<div class="row"><label class="row" style="font-size:13px"><input type="checkbox" id="pm-gloria"${v.mass.gloria ? ' checked' : ''}> Gloria</label><label class="row" style="font-size:13px"><input type="checkbox" id="pm-credo"${v.mass.credo ? ' checked' : ''}> Credo</label></div><label class="f">Introit<input type="text" value="${esc(v.mass.introit || '')}" disabled></label><label class="f">Preface<input type="text" id="pm-pref" value="${esc(v.mass.preface || '')}"></label><label class="f">From a Common<input type="text" id="pm-common" value="${esc(v.mass.common || '')}"></label><button type="button" data-do="mass-save" hidden></button>` : '<p class="hint">Select one day.</p>');
     h += sec('periods', 'Periods and weekday rules', `${E.periods.length + E.rules.length}`, `<ul class="items">${E.periods.slice().sort((a, b) => a.start.localeCompare(b.start)).map(p => `<li><span><span class="swatch" style="background:${esc(p.fill || CFG.palette.bands[p.kind].fill)}"></span>${esc(p.label || CFG.palette.bands[p.kind].label)}: ${nice(p.start)} to ${nice(p.end)}</span><span class="row"><button type="button" class="mini" data-do="pe-show" data-id="${p.id}">Show</button><button type="button" class="mini" data-do="pe-del" data-id="${p.id}">Remove</button></span></li>`).join('')}${E.rules.map(r => `<li><span>Every ${WD_EN[r.weekday]} ${r.set === 'free' ? 'free' : 'a class day'}, ${nice(r.from)} to ${nice(r.to)}</span><button type="button" class="mini" data-do="ru-del" data-id="${r.id}">Remove</button></li>`).join('') || (E.periods.length ? '' : '<li><span>None yet.</span></li>')}</ul>${ds.length ? `<div class="two"><label class="f">Mark the selection as<select id="pp-kind">${Object.entries(CFG.palette.bands).map(([k, B]) => `<option value="${k}">${k} (“${esc(B.label)}”)</option>`).join('')}</select></label><label class="f">Label<input type="text" id="pp-label" placeholder="as the kind"></label></div><button type="button" class="mini" data-do="pe-add">${runs(ds).length > 1 ? `Add ${runs(ds).length} periods, one per stretch of days` : `Add period ${nice(ds[0])} to ${nice(ds[ds.length - 1])}`}</button>` : '<p class="hint">Select days to mark a vacation, free day, retreat, study days or exams.</p>'}`);
-    h += sec('people', 'House observances and birthdays', `${E.birthdays.length} birthdays`, `<button type="button" class="btn" data-do="bd-add">Add a birthday${one ? ' on ' + nice(one) : ''}</button><ul class="items">${E.birthdays.slice().sort((a, b) => a.md.localeCompare(b.md)).map(b => `<li><span>${CAKE.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(b.name)}, ${b.yob} · ${+b.md.slice(3)} ${MONTHS_EN[+b.md.slice(0, 2) - 1]}</span><span class="row"><button type="button" class="mini" data-do="bd-edit" data-id="${b.id}">Edit</button><button type="button" class="mini" data-do="bd-del" data-id="${b.id}">Remove</button></span></li>`).join('')}</ul><p class="hint">Birthdays sit apart from the liturgy: they never change a feast. Kept in this browser and in exported files; anyone the page is shared with can see them (D3).</p><ul class="items">${E.observances.map(ob => `<li><span>${esc(ob.text)} · ${ob.date ? nice(ob.date) : `every ${WD_EN[ob.weekday]}, ${nice(ob.from)} to ${nice(ob.to)}`}</span><button type="button" class="mini" data-do="ob-del" data-id="${ob.id}">Remove</button></li>`).join('')}</ul>`);
+    h += sec('people', 'House observances and birthdays', `${E.birthdays.length} birthdays`, `<button type="button" class="btn" data-do="bd-add">Add a birthday${one ? ' on ' + nice(one) : ''}</button><ul class="items">${E.birthdays.slice().sort((a, b) => a.md.localeCompare(b.md)).map(b => `<li><span>${CAKE.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(b.name)}, ${b.yob} · ${+b.md.slice(3)} ${MONTHS_EN[+b.md.slice(0, 2) - 1]}</span><span class="row"><button type="button" class="mini" data-do="bd-edit" data-id="${b.id}">Edit</button><button type="button" class="mini" data-do="bd-del" data-id="${b.id}">Remove</button></span></li>`).join('')}</ul><p class="hint">Birthdays sit apart from the liturgy: they never change a feast. They are kept with the other edits, so everyone who opens the builder through the server sees them ${prov('D3')}.</p><ul class="items">${E.observances.map(ob => `<li><span>${esc(ob.text)} · ${ob.date ? nice(ob.date) : `every ${WD_EN[ob.weekday]}, ${nice(ob.from)} to ${nice(ob.to)}`}</span><button type="button" class="mini" data-do="ob-del" data-id="${ob.id}">Remove</button></li>`).join('')}</ul>`);
     const edits = Object.keys(E.days).sort();
     h += sec('all', 'All edits', String(edits.length), `<input type="text" id="pa-q" placeholder="Filter" value="${esc(UI.allq || '')}"><ul class="items">${edits.filter(d => !UI.allq || (d + JSON.stringify(E.days[d])).toLowerCase().includes(UI.allq.toLowerCase())).map(d => `<li><span><button type="button" class="mini" data-do="go" data-d="${d}">${d}</button> ${esc(Object.keys(E.days[d]).join(', '))}</span><button type="button" class="mini" data-do="revert" data-d="${d}">Revert</button></li>`).join('') || '<li><span>No day has been edited.</span></li>'}</ul>`);
     h += fontsSection();
     const cw = setting('classWeekdays', CFG.class_weekdays.days);
-    h += sec('settings', 'Calendar settings', '', `<p class="dub">Base calendar: ${esc(CFG.calendar.base)} (provisional, D1). The engine data covers ${CFG.first_year}–${CFG.last_year}.</p><label class="f">Academic year begins (MM-DD)<input type="text" id="pg-start" value="${esc(setting('academicStart', CFG.academic_year_start))}" pattern="\\d\\d-\\d\\d"></label><div class="f" style="font-size:12px;color:var(--muted)">Class weekdays (D10)<div class="row">${WD_EN.map((w, i) => `<label class="row" style="font-size:13px;color:var(--ink)"><input type="checkbox" data-cw="${i}"${cw.includes(i) ? ' checked' : ''}>${w.slice(0, 3)}</label>`).join('')}</div></div><label class="row" style="font-size:13px"><input type="checkbox" id="pg-bd"${setting('printBirthdays', CFG.print.include_birthdays) ? ' checked' : ''}> Print birthdays</label><button type="button" class="mini" data-do="settings-save">Save settings</button><hr style="border:0;border-top:1px solid var(--line);width:100%"><div class="row"><button type="button" class="btn" data-do="export">Export edits</button><button type="button" class="btn" data-do="import">Import edits</button><button type="button" class="btn danger" data-do="reset">Clear all edits</button></div><p class="hint">Edits are kept in this browser. Export them to keep a copy or to give them to someone else; shared storage comes with the private server.</p>`);
-    $('panel-in').innerHTML = h;
+    h += sec('settings', 'Calendar settings', '', `<p class="dub">Base calendar: ${esc(CFG.calendar.base)} ${prov('D1')}. The engine data covers ${CFG.first_year}–${CFG.last_year}.</p><label class="f">Academic year begins (MM-DD)<input type="text" id="pg-start" value="${esc(setting('academicStart', CFG.academic_year_start))}" pattern="\\d\\d-\\d\\d"></label><div class="f" style="font-size:12px;color:var(--muted)">Class weekdays ${prov('D10')}<div class="row">${WD_EN.map((w, i) => `<label class="row" style="font-size:13px;color:var(--ink)"><input type="checkbox" data-cw="${i}"${cw.includes(i) ? ' checked' : ''}>${w.slice(0, 3)}</label>`).join('')}</div></div><label class="row" style="font-size:13px"><input type="checkbox" id="pg-bd"${setting('printBirthdays', CFG.print.include_birthdays) ? ' checked' : ''}> Print birthdays</label><button type="button" data-do="settings-save" hidden></button><hr style="border:0;border-top:1px solid var(--line);width:100%"><div class="row"><button type="button" class="btn" data-do="export">Export edits</button><button type="button" class="btn" data-do="import">Import edits</button><button type="button" class="btn danger" data-do="reset">Clear all edits</button></div><p class="hint">${DB && MODE === 'server' ? 'Edits are shared through the server with everyone who opens the builder. Export keeps a copy as a file.' : 'Edits are kept in this browser. Export them to keep a copy or to give them to someone else; served by web/server/server.py, they are shared.'}</p>`);
+    const tabs = `<div class="ptabs" role="tablist" aria-label="Edit panel">${PTABS.map(([k, l]) => `<button type="button" role="tab" id="pt-${k}" data-ptab="${k}" aria-selected="${ptab() === k}" tabindex="${ptab() === k ? 0 : -1}">${l}</button>`).join('')}</div>`;
+    $('panel-in').innerHTML = tabs + `<div role="tabpanel" aria-labelledby="pt-${ptab()}">${h}</div>`;
+    if (keep) { const f = $(keep.id); if (f) { f.focus({ preventScroll: true }); try { if (keep.s != null) f.setSelectionRange(keep.s, keep.e) } catch (e) {} } }
   }
+  $('panel').addEventListener('click', ev => { const t = ev.target.closest('[data-ptab]'); if (!t) return; flush(); UI.ptab = t.dataset.ptab; saveUI(); renderPanel(); const n = document.querySelector(`[data-ptab="${UI.ptab}"]`); n && n.focus() });
+  $('panel').addEventListener('keydown', ev => {   // arrow keys move along the panel tabs
+    const t = ev.target.closest('[data-ptab]'); if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return;
+    ev.preventDefault(); const i = PTABS.findIndex(x => x[0] === t.dataset.ptab), n = PTABS.length;
+    const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? n - 1 : (i + (ev.key === 'ArrowRight' ? 1 : -1) + n) % n;
+    flush(); UI.ptab = PTABS[j][0]; saveUI(); renderPanel(); document.querySelector(`[data-ptab="${UI.ptab}"]`).focus();
+  });
   $('panel').addEventListener('toggle', ev => { const d = ev.target.closest('details[data-sec]'); if (d) { UI.open[d.dataset.sec] = d.open; saveUI() } }, true);
   $('panel').addEventListener('change', ev => {
     const t = ev.target;
@@ -787,9 +1007,11 @@
   $('panel').addEventListener('input', ev => { if (ev.target.id === 'pa-q') { UI.allq = ev.target.value; const pos = ev.target.selectionStart; renderPanel(); const q = $('pa-q'); q.focus(); q.setSelectionRange(pos, pos) } });
   $('panel').addEventListener('click', ev => {
     const b = ev.target.closest('[data-do]'); if (!b) return;
+    if (!/-save$/.test(b.dataset.do)) flush();   // typing first, then the action pressed
     const ds = selList(), one = ds.length === 1 ? ds[0] : (FOCUS && SEL.has(FOCUS) ? FOCUS : null), id = b.dataset.id;
     const val = i => ($(i) || {}).value;
     switch (b.dataset.do) {
+      case 'keys': showKeys(); break;
       case 'sel-range': { const a = val('ps-a'), z = val('ps-b'); if (a && z) { UI.month = a.slice(0, 7); saveUI(); setSel(span(a, z), a); render() } break }
       case 'sel-clear': setSel([], null); break;
       case 'sel-add': { const a = val('ps-a'), z = val('ps-b'); if (a && z) setSel([...SEL, ...span(a, z)], a); break }
@@ -842,6 +1064,11 @@
     catch (e) { toast('Could not import: ' + e.message) }
   });
 
+  $('page').addEventListener('click', ev => {
+    const mo = ev.target.closest('[data-month]'); if (mo && UI.view === 'year') { UI.month = mo.dataset.month; UI.view = 'grid'; saveUI(); render(); return }
+    const g = ev.target.closest('.yd[data-go]'); if (g) { UI.month = g.dataset.go.slice(0, 7); UI.view = 'grid'; saveUI(); render().then(() => { setSel([g.dataset.go], g.dataset.go); focusDay(g.dataset.go) }) }
+  });
+  $('page').addEventListener('change', ev => { if (ev.target.id === 'only-ed') { UI.editedOnly = ev.target.checked; saveUI(); render().then(() => { const c = $('only-ed'); c && c.focus() }) } });
   $('selbar').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.month) { UI.month = b.dataset.month; saveUI(); render(); return }
@@ -850,13 +1077,17 @@
   });
 
   /* ---------- toolbar ---------- */
-  function shiftMonth(n) { let [y, m] = UI.month.split('-').map(Number); m += n; if (m < 1) { m = 12; y-- } if (m > 12) { m = 1; y++ } UI.month = `${y}-${pad(m)}`; saveUI(); render() }
+  function shiftMonth(n) { if (UI.view === 'year') n *= 12; shiftMonth0(n) }
+  function shiftMonth0(n) { const [y, m] = UI.month.split('-').map(Number), t = y * 12 + (m - 1) + n; UI.month = `${Math.floor(t / 12)}-${pad(t % 12 + 1)}`; saveUI(); return Atelier.sand($('page'), () => render(), { instant: calm() }) }
   $('prev').addEventListener('click', () => shiftMonth(-1));
   $('next').addEventListener('click', () => shiftMonth(1));
-  $('today').addEventListener('click', () => { UI.month = TODAY.slice(0, 7); saveUI(); render().then(() => focusDay(TODAY)) });
+  $('today').addEventListener('click', () => { const same = UI.month === TODAY.slice(0, 7); UI.month = TODAY.slice(0, 7); saveUI(); Atelier.sand($('page'), () => render(), { instant: calm() || same }).then(() => focusDay(TODAY)) });
   $('month-pick').addEventListener('change', ev => { if (ev.target.value) { UI.month = ev.target.value; saveUI(); render() } });
-  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { UI.view = b.dataset.view; saveUI(); render() }));
-  $('panel-toggle').addEventListener('click', () => { UI.panel = !UI.panel; saveUI(); render() });
+  const viewTo = v => { if (UI.view === v) return; UI.view = v; UI.viewChosen = true; saveUI(); Atelier.sand($('page'), () => render(), { instant: calm() }) };
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => viewTo(b.dataset.view)));
+  $('dock').addEventListener('click', () => { UI.panel = true; UI.panelChosen = true; saveUI(); render().then(() => { const t = document.querySelector('[data-ptab][aria-selected="true"]'); t && t.focus() }) });
+  $('panel-toggle').addEventListener('click', () => { UI.panelChosen = true; if (UI.panel) { Atelier.veil($('panel'), { instant: calm() }).then(() => { UI.panel = false; saveUI(); render() }) } else { UI.panel = true; saveUI(); render() } });
+  $('find').addEventListener('click', () => openPalette(false)); if (/Mac|iPhone|iPad/.test(navigator.platform)) $('find').querySelector('kbd').textContent = '⌘K';
   $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
   $('print').addEventListener('click', () => { const v = UI.view; if (v !== 'grid') { UI.view = 'grid'; render().then(() => { window.print(); UI.view = v; render() }) } else window.print() });
   let tt = null;
@@ -867,8 +1098,15 @@
     try { const r = await fetch('config.json'); CFG = await r.json() }
     catch (e) { $('page').innerHTML = '<p>The builder could not load config.json. Open it through a web server (python3 -m http.server in web/).</p>'; return }
     try { const r = await fetch('fonts.json'); FONTS = r.ok ? await r.json() : null } catch (e) { FONTS = null }
+    await loadDubia();
     if (!/^\d{4}-\d{2}$/.test(UI.month)) UI.month = TODAY.slice(0, 7);
-    await render();
+    // on a phone, start in the list and with the panel closed, unless the person chose otherwise before
+    if (matchMedia('(max-width: 700px)').matches) { if (!UI.viewChosen) UI.view = 'list'; if (!UI.panelChosen) UI.panel = false }
+    await openStore();
+    // #date=YYYY-MM-DD (from the IDE's Ordo) opens that month with the day selected
+    const deep = () => { const m = location.hash.match(/date=(\d{4}-\d{2}-\d{2})/); if (m) { UI.month = m[1].slice(0, 7); saveUI(); render().then(() => { setSel([m[1]], m[1]); focusDay(m[1]) }); return true } return false };
+    window.addEventListener('hashchange', deep);
+    await render(); deep();
   })();
-  window.__builder = { get E() { return E }, dayView, fastRule, classCount, render };   // for tests
+  window.__builder = { get E() { return E }, get state() { return { DIRTY, missed, pending } }, dayView, fastRule, classCount, render };   // for tests
 })();

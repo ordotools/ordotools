@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seminary Calendar Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=UnifrakturMaguntia&display=optional">
+<link rel="stylesheet" href="../shared/font-fallbacks.css">
+<link rel="stylesheet" href="../shared/palette.css">
 <link rel="stylesheet" href="builder.css">
+<link rel="stylesheet" href="../shared/atelier.css">
 </head>
 <body>
-<header class="top">
+<header class="top atl-glass" data-atl-unveil=".crumbs, h1, .bar > *, .status">
   <div class="top-in">
-    <a class="crumb" href="../index.html">Ordotools Collab</a>
+    <nav class="crumbs" aria-label="Ordotools pages"><a class="crumb" href="../index.html">Ordotools Collab</a><span class="apps"><a href="../ide/">Master IDE</a><a href="../dashboard/">Dashboard</a></span></nav>
     <h1>Seminary Calendar Builder</h1>
     <div class="bar">
       <div class="seg" role="group" aria-label="Month">
@@ -21,10 +27,12 @@
       <div class="seg" role="group" aria-label="View">
         <button type="button" data-view="grid" aria-pressed="true">Month</button>
         <button type="button" data-view="list" aria-pressed="false">List</button>
+        <button type="button" data-view="year" aria-pressed="false">Year</button>
       </div>
       <span class="sp"></span>
       <button type="button" class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
       <button type="button" class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+      <button type="button" class="btn find" id="find" aria-label="Go to a feast, a date or a command (Ctrl+K or Cmd+K)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>Ctrl+K</kbd></button>
       <button type="button" class="btn" id="panel-toggle" aria-expanded="true" aria-controls="panel">Edit panel</button>
       <button type="button" class="btn" id="print">Print / PDF</button>
     </div>
@@ -34,21 +42,25 @@
 
 <div class="layout" id="layout">
   <main id="main" tabindex="-1">
-    <div class="selbar" id="selbar" role="status" hidden></div>
-    <section class="page" id="page" aria-live="polite"></section>
+    <div class="selbar atl-glass atl-thin" id="selbar" role="status" hidden></div>
+    <section class="page" id="page" aria-label="Calendar"></section>
     <p class="foot" id="foot"></p>
   </main>
-  <aside class="panel" id="panel" aria-label="Edit panel">
+  <aside class="panel atl-glass atl-thick" id="panel" aria-label="Edit panel">
     <div class="panel-in" id="panel-in"></div>
   </aside>
 </div>
 
-<div class="menu" id="menu" role="menu" hidden></div>
+<div class="menu atl-glass atl-thin" id="menu" role="menu" hidden></div>
 <div class="scrim" id="scrim" hidden></div>
-<div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden></div>
+<div class="dialog atl-glass atl-thick" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden></div>
+<button type="button" class="dock atl-glass" id="dock" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M10 2.5v11"/></svg><span>Edit panel</span></button>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="import-file" accept="application/json" hidden>
 
+<script src="../shared/atelier.js"></script>
+<script src="../shared/runtime.js"></script>
+<script src="../shared/palette.js"></script>
 <script src="builder.js"></script>
 </body>
 </html>

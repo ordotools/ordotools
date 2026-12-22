@@ -1,6 +1,6 @@
 /* ---- Reference tab, sub-tabs and module tree ---- */
 .refbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 49px);z-index:9;background:var(--bg);border-bottom:1px solid var(--rule)}
-.subtabs-ref{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.subtabs-ref{box-sizing:border-box;max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
 .subtabs-ref [role="tab"]{font:inherit;font-size:.86rem;font-weight:600;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:12px 12px 10px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .subtabs-ref [role="tab"][aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
 .subtabs-ref [role="tab"]:hover{color:var(--fg)}
