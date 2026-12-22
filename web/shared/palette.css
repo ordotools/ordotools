@@ -1,0 +1,19 @@
+/* Shared command palette (web/shared/palette.js). Page tokens, with fallbacks for the pages'
+   different names: --rule/--line, --fg/--ink. Motion M6: 180ms in, none when reduced. */
+.op-wrap{position:fixed;inset:0;z-index:200;background:color-mix(in srgb,var(--fg,var(--ink)) 28%,transparent);display:flex;justify-content:center;align-items:flex-start;padding:15vh 16px 16px}
+.op{width:min(680px,100%);max-height:70vh;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule,var(--line));border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.2);overflow:hidden;
+  opacity:0;transform:translateY(-12px) scale(.97);transition:opacity .18s cubic-bezier(.22,1,.36,1),transform .18s cubic-bezier(.22,1,.36,1)}
+.op-wrap.on .op{opacity:1;transform:none}
+.op-q{font:400 1rem var(--body,var(--ui));color:var(--fg,var(--ink));background:var(--surface);border:0;border-bottom:1px solid var(--rule,var(--line));padding:14px 16px;outline:none}
+.op-list{list-style:none;margin:0;padding:6px;overflow:auto}
+.op-list li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer}
+.op-list li[aria-selected="true"]{background:var(--rubric-soft)}
+.op-k{grid-row:span 2;font:600 .68rem var(--body,var(--ui));letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.op-l{font:500 .92rem var(--body,var(--ui));color:var(--fg,var(--ink));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op-h{font:400 .8rem var(--body,var(--ui));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op-list li[aria-selected="true"] .op-k{color:var(--rubric,var(--accent))}
+.op-none{color:var(--muted);font-size:.9rem;cursor:default}
+.op-foot{margin:0;max-width:none;padding:8px 14px;border-top:1px solid var(--rule,var(--line));font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.op-foot kbd{font:500 .72rem var(--mono);background:var(--bg);border:1px solid var(--rule,var(--line));border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--fg,var(--ink))}
+@media (prefers-reduced-motion:reduce){.op{transition:none;transform:none}}
+@media print{.op-wrap{display:none!important}}

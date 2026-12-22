@@ -3,7 +3,7 @@
    the tools around it (toolbar, menus, panel) follow DESIGN.md (the Rubricated Missal): vellum,
    page, ink and one rubric red, with IBM Plex Sans for controls. The sheet keeps the PDFs' inks. */
 :root {
-  --bg: #f7f3ea; --surface: #fffdf8; --ink: #1c1814; --muted: #6b6255; --line: #e3d9c6; --accent: #a3172a;   /* vellum, page, ink, ink-2, hair, rubric */
+  --bg: #f7f3ea; --surface: #fffdf8; --ink: #1c1814; --muted: #6b6255; --line: #e3d9c6; --accent: #a3172a; --rubric-soft: #f6e3e3;   /* vellum, page, ink, ink-2, hair, rubric */
   --sel: #2a6fd6; --sel-soft: rgba(42, 111, 214, .14); --edited: #c99a2e;
   --p-red: #ff0000; --p-green: #008000; --p-blue: #004d7f; --p-black: #000000; --p-rose: #d56480; --p-grey: #333333;
   --fast: #fcbdfd;
@@ -13,8 +13,8 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Heading, Body and UI fonts can be swapped from the edit panel (Fonts): see fonts.json */
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15120f; --surface: #1d1915; --ink: #ece5d6; --muted: #a69d8c; --line: #352e25; --accent: #e46a74; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #15120f; --surface: #1d1915; --ink: #ece5d6; --muted: #a69d8c; --line: #352e25; --accent: #e46a74; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15120f; --surface: #1d1915; --ink: #ece5d6; --muted: #a69d8c; --line: #352e25; --accent: #e46a74; --rubric-soft: #3a1c1f; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #15120f; --surface: #1d1915; --ink: #ece5d6; --muted: #a69d8c; --line: #352e25; --accent: #e46a74; --rubric-soft: #3a1c1f; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--ui); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -245,3 +245,30 @@ main { min-width: 0; }
   .list td:first-child { grid-row: span 5; font-weight: 600; }
   .list td:empty { display: none; }
 }
+
+/* stage 6: year view, the Go to button, engine values, edited-only filter */
+.find { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.find kbd { font: 500 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--bg); color: var(--ink); }
+.pb .eng { margin: -4px 0 2px; font-size: 12px; color: var(--muted); }
+.only-ed { font: 13px var(--ui); color: #333; margin: 0 0 8px; gap: 6px; }
+.year { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px 22px; }
+.ym h3 { margin: 0 0 6px; font: 600 15px var(--serif); }
+.ym h3 .linkish { color: #000; text-decoration: none; font: inherit; }
+.ym h3 .linkish:hover, .ym h3 .linkish:focus-visible { color: var(--accent); text-decoration: underline; }
+.yg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font: 12px/1 var(--ui); }
+.yw { text-align: center; color: #555; font-size: 10px; padding-bottom: 3px; }
+.yd { position: relative; text-align: center; padding: 4px 0 6px; border-radius: 2px; cursor: pointer; color: #000; }
+.yd.blank { cursor: default; }
+.yd i { position: absolute; left: 25%; right: 25%; bottom: 2px; height: 2px; border-radius: 1px; }
+.yd.hd { font-weight: 700; color: #a3172a; }
+.yd.fd { box-shadow: inset 0 0 0 2px var(--fast); }
+.yd.ed::after { content: ""; position: absolute; top: 0; right: 0; border: 4px solid transparent; border-top-color: var(--edited); border-right-color: var(--edited); }
+.yd.today { outline: 1.5px solid #000; outline-offset: -1px; }
+.yd[data-go]:hover { outline: 2px solid var(--sel); outline-offset: -2px; }
+.ylegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; font: 12px var(--ui); color: #333; }
+.ylegend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; border: 1px solid #0002; }
+.ylegend b { color: #a3172a; margin-right: 4px; }
+.ylegend .lg-fd { box-shadow: inset 0 0 0 2px var(--fast); background: #fff; }
+.ylegend .lg-ed { background: var(--edited); }
+@media (max-width: 700px) { .find span, .find kbd { display: none; } }
+@media print { .find, .only-ed { display: none !important; } }

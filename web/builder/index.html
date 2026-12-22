@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=UnifrakturMaguntia&display=optional">
 <link rel="stylesheet" href="../shared/font-fallbacks.css">
+<link rel="stylesheet" href="../shared/palette.css">
 <link rel="stylesheet" href="builder.css">
 </head>
 <body>
@@ -25,10 +26,12 @@
       <div class="seg" role="group" aria-label="View">
         <button type="button" data-view="grid" aria-pressed="true">Month</button>
         <button type="button" data-view="list" aria-pressed="false">List</button>
+        <button type="button" data-view="year" aria-pressed="false">Year</button>
       </div>
       <span class="sp"></span>
       <button type="button" class="btn" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
       <button type="button" class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+      <button type="button" class="btn find" id="find" aria-label="Go to a feast, a date or a command (Ctrl+K or Cmd+K)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>Ctrl+K</kbd></button>
       <button type="button" class="btn" id="panel-toggle" aria-expanded="true" aria-controls="panel">Edit panel</button>
       <button type="button" class="btn" id="print">Print / PDF</button>
     </div>
@@ -54,6 +57,7 @@
 <input type="file" id="import-file" accept="application/json" hidden>
 
 <script src="../shared/runtime.js"></script>
+<script src="../shared/palette.js"></script>
 <script src="builder.js"></script>
 </body>
 </html>

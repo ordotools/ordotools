@@ -327,7 +327,7 @@
     const Y = YEARS[y];
     $('status').textContent = Y ? `Engine calendar: ${CFG.calendar.base} (provisional base calendar, see DUBIA.md D1) · built from master at ${Y.commit} · ${plural(Object.keys(E.days).length, 'edited day')}, ${plural(E.periods.length, 'period')}, ${plural(E.birthdays.length, 'birthday')} · ${!DB ? 'saved in this browser only' : MODE === 'server' ? 'shared: saved on the server for everyone' : 'saved in this browser (start web/server/server.py to share)'}`
       : `No engine data for ${y}: the builder has ${CFG.first_year}–${CFG.last_year}.`;
-    $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : listHTML(first, last);
+    $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : UI.view === 'year' ? yearHTML(y) : listHTML(first, last);
     $('page').classList.toggle('no-bd', !setting('printBirthdays', CFG.print.include_birthdays));
     document.querySelectorAll('.bd').forEach(b => b.classList.toggle('noprint', !setting('printBirthdays', CFG.print.include_birthdays)));
     $('foot').textContent = 'Right-click a day, a selection or a weekday heading for every option, or use the edit panel. Shift-click selects a range and Ctrl- or Cmd-click adds single days, in any month (the selection is kept when you change month); dragging selects across days; on a keyboard use the arrows and Shift+F10. Gold corner = edited day. Provisional rules are marked with their question (D1–D11) in DUBIA.md.';
@@ -405,13 +405,33 @@
       + weeks.map(w => `<tr class="days">${w.map(d => `<td role="none">${cellHTML(d, d.slice(0, 7) === UI.month)}</td>`).join('')}</tr>${stripHTML(w, m)}`).join('')
       + '</tbody></table>';
   }
+  /* The year at a glance: twelve small months, each day tinted by its period and marked by its
+     vestment colour, fast and holy day; a month title opens that month, a day opens it selected. */
+  const VEST = { white: '#e9e2cf', red: '#b3192b', green: '#2f6b3f', purple: '#5b3a86', violet: '#5b3a86', pink: '#d48aa3', rose: '#d48aa3', black: '#1a1715', gold: '#a8822a' };
+  function yearHTML(y) {
+    if (!YEARS[y]) return `<p class="hint">No engine data for ${y}.</p>`;
+    const kinds = new Set();
+    const months = MONTHS_LA.map((ml, i) => {
+      const { first, last } = monthDays(`${y}-${pad(i + 1)}`), lead = dow(first), cells = [];
+      for (let k = 0; k < lead; k++) cells.push('<span class="yd blank"></span>');
+      for (const d of span(first, last)) {
+        const v = dayView(d), p = periodsOn(d)[0]; if (p) kinds.add(p.kind);
+        const band = p ? (p.fill || CFG.palette.bands[p.kind].fill) : '';
+        cells.push(`<span class="yd${v.holyday ? ' hd' : ''}${v.fast ? ' fd' : ''}${E.days[d] ? ' ed' : ''}${d === TODAY ? ' today' : ''}" data-go="${d}" title="${esc(nice(d) + ': ' + v.name + (p ? ' · ' + (p.label || CFG.palette.bands[p.kind].label) : ''))}"${band ? ` style="background:${esc(band)}"` : ''}>${+d.slice(8)}<i style="background:${VEST[v.color] || '#ccc'}"></i></span>`);
+      }
+      return `<section class="ym"><h3><button type="button" class="linkish" data-month="${y}-${pad(i + 1)}">${ml.charAt(0) + ml.slice(1).toLowerCase()}</button></h3><div class="yg" aria-hidden="true">${['D', 'F2', 'F3', 'F4', 'F5', 'F6', 'S'].map(w => `<span class="yw">${w}</span>`).join('')}${cells.join('')}</div></section>`;
+    }).join('');
+    const legend = [...kinds].map(k => `<span><i style="background:${esc(CFG.palette.bands[k].fill)}"></i>${esc(CFG.palette.bands[k].label)}</span>`).join('')
+      + '<span><i class="lg-fd"></i>fast</span><span><b>12</b> Sunday or holy day</span><span><i class="lg-ed"></i>edited</span><span>bar: vestment colour</span>';
+    return `<h2 class="mtitle" aria-label="${y}">${String(y).split('').join(' ')}</h2><div class="year">${months}</div><p class="ylegend">${legend}</p>`;
+  }
   function listHTML(first, last) {
-    const rows = span(first, last).map(d => {
+    const rows = span(first, last).filter(d => !UI.editedOnly || E.days[d]).map(d => {
       const v = dayView(d);
       const flags = [v.holyday ? '✠' : '', v.fast ? 'fast' : '', v.ab === 2 ? 'abstinence' : v.ab === 1 ? 'partial abstinence' : '', v.cls ? 'class ' + classCount(d).n : '', ...v.periods.map(p => p.label || CFG.palette.bands[p.kind].label)].filter(Boolean).join(' · ');
       return `<tr class="${SEL.has(d) ? 'sel' : ''} ${v.fast ? 'fast' : ''}" data-date="${d}"><td>${WD_EN[dow(d)].slice(0, 3)} ${+d.slice(8)}</td><td><span class="swatch" style="background:${esc({ white: '#fff', red: '#c00', green: '#1a7a1a', purple: '#5b2a86', pink: '#e89ab5', black: '#111', gold: '#c9a227' }[v.color] || '#ccc')}" title="${esc(v.color)} vestments"></span>${esc(v.name)}${v.edited ? ' <small style="color:#a07a10">(edited)</small>' : ''}</td><td>${esc(rankLabel(v.rank))}${v.stars ? ' ' + starStr(v.stars) : ''}</td><td><i>${esc(v.comms.filter(x => x !== v.name).join('; '))}</i></td><td>${esc(flags)}</td><td>${esc([...v.notes, ...v.birthdays.map(b => `🎂 ${b.name} ${b.yob}`)].join('; '))}</td></tr>`;
     }).join('');
-    return `<h2 class="mtitle" aria-label="${MONTHS_LA[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}  ${first.slice(0, 4).split('').join(' ')}</h2><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<h2 class="mtitle" aria-label="${MONTHS_LA[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}  ${first.slice(0, 4).split('').join(' ')}</h2><label class="row only-ed"><input type="checkbox" id="only-ed"${UI.editedOnly ? ' checked' : ''}> Edited days only</label><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   /* ---------- selection ---------- */
@@ -675,10 +695,29 @@
     });
   }
   scrim.addEventListener('click', () => dlgClose && dlgClose());
+  /* Ctrl/Cmd+K: go to a feast, a date or a command (web/shared/palette.js) */
+  async function paletteItems() {
+    await Promise.all(Array.from({ length: CFG.last_year - CFG.first_year + 1 }, (_, i) => loadYear(CFG.first_year + i)));
+    const go = d => () => { UI.month = d.slice(0, 7); if (UI.view === 'year') UI.view = 'grid'; saveUI(); render().then(() => { setSel([d], d); focusDay(d) }) };
+    const cmd = (label, hint, run) => ({ kind: 'Command', label, hint, run, top: true });
+    const out = [cmd('Month view', 'The calendar sheet', () => { UI.view = 'grid'; saveUI(); render() }), cmd('List view', 'Every day as a row', () => { UI.view = 'list'; saveUI(); render() }),
+      cmd('Year view', 'Twelve months at a glance', () => { UI.view = 'year'; saveUI(); render() }), cmd('Today', nice(TODAY), go(TODAY)),
+      cmd('Edited days only', 'The list filtered to the days with edits', () => { UI.view = 'list'; UI.editedOnly = true; saveUI(); render() }),
+      cmd('Print or save as PDF', '11 × 17 sheet', () => $('print').click()), cmd('Keyboard shortcuts', 'All keys', () => showKeys()),
+      cmd('Export edits', 'A JSON file of every edit', () => { UI.ptab = 'cal'; openPanel('settings') }), cmd('Open the Master IDE', 'The engine\'s code', () => { location.href = '../ide/' })];
+    for (const y of Object.keys(YEARS)) if (YEARS[y]) for (const d of Object.keys(YEARS[y].days)) {
+      const v = dayView(d), sunday = dow(d) === 0;
+      if (v.name && !/^(De ea|Feria)/.test(v.name)) out.push({ kind: E.days[d] ? 'Edited' : 'Feast', label: v.name, hint: `${WD_EN[dow(d)]} ${nice(d)} · ${v.rank} · ${d}`, run: go(d), boost: sunday ? .2 : 0 });
+    }
+    return out;
+  }
+  function openPalette() {
+    OrdoPalette.open({ items: paletteItems, placeholder: 'Go to a feast (e.g. "Joseph 2027"), a date, or a command…', empty: 'Nothing matches. Try part of a feast name, a weekday or a year.', foot: 'dates too: 2027-03-19' });
+  }
   function showKeys() {
     const K = [['Click', 'Select a day'], ['Shift-click', 'Select a range from the last day clicked, in any month'], ['Ctrl/Cmd-click', 'Add or remove one day'], ['Ctrl/Cmd+Shift-click', 'Add a range'],
       ['Arrows', 'Move between days'], ['Shift+arrows', 'Extend the selection'], ['Ctrl/Cmd+arrows', 'Move without selecting'], ['Space', 'Add or remove the day'], ['Ctrl/Cmd+A', 'Select the month'],
-      ['Shift+F10 or the menu key', 'Open the day menu'], ['Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z', 'Undo, redo'], ['Esc', 'Clear the selection, close a menu'], ['?', 'This list']];
+      ['Ctrl/Cmd+K', 'Go to a feast, a date or a command'], ['Shift+F10 or the menu key', 'Open the day menu'], ['Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z', 'Undo, redo'], ['Esc', 'Clear the selection, close a menu'], ['?', 'This list']];
     openDialog('Keys', `<dl class="keys">${K.map(([k, v]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(v)}</dd>`).join('')}</dl>`, () => dlg.querySelector('.x').focus());
   }
   document.addEventListener('keydown', ev => {
@@ -688,6 +727,7 @@
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo() }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); redo() }
     if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); showKeys() }
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'k') { ev.preventDefault(); OrdoPalette.isOpen() ? OrdoPalette.close() : openPalette() }
   });
   function ask({ title, fields, submit = 'Save', validate }) {
     const inp = f => {
@@ -909,7 +949,7 @@
     let h = '';
     const rs = runs(ds);
     h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? esc(selSummary(ds)) : 'Nothing selected: click a day.'}</p>${rs.length > 1 ? `<ul class="items">${rs.slice(0, 40).map(([a, z]) => `<li><span>${a === z ? nice(a) : `${nice(a)} to ${nice(z)}`}</span><span class="row"><button type="button" class="mini" data-do="sel-go" data-d="${a}">Show</button><button type="button" class="mini" data-do="sel-drop" data-a="${a}" data-z="${z}" aria-label="Remove from the selection">✕</button></span></li>`).join('')}${rs.length > 40 ? `<li><span>and ${rs.length - 40} more</span></li>` : ''}</ul>` : ''}<div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-add">Add them to the selection</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div><p class="hint">Shift-click selects a range, Ctrl- or Cmd-click adds single days. <button type="button" class="linkish" data-do="keys">All keys (?)</button></p>`);
-    h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label><div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f"><span>Stars ${prov('D7')}</span><select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f"><span>Class ${prov('D10')}</span><select id="pf-class"><option value="">By the rules</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f"><span>Fast ${prov('D11')}</span><select id="pf-fast"><option value="">By the rules</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><p class="hint">Changes are saved as you make them; Undo takes one back.</p><div class="row"><button type="button" data-do="feast-save" hidden></button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
+    h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label>${o.name !== undefined && v.eng ? `<p class="eng">Engine: ${esc(v.eng.name)}</p>` : ''}<div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f"><span>Stars ${prov('D7')}</span><select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f"><span>Class ${prov('D10')}</span><select id="pf-class"><option value="">By the rules</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f"><span>Fast ${prov('D11')}</span><select id="pf-fast"><option value="">By the rules</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><p class="hint">Changes are saved as you make them; Undo takes one back.</p><div class="row"><button type="button" data-do="feast-save" hidden></button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
     h += styleSection();
     h += sec('comms', 'Commemorations', one ? String(v.comms.length) : '', one ? `<ul class="items">${(o.comms || (v.eng ? v.eng.comms : [])).map((c, i, a) => `<li><span>${esc(c)}</span><span class="row"><button type="button" class="mini" data-do="cm-up" data-i="${i}"${i ? '' : ' disabled'} aria-label="Move up">↑</button><button type="button" class="mini" data-do="cm-down" data-i="${i}"${i < a.length - 1 ? '' : ' disabled'} aria-label="Move down">↓</button><button type="button" class="mini" data-do="cm-del" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('') || '<li><span>None</span></li>'}</ul><div class="row"><input type="text" id="pc-new" placeholder="Add a commemoration" style="flex:1"><button type="button" class="mini" data-do="cm-add">Add</button></div><p class="hint">Octave days added by your octaves appear on the calendar on top of this list.</p>` : '<p class="hint">Select one day.</p>');
     h += sec('octaves', 'Octaves', String(E.octaves.length), `<ul class="items">${E.octaves.map(oc => `<li><span>${esc(oc.name)}: ${nice(oc.start)} to ${nice(oc.end)}</span><span class="row"><button type="button" class="mini" data-do="oc-show" data-id="${oc.id}">Show</button><button type="button" class="mini" data-do="oc-del" data-id="${oc.id}">Remove</button></span></li>`).join('') || '<li><span>No octaves added. The engine’s own octaves are already in its days.</span></li>'}</ul>${one ? `<button type="button" class="mini" data-do="oc-add">Begin an octave on ${nice(one)}</button>` : ''}`);
@@ -1003,6 +1043,11 @@
     catch (e) { toast('Could not import: ' + e.message) }
   });
 
+  $('page').addEventListener('click', ev => {
+    const mo = ev.target.closest('[data-month]'); if (mo && UI.view === 'year') { UI.month = mo.dataset.month; UI.view = 'grid'; saveUI(); render(); return }
+    const g = ev.target.closest('.yd[data-go]'); if (g) { UI.month = g.dataset.go.slice(0, 7); UI.view = 'grid'; saveUI(); render().then(() => { setSel([g.dataset.go], g.dataset.go); focusDay(g.dataset.go) }) }
+  });
+  $('page').addEventListener('change', ev => { if (ev.target.id === 'only-ed') { UI.editedOnly = ev.target.checked; saveUI(); render() } });
   $('selbar').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.month) { UI.month = b.dataset.month; saveUI(); render(); return }
@@ -1011,13 +1056,15 @@
   });
 
   /* ---------- toolbar ---------- */
-  function shiftMonth(n) { let [y, m] = UI.month.split('-').map(Number); m += n; if (m < 1) { m = 12; y-- } if (m > 12) { m = 1; y++ } UI.month = `${y}-${pad(m)}`; saveUI(); render() }
+  function shiftMonth(n) { if (UI.view === 'year') n *= 12; shiftMonth0(n) }
+  function shiftMonth0(n) { const [y, m] = UI.month.split('-').map(Number), t = y * 12 + (m - 1) + n; UI.month = `${Math.floor(t / 12)}-${pad(t % 12 + 1)}`; saveUI(); render() }
   $('prev').addEventListener('click', () => shiftMonth(-1));
   $('next').addEventListener('click', () => shiftMonth(1));
   $('today').addEventListener('click', () => { UI.month = TODAY.slice(0, 7); saveUI(); render().then(() => focusDay(TODAY)) });
   $('month-pick').addEventListener('change', ev => { if (ev.target.value) { UI.month = ev.target.value; saveUI(); render() } });
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { UI.view = b.dataset.view; UI.viewChosen = true; saveUI(); render() }));
   $('panel-toggle').addEventListener('click', () => { UI.panel = !UI.panel; UI.panelChosen = true; saveUI(); render() });
+  $('find').addEventListener('click', openPalette); if (/Mac|iPhone|iPad/.test(navigator.platform)) $('find').querySelector('kbd').textContent = '⌘K';
   $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
   $('print').addEventListener('click', () => { const v = UI.view; if (v !== 'grid') { UI.view = 'grid'; render().then(() => { window.print(); UI.view = v; render() }) } else window.print() });
   let tt = null;
