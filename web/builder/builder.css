@@ -298,3 +298,6 @@ main { min-width: 0; }
 .prov[data-tip]:hover::after, .prov[data-tip]:focus-visible::after, .prov[data-tip]:focus::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 4px); z-index: 40; width: max-content; max-width: 300px; white-space: normal; text-transform: none; letter-spacing: 0; font: 400 12.5px/1.45 var(--ui); color: var(--ink, #222); background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; box-shadow: 0 4px 14px rgba(0,0,0,.1); }
 @media print { .prov::after { display: none !important; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* the spaced month title breaks only between the month and the year */
+.mtitle .nw { white-space: nowrap; }

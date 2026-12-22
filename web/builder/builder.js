@@ -412,7 +412,7 @@
   function gridHTML(y, m, first, last) {
     let start = add(first, -dow(first)); const weeks = [];
     while (start <= last) { weeks.push(Array.from({ length: 7 }, (_, k) => add(start, k))); start = add(start, 7) }
-    return `<h2 class="mtitle" aria-label="${MONTHS_LA[m - 1]} ${y}">${MONTHS_LA[m - 1].split('').join(' ')}  ${String(y).split('').join(' ')}</h2>`
+    return `<h2 class="mtitle" aria-label="${MONTHS_LA[m - 1]} ${y}"><span class="nw">${MONTHS_LA[m - 1].split('').join(' ')}</span> <span class="nw">${String(y).split('').join(' ')}</span></h2>`
       + `<table class="cal" role="grid" aria-label="${MONTHS_EN[m - 1]} ${y}"><thead><tr>${WD_LA.map((w, i) => `<th scope="col" data-wd="${i}" tabindex="0" title="Click to select every ${WD_EN[i]} of the month; right-click for more">${w}</th>`).join('')}</tr></thead><tbody>`
       + weeks.map(w => `<tr class="days">${w.map(d => `<td role="none">${cellHTML(d, d.slice(0, 7) === UI.month)}</td>`).join('')}</tr>${stripHTML(w, m)}`).join('')
       + '</tbody></table>';
@@ -436,7 +436,7 @@
     }).join('');
     const legend = [...kinds].map(k => `<span><i style="background:${esc(CFG.palette.bands[k].fill)}"></i>${esc(CFG.palette.bands[k].label)}</span>`).join('')
       + '<span><i class="lg-fd"></i>fast</span><span><b>12</b> Sunday or holy day</span><span><i class="lg-ed"></i>edited</span><span>bar: vestment colour</span>';
-    return `<h2 class="mtitle" aria-label="${y}">${String(y).split('').join(' ')}</h2><div class="year">${months}</div><p class="ylegend">${legend}</p>`;
+    return `<h2 class="mtitle" aria-label="${y}"><span class="nw">${String(y).split('').join(' ')}</span></h2><div class="year">${months}</div><p class="ylegend">${legend}</p>`;
   }
   function listHTML(first, last) {
     const rows = span(first, last).filter(d => !UI.editedOnly || E.days[d]).map(d => {
@@ -444,7 +444,7 @@
       const flags = [v.holyday ? '✠' : '', v.fast ? 'fast' : '', v.ab === 2 ? 'abstinence' : v.ab === 1 ? 'partial abstinence' : '', v.cls ? 'class ' + classCount(d).n : '', ...v.periods.map(p => p.label || CFG.palette.bands[p.kind].label)].filter(Boolean).join(' · ');
       return `<tr class="${SEL.has(d) ? 'sel' : ''} ${v.fast ? 'fast' : ''}" data-date="${d}"><td>${WD_EN[dow(d)].slice(0, 3)} ${+d.slice(8)}</td><td><span class="swatch" style="background:${esc({ white: '#fff', red: '#c00', green: '#1a7a1a', purple: '#5b2a86', pink: '#e89ab5', black: '#111', gold: '#c9a227' }[v.color] || '#ccc')}" title="${esc(v.color)} vestments"></span>${esc(v.name)}${v.edited ? ' <small style="color:#a07a10">(edited)</small>' : ''}</td><td>${esc(rankLabel(v.rank))}${v.stars ? ' ' + starStr(v.stars) : ''}</td><td><i>${esc(v.comms.filter(x => x !== v.name).join('; '))}</i></td><td>${esc(flags)}</td><td>${esc([...v.notes, ...v.birthdays.map(b => `🎂 ${b.name} ${b.yob}`)].join('; '))}</td></tr>`;
     }).join('');
-    return `<h2 class="mtitle" aria-label="${MONTHS_LA[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}  ${first.slice(0, 4).split('').join(' ')}</h2><label class="row only-ed"><input type="checkbox" id="only-ed"${UI.editedOnly ? ' checked' : ''}> Edited days only</label><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<h2 class="mtitle" aria-label="${MONTHS_LA[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}"><span class="nw">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}</span> <span class="nw">${first.slice(0, 4).split('').join(' ')}</span></h2><label class="row only-ed"><input type="checkbox" id="only-ed"${UI.editedOnly ? ' checked' : ''}> Edited days only</label><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   /* ---------- selection ---------- */
