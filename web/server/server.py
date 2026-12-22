@@ -252,10 +252,20 @@ class Jobs:
         return r.stdout.strip()
 
     # ---- sync: fetch, merge master, refresh the pages
+    def steps(self, doc, done, now):
+        """L2: the real phases of a job, written to its request document as they happen."""
+        self.store.put(doc, {'steps': done, 'step': now}, merge=True)
+
     def sync(self, jid, log, who=None):
         git = lambda *a, **k: self.run(log, ['git'] + list(a), **k)
+        done = []
+        def step(now):
+            if getattr(step, 'cur', None): done.append(step.cur)
+            step.cur = now; self.steps('sync/request', done, now)
+        step('Fetching GitHub')
         branch = git('rev-parse', '--abbrev-ref', 'HEAD')
         git('fetch', 'origin')
+        step('Merging master')
         if git('rev-parse', '--verify', '--quiet', 'origin/' + branch, check=False):
             git('merge', '--no-edit', 'origin/' + branch)      # what the workflow or others committed to this branch
         master = git('rev-parse', 'origin/master')
@@ -266,12 +276,14 @@ class Jobs:
         fresh = merged or st.get('commit') != master
         result = 'no new commits'
         if fresh:
+            step('Refreshing the pages: code, notes, accuracy (a few minutes)')
             self.run(log, ['bash', 'web/update_from_master.sh'], env_extra={'ORDO_SYNC_BY': 'Sync with GitHub' + (', asked for by ' + who['name'] if who and who.get('name') else '')})
             git('add', 'web')
             if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=REPO).returncode:
                 git('-c', 'user.name=Ordotools server', '-c', 'user.email=ordotools@localhost', 'commit', '-m',
                     'Update the Master IDE and dashboard to ' + master[:7])
             if env('ORDO_SYNC_PUSH') == '1':
+                step('Pushing the refreshed pages')
                 git('push', 'origin', 'HEAD:' + branch)
             result = 'synced to ' + master[:7]
         subject = git('log', '-1', '--format=%s', master)
@@ -279,7 +291,8 @@ class Jobs:
         state = {'commit': master, 'short': master[:7], 'subject': subject, 'checked_at': t, 'last_result': result}
         state['synced_at'] = t if fresh else st.get('synced_at', t)
         self.store.put('sync/state', state)
-        self.store.put('sync/request', {'status': 'done', 'finished_at': t}, merge=True)
+        if getattr(step, 'cur', None): done.append(step.cur)
+        self.store.put('sync/request', {'status': 'done', 'finished_at': t, 'steps': done, 'step': None}, merge=True)
 
     # ---- push: run the request through push.py in a separate clone
     def push_clone(self, log):
@@ -291,7 +304,9 @@ class Jobs:
 
     def push(self, jid, log, req):
         self.store.put('push/state', {'at': req['at'], 'status': 'running', 'by_name': req.get('by_name', ''), 'started_at': now_ms(), 'files': req.get('files', [])})
+        self.steps('push/request', [], 'Preparing a clean copy of the repository')
         repo = self.push_clone(log)
+        self.steps('push/request', ['Preparing a clean copy of the repository'], 'Applying the drafts, rebuilding every year 1900-2100 and comparing the reference years (several minutes)')
         d = tempfile.mkdtemp(prefix='ordo-push-')
         try:
             rq, rp = os.path.join(d, 'request.json'), os.path.join(d, 'report.json')

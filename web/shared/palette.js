@@ -1,7 +1,7 @@
 /* A command palette shared by the Master IDE and the calendar builder (motion option M6 in
  * .agents/ui-motion.yml). The page gives the items; this file draws, filters and runs them.
  *
- *   OrdoPalette.open({ items, placeholder, empty, foot })
+ *   OrdoPalette.open({ items, placeholder, empty, foot, instant })   instant: no opening animation
  *     items: [{ kind, label, hint, run }] or a function returning them (called on each open,
  *            and may return a promise: the palette shows "Loading…" until it settles)
  *
@@ -57,7 +57,10 @@
     P.q.placeholder = P.opts.placeholder || 'Go to…';
     var f = P.el.querySelector('.op-foot'); f.innerHTML = '<kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close' + (P.opts.foot ? ' · ' + esc(P.opts.foot) : '');
     P.el.hidden = false; P.q.value = ''; P.items = []; P.loading = true; paint();
-    requestAnimationFrame(function () { P.el.classList.add('on') }); P.q.focus();
+    // opened from the keyboard: no animation (a keyboard action is frequent and wants no wait)
+    P.el.classList.toggle('instant', !!P.opts.instant);
+    if (P.opts.instant) P.el.classList.add('on'); else requestAnimationFrame(function () { P.el.classList.add('on') });
+    P.q.focus();
     Promise.resolve(typeof P.opts.items === 'function' ? P.opts.items() : P.opts.items).then(function (items) { P.items = items || []; P.loading = false; filter() });
   }
   function close() { if (!P.el || P.el.hidden) return; P.el.classList.remove('on'); P.el.hidden = true; if (P.ret && P.ret.focus) P.ret.focus({ preventScroll: true }) }

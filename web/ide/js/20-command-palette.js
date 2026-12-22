@@ -31,7 +31,7 @@
     try { for (const g of GL.entries()) out.push({ kind: 'Glossary', label: g.term || g.name || g.id, hint: (g.def || g.text || '').replace(/<[^>]+>/g, '').slice(0, 90), run: () => openGloss(g.id) }) } catch (e) {}
     return out;
   }
-  const cpOpen = () => OrdoPalette.open({ items: cpIndex, placeholder: 'Go to a file, function, note, glossary term or command…', empty: 'Nothing matches. Try part of a file, function or note.' });
+  const cpOpen = (instant) => OrdoPalette.open({ instant: instant === true, items: cpIndex, placeholder: 'Go to a file, function, note, glossary term or command…', empty: 'Nothing matches. Try part of a file, function or note.' });
 
   /* the keys sheet */
   function cpKeys() {
@@ -56,7 +56,7 @@
   (async () => {
     const b = $('who'), k = $('cp-open'); if (!b || !k) return;
     if (/Mac|iPhone|iPad/.test(navigator.platform)) k.querySelector('kbd').textContent = '⌘K';
-    k.addEventListener('click', cpOpen); b.addEventListener('click', cpName);
+    k.addEventListener('click', () => cpOpen(false)); b.addEventListener('click', cpName);
     let name = ''; try { name = localStorage.getItem('ordo.name') || '' } catch (e) {}
     const server = (await ordo.mode()) === 'server';
     b.querySelector('.who-n').textContent = name || (server ? 'Editor' : 'Me');
@@ -65,7 +65,7 @@
     b.setAttribute('aria-label', `${name || 'No name set'}, ${server ? 'edits shared on the server' : 'edits kept in this browser'}: change name`);
   })();
   document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); OrdoPalette.isOpen() ? OrdoPalette.close() : cpOpen(); return }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); OrdoPalette.isOpen() ? OrdoPalette.close() : cpOpen(true); return }
     if (e.key === '?' && !e.ctrlKey && !e.metaKey && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) { e.preventDefault(); cpKeys() }
   });
 

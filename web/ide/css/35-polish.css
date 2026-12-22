@@ -16,3 +16,12 @@
 .how code,.ref-wrap code,#panel-ref td code{overflow-wrap:anywhere}
 /* the current entry of the documentation contents: ink on the rubric band, readable in both themes */
 #dk-toc a.cur .tl{color:var(--fg);font-weight:600}
+/* L2: live steps of a Sync or Push job (motion: only the current step's dot, and not when reduced) */
+.steps-live{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem}
+.steps-live li{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.steps-live li.now{color:var(--fg);font-weight:600}
+.steps-live i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.steps-live li.done i{background:var(--lc-green);border-color:var(--lc-green)}
+.steps-live li.now i{border-color:var(--rubric);border-top-color:transparent;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.steps-live li.now i{animation:none;border-top-color:var(--rubric)}}

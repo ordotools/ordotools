@@ -49,6 +49,12 @@
       for (const line of t.split('\n')) { const m = line.match(/^\|\s*(D\d+)\s*\|[^|]*\|([^|]*)\|/); if (m) DUBIA[m[1]] = m[2].replace(/`/g, '').trim() }
     } catch (e) {}
   }
+  /* Motion (.agents/ui-motion.yml: Preset A + M6, T4, L2, E3). Keyboard-started actions get no
+     animation, and reduced motion gets none (review-animations: frequency and accessibility). */
+  let viaPointer = false;
+  document.addEventListener('pointerdown', () => { viaPointer = true }, true);
+  document.addEventListener('keydown', () => { viaPointer = false }, true);
+  const calm = () => !viaPointer || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const nice = s => `${+s.slice(8)} ${MONTHS_EN[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
 
@@ -119,10 +125,12 @@
   }
   // while a panel field holds unsaved typing, a change from elsewhere waits, so the panel is not redrawn under it
   const typing = () => { const a = document.activeElement; return !!DIRTY || !!(a && $('panel').contains(a) && a.matches('input:not([type=checkbox]):not([type=radio]),textarea') && a.value !== a.defaultValue) };
+  let FLASH = new Set();   // E3: days to mark once after the next drawing
   function fromDB(key, value, force) {   // a change made elsewhere (or the echo of our own)
     if (!force && (pending || typing())) { missed = true; return }
     const cur = key === 'days' ? P.days : P[key];
     if (same(cur, value)) return;
+    if (key === 'days') for (const d of new Set([...Object.keys(cur), ...Object.keys(value)])) if (!same(cur[d], value[d])) FLASH.add(d);
     if (key === 'days') { P.days = clone(value); E.days = clone(value) } else { P[key] = clone(value); E[key] = clone(value) }
     tidyParts(E);
     clearTimeout(repaint); repaint = setTimeout(render, 60);
@@ -166,6 +174,7 @@
     const before = clone(E);
     fn(E); tidy();
     const ch = changes(before, E);
+    if (ch.days.length > 1) ch.days.forEach(d => FLASH.add(d));
     if (ch.days.length || ch.parts.length) { UNDO.push({ before: pick(before, ch), after: pick(E, ch) }); if (UNDO.length > 200) UNDO.shift(); REDO.length = 0 }
     save(); render(); if (label) toast(label);
   }
@@ -334,6 +343,9 @@
     applyFonts();
     renderPanel();
     renderSelBar();
+    if (FLASH.size && !matchMedia('(prefers-reduced-motion: reduce)').matches) { for (const d of FLASH) { const el = document.querySelector(`.day[data-date="${d}"], .list tr[data-date="${d}"], .yd[data-go="${d}"]`); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash') } } }
+    FLASH = new Set();
+    const dock = $('dock'); if (dock) { dock.hidden = UI.panel; const n = SEL.size; dock.querySelector('span').textContent = n ? `Edit panel · ${n} day${n > 1 ? 's' : ''}` : 'Edit panel' }
   }
   /* ---------- date box style: per day, on top of a default for every day ----------
      style = { box: {font, size, lh, ls, pad, align, valign, bg, border, borderW, height},
@@ -653,6 +665,7 @@
     return ul;
   }
   function openMenuFor(kind, x, y, wd) {
+    menu.getAnimations().forEach(a => a.cancel());   // interrupt-ui: a reopen starts from rest, never mid-animation
     menuReturn = document.activeElement;
     const items = kind === 'day' ? itemsDay() : kind === 'multi' ? itemsMulti() : itemsWeekday(wd);
     const head = items[0] && items[0].head ? items.shift() : null;
@@ -662,9 +675,13 @@
     const r = menu.getBoundingClientRect();
     menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+    if (!calm()) {   // T4: grow from the point clicked; closing snaps
+      menu.style.transformOrigin = `${x - parseFloat(menu.style.left)}px ${y - parseFloat(menu.style.top)}px`;
+      menu.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 140, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
     const f = menu.querySelector('.mi:not(:disabled)'); f && f.focus();
   }
-  function closeMenu() { if (menu.hidden) return; menu.hidden = true; menu.innerHTML = ''; if (menuReturn && menuReturn.focus) menuReturn.focus({ preventScroll: true }) }
+  function closeMenu() { if (menu.hidden) return; menu.getAnimations().forEach(a => a.cancel()); menu.hidden = true; menu.innerHTML = ''; if (menuReturn && menuReturn.focus) menuReturn.focus({ preventScroll: true }) }
   document.addEventListener('pointerdown', ev => { if (!menu.hidden && !menu.contains(ev.target)) closeMenu() }, true);
   window.addEventListener('blur', closeMenu); window.addEventListener('resize', closeMenu);
   document.addEventListener('scroll', closeMenu, true);
@@ -711,8 +728,8 @@
     }
     return out;
   }
-  function openPalette() {
-    OrdoPalette.open({ items: paletteItems, placeholder: 'Go to a feast (e.g. "Joseph 2027"), a date, or a command…', empty: 'Nothing matches. Try part of a feast name, a weekday or a year.', foot: 'dates too: 2027-03-19' });
+  function openPalette(instant) {
+    OrdoPalette.open({ instant: instant === true, items: paletteItems, placeholder: 'Go to a feast (e.g. "Joseph 2027"), a date, or a command…', empty: 'Nothing matches. Try part of a feast name, a weekday or a year.', foot: 'dates too: 2027-03-19' });
   }
   function showKeys() {
     const K = [['Click', 'Select a day'], ['Shift-click', 'Select a range from the last day clicked, in any month'], ['Ctrl/Cmd-click', 'Add or remove one day'], ['Ctrl/Cmd+Shift-click', 'Add a range'],
@@ -722,12 +739,13 @@
   }
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape' && dlgClose) { ev.preventDefault(); dlgClose(); return }
+    // Ctrl/Cmd+K works everywhere, the palette's own field included (it toggles)
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'k') { ev.preventDefault(); OrdoPalette.isOpen() ? OrdoPalette.close() : openPalette(true); return }
     if (dlgClose || !menu.hidden) return;
     if (ev.target.matches && ev.target.matches('input, textarea, select')) return;
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo() }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); redo() }
     if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); showKeys() }
-    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'k') { ev.preventDefault(); OrdoPalette.isOpen() ? OrdoPalette.close() : openPalette() }
   });
   function ask({ title, fields, submit = 'Save', validate }) {
     const inp = f => {
@@ -1062,9 +1080,11 @@
   $('next').addEventListener('click', () => shiftMonth(1));
   $('today').addEventListener('click', () => { UI.month = TODAY.slice(0, 7); saveUI(); render().then(() => focusDay(TODAY)) });
   $('month-pick').addEventListener('change', ev => { if (ev.target.value) { UI.month = ev.target.value; saveUI(); render() } });
-  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { UI.view = b.dataset.view; UI.viewChosen = true; saveUI(); render() }));
+  const viewTo = v => { UI.view = v; UI.viewChosen = true; saveUI(); if (document.startViewTransition && !calm()) document.startViewTransition(() => render()); else render() };
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => viewTo(b.dataset.view)));
+  $('dock').addEventListener('click', () => { UI.panel = true; UI.panelChosen = true; saveUI(); render().then(() => { const t = document.querySelector('[data-ptab][aria-selected="true"]'); t && t.focus() }) });
   $('panel-toggle').addEventListener('click', () => { UI.panel = !UI.panel; UI.panelChosen = true; saveUI(); render() });
-  $('find').addEventListener('click', openPalette); if (/Mac|iPhone|iPad/.test(navigator.platform)) $('find').querySelector('kbd').textContent = '⌘K';
+  $('find').addEventListener('click', () => openPalette(false)); if (/Mac|iPhone|iPad/.test(navigator.platform)) $('find').querySelector('kbd').textContent = '⌘K';
   $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
   $('print').addEventListener('click', () => { const v = UI.view; if (v !== 'grid') { UI.view = 'grid'; render().then(() => { window.print(); UI.view = v; render() }) } else window.print() });
   let tt = null;
