@@ -24,6 +24,7 @@
   "js/16-history.js",
   "js/17-github-sync-push.js",
   "js/18-ordo.js",
-  "js/19-autocheck.js"
+  "js/19-autocheck.js",
+  "js/20-command-palette.js"
  ]
 }
