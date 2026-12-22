@@ -290,7 +290,7 @@ Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for
 - **Don't** apply the site palette or fonts to the calendar sheet.
 
 ### Named Rules
-**The Sheet Is the Seminary's Rule.** Inside the calendar sheet, the seminary's PDFs decide: their inks, their fast fill, their layout, the builder's chosen fonts. Everywhere else, this file decides.
+**The Sheet Is the Seminary's Rule.** Inside the calendar sheet, the seminary's PDFs decide: their inks, their fast fill, their layout, the builder's chosen fonts. Everywhere else, this file decides. The price is known and accepted: the sheet red is 4.0:1 on white and 2.6:1 on the fast fill, below WCAG AA on screen; the List view and the day's aria-label carry the same facts in readable form.
 
 ## Converging
 
@@ -305,4 +305,3 @@ Still to converge:
 | Page | Now | Target |
 | --- | --- | --- |
 | IDE | notes and captions in `.small` at .78rem | 14px (The 14 Pixel Floor), checking the layouts that use it |
-| Builder sheet | days of the next and previous month at 1.29:1 | readable grey (`#6b6b6b`), or left blank in print |

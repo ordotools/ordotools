@@ -63,8 +63,9 @@ main { min-width: 0; }
 .dc.v-bottom { justify-content: flex-end; padding-bottom: 12px; }
 .dc.al-center .bd, .dc.al-center .dn { justify-content: center; }
 .dc.al-right .bd { justify-content: flex-end; }
-.day.out { background: #f7f7f7; color: #999; }
-.day.out * { opacity: .55; }
+.day.out { background: #f7f7f7; color: #6b6b6b; }   /* other month: grey, still readable (5:1) */
+.day.out :not(svg):not(svg *) { color: #6b6b6b !important; }
+.day.out svg { opacity: .6; }
 .day.fast { background: var(--fast); }
 .day.sel { box-shadow: inset 0 0 0 2px var(--sel); background-image: linear-gradient(var(--sel-soft), var(--sel-soft)); }
 .day.focus { box-shadow: inset 0 0 0 3px var(--sel); }
@@ -201,11 +202,38 @@ main { min-width: 0; }
 .pb .tgt { background: var(--bg); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; }
 
 /* selection across months */
-.selbar { position: sticky; top: 112px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--surface); border: 1px solid var(--sel); border-left-width: 4px; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 13.5px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.selbar { position: sticky; top: 112px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--surface); border: 1px solid var(--sel); box-shadow: inset 0 0 0 1px var(--sel); border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 13.5px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
 .selbar .sp { flex: 1; }
 .selbar .months { display: flex; flex-wrap: wrap; gap: 4px; }
 .selbar .mchip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 9px; font-size: 12.5px; cursor: pointer; }
 .selbar .mchip small { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
 .selbar .mchip.on { border-color: var(--sel); background: var(--sel-soft); }
 .selbar .mini { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); cursor: pointer; }
-@media print { .selbar { display: none !important; } }
+@media print { .selbar { display: none !important; } .list tr.sel td { background: none !important; } }
+
+/* panel tabs, provisional tags, the keys sheet (DESIGN.md: tabs underline in rubric) */
+.ptabs { display: flex; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.ptabs button { flex: 1; border: 0; background: none; padding: 10px 6px 8px; font-weight: 600; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; }
+.ptabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.ptabs button:hover { color: var(--ink); }
+.prov { display: inline-block; font: 600 10.5px/1.5 var(--ui); letter-spacing: .04em; text-transform: uppercase; color: #6b4a00; background: #f6ecd2; border-radius: 2px; padding: 0 5px; vertical-align: 1px; cursor: help; }
+.linkish { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 4px 16px 18px; font-size: 14px; }
+.keys dt { margin: 0; } .keys dd { margin: 0; color: var(--ink); }
+.keys kbd { font: 500 12px var(--mono); background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+
+/* phones: the list reads better than a seven-column grid, and the panel becomes a bottom sheet */
+@media (max-width: 700px) {
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 62vh; border-radius: 10px 10px 0 0; z-index: 30; box-shadow: 0 -8px 28px rgba(0,0,0,.18); }
+  .layout { padding: 10px; }
+  .top-in { padding: 10px 12px 8px; }
+  .bar .btn, .seg button { min-height: 40px; }
+  .mtitle { font-size: 19px; white-space: normal; word-spacing: .6em; }
+  /* the list as stacked cards: day, then feast and rank, then the rest */
+  .list { min-width: 0; }
+  .list thead { display: none; }
+  .list tr { display: grid; grid-template-columns: 3.6em 1fr; border-top: 1px solid #ccc; padding: 6px 0; }
+  .list td { border: 0; padding: 1px 6px; }
+  .list td:first-child { grid-row: span 5; font-weight: 600; }
+  .list td:empty { display: none; }
+}

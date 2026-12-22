@@ -1,0 +1,5 @@
+# Motion choice for the web pages (ai-skills-library ui-motion-catalog), chosen by Daniel 2026-12-22.
+preset: A            # Quiet Polish: U1, U2, U3, T2, T3, T5, M8, L1, L3, E1
+add: [M6, T4, L2, E3]  # command palette, origin-aware menus, live step lists, highlight of changed days
+exclude: [M1, M3, D5, P2, G1, G2, G3, G4, G5, G6]   # theme clash (push-back, gooey, glow, squash) and no GSAP scenes
+notes: "DESIGN.md (the Rubricated Missal) wins on timing: 120ms quick, 180-200ms settle. Motion is screen-only and never prints; every option has a prefers-reduced-motion path."
