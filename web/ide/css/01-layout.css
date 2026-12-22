@@ -5,7 +5,7 @@
   --green:#2f6b4f; --gold:#9a7316; --rose:#b0507a; --red:#b3261e; --slate:#6b7080;
   --f-engine:#ece6f6; --f-rubric:#e3efe8; --f-data:#f5edd8; --f-build:#f6e6ee; --f-legacy:#eceef2; --f-broken:#f9e3e1;
   --display:"Spectral",Georgia,"Times New Roman",serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){

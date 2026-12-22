@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=UnifrakturMaguntia&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap">
+<link rel="stylesheet" href="../shared/font-fallbacks.css">
 <link rel="stylesheet" href="css/00-base.css">
 <link rel="stylesheet" href="css/01-layout.css">
 <link rel="stylesheet" href="css/02-pipeline.css">
@@ -58,9 +59,11 @@
     <div class="ftabs" id="ftabs"></div>
     <span class="tabhint" id="tabhint">Files you open appear here</span>
   </div>
+  <button type="button" class="cp-open" id="cp-open" aria-label="Go to a file, function, note or command (Ctrl+K or Cmd+K)"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>Ctrl+K</kbd></button>
   <button type="button" class="sync-pill" id="sync-pill" aria-label="Sync status: open the history of changes"><i aria-hidden="true"></i><span>Connecting</span></button>
   <button type="button" class="gh-top" id="gh-top" aria-label="Sync with GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg><span>Sync with GitHub</span></button>
   <button type="button" class="gh-top pu-top" id="pu-top" aria-label="Push drafts to GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3"/><path d="M4 7l4-4 4 4"/></svg><span>Push</span><b class="n" id="pu-top-n"></b></button>
+  <button type="button" class="who" id="who"><span class="who-n">&nbsp;</span><span class="who-m">&nbsp;</span></button>
 </div></nav>
 <main id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
 <div class="wrap">

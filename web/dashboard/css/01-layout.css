@@ -8,9 +8,9 @@
   --green: #2f6b4f; --green-soft: #dcebe2; --gold: var(--gilt-deep); --gold-soft: #f1e8cc;
   --rose: #a3466c; --rose-soft: #f4e0e8; --violet: #5b3f8c; --violet-soft: #e7e0f3; --slate: #6b7080; --slate-soft: #e6e8ee;
   --good: #2f6b4f; --warn: #8a5a00; --bad: #b3261e;
-  --f-display: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --f-display: "EB Garamond", "EB Garamond Fallback", Garamond, Georgia, "Times New Roman", serif;
   --f-black: "UnifrakturMaguntia", "EB Garamond", Georgia, serif;
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {

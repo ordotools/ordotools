@@ -9,7 +9,7 @@
   --fast: #fcbdfd;
   --serif: "Didot", "Bodoni 72", "Bodoni Moda", "Libre Bodoni", Georgia, "Times New Roman", serif;
   --title: "Throhand Ink", "IM Fell English", "Cormorant Garamond", Georgia, serif;
-  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Heading, Body and UI fonts can be swapped from the edit panel (Fonts): see fonts.json */
 }
@@ -22,6 +22,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
 /* toolbar */
+.status { min-height: 1.45em; }
 .top { background: var(--surface); border-bottom: 3px double color-mix(in srgb, var(--accent) 55%, var(--line)); position: sticky; top: 0; z-index: 20; }
 .top-in { max-width: 1500px; margin: 0 auto; padding: 12px 16px 10px; display: grid; gap: 6px; }
 .crumb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; font-weight: 600; }
@@ -227,6 +228,7 @@ main { min-width: 0; }
   .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 62vh; border-radius: 10px 10px 0 0; z-index: 30; box-shadow: 0 -8px 28px rgba(0,0,0,.18); }
   .layout { padding: 10px; }
   .top-in { padding: 10px 12px 8px; }
+  .status { min-height: 4.35em; }   /* the status fills in after load; reserve its three lines */
   .bar .btn, .seg button { min-height: 40px; }
   .mtitle { font-size: 19px; white-space: normal; word-spacing: .6em; }
   /* the list as stacked cards: day, then feast and rank, then the rest */

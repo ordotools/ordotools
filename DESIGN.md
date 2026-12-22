@@ -224,6 +224,8 @@ Fonts: UnifrakturMaguntia (titles), EB Garamond (reading), IBM Plex Sans (contro
 - **Label** (Plex Sans 600, .74rem, uppercase, tracking .09em): eyebrows ("✠ STRUCTURE"), column heads.
 - **Code** (Plex Mono, .86rem): code views and inline code.
 
+Each web font has a metric-matched fallback (`web/shared/font-fallbacks.css`: EB Garamond on Times New Roman, IBM Plex Sans on Arial), so text does not move when the font arrives. A new web font gets one too.
+
 ### Named Rules
 **The Three Voices Rule.** Blackletter names, Garamond reads, Plex works. A button, tab, input or number is never set in Garamond, Fell or blackletter. Fell belongs to the typeset book alone.
 

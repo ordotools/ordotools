@@ -103,18 +103,15 @@
     d.showModal(); $('name-in').select();
   }
   (async () => {
-    const bar = document.querySelector('.topbar-in'); if (!bar) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'who'; b.id = 'who';
+    const b = $('who'), k = $('cp-open'); if (!b || !k) return;
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) k.querySelector('kbd').textContent = '⌘K';
+    k.addEventListener('click', cpOpen); b.addEventListener('click', cpName);
     let name = ''; try { name = localStorage.getItem('ordo.name') || '' } catch (e) {}
     const server = (await ordo.mode()) === 'server';
-    b.innerHTML = `<span class="who-n">${esc(name || (server ? 'Editor' : 'Me'))}</span><span class="who-m">${server ? 'shared' : 'this browser'}</span>`;
+    b.querySelector('.who-n').textContent = name || (server ? 'Editor' : 'Me');
+    b.querySelector('.who-m').textContent = server ? 'shared' : 'this browser';
     b.title = (server ? 'Edits are saved on the server for everyone. ' : 'Edits are kept in this browser only. ') + 'Click to change your name.';
     b.setAttribute('aria-label', `${name || 'No name set'}, ${server ? 'edits shared on the server' : 'edits kept in this browser'}: change name`);
-    b.addEventListener('click', cpName);
-    const k = document.createElement('button'); k.type = 'button'; k.className = 'cp-open'; k.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>⌘K</kbd>'; k.setAttribute('aria-label', 'Go to a file, function, note or command (Ctrl+K or Cmd+K)');
-    if (!/Mac|iPhone|iPad/.test(navigator.platform)) k.querySelector('kbd').textContent = 'Ctrl+K';
-    k.addEventListener('click', cpOpen);
-    bar.insertBefore(k, $('sync-pill')); bar.appendChild(b);
   })();
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); CP.el && !CP.el.hidden ? cpClose() : cpOpen(); return }

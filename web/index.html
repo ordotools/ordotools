@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&family=UnifrakturMaguntia&display=optional">
+<link rel="stylesheet" href="shared/font-fallbacks.css">
 <style>
 /* DESIGN.md: the Rubricated Missal */
 :root{--vellum:#f7f3ea;--page:#fffdf8;--ink:#1c1814;--ink-2:#6b6255;--hair:#e3d9c6;--rubric:#a3172a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vellum:#15120f;--page:#1d1915;--ink:#ece5d6;--ink-2:#a69d8c;--hair:#352e25;--rubric:#e46a74;color-scheme:dark}}
 :root[data-theme="dark"]{--vellum:#15120f;--page:#1d1915;--ink:#ece5d6;--ink-2:#a69d8c;--hair:#352e25;--rubric:#e46a74;color-scheme:dark}
-body{margin:0;background:var(--vellum);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+body{margin:0;background:var(--vellum);color:var(--ink);font:15px/1.55 "IBM Plex Sans","IBM Plex Sans Fallback",system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:48px 16px 64px;display:grid;gap:28px}
 h1{font:400 2.3rem/1.2 "UnifrakturMaguntia","EB Garamond",Georgia,serif;letter-spacing:.01em;margin:0;padding-bottom:12px;border-bottom:3px double color-mix(in srgb,var(--rubric) 55%,var(--hair))}
 p{margin:0;color:var(--ink-2);max-width:64ch}
@@ -20,7 +21,7 @@ p{margin:0;color:var(--ink-2);max-width:64ch}
 a.tile{display:grid;gap:8px;text-decoration:none;color:inherit;background:var(--page);border:1px solid var(--hair);border-radius:10px;padding:22px}
 a.tile:hover{border-color:var(--rubric)}
 a.tile:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
-.tile b{font:500 1.35rem/1.2 "EB Garamond",Georgia,serif}
+.tile b{font:500 1.35rem/1.2 "EB Garamond","EB Garamond Fallback",Georgia,serif}
 .go{color:var(--rubric);font-weight:600;font-size:14px}
 code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em}
 </style>

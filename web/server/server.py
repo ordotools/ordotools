@@ -40,7 +40,7 @@ Jobs:
 
 Everything the server keeps (documents, assets, job logs, the push clone) is in web/server/var/.
 """
-import argparse, json, os, queue, re, secrets, shutil, sqlite3, subprocess, sys, tempfile, threading, time, traceback
+import argparse, gzip, io, json, os, queue, re, secrets, shutil, sqlite3, subprocess, sys, tempfile, threading, time, traceback
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlsplit
@@ -56,6 +56,23 @@ TOKEN, TRUST_PROXY = env('ORDO_TOKEN') or '', env('ORDO_TRUST_PROXY') == '1'
 PROXY_HEADER = env('ORDO_PROXY_HEADER', 'X-Forwarded-User')
 MAX_BODY, MAX_ASSET = 8 << 20, 25 << 20
 STATE_FILES = {'dashboard': os.path.join(WEB, 'dashboard', 'data', 'state.json')}
+COMPRESS = {'html', 'css', 'js', 'json', 'md', 'txt', 'svg', 'yaml', 'py', 'map'}
+_GZ = {}
+_GZ_LOCK = threading.Lock()
+
+
+def gz_cache(fs, mtime):
+    """The gzipped bytes of a file, kept until the file changes."""
+    with _GZ_LOCK:
+        hit = _GZ.get(fs)
+        if hit and hit[0] == mtime:
+            return hit[1]
+    data = gzip.compress(open(fs, 'rb').read(), compresslevel=6, mtime=0)
+    with _GZ_LOCK:
+        _GZ[fs] = (mtime, data)
+    return data
+
+
 PATH_RE = re.compile(r'^[^/\x00-\x1f]{1,200}(/[^/\x00-\x1f]{1,200})*$')   # ids like 2026-12-13_name:daniel
 
 
@@ -328,7 +345,34 @@ class Handler(SimpleHTTPRequestHandler):
         if p.startswith('/server/') or '/.' in p:
             self.send_error(404)
             return None
+        fs = self.translate_path(self.path)
+        if os.path.isdir(fs):
+            fs = os.path.join(fs, 'index.html') if p.endswith('/') else fs
+        if os.path.isfile(fs) and fs.rsplit('.', 1)[-1].lower() in COMPRESS:
+            return self.send_text_file(fs)
         return super().send_head()
+
+    def send_text_file(self, fs):
+        """Text files go out gzipped (when the browser accepts it) with an ETag, and a 304 when unchanged.
+        The IDE's data alone is 2.7 MB of JSON; gzip makes every first load several times lighter."""
+        st = os.stat(fs)
+        etag = '"%x-%x"' % (st.st_mtime_ns, st.st_size)
+        if etag in (self.headers.get('If-None-Match') or ''):
+            self.send_response(304)
+            self.send_header('ETag', etag)
+            self.end_headers()
+            return None
+        gz = 'gzip' in (self.headers.get('Accept-Encoding') or '')
+        body = gz_cache(fs, st.st_mtime_ns) if gz else open(fs, 'rb').read()
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(fs))
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('ETag', etag)
+        self.send_header('Vary', 'Accept-Encoding')
+        if gz:
+            self.send_header('Content-Encoding', 'gzip')
+        self.end_headers()
+        return io.BytesIO(body)
 
     def do_GET(self):
         self.route('GET') if self.path.startswith('/api/') else super().do_GET()
