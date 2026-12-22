@@ -353,6 +353,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(data)
 
     def body(self, limit=MAX_BODY):
+        self._body_read = True
         n = int(self.headers.get('Content-Length') or 0)
         if n > limit:
             raise ApiError(413, 'too_large', 'The request is too large.')
@@ -383,6 +384,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     # ---- routes
     def route(self, method):
+        self._body_read = False   # one handler serves every request of a kept-alive connection
         u = urlsplit(self.path)
         q = {k: v[-1] for k, v in parse_qs(u.query).items()}
         p = u.path[len('/api/'):]
@@ -452,6 +454,10 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(200, JOBS.get(m.group(1)))
             raise ApiError(404, 'not_found', 'No such call.')
         except ApiError as e:
+            # a refused request may leave its body unread; it would be taken for the next request on
+            # this kept-alive connection, so close the connection after the reply
+            if not getattr(self, '_body_read', False) and int(self.headers.get('Content-Length') or 0):
+                self.close_connection = True
             self.reply(e.status, {'code': e.code, 'message': e.message})
         except (BrokenPipeError, ConnectionResetError):
             pass
