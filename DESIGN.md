@@ -1,0 +1,305 @@
+---
+name: Ordotools
+description: The working pages of the traditional Roman Ordo generator, set like a rubricated pre-1955 Missal.
+colors:
+  vellum: "#f7f3ea"
+  page: "#fffdf8"
+  ink: "#1c1814"
+  ink-soft: "#6b6255"
+  hairline: "#e3d9c6"
+  rubric: "#a3172a"
+  rubric-wash: "#f6e3e3"
+  gilt: "#a8822a"
+  gilt-deep: "#7a5c14"
+  vellum-night: "#15120f"
+  page-night: "#1d1915"
+  ink-night: "#ece5d6"
+  ink-soft-night: "#a69d8c"
+  hairline-night: "#352e25"
+  rubric-night: "#e46a74"
+  rubric-wash-night: "#3a1c1f"
+  gilt-night: "#d4ad55"
+  vestment-white: "#fbf8f0"
+  vestment-red: "#b3192b"
+  vestment-green: "#2f6b3f"
+  vestment-violet: "#5b3a86"
+  vestment-rose: "#d48aa3"
+  vestment-black: "#1a1715"
+  vestment-edge: "#cdbfa3"
+  state-good: "#2f6b4f"
+  state-error: "#b3261e"
+  selection: "#2a6fd6"
+  edited-mark: "#c99a2e"
+  sheet-red: "#ff0000"
+  sheet-green: "#008000"
+  sheet-blue: "#004d7f"
+  sheet-black: "#000000"
+  sheet-rose: "#d56480"
+  sheet-grey: "#333333"
+  sheet-fast: "#fcbdfd"
+typography:
+  blackletter:
+    fontFamily: "UnifrakturMaguntia, EB Garamond, Georgia, serif"
+    fontSize: "2.3rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0.01em"
+  headline:
+    fontFamily: "EB Garamond, Garamond, Georgia, Times New Roman, serif"
+    fontSize: "1.6rem"
+    fontWeight: 500
+    lineHeight: 1.2
+  title:
+    fontFamily: "EB Garamond, Garamond, Georgia, Times New Roman, serif"
+    fontSize: "1.1rem"
+    fontWeight: 500
+    lineHeight: 1.2
+  prose:
+    fontFamily: "EB Garamond, Garamond, Georgia, Times New Roman, serif"
+    fontSize: "1.05rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  body:
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.74rem"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "0.09em"
+  typeset:
+    fontFamily: "IM Fell English, EB Garamond, Georgia, serif"
+    fontSize: "1.06rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  code:
+    fontFamily: "IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.86rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  sheet-body:
+    fontFamily: "Didot, Bodoni 72, Bodoni Moda, Libre Bodoni, Georgia, Times New Roman, serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.2
+  sheet-title:
+    fontFamily: "Throhand Ink, IM Fell English, Cormorant Garamond, Georgia, serif"
+    fontSize: "30px"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "0.08em"
+rounded:
+  hair: "2px"
+  sm: "4px"
+  md: "6px"
+  lg: "10px"
+  pill: "999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "40px"
+  page-gutter: "16px"
+components:
+  button:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "5px 10px"
+  button-primary:
+    backgroundColor: "{colors.rubric}"
+    textColor: "{colors.page}"
+    rounded: "{rounded.sm}"
+    padding: "5px 10px"
+  tab:
+    textColor: "{colors.ink-soft}"
+    typography: "{typography.body}"
+    padding: "0 12px"
+  tab-selected:
+    textColor: "{colors.ink}"
+  input:
+    backgroundColor: "{colors.vellum}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "6px 8px"
+  eyebrow:
+    textColor: "{colors.rubric}"
+    typography: "{typography.label}"
+  callout:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "16px"
+  status-pill:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.state-good}"
+    rounded: "{rounded.pill}"
+    padding: "3px 10px"
+  sheet-day:
+    backgroundColor: "#ffffff"
+    textColor: "{colors.sheet-black}"
+    typography: "{typography.sheet-body}"
+    rounded: "0"
+---
+
+# Design System: Ordotools
+
+Applies to every page under `web/`: the start page, the Master IDE (`web/ide/`), the Project Dashboard (`web/dashboard/`) and the Seminary Calendar Builder (`web/builder/`). The Python engine has no interface of its own. Where a page's CSS differs from this file, this file is the target and the page converges to it (see *Converging*).
+
+## Overview
+
+**Creative North Star: "The Rubricated Missal"**
+
+The pages read like a Roman Missal printed before 1955. Black carries the text, red carries the rubrics: what to do, where you are, what matters now. Gilt is kept for ornament, and the page is warm vellum, never cold white. The liturgy is the subject, so its own vocabulary is the decoration: the six vestment colours, Latin headings, the cross pattée (✠), the IHS emblem and ribbon markers. Nothing is ornament for its own sake.
+
+These are tools people work in, so the Missal shows in the paper, the red and the type, while the controls stay familiar. Buttons look like buttons, tabs like tabs, and forms behave as browsers expect. The Missal frames the work; it never makes a control harder to recognise.
+
+The one exception is the seminary calendar sheet in the builder. It reproduces the seminary's own printed calendars, inks included, and follows its own rules (see *The Sheet Is the Seminary's* rule).
+
+**Key Characteristics:**
+- Warm vellum ground (`--vellum`) with a lighter page (`--page`) for panels and cards
+- One red, the rubric (`--rubric`), for headings' markers, the active state and primary actions
+- Gilt (`--gilt`) for ornament only; text that must be read in gold uses `--gilt-deep`
+- Blackletter for page titles and the brand, Garamond for reading, a plain sans for controls and data
+- Liturgical colours appear as data (a day's vestment), never as decoration
+- A matching night version of every colour, chosen by the system setting
+
+## Colors
+
+A rubricated page: warm paper, near-black ink, one liturgical red, a little gold.
+
+### Primary
+- **Missal Rubric** (`--rubric`, #a3172a; night #e46a74): eyebrows and section markers, the selected tab's underline, primary buttons, links, the double rule under the top bar. 7.6:1 on `--page`.
+- **Rubric Wash** (`--rubric-soft`, #f6e3e3; night #3a1c1f): the background of a highlighted line or note, and of changed lines.
+
+### Neutral
+- **Vellum** (`--vellum`, #f7f3ea; night #15120f): the page background.
+- **Page** (`--page`, #fffdf8; night #1d1915): panels, cards, code, the top bar.
+- **Lamp-black Ink** (`--ink`, #1c1814; night #ece5d6): all body text (15.9:1 on vellum).
+- **Faded Ink** (`--ink-2`, #6b6255; night #a69d8c): secondary text, captions, inactive tabs (5.4:1 on vellum).
+- **Hairline** (`--hair`, #e3d9c6; night #352e25): borders and rules.
+
+### Tertiary
+- **Gilt** (`--gilt`, #a8822a; night #d4ad55): fleurons, the emblem, ornament rules and the edited-day corner. 3.5:1 on page: never for text.
+- **Deep Gilt** (`--gilt-deep`, #7a5c14; new, not yet in the CSS): gold-toned text and tags (6.1:1 on page).
+
+### Liturgical colours (data)
+`--lc-white` #fbf8f0, `--lc-red` #b3192b, `--lc-green` #2f6b3f, `--lc-violet` #5b3a86, `--lc-rose` #d48aa3, `--lc-black` #1a1715, each drawn with an `--lc-edge` (#cdbfa3) outline so white and black stay visible. Used for vestment swatches, ribbons and a day's colour.
+
+### State
+- **Good** (#2f6b4f) and **Error** (#b3261e) for check results, accuracy and failures, always with a word or icon beside the colour.
+- **Selection** (#2a6fd6, with a 14% wash): the builder's selected days and every focus ring in the builder. Interaction only; it never prints.
+
+### The calendar sheet (builder only)
+The inks read from the seminary's own PDFs (D8 in `web/builder/DUBIA.md`): red #ff0000, green #008000, blue #004d7f, black #000000, rose #d56480, grey #333333, and the fast-day fill #fcbdfd. Period bands keep their colours from `web/builder/config.json`.
+
+### Named Rules
+**The One Rubric Rule.** There is one red, `--rubric` #a3172a. A second red on a page is a bug, except the vestment red, which is data, and the sheet's inks.
+
+**The Gilt Is Not Text Rule.** `--gilt` decorates. Anything a person must read in gold uses `--gilt-deep`.
+
+**The Colour Is Not the Message Rule.** A state (passed, failed, edited, fasting) is never shown by colour alone: it also has a word, an icon or a mark.
+
+## Typography
+
+Fonts: UnifrakturMaguntia (titles), EB Garamond (reading), IBM Plex Sans (controls and data), IBM Plex Mono (code); IM Fell English for the typeset book only.
+
+**Blackletter:** UnifrakturMaguntia, for the brand and page titles only ("Ordotools", "History of changes").
+**Serif:** EB Garamond, for headings, prose and anything read as text (documentation, notes, the glossary).
+**Sans:** IBM Plex Sans, for controls, labels, tables, numbers and status.
+**Mono:** IBM Plex Mono, for code, paths, commit hashes and rank codes.
+**Fell:** IM Fell English (and its small capitals), for the typeset documentation only: the Document and PDF tabs, which are laid out as a printed book.
+
+### Hierarchy
+- **Blackletter** (400, 2.3rem, 1.2): one per page, the title; letter-spacing .01em.
+- **Headline** (EB Garamond 500, 1.6rem, 1.2): section headings, under a rubric eyebrow.
+- **Title** (EB Garamond 500, 1.1rem, 1.2): panel and card titles.
+- **Prose** (EB Garamond 400, about 1.05rem, 1.6): reading text, at most 68ch wide.
+- **Body** (Plex Sans 400, 15px, 1.55): interface text, the default.
+- **Label** (Plex Sans 600, .74rem, uppercase, tracking .09em): eyebrows ("✠ STRUCTURE"), column heads.
+- **Code** (Plex Mono, .86rem): code views and inline code.
+
+### Named Rules
+**The Three Voices Rule.** Blackletter names, Garamond reads, Plex works. A button, tab, input or number is never set in Garamond, Fell or blackletter. Fell belongs to the typeset book alone.
+
+**The 14 Pixel Floor.** No running text below 14px. Labels may go to .74rem only in uppercase with tracking.
+
+## Layout
+
+Pages centre a column of at most 1080px (`.wrap`) with 16px side gutters (more where the safe area asks), 40px above and 64px below. Work views (code with notes, the builder's sheet and panel) use the full width, up to 1500px. Spacing steps are 4, 8, 16, 24 and 40px.
+
+Breakpoints are structural, not fluid: at 900px work views stack (code, then notes; sheet, then panel), and at 560px ribbons and ornaments shrink. Text sizes are fixed rem values; nothing scales with the viewport.
+
+The top bar is sticky, on `--page`, and closed by a double rule in rubric (3px double, 55% rubric).
+
+## Elevation & Depth
+
+The pages are flat paper: depth comes from the vellum-to-page step and hairlines, not shadows.
+
+**Shadow vocabulary** (overlays only):
+- `0 12px 32px rgba(0,0,0,.2)`: menus, popovers, dialogs, the note editor.
+- `0 2px 10px rgba(0,0,0,.18)`: toasts.
+- The title page's framed panel: an inset double rubric rule (`inset 0 0 0 17.2px var(--rubric)` between page-coloured bands), the one decorative depth on the site.
+
+**The Paper Has No Shadow Rule.** Cards, panels and sections never cast a shadow; only things that float over the page do.
+
+## Shapes
+
+Gentle, small radii: 2px for marks and tags, 4px for buttons and inputs, 6px for panels and menus, 10px for large cards, a full pill for status chips. The title page is square-cornered and framed by double rules, like a printed page. The calendar sheet has no radius at all: it is a printed grid with black rules.
+
+## Components
+
+**Buttons.** Quiet, with the rubric for the one primary action. Plex Sans .8rem, 5px 10px, 1px `--hair` border, 4px radius, on `--page`. Primary: `--rubric` fill, `--page` text, 600. Disabled: 45% opacity. Focus: a 2px `--rubric` outline at 2px offset (in the builder, `--sel` blue). One primary button per view.
+
+**Tabs.** Plain words with an underline. Plex Sans 600 .9rem in `--ink-2`; selected: `--ink` with a 2px `--rubric` bottom border; file tabs close with ×. Arrow keys move between tabs.
+
+**Inputs.** Plex Sans .86rem on `--vellum`, 1px `--hair`, 4px radius, 6px 8px. Labels sit above in `--ink-2`.
+
+**Eyebrows and section openings.** A Label in `--rubric` led by ✠, above a Garamond headline and a thin rubric rule.
+
+**Callouts.** `--page` with a `--hair` border, 6px radius, 16px padding. Status shown by a left rule in a state colour plus words.
+
+**Status pill.** Pill-shaped, `--page`, a coloured dot and a word ("Live"), in the top bar.
+
+**Ribbons and colour key (signature).** Vestment-colour ribbons hanging from the top edge of the title panel, and the *Colores liturgici* key in italic Garamond with outlined dots.
+
+**Calendar sheet (signature, builder).** Seven columns Dominica to Sabbatum under a spaced title, 1px black rules, a strip under each week, the day number top left, icons and stars top right, the class count bottom right. The month title is spaced capitals in the title font (30px). Feast names in the sheet inks by rank, commemorations in italic, fast days filled `--fast`. The edited-day corner is gilt and never prints.
+
+**Builder tools.** The toolbar, menus and edit panel take the Missal look: `--vellum` ground, `--page` panels, `--rubric` accents, Plex Sans controls. The sheet keeps its own inks and fonts.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** take every colour from the tokens above (`--vellum`, `--page`, `--ink`, `--ink-2`, `--hair`, `--rubric`, `--gilt`, `--lc-*`) and give each a night value.
+- **Do** keep reading text in EB Garamond at 68ch at most, and controls in IBM Plex Sans.
+- **Do** mark state with words or icons as well as colour.
+- **Do** keep the sheet faithful to the seminary's printed calendars: inks, fast fill, layout and the fonts chosen in the builder.
+- **Do** use Latin where the liturgy does (headings, weekday names, *De ea*), with the English beside it where a reader needs it.
+
+### Don't:
+- **Don't** add a second red, or use the vestment colours as decoration.
+- **Don't** set gold text in `--gilt` (#a8822a); use `--gilt-deep`.
+- **Don't** use blackletter or Garamond for buttons, tabs, inputs or numbers.
+- **Don't** give cards or panels shadows, gradients or glows.
+- **Don't** print interaction marks: selection, focus and the edited corner stay on screen.
+- **Don't** apply the site palette or fonts to the calendar sheet.
+
+### Named Rules
+**The Sheet Is the Seminary's Rule.** Inside the calendar sheet, the seminary's PDFs decide: their inks, their fast fill, their layout, the builder's chosen fonts. Everywhere else, this file decides.
+
+## Converging
+
+The pages were built before this file. These differences are to be removed, page by page:
+
+| Page | Now | Target |
+| --- | --- | --- |
+| Dashboard, start page | red #a3122a (`--rubric`, dashboard `--gules` #b0182f) | `--rubric` #a3172a |
+| Builder tools | grey ground #eef0f3, white panels, red #7a1424 | `--vellum`, `--page`, `--rubric` (the sheet unchanged) |
+| Dashboard | Source Sans 3, JetBrains Mono, Spectral | IBM Plex Sans, IBM Plex Mono, EB Garamond |
+| Dashboard | heraldic tokens (`--or`, `--argent`, `--gules`) | `--gilt`, `--hair`, `--rubric` |
+| IDE, History tab | gold text in `--gilt` (2.7:1) | `--gilt-deep` |
+| IDE, Push box | 11.8px serif text | Body, 14px or more |
