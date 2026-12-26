@@ -3,6 +3,12 @@ from ordotools.tools.feast import Commemoration
 from ordotools.tools.helpers import LiturgicalYearMarks, day, days, weeks
 
 
+def office_commemorations(feast: Feast) -> list:
+    """The commemorations of a day that are offices: the Mass orations (ids
+    999xx) are left out. Use this wherever commemorations are printed."""
+    return [c for c in feast.commemorations if not str(c.id).startswith("999")]
+
+
 def existing_commemoration(feast: Feast) -> int:
     """
     Finds the number of commemorations that are already in a Feast object.

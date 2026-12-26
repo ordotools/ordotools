@@ -1,4 +1,5 @@
 from ordotools import LiturgicalCalendar
+from ordotools.tools.commemorations import office_commemorations
 # from rich import print  ## this "pretty prints" the exiting print statements
 from rich.console import Console
 from rich.table import Table
@@ -51,24 +52,10 @@ for feast in data:
     if feast.date.strftime("%a") == "Sun":
         table.add_section()
 
-    first_com = ""
-
-    try:
-        first_com = feast.commemorations[0].name
-    except IndexError:
-        first_com = ""
-    try:
-        second_com = feast.commemorations[1].name
-    except IndexError:
-        second_com = ""
-    try:
-        third_com = feast.commemorations[2].name
-    except IndexError:
-        third_com = ""
-    try:
-        fourth_com = feast.commemorations[3].name
-    except IndexError:
-        fourth_com = ""
+    # Mass orations (999xx) are not Office commemorations
+    coms = [c.name for c in office_commemorations(feast)][:4]
+    coms += [""] * (4 - len(coms))
+    first_com, second_com, third_com, fourth_com = coms
 
     # feasts and number of commemorations
     table.add_row(
