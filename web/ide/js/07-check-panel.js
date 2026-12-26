@@ -26,25 +26,40 @@
   $('ck-dio').innerHTML=dios.map(d=>'<label><input type="checkbox" value="'+d+'"'+(d==='roman'?' checked':'')+'> '+d+'</label>').join('');
   $('ck-year').value=new Date().getFullYear();
 
-  let worker=null, wseq=0, wtimer=0, pyInfo=null;
-  const wwait=new Map();
-  function getWorker(){
-    if(worker) return worker;
-    worker=new Worker('py/worker.js');
-    worker.onmessage=e=>{ const m=e.data;
-      if(m.type==='progress'){ $('ck-status').textContent=m.msg+'\u2026'; return }
-      const w=wwait.get(m.id); if(!w) return; wwait.delete(m.id);
-      if(m.type==='error') w.rej(new Error(m.msg)); else w.res(m) };
-    worker.onerror=e=>{ const msg=(e&&e.message)||'The Python worker failed to start'; wwait.forEach(w=>w.rej(new Error(msg))); wwait.clear(); try{worker.terminate()}catch(_){} worker=null; e.preventDefault&&e.preventDefault() };
-    return worker;
+  /* ---------- one Python for the page: the check and the Ordo take turns in the same worker ----------
+     A job's clock starts when Python takes it up; starting Python has its own, longer one. When a job runs
+     over, Python is restarted and only the jobs that were waiting behind it are sent again. */
+  const PY={w:null,seq:0,jobs:new Map(),info:null};
+  let pyInfo=null;
+  const PY_START=180000;
+  function pyStop(){ const w=PY.w; PY.w=null; if(w){ w.onmessage=w.onerror=null; try{ w.terminate() }catch(e){} } PY.jobs.forEach(j=>clearTimeout(j.t)) }
+  function pyWorker(){
+    if(PY.w) return PY.w;
+    const w=PY.w=new Worker('py/worker.js');
+    w.onmessage=e=>{ const m=e.data;
+      if(m.type==='progress'){ const j=PY.now?PY.jobs.get(PY.now):null; (j?[j]:[...PY.jobs.values()]).forEach(x=>x.step(m.msg)); return }
+      const j=PY.jobs.get(m.id); if(!j) return;
+      if(m.type==='start'){ PY.now=m.id; pyClock(m.id,j,j.ms); return }
+      clearTimeout(j.t); PY.jobs.delete(m.id); PY.now=0;
+      if(m.type==='error') j.rej(new Error(m.msg)); else { PY.info=pyInfo=m.info; j.res(m) } };
+    w.onerror=e=>{ e.preventDefault&&e.preventDefault(); const msg=(e&&e.message)||'The Python worker failed to start'; pyStop(); PY.now=0; const js=[...PY.jobs.values()]; PY.jobs.clear(); js.forEach(j=>j.rej(new Error(msg))) };
+    return w;
   }
-  function call(msg, ms){
+  function pyClock(id,j,ms){
+    clearTimeout(j.t);
+    j.t=setTimeout(()=>{ PY.jobs.delete(id); pyStop(); PY.now=0;
+      j.rej(new Error('Stopped after '+Math.round(ms/1000)+' s. The code may be stuck in a loop, or the runtime is still downloading on a slow connection; run it again.'));
+      PY.jobs.forEach((x,k)=>{ pyClock(k,x,PY_START); pyWorker().postMessage(x.msg) }) },ms);
+  }
+  function pyCall(msg,ms,step){
     return new Promise((res,rej)=>{
-      let w; try{ w=getWorker() }catch(err){ rej(err); return }
-      const id=++wseq; wwait.set(id,{res,rej}); w.postMessage(Object.assign({id},msg));
-      clearTimeout(wtimer); wtimer=setTimeout(()=>{ if(wwait.has(id)){ wwait.delete(id); try{w.terminate()}catch(_){} worker=null; rej(new Error('Stopped after '+Math.round(ms/1000)+' s. The code may be stuck in a loop, or the runtime is still downloading on a slow connection; run the check again.')) } },ms);
+      let w; try{ w=pyWorker() }catch(err){ rej(err); return }
+      const id=++PY.seq, j={res,rej,ms,step:step||(()=>{}),msg:Object.assign({id},msg)};
+      PY.jobs.set(id,j); pyClock(id,j,PY_START); w.postMessage(j.msg);
     });
   }
+  const ckHash=s=>{ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return (h>>>0).toString(36) };
+  const ckDataKey=files=>ckHash(Object.keys(files).filter(k=>/^data\//.test(k)||k==='build_database.py'||k==='ordotools/tools/db.py').sort().map(k=>k+'\u0000'+files[k]).join('\u0001'));
   const baseTree=()=>{ const o={}; FILES.forEach(f=>{ if(/\.(py|txt|json|yaml|yml|csv|cfg|toml|sql)$/.test(f.p)) o[f.p]=f.code }); return o };
   let busy=false;
   function problems(r){

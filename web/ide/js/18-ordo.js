@@ -5,7 +5,7 @@
      applied code changes; a change that does not compile leaves the last
      good Ordo in place.
      ===================================================================== */
-  const OD={ worker:null, seq:0, wait:new Map(), info:null, cache:new Map(), busy:false, queued:false, last:null, dioceses:null };
+  const OD={ info:null, cache:new Map(), busy:false, queued:false, last:null, dioceses:null };
   const odEl=id=>document.getElementById(id);
   const OD_COLORS={white:'white',red:'red',green:'green',purple:'purple',violet:'purple',black:'black',rose:'rose',pink:'rose',gold:'white',yellow:'white'};
   const odMonthFmt=new Intl.DateTimeFormat('en-US',{month:'long'}), odDowFmt=new Intl.DateTimeFormat('en-US',{weekday:'long'}), odFullFmt=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -20,15 +20,6 @@
     let h=0x811c9dc5; Object.keys(files).sort().forEach(k=>{ const s=k+'\u0000'+files[k]; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } });
     return {files,cf,key:'t'+(h>>>0).toString(36)};
   }
-  function odWorker(){
-    if(OD.worker) return OD.worker;
-    const w=OD.worker=new Worker('py/worker.js');
-    w.onmessage=e=>{ const m=e.data; if(m.type==='progress'){ odStatus(m.msg+'\u2026'); return } const r=OD.wait.get(m.id); if(!r) return; OD.wait.delete(m.id); m.type==='error'?r.rej(new Error(m.msg)):r.res(m) };
-    w.onerror=e=>{ const msg=(e&&e.message)||'The Python worker failed to start'; OD.wait.forEach(r=>r.rej(new Error(msg))); OD.wait.clear(); try{w.terminate()}catch(_){} OD.worker=null; e.preventDefault&&e.preventDefault() };
-    return w;
-  }
-  function odCall(msg,ms){ return new Promise((res,rej)=>{ let w; try{ w=odWorker() }catch(err){ rej(err); return } const id=++OD.seq; OD.wait.set(id,{res,rej}); w.postMessage(Object.assign({id},msg));
-    setTimeout(()=>{ if(OD.wait.has(id)){ OD.wait.delete(id); try{w.terminate()}catch(_){} OD.worker=null; rej(new Error('Stopped after '+Math.round(ms/1000)+' s: the runtime was still loading or the build did not return.')) } },ms) }) }
   function odStatus(t,html){ const s=odEl('od-status'); if(html) s.innerHTML=t; else s.textContent=t||'' }
   /* ---- results are kept so the Ordo is ready the moment the tab opens ----
      memory, then this browser, then the page's shared store (any viewer's last build of the same code) */
@@ -63,7 +54,7 @@
     if(!quiet) odStatus(OD.info?'Running run.py\u2026':'Starting Python in your browser (about 16 MB the first time)\u2026');
     const t=performance.now();
     try{
-      const m=await odCall({cmd:'ordo',key:tr.key,files:tr.files,opts:{year:v.year,diocese:v.dio,lang:v.lang,limit:20,files:tr.cf.filter(p=>p.endsWith('.py'))}},OD.info?60000:180000);
+      const m=await pyCall({cmd:'ordo',key:tr.key,dataKey:ckDataKey(tr.files),files:tr.files,opts:{year:v.year,diocese:v.dio,lang:v.lang,limit:20,files:tr.cf.filter(p=>p.endsWith('.py'))}},60000,s=>odStatus(s+'\u2026'));
       OD.info=m.info; const r=odIndex(m.out); Object.assign(r,{k,year:v.year,dio:v.dio,lang:v.lang,cf:tr.cf,wall:Math.round(performance.now()-t),at:Date.now()});
       const lbl=v.year+' \u00b7 '+v.dio+' \u00b7 '+({la:'Latin',en:'English',fr:'French'}[v.lang]||v.lang)+' \u00b7 '+hsCodeDesc(tr.cf), ref={year:v.year,dio:v.dio,lang:v.lang,cf:tr.cf};
       if(r.syntax&&r.syntax.length){ OD.problem={kind:'syntax',r}; HS.logRun('ordo','held',k,lbl,'Not run: the changed code does not compile.\n\n'+r.syntax.map(hsErrText).join('\n\n')+'\n\nThe last Ordo that ran cleanly stays on screen.',ref) }
