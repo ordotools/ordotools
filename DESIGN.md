@@ -330,7 +330,7 @@ The seminary's sheet is the default and keeps its own rule above. Four designs c
 - **Victorian almanack:** the Victorian style's palette and type. The brass frame (`#9a7b3c`) is a fill, never text.
 - **Kalendarium:** one day to a line, with the dominical letter, the Roman date and the weekday, as in the old Missal and Breviary. In a leap year *vj Kal.* and the letter *f* serve both 24 and 25 February.
 - **Wall:** Navy / Olive / Ivory, for reading across a room.
-- In print the paper is the ground: only fast days, period bands and the Wall heading are filled. Every design prints a month on one 11 × 17 in page.
+- In print the paper is the ground: only fast days, period bands and the Wall heading are filled. Every design prints a month on one 11 × 17 in page and fills it to a 0.25 in margin: the weeks share the height the title leaves, whether there are four, five or six.
 
 ## Converging
 

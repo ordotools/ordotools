@@ -338,7 +338,8 @@
     $('status').textContent = Y ? `Engine calendar: ${CFG.calendar.base} (provisional base calendar, see DUBIA.md D1) · built from master at ${Y.commit} · ${plural(Object.keys(E.days).length, 'edited day')}, ${plural(E.periods.length, 'period')}, ${plural(E.birthdays.length, 'birthday')} · ${!DB ? 'saved in this browser only' : MODE === 'server' ? 'shared: saved on the server for everyone' : 'saved in this browser (start web/server/server.py to share)'}`
       : `No engine data for ${y}: the builder has ${CFG.first_year}–${CFG.last_year}.`;
     $('page').className = 'page ds-' + (UI.view === 'grid' ? design().id : 'seminary');
-    $('page').classList.toggle('six', dow(first) + +last.slice(8) > 35);
+    $('page').classList.toggle('month', UI.view === 'grid');
+    $('page').style.setProperty('--weeks', Math.ceil((dow(first) + +last.slice(8)) / 7));
     $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : UI.view === 'year' ? yearHTML(y) : listHTML(first, last);
     $('page').classList.toggle('no-bd', !setting('printBirthdays', CFG.print.include_birthdays));
     document.querySelectorAll('.bd').forEach(b => b.classList.toggle('noprint', !setting('printBirthdays', CFG.print.include_birthdays)));

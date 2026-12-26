@@ -179,13 +179,13 @@ main { min-width: 0; }
 
 /* print: one month per 11 x 17 in page, as in the PDFs */
 @media print {
-  @page { size: 11in 17in; margin: .45in; }
+  @page { size: 11in 17in; margin: .25in; }
   body { background: #fff; }
   .top, .panel, .foot, .menu, .dialog, .scrim, .toast { display: none !important; }
   .layout { display: block; padding: 0; max-width: none; }
   .page { border: 0; padding: 0; overflow: visible; }
   .cal { min-width: 0; }
-  .day { min-height: 1.9in; }
+  .day { min-height: 0; }   /* the weeks share the page's height: see "the month fills its page" */
   .day.sel, .day.focus { box-shadow: none; background-image: none; }
   .day.edited::after { display: none; }
   .bd.noprint { display: none; }
@@ -326,6 +326,17 @@ main { min-width: 0; }
   .selbar { top: 8px; }
 }
 
-/* a fast day's colour fills its whole box, however tall its week is */
+/* The month fills its page. The sheet is as tall as the paper (in print) or the window (on screen), and the
+   weeks share what the title and headings leave, equally, whether there are four, five or six. A crowded week
+   still grows, and a fast day's colour fills its whole box. --weeks is set with the month (builder.js). */
+@media print, screen and (min-width: 701px) {
+  .page.month { display: flex; flex-direction: column; min-height: calc(100vh - var(--top-h, 149px) - 34px); box-sizing: border-box; }
+  .page.month > .mtitle { flex: none; }
+  .page.month > .cal { flex: 1 0 auto; }
+  .page.month > .kal { flex: 1 0 auto; display: grid; grid-auto-rows: auto; align-content: stretch; width: 100%; box-sizing: border-box; }
+  .page.month > .kal > .kr { align-items: stretch; }
+  .page.month tr.days { height: calc(100% / var(--weeks, 5)); }
+}
 .cal tr.days td { height: 1px; }
 .cal .day { height: 100%; box-sizing: border-box; }
+@media print { .page.month { min-height: calc(100vh - 2px); } }

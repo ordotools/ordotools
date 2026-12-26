@@ -15,6 +15,7 @@
 .ds-missal .cal tr.days td { border-top: 1px solid #cdbfae; }
 .ds-missal .cal tbody tr:first-child td { border-top: 0; }
 .ds-missal .cal tr.strip td { border: 0; height: 18px; }
+.ds-missal .cal tbody tr:last-child td { border-bottom: 3px double #a3172a; }
 .ds-missal .day { padding: 7px 8px 8px 6px; }
 .ds-missal .dn .n { font-size: calc(23px * var(--ds, 1) * var(--ns, 1)); font-weight: 400; }
 .ds-missal td:first-child .dn .n { color: #a3172a; }
@@ -110,15 +111,12 @@
 @media print {
   /* the paper is the colour: only fast days, bands and the wall heading are filled */
   .page.ds-missal, .page.ds-kalendarium, .page.ds-almanack, .page.ds-wall { background: none; }
-  .ds-almanack.page { border: 5px solid #9a7b3c; padding: 26px 22px; }
+  .ds-almanack.page { border: 5px solid #9a7b3c; padding: 24px 20px 20px; }
+  .ds-missal.page, .ds-kalendarium.page { padding: 4px 2px 2px; }
+  .ds-wall.page { padding: 0; } .ds-wall .cal { margin: 0; width: 100%; }
   .ds-almanack .day.out, .ds-wall .day.out { background: none; }
-  .ds-almanack .day { min-height: 1.72in; }
-  .ds-wall .day { min-height: 1.85in; }
-  .ds-missal .day { min-height: 1.8in; }
-  /* a month of six weeks still takes one page */
-  .six .day { min-height: 1.5in; }
   .ds-missal .ft { font-size: calc(17px * var(--ds, 1) * var(--fs, 1)); } .ds-missal .cm { font-size: calc(14px * var(--ds, 1) * var(--cs, 1)); }
   .ds-wall .ft, .ds-wall .ft.k1, .ds-wall .ft.k2, .ds-wall .ft.kdm { font-size: calc(18px * var(--ds, 1) * var(--fs, 1)); }
   .kal { max-width: none; } .kr { grid-template-columns: 34px 66px 112px minmax(0, 1fr); break-inside: avoid; }
-  .kr .day { min-height: .43in; align-items: center; } .kr > span { display: flex; align-items: center; justify-content: flex-end; } .kr > .kw { justify-content: flex-start; } .kr > .kl { justify-content: center; }
+  .kr .day { min-height: 0; align-items: center; } .kr > span { display: flex; align-items: center; justify-content: flex-end; } .kr > .kw { justify-content: flex-start; } .kr > .kl { justify-content: center; }
 }
