@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="../shared/palette.css">
 <link rel="stylesheet" href="css/34-command-palette.css">
 <link rel="stylesheet" href="css/35-polish.css">
+<link rel="stylesheet" href="css/36-files.css">
 </head>
 <body>
 <nav class="topbar atl-glass" aria-label="Open views" data-atl-unveil=".brand, .tab, .ftab, #cp-open, #who"><div class="topbar-in">
@@ -59,8 +60,8 @@
     <button class="tab" role="tab" id="tab-gloss" aria-controls="panel-gloss" aria-selected="false" title="What each status and designation means">Glossary</button>
     <button class="tab" role="tab" id="tab-hist" aria-controls="panel-hist" aria-selected="false" title="Every change anyone has made, newest first">History <span class="n"></span></button>
     <div class="ftabs" id="ftabs"></div>
-    <span class="tabhint" id="tabhint">Files you open appear here</span>
   </div>
+  <button type="button" class="tabhint" id="tabhint">Browse files</button>
   <button type="button" class="cp-open" id="cp-open" aria-label="Go to a file, function, note or command (Ctrl+K or Cmd+K)"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>Ctrl+K</kbd></button>
   <button type="button" class="sync-pill" id="sync-pill" aria-label="Sync status: open the history of changes"><i aria-hidden="true"></i><span>Connecting</span></button>
   <button type="button" class="gh-top" id="gh-top" aria-label="Sync with GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg><span>Sync with GitHub</span></button>
@@ -326,6 +327,7 @@
     <span class="cv-sub" id="cv-sub"></span>
     <span class="sp"></span>
     <div class="seg" id="view-seg" role="group" aria-label="Code view" hidden><button type="button" data-view="orig" aria-pressed="true">Original</button><button type="button" data-view="draft" aria-pressed="false">Draft</button></div>
+    <button type="button" class="tgl" id="tg-files" aria-pressed="false" aria-controls="cv-files">Files</button>
     <button type="button" class="tgl" id="tg-docs" aria-pressed="true">Docs</button>
     <button type="button" class="tgl" id="tg-drafts" aria-pressed="false">Drafts <span class="n"></span></button>
     <label for="cv-pick" class="cv-sub">Open in new tab</label>
@@ -333,6 +335,11 @@
   </div>
   <div class="draft-banner" id="draft-banner" hidden></div>
   <div class="upd-banner" id="upd-banner" hidden></div>
+  <div class="cv-work" id="cv-work">
+  <nav class="cv-files" id="cv-files" aria-label="Files in the repository" hidden>
+    <input type="search" id="fl-q" placeholder="Filter files" aria-label="Filter files" autocomplete="off" spellcheck="false">
+    <div class="fl-list" id="fl-list"></div>
+  </nav>
   <div class="split" id="split">
     <div class="code-scroll" id="code-scroll" tabindex="0" aria-label="Source code">
       <div class="code-inner" id="code-inner">
@@ -401,6 +408,7 @@
         </div></details>
       <div class="sglist"><p class="store-note" id="store-note">Saved in this browser until shared storage connects.</p><div id="sg-list" class="sglist" style="padding:0"></div><div id="sg-dismissed"></div></div>
     </aside>
+  </div>
   </div>
 </section>
 <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
