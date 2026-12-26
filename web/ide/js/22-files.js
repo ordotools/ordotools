@@ -37,3 +37,6 @@
     small.addEventListener('change',()=>{ shown=!small.matches&&store.get('ordo.files')!=='0'; paintShown() });
     paintShown(); paintFiles();
   })();
+
+  /* the underline of the chosen tab slides over from the last one */
+  if(window.Feedback){ Feedback.ink($('tabstrip')); document.querySelectorAll('.ck-subtabs').forEach(Feedback.ink) }

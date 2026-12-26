@@ -7,4 +7,5 @@ limited:
 custom:
   unveil: "Toolkit reveal: clip-path veil lifting top-down + glass materialising, 420ms, controls 30ms apart; close 200ms; instant from the keyboard."
   sand: "View change by a fine noise-mask dissolve over 460ms (9 steps); keyboard and repeated actions are instant; reduced motion = 150ms cross-fade."
+  feedback: "web/shared/feedback.*: press (L3), tick in the button (U1, U3), sliding tab mark (T3); transform and opacity only; instant from the keyboard."
 notes: "DESIGN.md (the Rubricated Missal, Atelier layer) wins on timing: 120ms quick, 180-200ms settle; unveil and sand may take up to 500ms. Motion is screen-only and never prints; every option has a prefers-reduced-motion path."

@@ -10,7 +10,7 @@
   const linesOf = p => { if(!origLines.has(p)) origLines.set(p, BY.has(p)?splitLines(BY.get(p).code):[]); return origLines.get(p) };
   const toast = (msg) => { const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2600) };
   async function copyText(text, label){
-    try{ await navigator.clipboard.writeText(text); toast((label||'Copied')+' to the clipboard'); return true }
+    try{ await navigator.clipboard.writeText(text); if(window.Feedback) Feedback.done(); toast((label||'Copied')+' to the clipboard'); return true }
     catch(e){ const ta=$('copy-fallback'); ta.value=text; ta.hidden=false; ta.focus(); ta.select(); toast('Press Ctrl+C or \u2318C to copy the selected text'); return false }
   }
 

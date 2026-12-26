@@ -18,7 +18,37 @@
     if(o===null) o=esc(f.code);
     cache.set(f.p,o); return o;
   }
-  function placeBand(el,n){ if(!n){el.hidden=true;return} el.hidden=false; const a=V(n.s), b=Math.max(a,V(n.e)); el.style.top=(PAD+(a-1)*LH)+'px'; el.style.height=((b-a+1)*LH)+'px' }
+  /* Large files: plain text at once, colours worked out in a worker, and only the blocks near the view
+     drawn in colour. One block is CB lines; each keeps its exact height, so nothing moves. */
+  const BIG=1200, CB=200, hlJobs=new Map(); let hlW=null, hlSeq=0, hlSee=null, srcShown='';
+  function hlWorker(){
+    if(hlW!==null) return hlW;
+    const lib=document.querySelector('script[src*="highlight"]');
+    try{ hlW=new Worker('hl-worker.js'); hlW.onmessage=e=>{ const j=hlJobs.get(e.data.id); hlJobs.delete(e.data.id); if(j&&e.data.blocks) j(e.data.blocks) }; hlW.onerror=()=>{ hlW=false }; hlW.postMessage({lib:lib?lib.src:''}) }catch(e){ hlW=false }
+    return hlW;
+  }
+  function paintSrc(f){
+    if(srcShown===f.p) return;   // the draft layer asks again right after a file opens
+    srcShown=f.p; if(hlSee){ hlSee.disconnect(); hlSee=null }
+    srcCode.style.minWidth='';
+    if(f.lines<BIG){ srcCode.innerHTML=f.lines?highlighted(f):''; return }
+    const L=f.code.split('\n'), frag=document.createDocumentFragment(), els=[]; let wide=0;
+    for(let i=0;i<L.length;i+=CB){
+      const part=L.slice(i,i+CB), s=document.createElement('span'); part.forEach(x=>{ if(x.length>wide) wide=x.length });
+      s.className='cb'; s.dataset.i=els.length; s.style.containIntrinsicSize='auto '+part.length*LH+'px'; s.textContent=part.join('\n')+(i+CB<L.length?'\n':''); frag.append(s); els.push(s);
+    }
+    srcCode.replaceChildren(frag); srcCode.style.minWidth=wide+'ch';
+    const colour=blocks=>{
+      cache.set(f.p+'\u0000blocks',blocks); if(srcShown!==f.p) return;
+      hlSee=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ hlSee.unobserve(e.target); const b=blocks[+e.target.dataset.i]; if(b!=null) e.target.innerHTML=b } }),{root:codeScroll,rootMargin:'900px 0px'});
+      els.forEach(el=>hlSee.observe(el));
+    };
+    const have=cache.get(f.p+'\u0000blocks'); if(have){ colour(have); return }
+    const w=hlWorker(); if(!w) return;   // no worker: the file stays readable in one colour
+    const id=++hlSeq; hlJobs.set(id,colour); w.postMessage({id,code:f.code,lang:f.lang,size:CB});
+  }
+  /* the note band and the hover band move by transform only, so the glide costs no layout */
+  function placeBand(el,n){ if(!n){el.hidden=true;return} el.hidden=false; const a=V(n.s), b=Math.max(a,V(n.e)); el.style.transform='translateY('+(PAD+(a-1)*LH)+'px) scaleY('+(b-a+1)+')' }
   function sizeSplit(){ const sp=document.getElementById('split'); sp.parentElement.style.setProperty('--cvh', Math.max(420, window.innerHeight-sp.getBoundingClientRect().top-16)+'px') }
   window.addEventListener('resize',()=>{if(!panC.hidden)sizeSplit()});
 
@@ -77,7 +107,7 @@
     if(defs.length) rel+='<dt>Symbols</dt><dd><details class="symlist"'+(defs.length<=10?' open':'')+'><summary>'+defs.length+' defined here \u00b7 callers and callees</summary><ul>'+defs.map(s=>'<li>'+symBtn(s,s.s)+'<span class="cnt">'+inE[s.i].length+' in \u00b7 '+outE[s.i].length+' out</span></li>').join('')+'</ul></details></dd>';
     const rl=document.getElementById('doc-rel'); rl.innerHTML=rel; rl.hidden=!rel;
     gut.textContent=Array.from({length:Math.max(f.lines,1)},(_,k)=>k+1).join('\n');
-    srcCode.innerHTML=f.lines?highlighted(f):'';
+    srcShown=''; paintSrc(f);
     notesEl.innerHTML=notes.length?notes.map((n,k)=>'<div class="note" role="button" tabindex="0" data-k="'+k+'"><span class="nl">'+(n.e>n.s?n.s+'\u2013'+n.e:'L'+n.s)+'</span><div class="nb"><span class="nt">'+n.t+'</span>'+(n.x?'<span class="nx">'+n.x+'</span>':'')+noteRelations(p,n)+'<div class="routebox"></div></div></div>').join('')
       :'<p class="empty">'+(f.lines?'No line notes for this file; the summary above covers it.':'This file is empty.')+'</p>';
     linkCodes(document.getElementById('doc-scroll'), p);

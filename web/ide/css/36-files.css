@@ -42,3 +42,10 @@ button.tabhint[hidden]{display:none}
   .topbar .cp-open,.topbar .sync-pill,.topbar .gh-top{min-width:36px;min-height:36px;justify-content:center}
   .tabstrip{order:9;flex:1 0 100%;min-height:44px}
 }
+
+/* a large file is drawn in blocks; those out of view are skipped */
+.src .cb{display:block;content-visibility:auto}
+#ck-run[aria-busy="true"]{cursor:progress}
+#ck-steps:empty{display:none}
+/* with Browse files showing, the tools stay together at the right */
+.tabhint:not([hidden])~.sync-pill{margin-left:0}
