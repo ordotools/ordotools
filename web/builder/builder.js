@@ -841,6 +841,17 @@
     l.href = 'https://fonts.googleapis.com/css2?family=' + FONTS.google_fonts[family] + '&display=swap';
     document.head.appendChild(l);
   }
+  /* A design's fonts are on the page only while it is drawn: the seminary sheet's own font list names some of
+     them as fallbacks, and must not change because another design was looked at. */
+  const designLinks = {};
+  function designFonts(list) {
+    if (!FONTS) return;
+    for (const f of list) if (!designLinks[f] && FONTS.google_fonts[f]) {
+      const l = designLinks[f] = document.createElement('link'); l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=' + FONTS.google_fonts[f] + '&display=swap'; document.head.append(l);
+    }
+    for (const [f, l] of Object.entries(designLinks)) l.disabled = !list.includes(f);
+  }
   const fontSel = () => Object.assign({ heading: '', body: '', ui: '' }, setting('fonts', {}));
   function pairingOf(f) {
     if (!FONTS || (!f.heading && !f.body && !f.ui)) return 'default';
@@ -850,7 +861,7 @@
   function applyFonts() {
     if (!FONTS) return;
     const f = fontSel(), root = document.documentElement.style;
-    design().fonts.forEach(ensureFont);
+    designFonts(design().fonts);
     // a design brings its own fonts; one chosen under Fonts is set on the sheet too, so it wins over them
     const sheet = $('page').style;
     const set = (list, label, vars) => {
