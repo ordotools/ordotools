@@ -335,8 +335,10 @@ main { min-width: 0; }
   .page.month > .cal { flex: 1 0 auto; }
   .page.month > .kal { flex: 1 0 auto; display: grid; grid-auto-rows: auto; align-content: stretch; width: 100%; box-sizing: border-box; }
   .page.month > .kal > .kr { align-items: stretch; }
-  .page.month tr.days { height: calc(100% / var(--weeks, 5)); }
+  /* every week starts at 70% of an equal share and the table shares out the rest, so weeks come out level
+     but a crowded one takes its room from the others instead of pushing the sheet onto a second page */
+  .page.month tr.days { height: calc((100vh - var(--top-h, 149px) - 200px) * .7 / var(--weeks, 5)); }
 }
 .cal tr.days td { height: 1px; }
 .cal .day { height: 100%; box-sizing: border-box; }
-@media print { .page.month { min-height: calc(100vh - 2px); } }
+@media print { .page.month { min-height: calc(100vh - 2px); } .page.month tr.days { height: calc((100vh - 240px) * .7 / var(--weeks, 5)); } }
