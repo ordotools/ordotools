@@ -368,7 +368,7 @@
       + (v.stars && !H.stars ? `<span class="stars" title="${v.stars} star${v.stars > 1 ? 's' : ''} (D7)">${starStr(v.stars)}</span>` : '')
       + (v.ab === 2 ? `<span title="Abstinence">${FISH(true)}</span>` : v.ab === 1 ? `<span title="Partial abstinence (D5)">${FISH(false)}</span>` : '')
       + (v.fast ? `<span title="Day of fast">${MITRE}</span>` : ''));
-    const cls = ['day', inMonth ? '' : 'out', v.fast ? 'fast' : '', SEL.has(d) ? 'sel' : '', FOCUS === d ? 'focus' : '', v.edited ? 'edited' : ''].filter(Boolean).join(' ');
+    const cls = ['day', inMonth ? '' : 'out', v.fast ? 'fast' : '', SEL.has(d) ? 'sel' : '', FOCUS === d ? 'focus' : '', v.edited ? 'edited' : '', d === TODAY ? 'today' : ''].filter(Boolean).join(' ');
     const boxStyle = st({ '--ds': pct(B.size), '--fs': pct(F.size), '--cs': pct(C.size), '--rs': pct(R.size), '--ns': pct(N.size), '--os': pct(O.size),
       '--lh': B.lh, '--ls': B.ls !== undefined && B.ls !== '' ? B.ls + 'px' : undefined, '--box-font': fontCss(B.font) || undefined,
       padding: B.pad !== undefined && B.pad !== '' ? B.pad + 'px' : undefined, background: B.bg, 'min-height': B.height ? B.height + 'px' : undefined,
@@ -443,7 +443,7 @@
     const rows = span(first, last).filter(d => !UI.editedOnly || E.days[d]).map(d => {
       const v = dayView(d);
       const flags = [v.holyday ? '✠' : '', v.fast ? 'fast' : '', v.ab === 2 ? 'abstinence' : v.ab === 1 ? 'partial abstinence' : '', v.cls ? 'class ' + classCount(d).n : '', ...v.periods.map(p => p.label || CFG.palette.bands[p.kind].label)].filter(Boolean).join(' · ');
-      return `<tr class="${SEL.has(d) ? 'sel' : ''} ${v.fast ? 'fast' : ''}" data-date="${d}"><td>${WD_EN[dow(d)].slice(0, 3)} ${+d.slice(8)}</td><td><span class="swatch" style="background:${esc({ white: '#fff', red: '#c00', green: '#1a7a1a', purple: '#5b2a86', pink: '#e89ab5', black: '#111', gold: '#c9a227' }[v.color] || '#ccc')}" title="${esc(v.color)} vestments"></span>${esc(v.name)}${v.edited ? ' <small style="color:#a07a10">(edited)</small>' : ''}</td><td>${esc(rankLabel(v.rank))}${v.stars ? ' ' + starStr(v.stars) : ''}</td><td><i>${esc(v.comms.filter(x => x !== v.name).join('; '))}</i></td><td>${esc(flags)}</td><td>${esc([...v.notes, ...v.birthdays.map(b => `🎂 ${b.name} ${b.yob}`)].join('; '))}</td></tr>`;
+      return `<tr class="${SEL.has(d) ? 'sel' : ''} ${v.fast ? 'fast' : ''}${d === TODAY ? ' today' : ''}" data-date="${d}"><td>${WD_EN[dow(d)].slice(0, 3)} ${+d.slice(8)}</td><td><span class="swatch" style="background:${esc({ white: '#fff', red: '#c00', green: '#1a7a1a', purple: '#5b2a86', pink: '#e89ab5', black: '#111', gold: '#c9a227' }[v.color] || '#ccc')}" title="${esc(v.color)} vestments"></span>${esc(v.name)}${v.edited ? ' <small style="color:#a07a10">(edited)</small>' : ''}</td><td>${esc(rankLabel(v.rank))}${v.stars ? ' ' + starStr(v.stars) : ''}</td><td><i>${esc(v.comms.filter(x => x !== v.name).join('; '))}</i></td><td>${esc(flags)}</td><td>${esc([...v.notes, ...v.birthdays.map(b => `🎂 ${b.name} ${b.yob}`)].join('; '))}</td></tr>`;
     }).join('');
     return `<h2 class="mtitle" aria-label="${MONTHS_LA[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}"><span class="nw">${MONTHS_LA[+first.slice(5, 7) - 1].split('').join(' ')}</span> <span class="nw">${first.slice(0, 4).split('').join(' ')}</span></h2><label class="row only-ed"><input type="checkbox" id="only-ed"${UI.editedOnly ? ' checked' : ''}> Edited days only</label><table class="list"><thead><tr><th>Day</th><th>Feast</th><th>Rank</th><th>Commemorations</th><th>Fast, class, period</th><th>Notes and birthdays</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
@@ -1106,7 +1106,11 @@
     // #date=YYYY-MM-DD (from the IDE's Ordo) opens that month with the day selected
     const deep = () => { const m = location.hash.match(/date=(\d{4}-\d{2}-\d{2})/); if (m) { UI.month = m[1].slice(0, 7); saveUI(); render().then(() => { setSel([m[1]], m[1]); focusDay(m[1]) }); return true } return false };
     window.addEventListener('hashchange', deep);
-    await render(); deep();
+    // the edit panel and the selection bar stick below the top bar, however tall it has wrapped
+    new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', document.querySelector('.top').offsetHeight + 'px')).observe(document.querySelector('.top'));
+    await render();
+    // the list is a month long: open it at today
+    if (!deep() && UI.view === 'list' && UI.month === TODAY.slice(0, 7)) { const t = document.querySelector('.list tr.today'); if (t && t.getBoundingClientRect().bottom > innerHeight) t.scrollIntoView({ block: 'center' }) }
   })();
   window.__builder = { get E() { return E }, get state() { return { DIRTY, missed, pending } }, dayView, fastRule, classCount, render };   // for tests
 })();

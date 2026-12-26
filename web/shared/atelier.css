@@ -33,8 +33,10 @@
   -webkit-backdrop-filter: blur(var(--atl-blur)) saturate(1.5);
   backdrop-filter: blur(var(--atl-blur)) saturate(1.5);
   box-shadow: inset 0 1px 0 var(--atl-edge), var(--atl-lift);
-  position: relative;
 }
+/* The highlight needs a positioned parent, but glass never decides where a tool sits: :where() has no
+   specificity, so a page's own sticky, fixed or absolute always wins. Dialogs keep the browser's placement. */
+:where(.atl-glass:not(dialog)) { position: relative; }
 .atl-glass.atl-thick { --atl-blur: 24px; --atl-thicken: 10%; }   /* bigger surfaces read as thicker, and hold long text */
 .atl-glass.atl-thin { --atl-blur: 14px; }
 /* text on glass: a little heavier, as vibrancy asks */

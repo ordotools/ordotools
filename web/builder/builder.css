@@ -132,7 +132,7 @@ main { min-width: 0; }
 .menu .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; border: 1px solid #0003; }
 
 /* panel */
-.panel { position: sticky; top: 120px; max-height: calc(100vh - 136px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.panel { position: sticky; top: calc(var(--top-h, 149px) + 16px); max-height: calc(100vh - var(--top-h, 149px) - 32px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .panel-in { display: grid; }
 .panel details { border-bottom: 1px solid var(--line); }
 .panel summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
@@ -209,7 +209,7 @@ main { min-width: 0; }
 .pb .tgt { background: var(--bg); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; }
 
 /* selection across months */
-.selbar { position: sticky; top: 112px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--surface); border: 1px solid var(--sel); box-shadow: inset 0 0 0 1px var(--sel), 0 4px 14px rgba(0,0,0,.08); border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 13.5px; }
+.selbar { position: sticky; top: calc(var(--top-h, 149px) + 8px); z-index: 15; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; background: var(--surface); border: 1px solid var(--sel); box-shadow: inset 0 0 0 1px var(--sel), 0 4px 14px rgba(0,0,0,.08); border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 13.5px; }
 .selbar .sp { flex: 1; }
 .selbar .months { display: flex; flex-wrap: wrap; gap: 4px; }
 .selbar .mchip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 9px; font-size: 12.5px; cursor: pointer; }
@@ -311,3 +311,17 @@ main { min-width: 0; }
 .menu.atl-glass { border-radius: 10px; border-color: color-mix(in srgb, var(--line) 70%, transparent); }
 .dialog.atl-glass { border-radius: 14px; }
 .dock.atl-glass { border-color: color-mix(in srgb, var(--line) 70%, transparent); }
+
+/* Today, on screen only: a rubric tab on the day number. The printed sheet stays the seminary's. */
+@media screen {
+  .day.today .dn .n { background: var(--accent); color: #fff; border-radius: 3px; padding: 0 5px; margin-left: -2px; }
+  .list tr.today td:first-child { color: var(--accent); }
+  .list tr.today td:first-child::after { content: "Today"; display: block; font: 600 12px var(--ui); }
+}
+/* the spaced title keeps a clear gap between month and year */
+.mtitle .nw + .nw { margin-left: .8em; }
+@media (max-width: 700px) {
+  .mtitle .nw + .nw { margin-left: 0; }
+  .top { position: static; }   /* three rows of tools would hold a third of a phone's screen */
+  .selbar { top: 8px; }
+}

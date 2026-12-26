@@ -19,7 +19,7 @@
     cache.set(f.p,o); return o;
   }
   function placeBand(el,n){ if(!n){el.hidden=true;return} el.hidden=false; const a=V(n.s), b=Math.max(a,V(n.e)); el.style.top=(PAD+(a-1)*LH)+'px'; el.style.height=((b-a+1)*LH)+'px' }
-  function sizeSplit(){ const sp=document.getElementById('split'); sp.style.setProperty('--cvh', Math.max(420, window.innerHeight-sp.getBoundingClientRect().top-16)+'px') }
+  function sizeSplit(){ const sp=document.getElementById('split'); sp.parentElement.style.setProperty('--cvh', Math.max(420, window.innerHeight-sp.getBoundingClientRect().top-16)+'px') }
   window.addEventListener('resize',()=>{if(!panC.hidden)sizeSplit()});
 
   /* relations for one note */

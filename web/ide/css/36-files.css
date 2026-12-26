@@ -1,0 +1,44 @@
+/* The file list beside the code, the code's line height, and the phone layout of the top bar */
+/* code{font-size:.86em} made each code row 21px against the gutter's 20px, so line numbers and notes drifted */
+.src code{font-size:inherit}
+
+.cv-work{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.cv-work.with-files{grid-template-columns:232px minmax(0,1fr)}
+.cv-files{display:flex;flex-direction:column;min-height:0;height:var(--cvh,70vh);border:1px solid var(--rule);border-radius:6px;background:var(--surface);overflow:hidden}
+.cv-files[hidden]{display:none}
+.cv-files input{font:inherit;font-size:.875rem;color:var(--fg);background:var(--bg);border:0;border-bottom:1px solid var(--rule);padding:9px 12px;min-width:0}
+.cv-files input:focus-visible,.fl-f:focus-visible,.fl-dir summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fl-list{overflow:auto;overscroll-behavior:contain;flex:1 1 0;min-height:0;padding:6px 0 10px}
+.fl-dir summary{cursor:pointer;padding:6px 12px 4px;font-size:.8rem;font-weight:600;color:var(--muted);word-break:break-all}
+.fl-dir .n{font-weight:400;font-variant-numeric:tabular-nums}
+.fl-f{display:flex;align-items:baseline;gap:8px;width:100%;min-height:28px;padding:4px 12px 4px 26px;font:inherit;font-size:.8rem;text-align:left;color:var(--fg);background:none;border:0;border-left:2px solid transparent;cursor:pointer}
+.fl-f[hidden]{display:none}
+.fl-f .nm{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.fl-f .ch{font-size:.75rem;color:var(--gilt-deep,var(--muted));flex:none}
+@media (hover:hover) and (pointer:fine){.fl-f:hover{background:var(--band-hover)}}
+.fl-f[aria-current]{border-left-color:var(--accent);background:var(--band-hover);font-weight:600}
+.fl-none{margin:10px 12px;font-size:.875rem;color:var(--muted)}
+/* the list replaces the drop-down wherever it fits */
+@media (min-width:901px){label[for="cv-pick"],#cv-pick{display:none}}
+@media (max-width:900px){
+  .cv-work.with-files{grid-template-columns:minmax(0,1fr)}
+  .cv-files{height:min(46vh,380px)}
+  .fl-f{min-height:44px;align-items:center;font-size:.9rem}
+  .cv-files input{font-size:16px;min-height:44px}
+}
+button.tabhint{font:inherit;font-size:.8rem;background:none;border:0;cursor:pointer;color:var(--rubric);text-decoration:underline;text-underline-offset:2px;padding:4px 10px;border-radius:4px}
+button.tabhint:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.tabhint[hidden]{display:none}
+.tabstrip:has(+.tabhint:not([hidden])){flex:0 1 auto}
+.notes .ned-btn{min-height:24px}   /* WCAG 2.2 target size */
+
+/* Phones: views get a row of their own, and the wide map scrolls in its box instead of widening the page */
+#panel-overview .wrap{width:100%;min-width:0;box-sizing:border-box}
+#panel-overview .wrap>*,#panel-overview section{min-width:0}
+@media (max-width:560px){
+  .topbar-in{flex-wrap:wrap;padding-top:6px}
+  .brand{margin-right:auto}
+  .cp-open{margin-left:0}
+  .topbar .cp-open,.topbar .sync-pill,.topbar .gh-top{min-width:36px;min-height:36px;justify-content:center}
+  .tabstrip{order:9;flex:1 0 100%;min-height:44px}
+}
