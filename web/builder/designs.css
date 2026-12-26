@@ -1,0 +1,124 @@
+/* The calendar's designs (designs.js). Each is scoped to its class on the sheet, so the seminary's sheet
+   (no rules here) is untouched. Colour values and their contrast: DESIGN.md, Calendar designs. */
+
+/* ---------- shared by the added designs ---------- */
+.page:not(.ds-seminary) { transition: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.page:not(.ds-seminary)) .cal { border: 0; }
+.page:not(.ds-seminary) .cal th:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Missal: two inks ---------- */
+.ds-missal { --title: "UnifrakturMaguntia", "EB Garamond", serif; --serif: "EB Garamond", Georgia, serif; --th: var(--serif); --p-red: #a3172a; --p-green: #a3172a; --p-blue: #1c1814; --p-rose: #a3172a; --p-grey: #4f463d; --fast: #f1e4e6; background: #fffdf8; color: #1c1814; padding: 34px 34px 36px; }
+.ds-missal .mtitle { font-size: 44px; letter-spacing: 0; color: #a3172a; margin-bottom: 12px; }
+.ds-missal .cal th { border: 0; border-top: 1.5px solid #a3172a; border-bottom: 3px double #a3172a; font: 500 14px/1.2 var(--th); letter-spacing: 0; text-transform: none; font-style: italic; color: #4f463d; padding: 7px 6px; text-align: left; }
+.ds-missal .cal th:first-child { color: #a3172a; }
+.ds-missal .cal td { border: 0; }
+.ds-missal .cal tr.days td { border-top: 1px solid #cdbfae; }
+.ds-missal .cal tbody tr:first-child td { border-top: 0; }
+.ds-missal .cal tr.strip td { border: 0; height: 18px; }
+.ds-missal .day { padding: 7px 8px 8px 6px; }
+.ds-missal .dn .n { font-size: calc(23px * var(--ds, 1) * var(--ns, 1)); font-weight: 400; }
+.ds-missal td:first-child .dn .n { color: #a3172a; }
+.ds-missal .ft { font-size: calc(14.5px * var(--ds, 1) * var(--fs, 1)); }
+.ds-missal .ft.k1 { font-size: calc(13px * var(--ds, 1) * var(--fs, 1)); letter-spacing: var(--ls, .05em); }
+.ds-missal .ft.rose { font-weight: 400; font-style: italic; }
+.ds-missal .cm { font-size: calc(12.5px * var(--ds, 1) * var(--cs, 1)); color: #4f463d; }
+.ds-missal .rk { font-size: calc(12px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-missal .day.out { background: none; }
+.ds-missal .cnt { color: #4f463d; }
+
+/* ---------- Victorian almanack: an engraved plate ---------- */
+.ds-almanack { --title: "Bodoni Moda", "Libre Caslon Display", serif; --serif: "Libre Caslon Text", Georgia, serif; --th: var(--serif); --p-red: #6e1423; --p-green: #1e4a3a; --p-blue: #2a1e17; --p-rose: #6e1423; --p-grey: #5f4f42; --fast: #e6d3d3; background: #f3ead7; color: #2a1e17; border: 5px solid #9a7b3c; outline: 1px solid #2a1e17; outline-offset: -11px; padding: 34px 30px 30px; border-radius: 0; }
+.ds-almanack .mtitle { font-size: 34px; font-weight: 600; letter-spacing: .02em; color: #6e1423; margin-bottom: 8px; }
+.ds-almanack .mtitle::after { content: ""; display: block; height: 4px; margin: 14px auto 0; max-width: 320px; border-top: 1px solid #2a1e17; border-bottom: 2.5px solid #2a1e17; }
+.ds-almanack .cal { border: 1.5px solid #2a1e17; }
+.ds-almanack .cal th { font: 400 13px/1.2 var(--th); font-variant: small-caps; text-transform: lowercase; letter-spacing: .06em; border: 0; border-bottom: 3px double #2a1e17; padding: 7px 2px 8px; color: #2a1e17; }
+.ds-almanack .cal td { border-color: #8c7a5b; }
+.ds-almanack .cal tr.days td { border-top: 1px solid #2a1e17; }
+.ds-almanack .cal tr.strip td { border-top: 1px dotted #8c7a5b; }
+.ds-almanack .dn .n { font: 600 calc(19px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); font-variant-numeric: oldstyle-nums; }
+.ds-almanack .ft { font-size: calc(12px * var(--ds, 1) * var(--fs, 1)); line-height: var(--lh, 1.32); }
+.ds-almanack .ft.k1 { font-size: calc(11px * var(--ds, 1) * var(--fs, 1)); }
+.ds-almanack .cm { font-size: calc(10.8px * var(--ds, 1) * var(--cs, 1)); color: #4b3a2f; }
+.ds-almanack .day.out { background: #ebe0c9; }
+.ds-almanack .day.out, .ds-almanack .day.out :not(svg):not(svg *) { color: #655849 !important; }
+.ds-almanack .cnt { color: #5f4f42; }
+
+/* ---------- Wall: read across a room ---------- */
+.ds-wall { --title: "Marcellus", "EB Garamond", serif; --serif: "Alegreya Sans", "IBM Plex Sans", sans-serif; --th: var(--serif); --p-red: #a3172a; --p-green: #55561f; --p-blue: #1b2a49; --p-rose: #a3172a; --p-grey: #4d5260; --fast: #e3dfeb; background: #faf6e9; color: #1b2a49; padding: 0 0 20px; border-radius: 0; }
+.ds-wall .mtitle { background: #1b2a49; color: #faf6e9; font-size: 46px; letter-spacing: 0; text-align: left; padding: 22px 26px 20px; margin: 0; }
+.ds-wall .cal { margin: 0 14px; width: calc(100% - 28px); }
+.ds-wall .cal th { border: 0; font: 500 14px/1.2 var(--th); letter-spacing: .02em; text-transform: none; text-align: left; padding: 14px 8px 8px; color: #4d5260; }
+.ds-wall .cal td { border: 1px solid #d6cfb6; }
+.ds-wall .cal tr.days td { border-top: 1px solid #d6cfb6; border-bottom: 0; }
+.ds-wall .cal tr.strip td { border-top: 0; height: 24px; }
+.ds-wall .cal tbody tr:last-child td { border-bottom: 1px solid #d6cfb6; }
+.ds-wall .day { padding: 7px 8px; min-height: 128px; }
+.ds-wall .dn .n { font: 400 calc(32px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); font-variant-numeric: lining-nums; }
+.ds-wall td:first-child .dn .n { color: #a3172a; }
+.ds-wall .ft { font-size: calc(15.5px * var(--ds, 1) * var(--fs, 1)); font-weight: 600; line-height: var(--lh, 1.18); margin-top: 5px; }
+.ds-wall .ft.k1, .ds-wall .ft.k2, .ds-wall .ft.kdm { font-size: calc(15.5px * var(--ds, 1) * var(--fs, 1)); text-transform: none; font-variant: normal; letter-spacing: var(--ls, 0); }
+.ds-wall .rk { font-size: calc(12px * var(--ds, 1) * var(--rs, 1)); font-weight: 400; color: #4d5260; }
+.ds-wall .cm { font-size: calc(12px * var(--ds, 1) * var(--cs, 1)); font-style: normal; color: #4d5260; }
+.ds-wall .day.out { background: none; }
+.ds-wall .day.out, .ds-wall .day.out :not(svg):not(svg *) { color: #6a6a5e !important; }
+.ds-wall .cnt { font-size: 11px; color: #4d5260; }
+
+/* ---------- Kalendarium: the month as a register ---------- */
+.ds-kalendarium { --title: "IM Fell English SC", "EB Garamond", serif; --serif: "IM Fell English", "EB Garamond", serif; --p-red: #a3172a; --p-green: #a3172a; --p-blue: #1c1814; --p-rose: #a3172a; --p-grey: #4f463d; --fast: #f1e4e6; background: #fffdf8; color: #1c1814; padding: 34px 34px 32px; }
+.ds-kalendarium .mtitle { font-size: 38px; letter-spacing: .02em; color: #a3172a; margin-bottom: 4px; }
+.kal { max-width: 980px; margin: 0 auto; font-family: var(--serif); border-top: 3px double #a3172a; border-bottom: 3px double #a3172a; }
+.kr { display: grid; grid-template-columns: 30px 58px 96px minmax(0, 1fr); }
+.kr + .kr { border-top: 1px solid #e6dccd; }
+.kr.dom { border-top-color: #a3172a; }
+.kr > span { padding: 6px 6px 5px; font-size: 16px; line-height: 1.25; border-right: 1px solid #cdbfae; color: #1c1814; }
+.kr > .kl { text-align: center; }
+.kr.dom > .kl, .kr.dom > .kw, .kr > .kr-red { color: #a3172a; }
+.kr > .kd { text-align: right; font-style: italic; }
+.kr > .kw { font-size: 14.5px; color: #4f463d; }
+.kr .day { min-height: 0; flex-direction: row; align-items: baseline; gap: 10px; padding: 5px 8px; }
+.kr .dn { flex: none; width: 96px; justify-content: flex-start; }
+.kr .dn .n { font-size: calc(17px * var(--ds, 1) * var(--ns, 1)); font-weight: 400; font-variant-numeric: oldstyle-nums; }
+.kr .dc { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.kr .ft { font-size: calc(17px * var(--ds, 1) * var(--fs, 1)); margin: 0; }
+.kr .ft.k1 { font-size: calc(15.5px * var(--ds, 1) * var(--fs, 1)); letter-spacing: var(--ls, .04em); }
+.kr .ft.rose { font-weight: 400; }
+.kr .rk { font-size: calc(14px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.kr .cm { font-size: calc(14px * var(--ds, 1) * var(--cs, 1)); margin: 0; color: #4f463d; }
+.kr .obs, .kr .bd { font-size: calc(13px * var(--ds, 1) * var(--os, 1)); margin: 0; }
+.kr .cnt { position: static; flex: none; font-size: 12px; color: #4f463d; }
+.kr .icons { position: static; margin-left: 6px; }
+.kr .kp { flex: none; font: 13px/1.3 var(--serif); padding: 1px 8px; border-radius: 2px; }
+
+/* the picker */
+.dz { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dz label { position: relative; display: grid; gap: 4px; cursor: pointer; font-size: 13px; }
+.dz input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.dz svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; transition: transform .14s cubic-bezier(.22,1,.36,1); }
+.dz input:checked + svg { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.dz input:checked ~ span { font-weight: 600; }
+.dz input:focus-visible + svg { outline: 2px solid var(--sel); outline-offset: 2px; }
+.dz input:active + svg { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .dz svg { transition: none; } .dz input:active + svg { transform: none; } }
+
+@media (max-width: 700px) {
+  .page:not(.ds-seminary) { padding: 18px 14px; }
+  .ds-wall.page { padding: 0 0 14px; } .ds-wall .mtitle { padding: 14px; font-size: 26px; }
+  .ds-almanack .mtitle, .ds-missal .mtitle, .ds-kalendarium .mtitle { font-size: 27px; }
+  .kr { grid-template-columns: 22px 42px minmax(0, 1fr); } .kr > .kw { display: none; }
+  .kr .dn { width: 26px; flex-direction: column; } .kr .day { padding: 5px 4px; }
+}
+@media print {
+  /* the paper is the colour: only fast days, bands and the wall heading are filled */
+  .page.ds-missal, .page.ds-kalendarium, .page.ds-almanack, .page.ds-wall { background: none; }
+  .ds-almanack.page { border: 5px solid #9a7b3c; padding: 26px 22px; }
+  .ds-almanack .day.out, .ds-wall .day.out { background: none; }
+  .ds-almanack .day { min-height: 1.72in; }
+  .ds-wall .day { min-height: 1.85in; }
+  .ds-missal .day { min-height: 1.8in; }
+  /* a month of six weeks still takes one page */
+  .six .day { min-height: 1.5in; }
+  .ds-missal .ft { font-size: calc(17px * var(--ds, 1) * var(--fs, 1)); } .ds-missal .cm { font-size: calc(14px * var(--ds, 1) * var(--cs, 1)); }
+  .ds-wall .ft, .ds-wall .ft.k1, .ds-wall .ft.k2, .ds-wall .ft.kdm { font-size: calc(18px * var(--ds, 1) * var(--fs, 1)); }
+  .kal { max-width: none; } .kr { grid-template-columns: 34px 66px 112px minmax(0, 1fr); break-inside: avoid; }
+  .kr .day { min-height: .43in; align-items: center; } .kr > span { display: flex; align-items: center; justify-content: flex-end; } .kr > .kw { justify-content: flex-start; } .kr > .kl { justify-content: center; }
+}

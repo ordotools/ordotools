@@ -325,3 +325,7 @@ main { min-width: 0; }
   .top { position: static; }   /* three rows of tools would hold a third of a phone's screen */
   .selbar { top: 8px; }
 }
+
+/* a fast day's colour fills its whole box, however tall its week is */
+.cal tr.days td { height: 1px; }
+.cal .day { height: 100%; box-sizing: border-box; }

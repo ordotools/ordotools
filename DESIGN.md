@@ -289,6 +289,8 @@ Motion follows `.agents/ui-motion.yml` (Preset A with M6, T4, L2, E3, plus D5 li
 
 - **Unveil (toolkit).** On first load the top bar's tools, and the edit panel whenever it opens, are revealed top-down by a lifting veil: `clip-path: inset(0 0 100% 0 round r)` to `inset(0 round r)`, with the glass materialising (blur 0 → full) and the controls following 30ms apart, 420ms, `cubic-bezier(.22,1,.36,1)`. Closing reverses in 200ms. Opened from the keyboard: instant.
 - **Sand dissolve (views).** Changing view (Month, List, Year), month by a click, or IDE tab: the new view appears grain by grain through a fine noise mask that fills over 460ms (9 steps), while the old one settles 4px and fades. A keyboard or repeated action (arrow keys, Page Up/Down) changes at once.
+- **Feedback (`web/shared/feedback.css`, `feedback.js`).** Every button sinks to 97% while pressed (60ms down, 140ms back) and its colours answer in 120ms. A finished copy ticks inside its own button. The mark under a chosen tab slides from the last one in 200ms, and the code view's note band glides in 180ms; both move by transform only.
+- **Real steps.** Run check lists the steps Python reports, never invented ones.
 - **Timing.** Repeated controls stay at 120–200ms; only these two page-level moments may take up to 500ms.
 - **Reduced motion.** No unveil, no sand: views cross-fade in 150ms. The engraving and glass stay (they do not move).
 
@@ -312,6 +314,23 @@ Motion follows `.agents/ui-motion.yml` (Preset A with M6, T4, L2, E3, plus D5 li
 
 ### Named Rules
 **The Sheet Is the Seminary's Rule.** Inside the calendar sheet, the seminary's PDFs decide: their inks, their fast fill, their layout, the builder's chosen fonts. Everywhere else, this file decides. The price is known and accepted: the sheet red is 4.0:1 on white and 2.6:1 on the fast fill, below WCAG AA on screen; the List view and the day's aria-label carry the same facts in readable form.
+
+## Calendar designs (builder)
+
+The seminary's sheet is the default and keeps its own rule above. Four designs can be chosen instead (Style tab, Design; `web/builder/designs.js` and `designs.css`; added 26 December 2026). The choice is saved with the edits, so everyone sees and prints the same one, and Undo takes it back. A font chosen under Fonts, and any date box style, wins over the design.
+
+| Design | Ground | Fast day | Inks | Lowest contrast |
+|---|---|---|---|---|
+| Missal | `#fffdf8` | `#f1e4e6` | `#1c1814`, `#a3172a`, `#4f463d` | 6.26 |
+| Victorian almanack | `#f3ead7` | `#e6d3d3` | `#2a1e17`, `#6e1423`, `#1e4a3a`, `#4b3a2f` | 6.98 |
+| Kalendarium | `#fffdf8` | `#f1e4e6` | `#1c1814`, `#a3172a`, `#4f463d` | 6.26 |
+| Wall | `#faf6e9` | `#e3dfeb` | `#1b2a49`, `#a3172a`, `#55561f`, `#4d5260` | 5.85 |
+
+- **Missal:** black and red only. Rank shows by capitals, small capitals and red, not by green or blue. Hairlines, no boxes.
+- **Victorian almanack:** the Victorian style's palette and type. The brass frame (`#9a7b3c`) is a fill, never text.
+- **Kalendarium:** one day to a line, with the dominical letter, the Roman date and the weekday, as in the old Missal and Breviary. In a leap year *vj Kal.* and the letter *f* serve both 24 and 25 February.
+- **Wall:** Navy / Olive / Ivory, for reading across a room.
+- In print the paper is the ground: only fast days, period bands and the Wall heading are filled. Every design prints a month on one 11 × 17 in page.
 
 ## Converging
 

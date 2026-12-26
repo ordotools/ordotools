@@ -318,7 +318,7 @@
   const starStr = n => n > 0 ? '✯'.repeat(n) : '';
 
   /* ---------- view state ---------- */
-  const UI = Object.assign({ view: 'grid', month: TODAY.slice(0, 7), panel: true, open: { sel: true, feast: true } }, lsGet(LS_UI) || {});
+  const UI = Object.assign({ view: 'grid', month: TODAY.slice(0, 7), panel: true, open: { sel: true, feast: true, design: true } }, lsGet(LS_UI) || {});
   const saveUI = () => lsSet(LS_UI, UI);
   let SEL = new Set(), ANCHOR = null, FOCUS = null, CLIP = null;
   const selList = () => [...SEL].sort();
@@ -337,6 +337,8 @@
     const Y = YEARS[y];
     $('status').textContent = Y ? `Engine calendar: ${CFG.calendar.base} (provisional base calendar, see DUBIA.md D1) · built from master at ${Y.commit} · ${plural(Object.keys(E.days).length, 'edited day')}, ${plural(E.periods.length, 'period')}, ${plural(E.birthdays.length, 'birthday')} · ${!DB ? 'saved in this browser only' : MODE === 'server' ? 'shared: saved on the server for everyone' : 'saved in this browser (start web/server/server.py to share)'}`
       : `No engine data for ${y}: the builder has ${CFG.first_year}–${CFG.last_year}.`;
+    $('page').className = 'page ds-' + (UI.view === 'grid' ? design().id : 'seminary');
+    $('page').classList.toggle('six', dow(first) + +last.slice(8) > 35);
     $('page').innerHTML = UI.view === 'grid' ? gridHTML(y, m, first, last) : UI.view === 'year' ? yearHTML(y) : listHTML(first, last);
     $('page').classList.toggle('no-bd', !setting('printBirthdays', CFG.print.include_birthdays));
     document.querySelectorAll('.bd').forEach(b => b.classList.toggle('noprint', !setting('printBirthdays', CFG.print.include_birthdays)));
@@ -410,10 +412,24 @@
     }
     return `<tr class="strip">${cells.join('')}</tr>`;
   }
+  /* the design the sheet is drawn in (designs.js); shared, printed and exported with the edits */
+  const design = () => Designs.get(setting('design', 'seminary'));
+  const WD_KAL = ['Dominica', 'Feria ij', 'Feria iij', 'Feria iv', 'Feria v', 'Feria vj', 'Sabbatum'];
+  const monthTitle = (m, y) => design().id === 'seminary'
+    ? `<h2 class="mtitle" aria-label="${MONTHS_LA[m - 1]} ${y}"><span class="nw">${MONTHS_LA[m - 1].split('').join(' ')}</span> <span class="nw">${String(y).split('').join(' ')}</span></h2>`
+    : `<h2 class="mtitle">${design().id === 'almanack' ? MONTHS_LA[m - 1] : MONTHS_LA[m - 1].charAt(0) + MONTHS_LA[m - 1].slice(1).toLowerCase()} ${y}</h2>`;
+  function registerHTML(y, m, first, last) {
+    return monthTitle(m, y) + `<div class="kal" role="grid" aria-label="${MONTHS_EN[m - 1]} ${y}">` + span(first, last).map(d => {
+      const p = periodsOn(d)[0], B = p && (CFG.palette.bands[p.kind] || CFG.palette.bands.other), starts = p && (d === p.start || d === first), r = Designs.roman(d);
+      const band = p ? `<span class="kp" style="background:${esc(p.fill || B.fill)};color:${esc(p.ink || B.ink)}" title="${esc((p.label || B.label) + ': ' + nice(p.start) + ' to ' + nice(p.end))}">${starts ? esc(p.label || B.label) : '&nbsp;'}</span>` : '';
+      return `<div class="kr${dow(d) === 0 ? ' dom' : ''}" role="row"><span class="kl" role="gridcell" title="Dominical letter">${Designs.letter(d)}</span><span class="kd${/^(Kal|Non|Idib)/.test(r) ? ' kr-red' : ''}" role="gridcell" title="Roman date">${r}</span><span class="kw" role="gridcell">${WD_KAL[dow(d)]}</span>${cellHTML(d, true).replace(/<\/div>$/, band + '</div>')}</div>`;
+    }).join('') + '</div>';
+  }
   function gridHTML(y, m, first, last) {
+    if (design().register) return registerHTML(y, m, first, last);
     let start = add(first, -dow(first)); const weeks = [];
     while (start <= last) { weeks.push(Array.from({ length: 7 }, (_, k) => add(start, k))); start = add(start, 7) }
-    return `<h2 class="mtitle" aria-label="${MONTHS_LA[m - 1]} ${y}"><span class="nw">${MONTHS_LA[m - 1].split('').join(' ')}</span> <span class="nw">${String(y).split('').join(' ')}</span></h2>`
+    return monthTitle(m, y)
       + `<table class="cal" role="grid" aria-label="${MONTHS_EN[m - 1]} ${y}"><thead><tr>${WD_LA.map((w, i) => `<th scope="col" data-wd="${i}" tabindex="0" title="Click to select every ${WD_EN[i]} of the month; right-click for more">${w}</th>`).join('')}</tr></thead><tbody>`
       + weeks.map(w => `<tr class="days">${w.map(d => `<td role="none">${cellHTML(d, d.slice(0, 7) === UI.month)}</td>`).join('')}</tr>${stripHTML(w, m)}`).join('')
       + '</tbody></table>';
@@ -518,7 +534,7 @@
     if (th && (ev.key === 'ContextMenu' || (ev.shiftKey && ev.key === 'F10'))) { ev.preventDefault(); const r = th.getBoundingClientRect(); openMenuFor('weekday', r.left + 10, r.bottom, +th.dataset.wd); return }
     if (th && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); th.click(); return }
     const d = dayFrom(ev.target); if (!d) return;
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: design().register ? -1 : -7, ArrowDown: design().register ? 1 : 7 }[ev.key];   // a register has one day to a line
     if (step) {
       ev.preventDefault(); const n = add(d, UI.view === 'list' ? Math.sign(step) : step);
       if (ev.shiftKey) { FOCUS = n; setSel((ev.ctrlKey || ev.metaKey) ? [...SEL, ...span(ANCHOR || d, n)] : span(ANCHOR || d, n)); focusDay(n, { keepSel: true }) }
@@ -721,6 +737,7 @@
     const go = d => () => { UI.month = d.slice(0, 7); if (UI.view === 'year') UI.view = 'grid'; saveUI(); render().then(() => { setSel([d], d); focusDay(d) }) };
     const cmd = (label, hint, run) => ({ kind: 'Command', label, hint, run, top: true });
     const out = [cmd('Month view', 'The calendar sheet', () => { UI.view = 'grid'; saveUI(); render() }), cmd('List view', 'Every day as a row', () => { UI.view = 'list'; saveUI(); render() }),
+      ...Designs.LIST.map(d => cmd('Design: ' + d.name, d.note, () => { UI.view = 'grid'; saveUI(); setDesign(d.id) })),
       cmd('Year view', 'Twelve months at a glance', () => { UI.view = 'year'; saveUI(); render() }), cmd('Today', nice(TODAY), go(TODAY)),
       cmd('Edited days only', 'The list filtered to the days with edits', () => { UI.view = 'list'; UI.editedOnly = true; saveUI(); render() }),
       cmd('Print or save as PDF', '11 × 17 sheet', () => $('print').click()), cmd('Keyboard shortcuts', 'All keys', () => showKeys()),
@@ -833,9 +850,12 @@
   function applyFonts() {
     if (!FONTS) return;
     const f = fontSel(), root = document.documentElement.style;
+    design().fonts.forEach(ensureFont);
+    // a design brings its own fonts; one chosen under Fonts is set on the sheet too, so it wins over them
+    const sheet = $('page').style;
     const set = (list, label, vars) => {
       const it = label ? list.find(x => x.label === label) : null;
-      if (it) { ensureFont(it.family); vars.forEach(v => root.setProperty(v, it.css)) } else vars.forEach(v => root.removeProperty(v));
+      if (it) { ensureFont(it.family); vars.forEach(v => { root.setProperty(v, it.css); if (v !== '--ui') sheet.setProperty(v, it.css) }) } else vars.forEach(v => { root.removeProperty(v); sheet.removeProperty(v) });
     };
     set(FONTS.heading, f.heading, ['--title', '--th']);
     set(FONTS.body, f.body, ['--serif']);
@@ -850,6 +870,15 @@
     const note = pid === 'custom' ? 'Your own combination.' : (FONTS.pairings.find(p => p.id === pid) || {}).note || '';
     const name = pid === 'default' ? 'Default' : pid === 'custom' ? 'Custom' : (FONTS.pairings.find(p => p.id === pid) || {}).name.split(' (')[0];
     return sec('fonts', 'Fonts', name, `<label class="f">Curated font pairing<select id="pt-pair">${pairOpts}</select></label><p class="fnote">${esc(note)}</p>${one('pt-head', 'Heading (month title, weekday headings)', FONTS.heading, f.heading)}${one('pt-body', 'Body (the calendar sheet)', FONTS.body, f.body)}${one('pt-ui', 'UI (toolbar, menus, panel)', FONTS.ui, f.ui)}<p class="hint">Font styles from the Tempus et Relativitas reading site; its colour schemes are not used. Fonts other than the default load from Google Fonts when chosen.</p>`);
+  }
+  function designSection() {
+    const cur = design().id;
+    return sec('design', 'Design', design().name, `<div class="dz" role="radiogroup" aria-label="Design of the calendar sheet">${Designs.LIST.map(d => `<label title="${esc(d.note)}"><input type="radio" name="dz" value="${d.id}"${d.id === cur ? ' checked' : ''}>${d.mini}<span>${esc(d.name)}</span></label>`).join('')}</div><p class="fnote">${esc(design().note)}</p>${UI.view !== 'grid' ? '<p class="hint">Designs show in Month view, and in print.</p>' : ''}`);
+  }
+  function setDesign(id) {
+    const at = document.activeElement && document.activeElement.name === 'dz';
+    Atelier.sand($('page'), () => { commit('Design: ' + Designs.get(id).name, E => { if (id === 'seminary') delete E.settings.design; else E.settings.design = id }); return render() }, { instant: calm() });
+    if (at) setTimeout(() => { const r = document.querySelector('.dz input:checked'); r && r.focus({ preventScroll: true }) }, 60);
   }
   function setFonts(f, label) { commit(label, E => { E.settings.fonts = f; if (!f.heading && !f.body && !f.ui) delete E.settings.fonts }) }
 
@@ -937,7 +966,7 @@
   function openPanel(sec) { UI.panel = true; UI.open[sec] = true; if (TAB_OF[sec]) UI.ptab = TAB_OF[sec]; saveUI(); render().then(() => { const el = document.querySelector(`#panel details[data-sec="${sec}"]`); el && el.scrollIntoView({ block: 'nearest' }) }) }
   // the panel's three tabs; a section shows only in its own tab
   const PTABS = [['day', 'Day'], ['style', 'Style'], ['cal', 'Calendar']];
-  const TAB_OF = { sel: 'day', feast: 'day', comms: 'day', mass: 'day', style: 'style', fonts: 'style', octaves: 'cal', periods: 'cal', people: 'cal', all: 'cal', settings: 'cal' };
+  const TAB_OF = { sel: 'day', feast: 'day', comms: 'day', mass: 'day', design: 'style', style: 'style', fonts: 'style', octaves: 'cal', periods: 'cal', people: 'cal', all: 'cal', settings: 'cal' };
   const ptab = () => PTABS.some(t => t[0] === UI.ptab) ? UI.ptab : 'day';
   function sec(id, title, count, body) { if (TAB_OF[id] && TAB_OF[id] !== ptab()) return ''; return `<details data-sec="${id}"${UI.open[id] ? ' open' : ''}><summary>${esc(title)}${count !== '' ? `<span class="c">${esc(count)}</span>` : ''}</summary><div class="pb">${body}</div></details>` }
   /* The Feast, Mass and Settings forms save as soon as a field changes, on Enter, and before the
@@ -971,7 +1000,7 @@
     const rs = runs(ds);
     h += sec('sel', 'Selection', ds.length ? `${ds.length} day${ds.length > 1 ? 's' : ''}` : '', `<p class="hint">${ds.length ? esc(selSummary(ds)) : 'Nothing selected: click a day.'}</p>${rs.length > 1 ? `<ul class="items">${rs.slice(0, 40).map(([a, z]) => `<li><span>${a === z ? nice(a) : `${nice(a)} to ${nice(z)}`}</span><span class="row"><button type="button" class="mini" data-do="sel-go" data-d="${a}">Show</button><button type="button" class="mini" data-do="sel-drop" data-a="${a}" data-z="${z}" aria-label="Remove from the selection">✕</button></span></li>`).join('')}${rs.length > 40 ? `<li><span>and ${rs.length - 40} more</span></li>` : ''}</ul>` : ''}<div class="two"><label class="f">From<input type="date" id="ps-a" value="${ds[0] || ''}"></label><label class="f">To<input type="date" id="ps-b" value="${ds[ds.length - 1] || ''}"></label></div><div class="row"><button type="button" class="mini" data-do="sel-range">Select these dates</button><button type="button" class="mini" data-do="sel-add">Add them to the selection</button><button type="button" class="mini" data-do="sel-clear">Clear</button></div><p class="hint">Shift-click selects a range, Ctrl- or Cmd-click adds single days. <button type="button" class="linkish" data-do="keys">All keys (?)</button></p>`);
     h += sec('feast', 'Feast', one ? nice(one) : '', one ? `<label class="f">Name<input type="text" id="pf-name" value="${esc(v.name)}"></label>${o.name !== undefined && v.eng ? `<p class="eng">Engine: ${esc(v.eng.name)}</p>` : ''}<div class="two"><label class="f">Rank<input type="text" id="pf-rank" list="pf-ranks" value="${esc(v.rank)}"><datalist id="pf-ranks">${RANKS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label><label class="f"><span>Stars ${prov('D7')}</span><select id="pf-stars">${[0, 1, 2, 3].map(n => `<option value="${n}"${v.stars === n ? ' selected' : ''}>${n ? starStr(n) : 'None'}</option>`).join('')}</select></label></div><div class="two"><label class="f">Vestment colour<select id="pf-color">${opt(VESTMENTS, v.color)}</select></label><label class="f">Text colour<select id="pf-ink"><option value="">As the rank gives it</option>${PALETTE_INKS().map(([k]) => `<option${o.ink === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><div class="two"><label class="f">Transfer to<input type="date" id="pf-to" value="${esc(o.transferTo || '')}"></label><label class="f"><span>Class ${prov('D10')}</span><select id="pf-class"><option value="">By the rules</option><option value="class"${o.classday === 'class' ? ' selected' : ''}>Class day</option><option value="free"${o.classday === 'free' ? ' selected' : ''}>Free day</option></select></label></div><div class="two"><label class="f"><span>Fast ${prov('D11')}</span><select id="pf-fast"><option value="">By the rules</option><option value="1"${o.fast === true ? ' selected' : ''}>Fast</option><option value="0"${o.fast === false ? ' selected' : ''}>No fast</option></select></label><label class="f">Abstinence<select id="pf-ab"><option value="">By the rules</option>${['none', 'partial', 'full'].map(k => `<option${o.abstinence === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label></div><label class="f">Note<textarea id="pf-note">${esc(o.note || '')}</textarea></label><label class="row" style="font-size:13px"><input type="checkbox" id="pf-sup"${o.suppress ? ' checked' : ''}> Suppressed</label><p class="hint">Changes are saved as you make them; Undo takes one back.</p><div class="row"><button type="button" data-do="feast-save" hidden></button><button type="button" class="btn" data-do="feast-revert"${E.days[one] ? '' : ' disabled'}>Revert to the engine’s day</button></div><p class="hint">The engine gives: ${esc(v.eng ? v.eng.name + ' · ' + v.eng.rank : 'nothing for this year')}</p>` : '<p class="hint">Select one day to edit its feast.</p>');
-    h += styleSection();
+    h += designSection() + styleSection();
     h += sec('comms', 'Commemorations', one ? String(v.comms.length) : '', one ? `<ul class="items">${(o.comms || (v.eng ? v.eng.comms : [])).map((c, i, a) => `<li><span>${esc(c)}</span><span class="row"><button type="button" class="mini" data-do="cm-up" data-i="${i}"${i ? '' : ' disabled'} aria-label="Move up">↑</button><button type="button" class="mini" data-do="cm-down" data-i="${i}"${i < a.length - 1 ? '' : ' disabled'} aria-label="Move down">↓</button><button type="button" class="mini" data-do="cm-del" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('') || '<li><span>None</span></li>'}</ul><div class="row"><input type="text" id="pc-new" placeholder="Add a commemoration" style="flex:1"><button type="button" class="mini" data-do="cm-add">Add</button></div><p class="hint">Octave days added by your octaves appear on the calendar on top of this list.</p>` : '<p class="hint">Select one day.</p>');
     h += sec('octaves', 'Octaves', String(E.octaves.length), `<ul class="items">${E.octaves.map(oc => `<li><span>${esc(oc.name)}: ${nice(oc.start)} to ${nice(oc.end)}</span><span class="row"><button type="button" class="mini" data-do="oc-show" data-id="${oc.id}">Show</button><button type="button" class="mini" data-do="oc-del" data-id="${oc.id}">Remove</button></span></li>`).join('') || '<li><span>No octaves added. The engine’s own octaves are already in its days.</span></li>'}</ul>${one ? `<button type="button" class="mini" data-do="oc-add">Begin an octave on ${nice(one)}</button>` : ''}`);
     h += sec('mass', 'Mass', '', one ? `<div class="row"><label class="row" style="font-size:13px"><input type="checkbox" id="pm-gloria"${v.mass.gloria ? ' checked' : ''}> Gloria</label><label class="row" style="font-size:13px"><input type="checkbox" id="pm-credo"${v.mass.credo ? ' checked' : ''}> Credo</label></div><label class="f">Introit<input type="text" value="${esc(v.mass.introit || '')}" disabled></label><label class="f">Preface<input type="text" id="pm-pref" value="${esc(v.mass.preface || '')}"></label><label class="f">From a Common<input type="text" id="pm-common" value="${esc(v.mass.common || '')}"></label><button type="button" data-do="mass-save" hidden></button>` : '<p class="hint">Select one day.</p>');
@@ -1004,6 +1033,7 @@
       const f = fontSel(); f[{ 'pt-head': 'heading', 'pt-body': 'body', 'pt-ui': 'ui' }[t.id]] = t.value; setFonts(f, 'Font changed');
     }
   });
+  $('panel').addEventListener('change', ev => { if (ev.target.name === 'dz') setDesign(ev.target.value) });
   $('panel').addEventListener('input', ev => { if (ev.target.id === 'pa-q') { UI.allq = ev.target.value; const pos = ev.target.selectionStart; renderPanel(); const q = $('pa-q'); q.focus(); q.setSelectionRange(pos, pos) } });
   $('panel').addEventListener('click', ev => {
     const b = ev.target.closest('[data-do]'); if (!b) return;
@@ -1090,6 +1120,7 @@
   $('find').addEventListener('click', () => openPalette(false)); if (/Mac|iPhone|iPad/.test(navigator.platform)) $('find').querySelector('kbd').textContent = '⌘K';
   $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
   $('print').addEventListener('click', () => { const v = UI.view; if (v !== 'grid') { UI.view = 'grid'; render().then(() => { window.print(); UI.view = v; render() }) } else window.print() });
+  Feedback.ink($('panel-in'));
   let tt = null;
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true }, 2600) }
 
