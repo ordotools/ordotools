@@ -1,19 +1,19 @@
 /* Missal theme: a rubricated page from a pre-1955 Roman Missal; red for rubrics, black for text, gilt for ornament */
 :root{
   --vellum:#f7f3ea; --page:#fffdf8; --ink:#1c1814; --ink-2:#6b6255; --hair:#e3d9c6;
-  --rubric:#a3172a; --rubric-soft:#f6e3e3; --gilt:#a8822a;
+  --rubric:#a3172a; --rubric-soft:#f6e3e3; --gilt:#a8822a; --gilt-deep:#7a5c14;
   --lc-white:#fbf8f0; --lc-red:#b3192b; --lc-green:#2f6b3f; --lc-violet:#5b3a86; --lc-rose:#d48aa3; --lc-black:#1a1715; --lc-edge:#cdbfa3;
-  --serif:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --serif:"EB Garamond","EB Garamond Fallback",Garamond,Georgia,"Times New Roman",serif;
   --black:"UnifrakturMaguntia","EB Garamond",Georgia,serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --vellum:#15120f; --page:#1d1915; --ink:#ece5d6; --ink-2:#a69d8c; --hair:#352e25;
-  --rubric:#e46a74; --rubric-soft:#3a1c1f; --gilt:#d4ad55;
+  --rubric:#e46a74; --rubric-soft:#3a1c1f; --gilt:#d4ad55; --gilt-deep:#d4ad55;
   --lc-white:#ece5d6; --lc-red:#d9404f; --lc-green:#58a46c; --lc-violet:#9b7bd0; --lc-rose:#e29bb4; --lc-black:#0b0a09; --lc-edge:#5a5040;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --vellum:#15120f; --page:#1d1915; --ink:#ece5d6; --ink-2:#a69d8c; --hair:#352e25;
-  --rubric:#e46a74; --rubric-soft:#3a1c1f; --gilt:#d4ad55;
+  --rubric:#e46a74; --rubric-soft:#3a1c1f; --gilt:#d4ad55; --gilt-deep:#d4ad55;
   --lc-white:#ece5d6; --lc-red:#d9404f; --lc-green:#58a46c; --lc-violet:#9b7bd0; --lc-rose:#e29bb4; --lc-black:#0b0a09; --lc-edge:#5a5040;
   color-scheme:dark}
 .ihs{flex:none;display:block}

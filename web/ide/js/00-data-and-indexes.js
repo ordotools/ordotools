@@ -39,7 +39,7 @@
   const two=["Dominica I cl (1)","Dominica II cl (8)","Dom. minor / Vig. Epiph (12)","Feria privil. / Vig I cl (3)","Duplex I cl (2,5,6,7)","Duplex II cl (10)","Dies Oct. II ord (4)","Dies Oct. III ord (13)","Duplex majus (11,14)","Duplex minus (15)","Semiduplex (16)","Infra Oct. II ord (9)","Infra Oct. III ord (17)","Infra Oct. communem (18)","Feria major (19)","Dies Oct. simplex (20)","S. Maria in Sabbato (21)"];
   const T=[[0,1,3,1,3,3,3,3,3,3,6,5,8,6,3,3,6],[0,3,3,1,3,6,3,3,3,3,6,8,6,6,3,6,6],[0,3,3,3,3,4,3,3,3,7,4,4,4,0,4,4,4],[0,3,3,3,3,4,3,3,7,4,4,4,4,4,4,4,4],[0,3,3,3,3,4,3,7,4,4,4,4,4,4,4,4,4],[0,3,3,3,3,4,7,4,4,4,4,4,4,4,4,4,4],[0,3,3,7,4,4,4,4,4,4,4,2,2,0,4,4,4],[0,3,2,4,4,4,4,4,4,4,4,4,2,2,0,0,0],[0,7,4,4,4,4,4,4,4,4,0,4,2,0,4,4,4],[4,4,4,4,4,4,4,4,4,4,4,4,2,4,4,4,4]];
   const out={0:"No rule: the incoming (row) feast is returned and the column feast is dropped",1:"Row feast wins outright",2:"Column feast wins outright",3:"Row wins, column commemorated",4:"Column wins, row commemorated",5:"Row wins, column transferred",6:"Column wins, row transferred",7:"Nobility decides, loser commemorated",8:"Nobility decides, loser transferred"};
-  let h='<thead><tr><th></th>';
+  let h='<thead><tr><td></td>';
   for(let c=0;c<17;c++) h+='<th scope="col"><span>'+two[16-c]+'</span></th>';
   h+='</tr></thead><tbody>';
   T.forEach((r,i)=>{h+='<tr><th scope="row">'+rows[i]+'</th>';r.forEach((v,c)=>{h+='<td class="o'+v+'" title="'+rows[i]+' meets '+two[16-c]+': '+out[v]+'">'+v+'</td>'});h+='</tr>'});

@@ -2,6 +2,7 @@
   const tabO=document.getElementById('tab-overview'), ftabsEl=document.getElementById('ftabs'), hint=document.getElementById('tabhint');
   const panO=document.getElementById('panel-overview'), panC=document.getElementById('panel-code'), panP=document.getElementById('panel-pdf');
   let tabs=[], activeIdx=-1, overviewY=0, rendered=null, history=[];
+  let paintFiles=()=>{};   // set by 22-files
   try{ const saved=JSON.parse(store.get('ordo.tabs')||'[]'); tabs=saved.filter(p=>BY.has(p)).map(p=>({p,codeTop:0,docTop:0})) }catch(e){}
   const persist=()=>{store.set('ordo.tabs',JSON.stringify(tabs.map(t=>t.p)));store.set('ordo.active',activeIdx>=0?tabs[activeIdx].p:'')};
 
@@ -15,7 +16,7 @@
     hint.hidden=tabs.length>0;
     tabO.setAttribute('aria-selected',activeIdx===-1); document.getElementById('tab-check').setAttribute('aria-selected',activeIdx===-2); document.getElementById('tab-ref').setAttribute('aria-selected',activeIdx===-3); document.getElementById('tab-pdf').setAttribute('aria-selected',activeIdx===-4); { const tg=document.getElementById('tab-gloss'), pg=document.getElementById('panel-gloss'); if(tg){ tg.setAttribute('aria-selected',activeIdx===-5); pg.hidden=activeIdx!==-5 } } { const tg=document.getElementById('tab-gloss'), pg=document.getElementById('panel-gloss'); if(tg){ tg.setAttribute('aria-selected',activeIdx===-5); pg.hidden=activeIdx!==-5 } const th=document.getElementById('tab-hist'), ph=document.getElementById('panel-hist'); if(th){ th.setAttribute('aria-selected',activeIdx===-6); ph.hidden=activeIdx!==-6 } }
     const a=ftabsEl.children[activeIdx]; if(a) a.scrollIntoView({block:'nearest',inline:'nearest'});
-    persist();
+    persist(); paintFiles();
   }
   function saveScroll(){ if(activeIdx>=0&&tabs[activeIdx]){tabs[activeIdx].codeTop=codeScroll.scrollTop;tabs[activeIdx].docTop=docScroll.scrollTop} }
   function showOverview(){

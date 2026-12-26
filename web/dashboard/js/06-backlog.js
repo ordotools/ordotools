@@ -33,6 +33,6 @@ function method(){
 function saveBar(){
   if (!dirty.length || sheetOpen) return '';
   const server = saver && saver.server, can = !!saver && saver.canEdit !== false;
-  return '<div class="savebar" role="region" aria-label="Unsaved changes"><div class="wrap"><span>' + dirty.length + ' unsaved change' + (dirty.length > 1 ? 's' : '') + (ui.saveMsg ? ' · ' + esc(ui.saveMsg) : (!saver ? '' : !can ? ' · you can view this plan but not save it' : server ? '' : ' · no server: Save downloads state.json to commit')) + '</span>'
+  return '<div class="savebar atl-glass" role="region" aria-label="Unsaved changes"><div class="wrap"><span>' + dirty.length + ' unsaved change' + (dirty.length > 1 ? 's' : '') + (ui.saveMsg ? ' · ' + esc(ui.saveMsg) : (!saver ? '' : !can ? ' · you can view this plan but not save it' : server ? '' : ' · no server: Save downloads state.json to commit')) + '</span>'
    + '<span class="row"><button type="button" class="btn quiet" data-act="discard">Discard</button>' + (can ? '<button type="button" class="btn primary" data-act="save"' + (ui.saving ? ' disabled' : '') + '>' + (ui.saving ? 'Saving…' : server ? 'Save for everyone' : 'Download state.json') + '</button>' : '') + '</span></div></div>';
 }

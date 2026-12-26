@@ -3,6 +3,7 @@ country: australiae
 feasts:
 
 - id: bathpatricii
+  replaces: patricii
   name_translations:
     la: S Patricii EC
     en: St. Patrick, BpC
@@ -20,9 +21,9 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 1
+  - 2
+  - 4
+  - 8
+  - 1
+  - 1

@@ -294,7 +294,8 @@ def run_checks(root, opts=None):
                                 fn(**kwargs)
                                 res["tests"].append({"where": tid, "ok": True, "ms": int((time.time() - t) * 1000)})
                             except BaseException as e:
-                                if type(e).__name__ == "_Skip":
+                                # a test that starts another program (git, for one) cannot run in a browser: skipped, not failed
+                                if type(e).__name__ == "_Skip" or (isinstance(e, OSError) and "does not support processes" in str(e)):
                                     res["tests"].append({"where": tid, "ok": True, "skipped": True})
                                     continue
                                 r = _err(root, "test", tid, e)
@@ -448,6 +449,14 @@ def run_ordo(root, opts=None):
     log = io.StringIO()
     try:
         # 1. the database, rebuilt from data/**/*.yaml by the project's own build_database.py
+        cache = opts.get("db_cache")
+        if not os.path.exists(flag) and cache and os.path.exists(cache):
+            import shutil
+            for ext in ("", "-wal", "-shm"):
+                if os.path.exists(dbp + ext):
+                    os.remove(dbp + ext)
+            shutil.copyfile(cache, dbp)
+            open(flag, "w").write("1")
         if not os.path.exists(flag):
             for ext in ("", "-wal", "-shm"):
                 if os.path.exists(dbp + ext):
@@ -459,6 +468,14 @@ def run_ordo(root, opts=None):
                     bd.build_from_yaml("data")
                 open(flag, "w").write("1")
                 res["db_ms"] = int((time.time() - t) * 1000)
+                if cache:
+                    import sqlite3
+                    os.makedirs(os.path.dirname(cache), exist_ok=True)
+                    src, dst = sqlite3.connect(dbp), sqlite3.connect(cache)
+                    with dst:
+                        src.backup(dst)
+                    src.close()
+                    dst.close()
             except BaseException as e:
                 res["errors"].append(_err(root, "database", "build_database.py", e))
                 return res

@@ -1,0 +1,26 @@
+/* Feedback for controls, shared by the IDE and the builder (DESIGN.md, Motion; .agents/ui-motion.yml: U1, U3, T3, L3).
+   Colours answer at once; a press sinks slightly; a finished action shows a tick in the button itself. */
+:is(.btn, .tgl, .mini, .gh-top, .cp-open, .sync-pill, .backbtn, .ned-btn, .dock, .seg button, .fl-f, .dk-dl):not(:disabled) {
+  transition: transform .14s cubic-bezier(.22,1,.36,1), background-color .12s ease, border-color .12s ease, color .12s ease, opacity .12s ease;
+}
+:is(.btn, .tgl, .mini, .gh-top, .cp-open, .sync-pill, .backbtn, .ned-btn, .dock):not(:disabled):active { transform: scale(.97); transition-duration: .06s; }
+.seg button:not(:disabled):active, .fl-f:active { background-color: color-mix(in srgb, var(--rubric, var(--accent, #a3172a)) 14%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .tgl, .mini):not(:disabled):not(.pri):hover { border-color: color-mix(in srgb, var(--rubric, var(--accent, #a3172a)) 45%, var(--rule, var(--line, #d9ceb8))); }
+  .btn.pri:not(:disabled):hover { background-color: color-mix(in srgb, var(--rubric, var(--accent, #a3172a)) 88%, #000); }
+}
+button, a.btn, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* the tick: the label fades out under it, and keeps its width and its name for screen readers */
+.fb-done { position: relative; }
+.fb-done > .fb-tick { position: absolute; inset: 0; display: grid; place-items: center; color: var(--lc-green, #2f6b3f); background: var(--page, var(--surface, #fffdf8)); border-radius: inherit; }
+.fb-done > .fb-tick svg { width: 15px; height: 15px; }
+
+/* the mark under the chosen tab slides from the last one (feedback.js moves it) */
+.fb-ink { position: relative; }
+.fb-ink > .fb-bar, .fb-inkhost > .fb-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--rubric, var(--accent, #a3172a)); transform-origin: 0 50%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .tgl, .mini, .gh-top, .cp-open, .sync-pill, .backbtn, .ned-btn, .dock, .seg button, .fl-f, .dk-dl) { transition: none; }
+  :is(.btn, .tgl, .mini, .gh-top, .cp-open, .sync-pill, .backbtn, .ned-btn, .dock):active { transform: none !important; }
+}
+@media print { .fb-tick { display: none !important; } }

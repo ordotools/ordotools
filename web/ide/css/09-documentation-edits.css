@@ -20,13 +20,13 @@
 .ned input[type=text],.ned input[type=search],.ned textarea{font:inherit;font-size:.86rem;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;width:100%;min-width:0}
 .ned textarea{resize:vertical;line-height:1.5}
 .ned .small{font-weight:400}
-.ned .small code{font-family:var(--mono);font-size:.74rem}
+.ned .small code{font-family:var(--mono);font-size:.8rem}
 .ned .row{display:flex;flex-wrap:wrap;gap:6px}
 .ned button{font:inherit;font-size:.78rem;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--fg);cursor:pointer}
 .ned button.pri{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
 .ned button.danger{color:var(--red)}
 .ntb{display:flex;flex-wrap:wrap;gap:4px}
-.ntb button{font-size:.74rem;padding:2px 8px;font-weight:400}
+.ntb button{font-size:.8rem;padding:2px 8px;font-weight:400}
 .ntb button code{font-family:var(--mono);font-size:.72rem}
 .ntb [data-pick][aria-expanded="true"]{background:var(--band);border-color:var(--accent)}
 .picker{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--rule));border-radius:4px;background:var(--surface);padding:8px;display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto}

@@ -117,13 +117,13 @@
       viewMap=makeViewMap(p);
       gut.textContent=Array.from({length:Math.max(viewMap.lines,1)},(_,k)=>k+1).join('\n');
       let html; try{ html=window.hljs?hljs.highlight(viewMap.text,{language:'python',ignoreIllegals:true}).value:esc(viewMap.text) }catch(e){ html=esc(viewMap.text) }
-      srcCode.innerHTML=html;
+      srcShown=''; srcCode.style.minWidth=''; srcCode.innerHTML=html;
       viewMap.changes.forEach(c=>{ const d=document.createElement('div'); d.className='mk solid '+c.src; d.style.top=(PAD+(c.d-1)*LH)+'px'; d.style.height=LH+'px'; mk.appendChild(d) });
       $('draft-banner').textContent='Draft view \u00b7 '+viewMap.draft.applied.length+' applied change'+(viewMap.draft.applied.length===1?'':'s')+(viewMap.draft.clashes.length?' \u00b7 '+viewMap.draft.clashes.length+' skipped (overlap)':'')+' \u00b7 line numbers are the draft\u2019s; notes follow the original.';
     } else {
       viewMap=null;
       gut.textContent=Array.from({length:Math.max(f.lines,1)},(_,k)=>k+1).join('\n');
-      srcCode.innerHTML=f.lines?highlighted(f):'';
+      paintSrc(f);
       Store.forFile(p).filter(d=>d.status!=='dismissed').forEach(d=>{
         const s=isWhole(d)?1:d.start, e=isWhole(d)?Math.max(1,f.lines):Math.max(d.start,d.end||d.start);
         const m=document.createElement('div'); m.className='mk '+(d.source==='claude'?'claude':'self')+(d.status==='applied'?' solid':'');

@@ -14,6 +14,8 @@
   const ghWho=id=>!id?'Someone':id===GH.uid?'you':(GH.names[id]||'an editor');
   const NO_SERVER='Syncing and pushing are done by the page’s server (python3 web/server/server.py). This copy of the page is not served by it.';
   async function ghName(id){ if(!id||id===GH.uid||id in GH.names||!GH.user) return; GH.names[id]=''; try{ const ps=await GH.user.profiles([id]); GH.names[id]=(ps[id]&&ps[id].name)||'' }catch(e){} ghPaint() }
+  // L2: the job's real steps, as the server reports them, done ones ticked
+  const stepList=(r)=>{ const done=(r&&r.steps)||[], now=r&&r.step; if(!done.length&&!now) return ''; return '<ol class="steps-live">'+done.map(t=>'<li class="done"><i aria-hidden="true"></i>'+esc(t)+'</li>').join('')+(now?'<li class="now"><i aria-hidden="true"></i>'+esc(now)+'</li>':'')+'</ol>' };
   function ghPaint(){
     const box=$('gh-sync'), btn=$('gh-btn'), top=$('gh-top'); if(!box) return;
     const st=GH.state||{}, open=ghOpen(), r=GH.req||{}, cur=st.short||ghShort(st.commit)||COMMIT;
@@ -25,6 +27,7 @@
     if(GH.msg) note='<span class="gh-msg'+(GH.bad?' bad':'')+'">'+GH.msg+'</span>';
     else if(running) note='<span class="gh-msg">Sync running'+(r.by&&r.by!==GH.uid?' (asked for by '+esc(r.by_name||ghWho(r.by))+')':'')+': checking GitHub for new commits. This usually takes a minute or two; the page updates when it is done.</span>';
     else if(r.status==='failed'&&r.at>ghLast()) note='<span class="gh-msg bad">The last sync failed: '+esc(r.error||'unknown error')+'</span>';
+    if(running&&!GH.msg) note+=stepList(r);
     box.innerHTML='<span class="gh-line"><i aria-hidden="true" class="'+(running?'busy':'')+'"></i>'+line+'</span>'+note;
     const cannot=!GH.server||GH.editor===false;
     [btn,top].forEach(b=>{ if(!b) return; b.disabled=running||cannot; b.classList.toggle('busy',running); const sp=b.querySelector('span'); if(sp) sp.textContent=running?'Syncing…':'Sync with GitHub';
@@ -83,7 +86,7 @@
     const ok=s.status==='pushed'||s.status==='pr_opened'||s.status==='branch_pushed', bad=s.status==='blocked'||s.status==='failed';
     const head={pushed:'Pushed to master',pr_opened:'Pull request opened',branch_pushed:'Branch pushed',ready:'Checked, not pushed',blocked:'Not pushed',failed:'Push failed'}[s.status]||s.status;
     const link=s.pr_url?'<a href="'+esc(s.pr_url)+'" target="_blank" rel="noopener">Pull request #'+esc(String(s.pr_number||''))+' ↗</a>':s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">Commit '+esc(s.short||'')+' ↗</a>':s.compare_url?'<a href="'+esc(s.compare_url)+'" target="_blank" rel="noopener">Open the pull request on GitHub ↗</a>':'';
-    const tbl=(s.before||s.after)?'<table><tr><th></th><th>GitHub master</th><th>With the change</th></tr><tr><td>Reference days matched</td><td>'+puAcc(s.before)+'</td><td>'+puAcc(s.after)+'</td></tr><tr><td>Years 1900–2100 complete</td><td>'+puYears(s.before)+'</td><td>'+puYears(s.after)+'</td></tr></table>':'';
+    const tbl=(s.before||s.after)?'<table><tr><td></td><th>GitHub master</th><th>With the change</th></tr><tr><td>Reference days matched</td><td>'+puAcc(s.before)+'</td><td>'+puAcc(s.after)+'</td></tr><tr><td>Years 1900–2100 complete</td><td>'+puYears(s.before)+'</td><td>'+puYears(s.after)+'</td></tr></table>':'';
     return '<div class="pu-res '+(ok?'ok':bad?'bad':'')+'"><span><b>'+esc(head)+'</b>'+(s.finished_at?' · '+hsAgo(ghT(s.finished_at)):'')+(s.by_name?' · asked for by '+esc(s.by_name):'')+'</span><span>'+esc(s.reason||'')+'</span>'+tbl+(link?'<span>'+link+'</span>':'')+'</div>';
   }
   function puPaint(){
@@ -104,7 +107,7 @@
     let line='';
     if(PU.msg) line='<p class="gh-msg'+(PU.bad?' bad':'')+'">'+PU.msg+'</p>';
     else if(!GH.server) line='<p class="gh-msg">'+NO_SERVER+' Use “Copy patch for git apply” above to push by hand.</p>';
-    else if(run) line='<p class="gh-msg">Pushing'+(PU.req.by_name?' (asked for by '+esc(PU.req.by_name)+')':'')+': applying the drafts to GitHub’s latest code and rebuilding the calendar with and without them. This takes a few minutes.</p>';
+    else if(run) line=stepList(PU.req)+'<p class="gh-msg">Pushing'+(PU.req.by_name?' (asked for by '+esc(PU.req.by_name)+')':'')+': applying the drafts to GitHub’s latest code and rebuilding the calendar with and without them. This takes a few minutes.</p>';
     else if(pend) line='<p class="gh-msg">Push requested '+hsAgo(PU.req.at)+'; the server is starting it.</p>';
     else if(PU.req&&PU.req.status==='failed'&&(!PU.state||PU.state.at!==PU.req.at)) line='<p class="gh-msg bad">The push could not start: '+esc(PU.req.error||'unknown error')+'</p>';
     st.innerHTML=line+puResult();

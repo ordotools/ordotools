@@ -5,9 +5,7 @@
      compile. It uses the database built from data/*.yaml.
      ===================================================================== */
   const CK={ cache:new Map(), busy:false, queued:null, shown:null, problem:null, sig:null };
-  const ckHash=s=>{ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return (h>>>0).toString(36) };
   function ckTreeKey(files){ return ckHash(Object.keys(files).sort().map(k=>k+'\u0000'+files[k]).join('\u0001')) }
-  const ckDataKey=files=>ckHash(Object.keys(files).filter(k=>/^data\//.test(k)||k==='build_database.py'||k==='ordotools/tools/db.py').sort().map(k=>k+'\u0000'+files[k]).join('\u0001'));
   function ckOptions(cf){
     const chosen=[...$('ck-dio').querySelectorAll('input:checked')].map(i=>i.value);
     return {year:+$('ck-year').value||new Date().getFullYear(),dioceses:chosen.length?chosen:['roman'],lang:$('ck-lang').value,tests:$('ck-tests').checked,files:cf.filter(p=>p.endsWith('.py')),rebuild_db:true};
@@ -15,9 +13,9 @@
   const ckOptKey=o=>[o.year,o.dioceses.join(','),o.lang,o.tests?1:0].join('|');
   function ckPlan(){
     const cf=changedFiles(), opts=ckOptions(cf), base=baseTree();
-    const trees=[{name:'base',label:'original',files:base,dataKey:ckDataKey(base)}];
-    if(cf.length){ const dt=Object.assign({},base); cf.forEach(p=>dt[p]=draftText(p)); trees.push({name:'draft',label:'drafted',files:dt,dataKey:ckDataKey(dt)}) }
-    const key='c2|'+trees.map(t=>ckTreeKey(t.files)).join('+')+'|'+ckOptKey(opts)+'|'+opts.files.join(',');
+    const trees=[{name:'base',label:'original',files:base,key:ckTreeKey(base),dataKey:ckDataKey(base)}];
+    if(cf.length){ const dt=Object.assign({},base); cf.forEach(p=>dt[p]=draftText(p)); trees.push({name:'draft',label:'drafted',files:dt,key:ckTreeKey(dt),dataKey:ckDataKey(dt)}) }
+    const key='c3|'+trees.map(t=>t.key).join('+')+'|'+ckOptKey(opts)+'|'+opts.files.join(',');
     return {cf,opts,trees,key};
   }
   const ckId=k=>'k'+ckHash(k)+'_'+k.length;
@@ -41,6 +39,9 @@
     p.list&&p.list.forEach(x=>probIndex.set(x.key,x));
   }
   function ckAccept(k,r,optKey){ CK.cache.set(k,r); CK.shown=r; CK.problem=null; ckGoodPut(optKey,k) }
+  /* the real steps, as Python reports them (motion catalogue L2) */
+  function ckSteps(){ const s=CK.steps, el=$('ck-steps'); $('ck-run').setAttribute('aria-busy',String(!!s)); el.innerHTML=s&&s.length?'<ol class="steps-live">'+s.map((x,i)=>i<s.length-1?'<li class="done"><i aria-hidden="true"></i>'+esc(x)+'</li>':'<li class="now"><i aria-hidden="true"></i>'+esc(x)+'</li>').join('')+'</ol>':'' }
+  function ckStep(x){ if(CK.steps&&CK.steps[CK.steps.length-1]!==x){ CK.steps.push(x); ckSteps() } }
   async function ckRun(force,quiet){
     const plan=ckPlan(), ok=ckOptKey(plan.opts);
     if(!force){
@@ -51,10 +52,11 @@
     if(CK.busy){ CK.queued={force,quiet}; return }
     CK.busy=true; if(!CK.shown) CK.shown=ckGoodGet(ok); $('ck-run').disabled=true; $('ck-out').setAttribute('aria-busy','true'); ckPaint();
     if(!quiet) $('ck-status').textContent=pyInfo?'Running\u2026':'Starting Python (about 16 MB on the first run)\u2026';
+    CK.steps=[]; ckSteps(); if(force) plan.trees.forEach(x=>{ x.fresh=true });   // Run check really runs it
     const t=performance.now();
     try{
-      const m=await call({cmd:'check',trees:plan.trees,opts:plan.opts},pyInfo?90000:180000);
-      pyInfo=m.info; const r={out:m.out,opts:plan.opts,cf:plan.cf,ms:Math.round(performance.now()-t),at:Date.now(),info:m.info};
+      const m=await pyCall({cmd:'check',trees:plan.trees,opts:plan.opts},90000,ckStep);
+      const r={out:m.out,opts:plan.opts,cf:plan.cf,ms:Math.round(performance.now()-t),at:Date.now(),info:m.info};
       const D=m.out.draft, o=plan.opts, lbl=o.year+' \u00b7 '+o.dioceses.join(', ')+' \u00b7 '+hsCodeDesc(plan.cf), ref={year:o.year,cf:plan.cf};
       if(D&&(D.syntax||[]).length){ CK.problem={kind:'syntax',list:D.syntax.map(x=>Object.assign({cat:'Syntax',frames:[{p:x.p,line:x.line,fn:'<syntax>',src:x.src}]},x,{key:x.key||('syntax|'+x.p+'|'+x.msg)}))};
         HS.logRun('check','held',plan.key,lbl,'Not run: the changed code does not compile.\n\n'+D.syntax.map(x=>hsErrText(Object.assign({frames:[{p:x.p,line:x.line,fn:'',src:x.src}]},x))).join('\n\n')+'\n\nThe last results that compiled stay on screen.',ref) }
@@ -62,7 +64,7 @@
         const sum=(t,R)=>{ const P=problems(R); return t+': '+(R.runs||[]).map(x=>x.where.replace('LiturgicalCalendar','Calendar').replace('.build()','')+' '+(x.ok?x.days+' days':(x.type||'failed'))).join(', ')+' \u00b7 tests '+(R.tests||[]).filter(x=>x.ok).length+'/'+(R.tests||[]).length+' pass \u00b7 '+P.length+' problem'+(P.length===1?'':'s')+(P.length?'\n'+P.slice(0,6).map(x=>'  - '+x.cat+': '+(x.type||'')+' '+(x.msg||'')+(x.p?' ('+x.p+(x.line?':'+x.line:'')+')':'')).join('\n'):'') };
         HS.logRun('check','succeeded',plan.key,lbl,sum('Original',m.out.base)+(D?'\n\n'+sum('With the drafts',D):''),ref) }
     }catch(err){ CK.problem={kind:'fail',msg:err.message||String(err)}; HS.logRun('check','failed',ckPlan().key,ckOptions(changedFiles()).year+' \u00b7 '+hsCodeDesc(changedFiles()),err.message||String(err),{cf:changedFiles()}) }
-    CK.busy=false; $('ck-run').disabled=false; $('ck-out').removeAttribute('aria-busy'); ckPaint();
+    CK.busy=false; CK.steps=null; ckSteps(); $('ck-run').disabled=false; $('ck-out').removeAttribute('aria-busy'); ckPaint();
     if(CK.queued){ const q=CK.queued; CK.queued=null; ckRun(q.force,q.quiet) }
   }
   /* the button runs it again on demand; changing an option runs it for the new settings */

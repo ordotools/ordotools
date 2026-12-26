@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ordotools Architecture Map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=UnifrakturMaguntia&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap">
+<link rel="stylesheet" href="../shared/font-fallbacks.css">
+<link rel="stylesheet" href="../shared/atelier.css">
 <link rel="stylesheet" href="css/00-base.css">
 <link rel="stylesheet" href="css/01-layout.css">
 <link rel="stylesheet" href="css/02-pipeline.css">
@@ -42,10 +44,15 @@
 <link rel="stylesheet" href="css/31-ordo.css">
 <link rel="stylesheet" href="css/32-check-subtabs-and-ordo.css">
 <link rel="stylesheet" href="css/33-doc-emblems.css">
+<link rel="stylesheet" href="../shared/palette.css">
+<link rel="stylesheet" href="css/34-command-palette.css">
+<link rel="stylesheet" href="css/35-polish.css">
+<link rel="stylesheet" href="css/36-files.css">
+<link rel="stylesheet" href="../shared/feedback.css">
 </head>
 <body>
-<nav class="topbar" aria-label="Open views"><div class="topbar-in">
-  <span class="brand"><span class="x" aria-hidden="true">&#x2720;</span>Ordotools</span>
+<nav class="topbar atl-glass" aria-label="Open views" data-atl-unveil=".brand, .tab, .ftab, #cp-open, #who"><div class="topbar-in">
+  <h1 class="sr-only">Ordotools Master IDE</h1><span class="brand"><span class="x" aria-hidden="true">&#x2720;</span>Ordotools</span>
   <div class="tabstrip" role="tablist" aria-label="Views" id="tabstrip">
     <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Structure</button>
     <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false">Reference</button>
@@ -54,26 +61,28 @@
     <button class="tab" role="tab" id="tab-gloss" aria-controls="panel-gloss" aria-selected="false" title="What each status and designation means">Glossary</button>
     <button class="tab" role="tab" id="tab-hist" aria-controls="panel-hist" aria-selected="false" title="Every change anyone has made, newest first">History <span class="n"></span></button>
     <div class="ftabs" id="ftabs"></div>
-    <span class="tabhint" id="tabhint">Files you open appear here</span>
   </div>
+  <button type="button" class="tabhint" id="tabhint">Browse files</button>
+  <button type="button" class="cp-open" id="cp-open" aria-label="Go to a file, function, note or command (Ctrl+K or Cmd+K)"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Go to…</span><kbd>Ctrl+K</kbd></button>
   <button type="button" class="sync-pill" id="sync-pill" aria-label="Sync status: open the history of changes"><i aria-hidden="true"></i><span>Connecting</span></button>
   <button type="button" class="gh-top" id="gh-top" aria-label="Sync with GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg><span>Sync with GitHub</span></button>
   <button type="button" class="gh-top pu-top" id="pu-top" aria-label="Push drafts to GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3"/><path d="M4 7l4-4 4 4"/></svg><span>Push</span><b class="n" id="pu-top-n"></b></button>
+  <button type="button" class="who" id="who"><span class="who-n">&nbsp;</span><span class="who-m">&nbsp;</span></button>
 </div></nav>
-<main id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+<section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
 <div class="wrap">
 <header class="tp">
   <div class="ribbons" aria-hidden="true"><i style="--rb:var(--lc-white);--h:64px"></i><i style="--rb:var(--lc-red);--h:88px"></i><i style="--rb:var(--lc-green);--h:74px"></i><i style="--rb:var(--lc-violet);--h:96px"></i><i style="--rb:var(--lc-black);--h:58px"></i></div>
   <div class="tp-head"><svg class="ihs" viewBox="0 0 120 120" width="92" height="92" aria-hidden="true"><g stroke="var(--gilt)" stroke-width="1.6" stroke-linecap="round"><line x1="90.0" y1="60.0" x2="116.0" y2="60.0"/><line x1="89.5" y1="65.2" x2="106.3" y2="68.2"/><line x1="88.2" y1="70.3" x2="112.6" y2="79.2"/><line x1="86.0" y1="75.0" x2="100.7" y2="83.5"/><line x1="83.0" y1="79.3" x2="102.9" y2="96.0"/><line x1="79.3" y1="83.0" x2="90.2" y2="96.0"/><line x1="75.0" y1="86.0" x2="88.0" y2="108.5"/><line x1="70.3" y1="88.2" x2="76.1" y2="104.2"/><line x1="65.2" y1="89.5" x2="69.7" y2="115.1"/><line x1="60.0" y1="90.0" x2="60.0" y2="107.0"/><line x1="54.8" y1="89.5" x2="50.3" y2="115.1"/><line x1="49.7" y1="88.2" x2="43.9" y2="104.2"/><line x1="45.0" y1="86.0" x2="32.0" y2="108.5"/><line x1="40.7" y1="83.0" x2="29.8" y2="96.0"/><line x1="37.0" y1="79.3" x2="17.1" y2="96.0"/><line x1="34.0" y1="75.0" x2="19.3" y2="83.5"/><line x1="31.8" y1="70.3" x2="7.4" y2="79.2"/><line x1="30.5" y1="65.2" x2="13.7" y2="68.2"/><line x1="30.0" y1="60.0" x2="4.0" y2="60.0"/><line x1="30.5" y1="54.8" x2="13.7" y2="51.8"/><line x1="31.8" y1="49.7" x2="7.4" y2="40.8"/><line x1="34.0" y1="45.0" x2="19.3" y2="36.5"/><line x1="37.0" y1="40.7" x2="17.1" y2="24.0"/><line x1="40.7" y1="37.0" x2="29.8" y2="24.0"/><line x1="45.0" y1="34.0" x2="32.0" y2="11.5"/><line x1="49.7" y1="31.8" x2="43.9" y2="15.8"/><line x1="54.8" y1="30.5" x2="50.3" y2="4.9"/><line x1="60.0" y1="30.0" x2="60.0" y2="13.0"/><line x1="65.2" y1="30.5" x2="69.7" y2="4.9"/><line x1="70.3" y1="31.8" x2="76.1" y2="15.8"/><line x1="75.0" y1="34.0" x2="88.0" y2="11.5"/><line x1="79.3" y1="37.0" x2="90.2" y2="24.0"/><line x1="83.0" y1="40.7" x2="102.9" y2="24.0"/><line x1="86.0" y1="45.0" x2="100.7" y2="36.5"/><line x1="88.2" y1="49.7" x2="112.6" y2="40.8"/><line x1="89.5" y1="54.8" x2="106.3" y2="51.8"/></g><circle cx="60" cy="60" r="27" fill="var(--surface)" stroke="var(--gilt)" stroke-width="1.2"/><path d="M60 32v13M54.5 37.5h11" stroke="var(--rubric)" stroke-width="2.4" stroke-linecap="square" fill="none"/><text x="60" y="70" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-weight="600" font-size="25" letter-spacing="1" fill="var(--rubric)">IHS</text><g fill="var(--fg)"><path d="M52 76l3 9 1.4-.4-1.6-8.6z"/><path d="M60 76v10h1.4V76z"/><path d="M68 76l-3 9-1.4-.4 1.6-8.6z"/></g></svg><div class="tp-title">
-  <span class="eyebrow">ordotools · v0.0.46 · Python</span>
+  <span class="eyebrow">ordotools · v0.0.48 · Python</span>
   <h1><span class="rub">Ordotools</span> Architecture Map</h1></div></div>
   <p class="lede">How the traditional Catholic Ordo generator is put together: the layers, the call graph behind <code>LiturgicalCalendar.build()</code>, the precedence rules that decide each day, the data model, and where the code no longer lines up.</p>
   <div class="colores" aria-label="Liturgical colours of the Roman Missal"><span class="colores-l">Colores liturgici</span><span class="col"><i style="background:var(--lc-white)"></i>Albus</span><span class="col"><i style="background:var(--lc-red)"></i>Ruber</span><span class="col"><i style="background:var(--lc-green)"></i>Viridis</span><span class="col"><i style="background:var(--lc-violet)"></i>Violaceus</span><span class="col"><i style="background:var(--lc-rose)"></i>Rosaceus</span><span class="col"><i style="background:var(--lc-black)"></i>Niger</span></div>
   <div class="facts">
-    <span><b data-stat="files">158</b> files in the repository</span>
+    <span><b data-stat="files">214</b> files in the repository</span>
     <span><b>10</b> modules on the runtime path</span>
     <span><b>5</b> live SQLite tables</span>
-    <span><b data-stat="feasts">1,053</b> feasts in the DB (<span data-stat="feastsplit">745 temporal · 15 oration rows · 293 sanctoral</span>)</span>
+    <span><b data-stat="feasts">1,061</b> feasts in the DB (<span data-stat="feastsplit">751 temporal · 15 oration rows · 295 sanctoral</span>)</span>
     <span><b>23</b> numeric rank classes</span>
   </div>
 </header>
@@ -83,7 +92,7 @@
   <h2>Layered architecture</h2>
   <p>The runtime is a short stack: a single entry class, a handful of rubric modules, two repositories and one SQLite file. Everything else either produces that SQLite file at build time or belongs to an earlier design that the database has moved past.</p>
   <div class="scroll">
-  <svg viewBox="0 0 1080 700" role="img" aria-label="Layer diagram of ordotools">
+  <svg viewBox="0 0 1080 700" role="group" aria-label="Layer diagram of ordotools: each box opens its code">
     <defs>
       <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg)"/></marker>
       <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"/></marker>
@@ -160,7 +169,7 @@
     <text x="32" y="494" font-size="12.5" font-weight="600" fill="var(--fg)">db.py</text>
     <text x="32" y="514" font-size="10.5" fill="var(--muted)">get_connection() → init_db()</text>
     <text x="252" y="494" font-size="12.5" font-weight="600" fill="var(--fg)">ordotools/ordotools.sqlite3</text>
-    <text x="252" y="514" font-size="10.5" fill="var(--muted)" data-stat="svgdb">feasts 1053 · translations 1668 · feast_date_assignments 293 · dioceses 9 · countries 2</text>
+    <text x="252" y="514" font-size="10.5" fill="var(--muted)" data-stat="svgdb">feasts 1061 · translations 1699 · feast_date_assignments 295 · dioceses 9 · countries 2</text>
     <g stroke="var(--fg)" stroke-width="1.4" marker-end="url(#ah)">
       <line x1="120" y1="420" x2="120" y2="468"/><line x1="370" y1="420" x2="370" y2="468"/>
       <line x1="220" y1="500" x2="238" y2="500"/>
@@ -214,7 +223,7 @@
 
 </div>
 
-</main>
+</section>
 <section id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
 <div class="refbar"><div class="subtabs-ref" role="tablist" aria-label="Reference sections" id="ref-subtabs"><button type="button" role="tab" id="st-pipeline" data-sec="pipeline" aria-controls="pipeline" aria-selected="false" tabindex="-1">Build steps <span class="n"></span></button><button type="button" role="tab" id="st-precedence" data-sec="precedence" aria-controls="precedence" aria-selected="false" tabindex="-1">Occurrence table <span class="n"></span></button><button type="button" role="tab" id="st-model" data-sec="model" aria-controls="model" aria-selected="false" tabindex="-1">Data model <span class="n"></span></button><button type="button" role="tab" id="st-findings" data-sec="findings" aria-controls="findings" aria-selected="false" tabindex="-1">Integrity <span class="n"></span></button><button type="button" role="tab" id="st-routes" data-sec="routes" aria-controls="routes" aria-selected="false" tabindex="-1">Call routes <span class="n"></span></button><button type="button" role="tab" id="st-modules" data-sec="modules" aria-controls="modules" aria-selected="false" tabindex="-1">Modules <span class="n"></span></button></div></div>
 <div class="wrap refwrap">
@@ -249,13 +258,13 @@
       <h3>Live SQLite schema (<code>db.py</code>)</h3>
       <table class="kv">
         <tr><td>feasts</td><td>id, rank_numeric, rank_verbose, colour, office_type, mass / alt_mass JSON, nobility JSON, commemorations JSON</td><td class="n" data-stat="feasts">1,053</td></tr>
-        <tr><td>translations</td><td>feast_id, language_code, translation, feast_type</td><td class="n" data-stat="translations">1,668</td></tr>
-        <tr><td>feast_date_assignments</td><td>diocese_id, feast_id, month, day</td><td class="n" data-stat="feast_date_assignments">293</td></tr>
+        <tr><td>translations</td><td>feast_id, language_code, translation, feast_type</td><td class="n" data-stat="translations">1,699</td></tr>
+        <tr><td>feast_date_assignments</td><td>diocese_id, feast_id, month, day</td><td class="n" data-stat="feast_date_assignments">295</td></tr>
         <tr><td>dioceses</td><td>country_id, name_english (the resolution key), name_latin, code</td><td class="n" data-stat="dioceses">9</td></tr>
         <tr><td>countries</td><td>name_english, name_latin, code</td><td class="n" data-stat="countries">2</td></tr>
         <tr><td>sanctoral_feasts_new</td><td>left over from an earlier layout; nothing reads it</td><td class="n">0</td></tr>
       </table>
-      <p class="foot" data-stat="dbfoot">Row counts are from the tracked <code>ordotools.sqlite3</code> at commit <code>ea118c2</code>. Date assignments per calendar: Roman 266, D. Rhendonensis 21, D. Rockhamptonen 1, D. Maitlanden 1, D. Lismoren 1, D. Bathursten 1, Australiae 1, Ad Melbournensis 1. The feasts table also holds 15 oration rows (<code>999xx</code>) with every field but the name blank.</p>
+      <p class="foot" data-stat="dbfoot">Row counts are from the tracked <code>ordotools.sqlite3</code> at commit <code>b180c85</code>. Date assignments per calendar: Roman 268, D. Rhendonensis 21, D. Rockhamptonen 1, D. Maitlanden 1, D. Lismoren 1, D. Bathursten 1, Australiae 1, Ad Melbournensis 1. The feasts table also holds 15 oration rows (<code>999xx</code>) with every field but the name blank.</p>
     </div>
     <div>
       <h3>Identifier conventions</h3>
@@ -319,6 +328,7 @@
     <span class="cv-sub" id="cv-sub"></span>
     <span class="sp"></span>
     <div class="seg" id="view-seg" role="group" aria-label="Code view" hidden><button type="button" data-view="orig" aria-pressed="true">Original</button><button type="button" data-view="draft" aria-pressed="false">Draft</button></div>
+    <button type="button" class="tgl" id="tg-files" aria-pressed="false" aria-controls="cv-files">Files</button>
     <button type="button" class="tgl" id="tg-docs" aria-pressed="true">Docs</button>
     <button type="button" class="tgl" id="tg-drafts" aria-pressed="false">Drafts <span class="n"></span></button>
     <label for="cv-pick" class="cv-sub">Open in new tab</label>
@@ -326,6 +336,11 @@
   </div>
   <div class="draft-banner" id="draft-banner" hidden></div>
   <div class="upd-banner" id="upd-banner" hidden></div>
+  <div class="cv-work" id="cv-work">
+  <nav class="cv-files" id="cv-files" aria-label="Files in the repository" hidden>
+    <input type="search" id="fl-q" placeholder="Filter files" aria-label="Filter files" autocomplete="off" spellcheck="false">
+    <div class="fl-list" id="fl-list"></div>
+  </nav>
   <div class="split" id="split">
     <div class="code-scroll" id="code-scroll" tabindex="0" aria-label="Source code">
       <div class="code-inner" id="code-inner">
@@ -395,6 +410,7 @@
       <div class="sglist"><p class="store-note" id="store-note">Saved in this browser until shared storage connects.</p><div id="sg-list" class="sglist" style="padding:0"></div><div id="sg-dismissed"></div></div>
     </aside>
   </div>
+  </div>
 </section>
 <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
 <div class="ck-subtabs" role="tablist" aria-label="Check views" id="ck-subtabs"><button type="button" role="tab" id="cks-check" aria-controls="ck-pane-check" aria-selected="true">Pre-push check</button><button type="button" role="tab" id="cks-ordo" aria-controls="ck-pane-ordo" aria-selected="false" tabindex="-1">Ordo</button></div>
@@ -428,6 +444,7 @@
   <p class="od-src ck-live" id="ck-live"></p>
   <p id="ck-status" aria-live="polite">The check is prepared in the background when the page opens and runs again by itself whenever the applied code changes.</p>
   <div id="ck-hold"></div>
+  <div id="ck-steps"></div>
   <div id="ck-out" aria-live="polite"></div>
 </div>
 <div id="ck-pane-ordo" role="tabpanel" aria-labelledby="cks-ordo" hidden>
@@ -448,7 +465,7 @@
     <ol class="od-month" id="od-month" aria-label="Calendar"></ol>
     <p class="od-status" id="od-status" role="status" aria-live="polite"></p>
     <details class="od-out" id="od-outbox"><summary>What <code>run.py</code> printed</summary><pre id="od-out"></pre></details>
-    <dialog id="od-dialog" aria-labelledby="od-dtitle"><div class="od-sheet"><form method="dialog"><button class="od-close" aria-label="Close">&times;</button></form><p class="od-ddate" id="od-ddate"></p><h2 id="od-dtitle"></h2><dl id="od-dbody"></dl></div></dialog>
+    <dialog id="od-dialog" class="atl-glass atl-thick" aria-labelledby="od-dtitle"><div class="od-sheet"><form method="dialog"><button class="od-close" aria-label="Close">&times;</button></form><p class="od-ddate" id="od-ddate"></p><h2 id="od-dtitle"></h2><dl id="od-dbody"></dl></div></dialog>
   </div>
 </div>
 </section>
@@ -539,10 +556,13 @@
   </div>
 </section>
 
-<div class="modpop" id="modpop" role="tooltip" hidden></div>
+<div class="modpop atl-glass atl-thin" id="modpop" role="tooltip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="../shared/atelier.js"></script>
+<script src="../shared/feedback.js"></script>
 <script src="../shared/runtime.js"></script>
+<script src="../shared/palette.js"></script>
 <script src="../shared/boot.js" data-manifest="js/manifest.json"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+/* Metric-matched fallbacks for the DESIGN.md web fonts, so text does not move when they arrive
+   (fix-layout-shift). Measured with fontTools: average advance of a sample line and the hhea
+   ascent and descent of EB Garamond 400 against Times New Roman, and IBM Plex Sans 400 against Arial. */
+@font-face { font-family: "EB Garamond Fallback"; src: local("Times New Roman"), local("Times"), local("Liberation Serif"); size-adjust: 95.09%; ascent-override: 105.9%; descent-override: 31.34%; line-gap-override: 0%; }
+@font-face { font-family: "IBM Plex Sans Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 101.74%; ascent-override: 100.75%; descent-override: 27.03%; line-gap-override: 0%; }

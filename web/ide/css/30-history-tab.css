@@ -64,7 +64,7 @@
 .hs-tag{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:3px;white-space:nowrap;align-self:center}
 .hs-tag.ok{background:color-mix(in srgb,var(--lc-green) 14%,transparent);color:var(--lc-green)}
 .hs-tag.bad{background:color-mix(in srgb,var(--lc-red) 12%,transparent);color:var(--lc-red)}
-.hs-tag.held{background:color-mix(in srgb,var(--gilt) 16%,transparent);color:var(--gilt)}
+.hs-tag.held{background:color-mix(in srgb,var(--gilt) 16%,transparent);color:var(--gilt-deep)}
 .hs-r{grid-template-columns:72px 130px minmax(0,1fr) auto auto}
 .hs-run{margin:8px 0 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:4px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
 @media (max-width:760px){.hs-r{grid-template-columns:auto minmax(0,1fr)}}

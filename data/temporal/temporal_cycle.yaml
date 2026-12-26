@@ -7,7 +7,7 @@ feasts:
     en: Circumcision
   date: 00-00
   rank_verbose: d II cl
-  rank_numeric: 3
+  rank_numeric: 10  # TAB.duplicia-ii-classis-primaria; see occurrence.md
   color: white
   office_type: festiva
   mass_properties:
@@ -16,12 +16,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: 8_Stephen
@@ -39,12 +39,12 @@ feasts:
     credo: false
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 5
+  - 7
+  - 1
   - 0
 
 - id: 8_John
@@ -62,12 +62,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 5
+  - 5
+  - 1
   - 0
 
 - id: 8_Innocents
@@ -85,12 +85,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 5
+  - 7
+  - 1
   - 0
 
 - id: 8_Innocents_Vig_Epiph
@@ -109,12 +109,12 @@ feasts:
     preface: Communis
   commemorations: 
     - id: V_Epiphany
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 6
+  - 2
+  - 5
+  - 7
+  - 1
   - 0
 
 - id: SNameJesus
@@ -132,12 +132,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 6
+  - 1
+  - 2
   - 0
 
 - id: SNameJesu_8_Ste
@@ -154,12 +154,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 2
+  - 5
+  - 1
+  - 2
   - 0
 
 - id: V_Epiphany
@@ -177,12 +177,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 6
+  - 1
+  - 3
   - 0
 
 - id: Epiphany
@@ -200,12 +200,12 @@ feasts:
     credo: true
     preface: de Epiphania
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiphany
@@ -214,7 +214,7 @@ feasts:
     en: Octave day of the Epiphany
   date: 00-00
   rank_verbose: dm
-  rank_numeric: 13
+  rank_numeric: 4
   color: white
   office_type: false
   mass_properties:
@@ -228,7 +228,7 @@ feasts:
   - 2
   - 6
   - 1
-  - 3
+  - 1
   - 0
 
 - id: D_Epiphany
@@ -246,12 +246,12 @@ feasts:
     credo: true
     preface: et Comm de Epiphania
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 1
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: HolyFamily
@@ -269,12 +269,12 @@ feasts:
     credo: true
     preface: et communcantes de Epiphania
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: D_HolyFamily
@@ -291,12 +291,12 @@ feasts:
     credo: true
     preface: et Comm de Epiphania
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 1
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: de_AshWed
@@ -314,12 +314,12 @@ feasts:
     credo: true
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: AshWed_f5
@@ -337,12 +337,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: AshWed_f6
@@ -360,12 +360,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: AshWed_fs
@@ -383,12 +383,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Lent_1
@@ -405,12 +405,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: Ember_Lent_4
@@ -428,12 +428,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: Ember_Lent_6
@@ -451,12 +451,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: Ember_Lent_s
@@ -474,12 +474,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: SevenSorrows
@@ -498,12 +498,12 @@ feasts:
     credo: true
     preface: de B. Maria Virg.
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 6
+  - 2
+  - 2
   - 0
 
 - id: de_Palm_f2
@@ -522,11 +522,11 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
-  - 1
+  - 3
   - 0
 
 - id: de_Palm_f3
@@ -545,11 +545,11 @@ feasts:
     preface: de Cruce
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
-  - 1
+  - 3
   - 0
 
 - id: de_Palm_f4
@@ -567,12 +567,12 @@ feasts:
     credo: false
     preface: de Cruce
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Palm_f5
@@ -581,7 +581,7 @@ feasts:
     en: Maundy Thursday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: white
   office_type: false
   mass_properties:
@@ -590,12 +590,12 @@ feasts:
     credo: false
     preface: de Cruce
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 2
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: de_Palm_f6
@@ -604,7 +604,7 @@ feasts:
     en: Good Friday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: black
   office_type: false
   mass_properties:
@@ -613,12 +613,12 @@ feasts:
     credo: false
     preface: ''
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 2
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: de_Palm_fs
@@ -627,7 +627,7 @@ feasts:
     en: Holy Saturday
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: purple
   office_type: false
   mass_properties:
@@ -636,12 +636,12 @@ feasts:
     credo: false
     preface: Te quidem
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 2
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: Easter
@@ -659,12 +659,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Easter_f2
@@ -672,7 +672,7 @@ feasts:
     la: Feria II infra Oct. Paschæ
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: white
   office_type: false
   mass_properties:
@@ -682,12 +682,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur, ut in die Paschae
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Easter_f3
@@ -695,7 +695,7 @@ feasts:
     la: Feria III infra Oct. Paschæ
   date: 00-00
   rank_verbose: d I cl
-  rank_numeric: 1
+  rank_numeric: 3
   color: white
   office_type: false
   mass_properties:
@@ -705,12 +705,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur, ut in die Paschae
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Easter_f4
@@ -728,12 +728,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur, ut in die Paschae
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Easter_f5
@@ -751,12 +751,12 @@ feasts:
     credo: true
     preface: et Comm et Hang Igitur, ut in die Paschae
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Easter_f6
@@ -774,12 +774,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur, ut in die Paschae
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: WhitSaturday
@@ -797,12 +797,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur, ut in die Paschae
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: StJoseph
@@ -822,7 +822,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 2
+  - 1
   - 4
   - 4
   - 1
@@ -842,12 +842,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 4
+  - 4
+  - 1
   - 0
 
 - id: Rogation_1
@@ -864,12 +864,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
   - 13
-  - 0
+  - 3
   - 0
 
 - id: Rogation_2
@@ -886,20 +886,22 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
   - 13
-  - 0
+  - 3
   - 0
 
 - id: Rogation_3
   name_translations:
     la: 'Feria IV in Rogationibus in Vigilia Ascensionis '
   date: 00-00
-  rank_verbose: feria
-  rank_numeric: 23
+  # Vigil of the Ascension: a common vigil, being absent from the privileged
+  # ones (TAB.vigiliae-i-classis, TAB.vigilia-ii-classis). RG.9.2, DA.7.2.
+  rank_verbose: v
+  rank_numeric: 19
   color: purple
   office_type: feria
   mass_properties:
@@ -909,7 +911,7 @@ feasts:
     preface: Paschalis
   commemorations: []
   nobility:
-  - 9
+  - 6
   - 2
   - 6
   - 13
@@ -930,12 +932,12 @@ feasts:
     credo: true
     preface: et Comm de Ascensione
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Ascension
@@ -957,7 +959,7 @@ feasts:
   - 2
   - 3
   - 1
-  - 3
+  - 1
   - 0
 
 - id: p_Ascension_f6
@@ -974,12 +976,12 @@ feasts:
     credo: true
     preface: et Comm de Ascensione
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
 
 - id: D_Ascension
@@ -1018,12 +1020,12 @@ feasts:
     credo: false
     preface: de Ascensione
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
 
 - id: WhitSunday
@@ -1040,12 +1042,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 1
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: V_Pentecost
@@ -1062,12 +1064,12 @@ feasts:
     credo: false
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 2
+  - 6
+  - 1
+  - 3
   - 0
 
 - id: Pentecost
@@ -1085,12 +1087,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Pent_f2
@@ -1108,12 +1110,12 @@ feasts:
     sequence: Veni, Sancte Spiritus
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Pent_f3
@@ -1131,19 +1133,19 @@ feasts:
     sequence: Veni, Sancte Spiritus
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: 8Pent_f5
   name_translations:
     la: Feria V infra Oct. Pentecostes
   date: 00-00
-  rank_verbose: d I cl
+  rank_verbose: sd
   rank_numeric: 3
   color: red
   office_type: feria
@@ -1154,12 +1156,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: Ember_Pent_4
@@ -1177,12 +1179,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: Ember_Pent_6
@@ -1200,12 +1202,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: Ember_Pent_s
@@ -1223,12 +1225,12 @@ feasts:
     credo: true
     preface: et Comm et Hanc Igitur de Pentecoste
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 1
+  - 1
+  - 1
   - 0
 
 - id: Trinity
@@ -1245,12 +1247,34 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 6
+  - 1
+  - 1
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
+
+- id: D_Pent_1
+  name_translations:
+    la: Dominica I post Pentecosten
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 12
+  color: green
+  office_type: dominica
+  mass_properties:
+    introit: Domine, in tua misericordia
+    gloria: true
+    credo: true
+    preface: de Trinitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Pent_2
@@ -1268,12 +1292,12 @@ feasts:
     credo: true
     preface: de Nativitate, vel de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Pent_3
@@ -1290,12 +1314,12 @@ feasts:
     credo: true
     preface: de sacratissimo Code Jesu
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: CorpusChristi
@@ -1313,12 +1337,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 2
+  - 1
+  - 1
   - 0
 
 - id: 8_CorpusChristi
@@ -1336,12 +1360,12 @@ feasts:
     credo: true
     preface: de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 2
+  - 1
+  - 1
   - 0
 
 - id: SacredHeart
@@ -1360,7 +1384,7 @@ feasts:
   commemorations: []
   nobility:
   - 1
-  - 0
+  - 1
   - 3
   - 1
   - 1
@@ -1380,12 +1404,12 @@ feasts:
     credo: true
     preface: de Ssmo Corde Iesu
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 3
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
 
 - id: Ember_Sept_4
@@ -1402,12 +1426,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: Ember_Sept_6
@@ -1424,12 +1448,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: Ember_Sept_s
@@ -1446,12 +1470,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 7
+  - 2
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: ChristKing
@@ -1468,12 +1492,12 @@ feasts:
     credo: true
     preface: de DNJC Rege
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 1
+  - 6
+  - 1
+  - 1
   - 0
 
 - id: Ember_Advent_4
@@ -1491,7 +1515,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -1513,7 +1537,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -1535,7 +1559,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -1556,12 +1580,12 @@ feasts:
     credo: false
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 2
+  - 6
+  - 1
+  - 3
   - 0
 
 - id: DV_Christmas
@@ -1578,12 +1602,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 1
+  - 2
+  - 6
+  - 1
+  - 3
   - 0
 
 - id: Christmas
@@ -1634,12 +1658,12 @@ feasts:
     credo: true
     preface: de Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Christmas
@@ -1656,21 +1680,20 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
-- id: 8_Chritmas_f6
+- id: 8_Chritmas_f2
   name_translations:
-    la: Diei VI infra Octavam Nativitatis
-    en: Friday within the Octave of the Nativity
+    la: Diei II infra Octavam Nativitatis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: feria
   mass_properties:
@@ -1679,12 +1702,123 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
+
+- id: 8_Chritmas_f3
+  name_translations:
+    la: Diei III infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
+
+- id: 8_Chritmas_f4
+  name_translations:
+    la: Diei IV infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
+
+- id: 8_Chritmas_f5
+  name_translations:
+    la: Diei V infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
+
+- id: 8_Chritmas_f7
+  name_translations:
+    la: Diei VII infra Octavam Nativitatis
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
+
+- id: 8_Chritmas_f6
+  name_translations:
+    la: Diei VI infra Octavam Nativitatis
+    en: Friday within the Octave of the Nativity
+  date: 00-00
+  rank_verbose: sd
+  rank_numeric: 17
+  color: white
+  office_type: feria
+  mass_properties:
+    introit: Puer natus est nobis
+    gloria: true
+    credo: true
+    preface: et Comm de Nativitate
+  commemorations: []
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 2
+  - 3
+  - 1
+  - 1
   - 0
 
 - id: StStephan
@@ -1701,12 +1835,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 5
+  - 7
+  - 1
   - 0
 
 - id: StJohn
@@ -1723,12 +1857,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 5
+  - 5
+  - 1
   - 0
 
 - id: StsInnocents
@@ -1745,12 +1879,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 2
+  - 1
+  - 5
+  - 7
+  - 1
   - 0
 
 - id: StThomas
@@ -1767,12 +1901,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: StSylvester
@@ -1789,12 +1923,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
   - 0
 
 - id: D_StThomas
@@ -1811,12 +1945,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 7
+  - 1
   - 0
 
 - id: D_StSylvester
@@ -1833,12 +1967,12 @@ feasts:
     credo: true
     preface: et Comm de Nativitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 4
+  - 2
+  - 6
+  - 8
+  - 1
   - 0
 
 - id: D_Epiph_1
@@ -1855,12 +1989,12 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_1_2
@@ -1879,7 +2013,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -1902,7 +2036,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -1925,7 +2059,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -1948,7 +2082,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -1971,7 +2105,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -1994,7 +2128,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2015,12 +2149,12 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_2
@@ -2039,7 +2173,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2062,7 +2196,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2085,7 +2219,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2108,7 +2242,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2131,7 +2265,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2154,7 +2288,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2175,12 +2309,12 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_2
@@ -2199,7 +2333,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2222,7 +2356,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2245,7 +2379,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2268,7 +2402,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2291,7 +2425,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2314,7 +2448,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2335,12 +2469,12 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_2
@@ -2359,7 +2493,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2382,7 +2516,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2405,7 +2539,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2428,7 +2562,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2451,7 +2585,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2474,7 +2608,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2495,12 +2629,12 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_2
@@ -2519,7 +2653,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2542,7 +2676,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2565,7 +2699,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2588,7 +2722,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2611,7 +2745,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2634,7 +2768,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2655,12 +2789,12 @@ feasts:
     credo: true
     preface: de Ssma Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_2
@@ -2679,7 +2813,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2702,7 +2836,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2725,7 +2859,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2748,7 +2882,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2771,7 +2905,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2794,7 +2928,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
   - 13
@@ -2841,11 +2975,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f3
@@ -2865,11 +2999,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f4
@@ -2889,11 +3023,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f5
@@ -2913,11 +3047,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f6
@@ -2937,11 +3071,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_Epiph_f7
@@ -2961,11 +3095,11 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 8
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: Septuagesima
@@ -2982,12 +3116,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Sept_f2
@@ -3005,7 +3139,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3027,7 +3161,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3049,7 +3183,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3071,7 +3205,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3093,7 +3227,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3115,7 +3249,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3136,12 +3270,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Sexa_f2
@@ -3159,7 +3293,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3181,7 +3315,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3203,7 +3337,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3225,7 +3359,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3247,7 +3381,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3269,7 +3403,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3290,12 +3424,12 @@ feasts:
     credo: true
     preface: Communis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Quin_f2
@@ -3313,7 +3447,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3335,7 +3469,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3357,7 +3491,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3379,7 +3513,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3401,7 +3535,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3423,7 +3557,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3446,7 +3580,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3469,7 +3603,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3492,7 +3626,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3515,7 +3649,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3538,7 +3672,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3561,7 +3695,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3582,12 +3716,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Lent_3
@@ -3604,12 +3738,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Lent_4
@@ -3626,12 +3760,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Passion_5
@@ -3648,12 +3782,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Passion_f2
@@ -3672,7 +3806,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3695,7 +3829,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3718,7 +3852,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3741,7 +3875,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3764,7 +3898,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3787,7 +3921,7 @@ feasts:
     preface: de Quadragesima
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3808,12 +3942,12 @@ feasts:
     credo: false
     preface: de Quadragesima
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: D_Easter_1
@@ -3830,12 +3964,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Easter_1_f2
@@ -3853,7 +3987,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3875,7 +4009,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3897,7 +4031,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3919,7 +4053,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3941,7 +4075,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3963,7 +4097,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -3984,12 +4118,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Easter_2_f2
@@ -4007,7 +4141,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4029,7 +4163,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4051,7 +4185,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4073,7 +4207,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4095,7 +4229,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4117,7 +4251,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4138,12 +4272,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Easter_3_f2
@@ -4161,7 +4295,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4183,7 +4317,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4205,7 +4339,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4227,7 +4361,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4249,7 +4383,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4271,7 +4405,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4292,12 +4426,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Easter_4_f2
@@ -4315,7 +4449,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4337,7 +4471,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4359,7 +4493,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4381,7 +4515,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4403,7 +4537,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4425,7 +4559,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4446,12 +4580,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Easter_5_f2
@@ -4469,7 +4603,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4491,7 +4625,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4513,7 +4647,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4535,7 +4669,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4557,7 +4691,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4579,7 +4713,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4600,12 +4734,12 @@ feasts:
     credo: true
     preface: Paschalis
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Easter_6_f2
@@ -4623,7 +4757,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4645,7 +4779,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4667,7 +4801,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4689,7 +4823,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4701,7 +4835,7 @@ feasts:
     la: De ea
   date: 00-00
   rank_verbose: feria
-  rank_numeric: 23
+  rank_numeric: 18  # NOT.9: as a day within a common octave
   color: white
   office_type: feria
   mass_properties:
@@ -4711,7 +4845,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4733,7 +4867,7 @@ feasts:
     preface: Communis
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -4745,7 +4879,7 @@ feasts:
     la: De I die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4755,11 +4889,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_2
@@ -4767,7 +4901,7 @@ feasts:
     la: De II die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4777,11 +4911,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_3
@@ -4789,7 +4923,7 @@ feasts:
     la: De III die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4799,11 +4933,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_4
@@ -4811,7 +4945,7 @@ feasts:
     la: De IV die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4821,11 +4955,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_5
@@ -4833,7 +4967,7 @@ feasts:
     la: De V die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4843,11 +4977,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_6
@@ -4855,7 +4989,7 @@ feasts:
     la: De VI die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4865,11 +4999,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: in_8_Ascension_7
@@ -4877,7 +5011,7 @@ feasts:
     la: De VII die infra Oct. Ascensionis
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 16
+  rank_numeric: 17
   color: white
   office_type: false
   mass_properties:
@@ -4887,11 +5021,11 @@ feasts:
     preface: de Ascensione
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 2_in_8_CorpusChristi
@@ -4910,11 +5044,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 3_in_8_CorpusChristi
@@ -4933,11 +5067,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 4_in_8_CorpusChristi
@@ -4956,11 +5090,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 5_in_8_CorpusChristi
@@ -4979,11 +5113,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 6_in_8_CorpusChristi
@@ -5002,11 +5136,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 7_in_8_CorpusChristi
@@ -5025,11 +5159,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 8_in_8_CorpusChristi
@@ -5048,11 +5182,11 @@ feasts:
     preface: de Nativitate
   commemorations: []
   nobility:
-  - 9
+  - 5  # sd, RG.2.1: days within an octave are semidouble
   - 2
   - 6
-  - 13
-  - 3
+  - 1
+  - 1
   - 0
 
 - id: 2_in_8_SacredHeart
@@ -5060,7 +5194,7 @@ feasts:
     la: De II die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5070,8 +5204,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5082,7 +5216,7 @@ feasts:
     la: De III die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5092,8 +5226,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5104,7 +5238,7 @@ feasts:
     la: De IV die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5114,8 +5248,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5126,7 +5260,7 @@ feasts:
     la: De V die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5136,8 +5270,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5148,7 +5282,7 @@ feasts:
     la: De VI die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5158,8 +5292,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5170,7 +5304,7 @@ feasts:
     la: De VII die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5180,8 +5314,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5192,7 +5326,7 @@ feasts:
     la: De VIII die infra Oct. Sacratissimi Cordis Jesu
   date: 00-00
   rank_verbose: sd
-  rank_numeric: 18
+  rank_numeric: 17
   color: white
   office_type: festiva
   mass_properties:
@@ -5202,8 +5336,8 @@ feasts:
     preface: de Ssmo Corde Iesu
   commemorations: []
   nobility:
-  - 1
-  - 0
+  - 5
+  - 2
   - 3
   - 1
   - 1
@@ -5224,11 +5358,11 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 3_in_8_StJoseph
@@ -5246,11 +5380,11 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 4_in_8_StJoseph
@@ -5268,11 +5402,11 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 5_in_8_StJoseph
@@ -5290,11 +5424,11 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 6_in_8_StJoseph
@@ -5312,11 +5446,11 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: 7_in_8_StJoseph
@@ -5334,11 +5468,11 @@ feasts:
     preface: de S Joseph
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
-  - 13
-  - 3
+  - 4
+  - 1
   - 0
 
 - id: D_Pent_4
@@ -5355,19 +5489,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_4_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5378,7 +5512,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5389,7 +5523,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5400,7 +5534,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5411,7 +5545,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5422,7 +5556,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5433,7 +5567,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5444,7 +5578,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5455,7 +5589,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5466,7 +5600,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5477,7 +5611,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5488,7 +5622,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5509,19 +5643,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_5_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5532,7 +5666,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5543,7 +5677,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5554,7 +5688,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5565,7 +5699,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5576,7 +5710,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5587,7 +5721,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5598,7 +5732,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5609,7 +5743,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5620,7 +5754,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5631,7 +5765,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5642,7 +5776,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5663,19 +5797,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_6_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5686,7 +5820,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5697,7 +5831,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5708,7 +5842,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5719,7 +5853,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5730,7 +5864,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5741,7 +5875,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5752,7 +5886,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5763,7 +5897,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5774,7 +5908,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5785,7 +5919,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5796,7 +5930,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5817,19 +5951,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_7_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5840,7 +5974,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5851,7 +5985,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5862,7 +5996,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5873,7 +6007,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5884,7 +6018,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5895,7 +6029,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5906,7 +6040,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5917,7 +6051,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5928,7 +6062,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5939,7 +6073,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5950,7 +6084,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -5971,19 +6105,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_8_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -5994,7 +6128,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6005,7 +6139,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6016,7 +6150,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6027,7 +6161,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6038,7 +6172,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6049,7 +6183,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6060,7 +6194,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6071,7 +6205,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6082,7 +6216,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6093,7 +6227,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6104,7 +6238,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6125,19 +6259,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_9_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6148,7 +6282,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6159,7 +6293,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6170,7 +6304,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6181,7 +6315,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6192,7 +6326,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6203,7 +6337,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6214,7 +6348,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6225,7 +6359,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6236,7 +6370,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6247,7 +6381,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6258,7 +6392,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6279,19 +6413,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_10_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6302,7 +6436,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6313,7 +6447,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6324,7 +6458,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6335,7 +6469,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6346,7 +6480,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6357,7 +6491,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6368,7 +6502,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6379,7 +6513,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6390,7 +6524,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6401,7 +6535,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6412,7 +6546,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6433,19 +6567,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_11_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6456,7 +6590,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6467,7 +6601,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6478,7 +6612,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6489,7 +6623,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6500,7 +6634,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6511,7 +6645,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6522,7 +6656,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6533,7 +6667,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6544,7 +6678,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6555,7 +6689,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6566,7 +6700,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6587,19 +6721,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_12_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6610,7 +6744,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6621,7 +6755,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6632,7 +6766,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6643,7 +6777,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6654,7 +6788,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6665,7 +6799,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6676,7 +6810,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6687,7 +6821,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6698,7 +6832,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6709,7 +6843,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6720,7 +6854,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6741,19 +6875,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_13_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6764,7 +6898,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6775,7 +6909,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6786,7 +6920,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6797,7 +6931,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6808,7 +6942,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6819,7 +6953,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6830,7 +6964,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6841,7 +6975,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6852,7 +6986,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6863,7 +6997,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6874,7 +7008,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6895,19 +7029,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_14_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6918,7 +7052,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6929,7 +7063,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6940,7 +7074,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6951,7 +7085,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6962,7 +7096,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6973,7 +7107,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -6984,7 +7118,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -6995,7 +7129,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7006,7 +7140,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7017,7 +7151,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7028,7 +7162,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7049,19 +7183,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_15_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7072,7 +7206,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7083,7 +7217,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7094,7 +7228,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7105,7 +7239,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7116,7 +7250,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7127,7 +7261,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7138,7 +7272,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7149,7 +7283,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7160,7 +7294,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7171,7 +7305,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7182,7 +7316,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7203,19 +7337,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_16_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7226,7 +7360,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7237,7 +7371,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7248,7 +7382,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7259,7 +7393,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7270,7 +7404,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7281,7 +7415,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7292,7 +7426,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7303,7 +7437,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7314,7 +7448,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7325,7 +7459,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7336,7 +7470,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7357,19 +7491,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_17_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7380,7 +7514,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7391,7 +7525,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7402,7 +7536,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7413,7 +7547,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7424,7 +7558,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7435,7 +7569,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7446,7 +7580,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7457,7 +7591,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7468,7 +7602,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7479,7 +7613,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7490,7 +7624,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7511,19 +7645,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_18_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7534,7 +7668,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7545,7 +7679,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7556,7 +7690,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7567,7 +7701,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7578,7 +7712,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7589,7 +7723,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7600,7 +7734,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7611,7 +7745,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7622,7 +7756,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7633,7 +7767,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7644,7 +7778,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7665,19 +7799,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_19_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7688,7 +7822,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7699,7 +7833,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7710,7 +7844,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7721,7 +7855,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7732,7 +7866,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7743,7 +7877,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7754,7 +7888,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7765,7 +7899,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7776,7 +7910,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7787,7 +7921,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7798,7 +7932,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7819,19 +7953,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_20_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7842,7 +7976,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7853,7 +7987,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7864,7 +7998,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7875,7 +8009,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7886,7 +8020,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7897,7 +8031,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7908,7 +8042,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7919,7 +8053,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7930,7 +8064,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7941,7 +8075,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7952,7 +8086,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -7973,19 +8107,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_21_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -7996,7 +8130,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8007,7 +8141,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8018,7 +8152,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8029,7 +8163,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8040,7 +8174,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8051,7 +8185,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8062,7 +8196,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8073,7 +8207,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8084,7 +8218,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8095,7 +8229,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8106,7 +8240,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8127,19 +8261,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_22_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8150,7 +8284,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8161,7 +8295,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8172,7 +8306,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8183,7 +8317,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8194,7 +8328,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8205,7 +8339,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8216,7 +8350,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8227,7 +8361,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8238,7 +8372,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8249,7 +8383,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8260,7 +8394,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8281,19 +8415,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_23_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8304,7 +8438,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8315,7 +8449,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8326,7 +8460,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8337,7 +8471,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8348,7 +8482,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8359,7 +8493,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8370,7 +8504,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8381,7 +8515,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8392,7 +8526,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8403,7 +8537,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8414,7 +8548,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8435,19 +8569,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_24_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8458,7 +8592,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8469,7 +8603,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8480,7 +8614,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8491,7 +8625,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8502,7 +8636,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8513,7 +8647,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8524,7 +8658,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8535,7 +8669,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8546,7 +8680,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8557,7 +8691,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8568,7 +8702,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8589,19 +8723,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_25_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8612,7 +8746,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8623,7 +8757,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8634,7 +8768,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8645,7 +8779,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8656,7 +8790,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8667,7 +8801,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8678,7 +8812,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8689,7 +8823,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8700,7 +8834,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8711,7 +8845,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8722,7 +8856,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8743,19 +8877,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_26_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8766,7 +8900,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8777,7 +8911,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8788,7 +8922,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8799,7 +8933,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8810,7 +8944,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8821,7 +8955,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8832,7 +8966,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8843,7 +8977,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8854,7 +8988,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8865,7 +8999,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8876,7 +9010,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8897,19 +9031,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_27_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8920,7 +9054,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8931,7 +9065,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8942,7 +9076,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8953,7 +9087,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8964,7 +9098,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8975,7 +9109,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -8986,7 +9120,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -8997,7 +9131,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9008,7 +9142,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9019,7 +9153,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9030,7 +9164,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9051,19 +9185,19 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Pent_28_f2
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9074,7 +9208,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9085,7 +9219,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9096,7 +9230,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9107,7 +9241,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9118,7 +9252,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9129,7 +9263,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9140,7 +9274,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9151,7 +9285,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9162,7 +9296,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9173,7 +9307,7 @@ feasts:
   name_translations:
     la: De ea
   date: 00-00
-  rank_verbose: sd
+  rank_verbose: feria
   rank_numeric: 23
   color: green
   office_type: dominica
@@ -9184,7 +9318,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9206,12 +9340,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_22_f2
@@ -9230,7 +9364,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9253,7 +9387,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9276,7 +9410,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9299,7 +9433,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9322,7 +9456,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9345,7 +9479,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9367,12 +9501,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_22_f2
@@ -9391,7 +9525,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9414,7 +9548,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9437,7 +9571,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9460,7 +9594,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9483,7 +9617,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9506,7 +9640,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9528,12 +9662,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_22_f2
@@ -9552,7 +9686,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9575,7 +9709,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9598,7 +9732,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9621,7 +9755,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9644,7 +9778,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9667,7 +9801,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9689,12 +9823,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_22_f2
@@ -9713,7 +9847,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9736,7 +9870,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9759,7 +9893,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9782,7 +9916,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9805,7 +9939,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9828,7 +9962,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9850,12 +9984,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_22_f2
@@ -9874,7 +10008,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9897,7 +10031,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9920,7 +10054,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9943,7 +10077,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9966,7 +10100,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -9989,7 +10123,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10011,12 +10145,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_23_f2
@@ -10035,7 +10169,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10058,7 +10192,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10081,7 +10215,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10104,7 +10238,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10127,7 +10261,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10150,7 +10284,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10172,12 +10306,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_23_f2
@@ -10196,7 +10330,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10219,7 +10353,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10242,7 +10376,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10265,7 +10399,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10288,7 +10422,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10311,7 +10445,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10333,12 +10467,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_23_f2
@@ -10357,7 +10491,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10380,7 +10514,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10403,7 +10537,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10426,7 +10560,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10449,7 +10583,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10472,7 +10606,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10494,12 +10628,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_23_f2
@@ -10518,7 +10652,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10541,7 +10675,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10564,7 +10698,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10587,7 +10721,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10610,7 +10744,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10633,7 +10767,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10655,12 +10789,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_23_f2
@@ -10679,7 +10813,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10702,7 +10836,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10725,7 +10859,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10748,7 +10882,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10771,7 +10905,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10794,7 +10928,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10816,12 +10950,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_24_f2
@@ -10840,7 +10974,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10863,7 +10997,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10886,7 +11020,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10909,7 +11043,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10932,7 +11066,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10955,7 +11089,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -10977,12 +11111,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_24_f2
@@ -11001,7 +11135,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11024,7 +11158,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11047,7 +11181,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11070,7 +11204,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11093,7 +11227,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11116,7 +11250,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11138,12 +11272,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_24_f2
@@ -11162,7 +11296,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11185,7 +11319,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11208,7 +11342,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11231,7 +11365,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11254,7 +11388,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11277,7 +11411,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11299,12 +11433,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_24_f2
@@ -11323,7 +11457,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11346,7 +11480,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11369,7 +11503,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11392,7 +11526,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11415,7 +11549,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11438,7 +11572,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11460,12 +11594,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_24_f2
@@ -11484,7 +11618,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11507,7 +11641,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11530,7 +11664,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11553,7 +11687,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11576,7 +11710,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11599,7 +11733,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11621,12 +11755,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_25_f2
@@ -11645,7 +11779,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11668,7 +11802,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11691,7 +11825,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11714,7 +11848,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11737,7 +11871,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11760,7 +11894,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11782,12 +11916,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_25_f2
@@ -11806,7 +11940,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11829,7 +11963,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11852,7 +11986,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11875,7 +12009,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11898,7 +12032,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11921,7 +12055,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11943,12 +12077,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_25_f2
@@ -11967,7 +12101,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -11990,7 +12124,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12013,7 +12147,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12036,7 +12170,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12059,7 +12193,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12082,7 +12216,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12104,12 +12238,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_25_f2
@@ -12128,7 +12262,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12151,7 +12285,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12174,7 +12308,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12197,7 +12331,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12220,7 +12354,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12243,7 +12377,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12265,12 +12399,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_25_f2
@@ -12289,7 +12423,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12312,7 +12446,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12335,7 +12469,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12358,7 +12492,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12381,7 +12515,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12404,7 +12538,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12426,12 +12560,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_26_f2
@@ -12450,7 +12584,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12473,7 +12607,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12496,7 +12630,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12519,7 +12653,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12542,7 +12676,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12565,7 +12699,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12587,12 +12721,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_26_f2
@@ -12611,7 +12745,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12634,7 +12768,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12657,7 +12791,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12680,7 +12814,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12703,7 +12837,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12726,7 +12860,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12748,12 +12882,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_26_f2
@@ -12772,7 +12906,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12795,7 +12929,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12818,7 +12952,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12841,7 +12975,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12864,7 +12998,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12887,7 +13021,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12909,12 +13043,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_26_f2
@@ -12933,7 +13067,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12956,7 +13090,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -12979,7 +13113,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13002,7 +13136,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13025,7 +13159,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13048,7 +13182,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13070,12 +13204,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_26_f2
@@ -13094,7 +13228,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13117,7 +13251,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13140,7 +13274,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13163,7 +13297,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13186,7 +13320,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13209,7 +13343,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13231,12 +13365,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_27_f2
@@ -13255,7 +13389,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13278,7 +13412,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13301,7 +13435,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13324,7 +13458,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13347,7 +13481,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13370,7 +13504,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13392,12 +13526,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_27_f2
@@ -13416,7 +13550,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13439,7 +13573,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13462,7 +13596,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13485,7 +13619,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13508,7 +13642,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13531,7 +13665,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13553,12 +13687,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_27_f2
@@ -13577,7 +13711,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13600,7 +13734,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13623,7 +13757,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13646,7 +13780,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13669,7 +13803,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13692,7 +13826,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13714,12 +13848,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_27_f2
@@ -13738,7 +13872,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13761,7 +13895,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13784,7 +13918,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13807,7 +13941,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13830,7 +13964,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13853,7 +13987,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13875,12 +14009,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_27_f2
@@ -13899,7 +14033,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13922,7 +14056,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13945,7 +14079,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13968,7 +14102,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -13991,7 +14125,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14014,7 +14148,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14036,12 +14170,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_2_28_f2
@@ -14060,7 +14194,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14083,7 +14217,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14106,7 +14240,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14129,7 +14263,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14152,7 +14286,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14175,7 +14309,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14197,12 +14331,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_3_28_f2
@@ -14221,7 +14355,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14244,7 +14378,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14267,7 +14401,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14290,7 +14424,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14313,7 +14447,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14336,7 +14470,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14358,12 +14492,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_4_28_f2
@@ -14382,7 +14516,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14405,7 +14539,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14428,7 +14562,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14451,7 +14585,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14474,7 +14608,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14497,7 +14631,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14519,12 +14653,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_5_28_f2
@@ -14543,7 +14677,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14566,7 +14700,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14589,7 +14723,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14612,7 +14746,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14635,7 +14769,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14658,7 +14792,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14680,12 +14814,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Epiph_6_28_f2
@@ -14704,7 +14838,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14727,7 +14861,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14750,7 +14884,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14773,7 +14907,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14796,7 +14930,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14819,7 +14953,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14840,12 +14974,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_UltPent_23_f2
@@ -14863,7 +14997,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14885,7 +15019,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14907,7 +15041,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14929,7 +15063,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14951,7 +15085,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14973,7 +15107,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -14994,12 +15128,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_UltPent_24_f2
@@ -15017,7 +15151,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15039,7 +15173,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15061,7 +15195,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15083,7 +15217,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15105,7 +15239,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15127,7 +15261,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15148,12 +15282,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_UltPent_25_f2
@@ -15171,7 +15305,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15193,7 +15327,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15215,7 +15349,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15237,7 +15371,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15259,7 +15393,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15281,7 +15415,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15302,12 +15436,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_UltPent_26_f2
@@ -15325,7 +15459,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15347,7 +15481,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15369,7 +15503,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15391,7 +15525,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15413,7 +15547,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15435,7 +15569,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15456,12 +15590,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_UltPent_27_f2
@@ -15479,7 +15613,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15501,7 +15635,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15523,7 +15657,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15545,7 +15679,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15567,7 +15701,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15589,7 +15723,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15610,12 +15744,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_UltPent_28_f2
@@ -15633,7 +15767,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15655,7 +15789,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15677,7 +15811,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15699,7 +15833,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15721,7 +15855,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15743,7 +15877,7 @@ feasts:
     preface: Communi
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15764,12 +15898,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Advent_1_f2
@@ -15787,7 +15921,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15809,7 +15943,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15831,7 +15965,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15853,7 +15987,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15875,7 +16009,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15897,7 +16031,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15918,12 +16052,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Advent_2_f2
@@ -15941,7 +16075,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15963,7 +16097,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -15985,7 +16119,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16007,7 +16141,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16029,7 +16163,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16051,7 +16185,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16072,12 +16206,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Advent_3_f2
@@ -16095,7 +16229,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16117,7 +16251,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16139,7 +16273,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16161,7 +16295,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16183,7 +16317,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16205,7 +16339,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16226,12 +16360,12 @@ feasts:
     credo: true
     preface: de Trinitate
   commemorations: []
-  nobility:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  nobility:  # docs/rubrics/nobility.md
+  - 5
+  - 1
+  - 6
+  - 13
+  - 3
   - 0
 
 - id: de_Advent_4_f2
@@ -16249,7 +16383,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16271,7 +16405,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16293,7 +16427,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16315,7 +16449,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16337,7 +16471,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16359,7 +16493,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16382,7 +16516,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16405,7 +16539,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16428,7 +16562,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16451,7 +16585,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16474,7 +16608,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16497,7 +16631,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16520,7 +16654,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16543,7 +16677,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16566,7 +16700,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16589,7 +16723,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16612,7 +16746,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16635,7 +16769,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16658,7 +16792,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16681,7 +16815,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16704,7 +16838,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16727,7 +16861,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16750,7 +16884,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16773,7 +16907,7 @@ feasts:
     preface: de Trinitate
   commemorations: []
   nobility:
-  - 9
+  - 7
   - 2
   - 6
   - 13
@@ -16797,10 +16931,10 @@ feasts:
 #    com_1oration: Deus qui corda
 #    com_2oration: Ecclesiæ
   nobility:
-  - 8
+  - 6
   - 2
   - 6
-  - 13
+  - 2
   - 3
   - 0
 
