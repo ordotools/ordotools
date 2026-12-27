@@ -90,6 +90,137 @@
 .kr .icons { position: static; margin-left: 6px; }
 .kr .kp { flex: none; font: 13px/1.3 var(--serif); padding: 1px 8px; border-radius: 2px; }
 
+/* ---------- Book of Hours: an illuminated page ---------- */
+.ds-hours { --title: "Uncial Antiqua", "EB Garamond", serif; --serif: "Sorts Mill Goudy", "EB Garamond", Georgia, serif; --th: var(--serif); --p-red: #a3261a; --p-green: #1f3f86; --p-blue: #6d4f0f; --p-rose: #a3261a; --p-grey: #544733; --fast: #ebdfe6; background: #fbf5e6; color: #241c10; }
+.ds-hours.page { --vw: 50px; position: relative; border-radius: 0; padding: calc(var(--vw) + 12px) calc(var(--vw) + 14px) calc(var(--vw) + 10px); }
+.vine { position: absolute; inset: 0; pointer-events: none; }
+.vine svg { position: absolute; display: block; }
+.vine .vt, .vine .vb { left: var(--vw); width: calc(100% - 2 * var(--vw)); height: var(--vw); } .vine .vt { top: 0; } .vine .vb { bottom: 0; }
+.vine .vl, .vine .vr { top: var(--vw); height: calc(100% - 2 * var(--vw)); width: var(--vw); } .vine .vl { left: 0; } .vine .vr { right: 0; }
+.vine .vc { width: var(--vw); height: var(--vw); } .c1 { left: 0; top: 0; } .c2 { right: 0; top: 0; } .c3 { right: 0; bottom: 0; } .c4 { left: 0; bottom: 0; }
+.ds-hours .mtitle { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 44px; line-height: 1; letter-spacing: 0; color: #241c10; margin: 0 0 12px; }
+.ds-hours .ini { flex: none; display: grid; place-items: center; width: 92px; height: 92px; font-size: 64px; line-height: 1; color: #f3cf74; background: url(hours-initial.svg) center / 100% 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ds-hours .mt { white-space: nowrap; }
+.ds-hours .yr { color: #a3261a; font-size: .72em; margin-left: .15em; }
+.ds-hours .mtitle small { display: block; font: italic 17px/1.2 var(--serif); color: #1f3f86; margin-top: 8px; }
+.ds-hours .cal th { border: 0; border-bottom: 2px solid #c59a3a; font: 400 15px/1.2 var(--th); letter-spacing: 0; text-transform: none; color: #1f3f86; padding: 6px 4px; }
+.ds-hours .cal th:first-child { color: #a3261a; }
+.ds-hours .cal td { border: 1px solid #d8c184; }
+.ds-hours .cal tr.days td { border-top: 1px solid #c59a3a; border-bottom: 0; }
+.ds-hours .cal tr.strip td { border-top: 0; }
+.ds-hours .cal tbody tr:last-child td { border-bottom: 2px solid #c59a3a; }
+.ds-hours .day { padding: 6px; }
+.ds-hours .dn { align-items: flex-start; }
+.ds-hours .dn .n, .vkey i { --vc: #fffaf0; --vi: #241c10; background: var(--vc); color: var(--vi); border: 1.5px solid #c59a3a; outline: 1px solid #6a4f14; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ds-hours .dn .n { display: inline-grid; place-items: center; min-width: 30px; height: 29px; padding: 0 3px; box-sizing: border-box; font: 400 calc(17px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); font-variant-numeric: lining-nums; }
+.ds-hours .vc-red .n, .vkey .vc-red { --vc: #a3261a; --vi: #fffaf0; }
+.ds-hours .vc-green .n, .vkey .vc-green { --vc: #2f6b3f; --vi: #fffaf0; }
+.ds-hours .vc-purple .n, .vkey .vc-purple { --vc: #5b3a86; --vi: #fffaf0; }
+.ds-hours .vc-pink .n, .vkey .vc-pink { --vc: #e3a3b5; --vi: #241c10; }
+.ds-hours .vc-black .n, .vkey .vc-black { --vc: #1a1715; --vi: #fffaf0; }
+.ds-hours .day.out { background: none; }
+.ds-hours .day.out .n { background: none; border-color: #d8c184; outline: 0; }
+.ds-hours .day.out, .ds-hours .day.out :not(svg):not(svg *) { color: #6a6048 !important; }
+.ds-hours .ft { font-size: calc(14px * var(--ds, 1) * var(--fs, 1)); margin-top: 5px; }
+.ds-hours .ft.k1 { font-size: calc(13px * var(--ds, 1) * var(--fs, 1)); }
+.ds-hours .ft.rose { font-weight: 400; }
+.ds-hours .rk { font-size: calc(12px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-hours .cm { font-size: calc(12.5px * var(--ds, 1) * var(--cs, 1)); color: #544733; }
+.ds-hours .cnt { color: #544733; }
+.vkey { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 9px 0 0; font: 13.5px/1.3 var(--serif); color: #241c10; }
+.vkey b { font-weight: 400; font-style: italic; color: #1f3f86; }
+.vkey span { display: inline-flex; align-items: center; gap: 6px; }
+.vkey i { width: 12px; height: 12px; }
+/* red here is a vestment colour, so today is ringed instead of filled */
+@media screen { .ds-hours .day.today .dn .n { background: var(--vc); color: var(--vi); border-radius: 0; margin: 0; padding: 0 3px; box-shadow: 0 0 0 3px #fbf5e6, 0 0 0 5px var(--accent); } }
+
+/* ---------- the plain set: one idea each, no ornament beyond it ---------- */
+:is(.ds-antiphonale, .ds-altar, .ds-cloister, .ds-orphrey) .cal tr:is(.days, .strip) td { border: 0; }
+.ds-antiphonale .day.out, .ds-altar .day.out, .ds-cloister .day.out, .ds-orphrey .day.out { background: none; }
+.ds-antiphonale .ft.rose, .ds-altar .ft.rose, .ds-cloister .ft.rose, .ds-orphrey .ft.rose { font-weight: 400; font-style: italic; }
+
+/* Antiphonale: weekdays sung on a staff */
+.ds-antiphonale { --title: "Goudy Bookletter 1911", "EB Garamond", serif; --serif: "Cardo", "EB Garamond", Georgia, serif; --th: var(--title); --p-red: #b01e23; --p-green: #1d1a17; --p-blue: #1d1a17; --p-rose: #b01e23; --p-grey: #57504a; --fast: #f4e6e4; background: #fffefa; color: #1d1a17; padding: 34px 36px 34px; }
+.ds-antiphonale .mtitle { font-size: 50px; letter-spacing: 0; color: #1d1a17; margin-bottom: 14px; }
+.ds-antiphonale .yr { color: #b01e23; }
+.staff { display: block; flex: none; width: 100%; min-width: 760px; overflow: visible; fill: #1d1a17; }
+.staff .sl { stroke: #b01e23; stroke-width: 1; }
+.ds-antiphonale .cal th { border: 0; font: 400 16px/1.2 var(--th); letter-spacing: 0; text-transform: none; color: #1d1a17; padding: 5px 4px 12px; }
+.ds-antiphonale .cal th:first-child, .ds-antiphonale td:first-child .dn .n { color: #b01e23; }
+.ds-antiphonale .cal tbody tr.days td { border-top: 1px solid #b01e23; }
+.ds-antiphonale .cal tbody tr.strip:last-child td { border-bottom: 1px solid #b01e23; }
+.ds-antiphonale .day { padding: 9px 9px 8px 10px; }
+/* a quarter bar of chant, in place of a box */
+.ds-antiphonale td + td .day::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 24px; background: #b01e23; }
+.ds-antiphonale .dn .n { font: 400 calc(25px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); }
+.ds-antiphonale .ft { font-size: calc(14px * var(--ds, 1) * var(--fs, 1)); margin-top: 5px; }
+.ds-antiphonale .ft.k1 { font-size: calc(13px * var(--ds, 1) * var(--fs, 1)); letter-spacing: var(--ls, .03em); }
+.ds-antiphonale .rk { font-size: calc(12px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-antiphonale .cm { font-size: calc(12px * var(--ds, 1) * var(--cs, 1)); color: #57504a; }
+.ds-antiphonale .day.out, .ds-antiphonale .day.out :not(svg):not(svg *) { color: #6a625a !important; }
+.ds-antiphonale .cnt { color: #57504a; }
+
+/* Altar card: everything on the centre */
+.ds-altar { --title: "Cinzel", "EB Garamond", serif; --serif: "Cormorant Garamond", "EB Garamond", Georgia, serif; --th: var(--serif); --p-red: #8e1b2c; --p-green: #23201c; --p-blue: #23201c; --p-rose: #8e1b2c; --p-grey: #57504a; --fast: #f3ece0; background: #fffefb; color: #23201c; }
+.ds-altar.page { --in: 12px; position: relative; border-radius: 0; padding: 46px 40px 34px; }
+.altar-frame { position: absolute; inset: var(--in); border: 1px solid #a8822a; pointer-events: none; }
+.altar-frame svg { position: absolute; left: 50%; top: -14px; width: 28px; height: 28px; margin-left: -14px; fill: #8e1b2c; background: #fffefb; box-shadow: 0 0 0 7px #fffefb; }
+.ds-altar .mtitle { font-weight: 500; font-size: 42px; letter-spacing: .06em; color: #23201c; margin-bottom: 16px; }
+.ds-altar .yr { color: #7a5c14; }
+.ds-altar .cal th { border: 0; font: italic 600 17px/1.2 var(--th); letter-spacing: 0; text-transform: none; color: #57504a; padding: 4px 4px 10px; }
+.ds-altar .cal th:first-child { color: #8e1b2c; }
+.ds-altar .cal tbody tr.days td { border-top: 1px solid #cfb777; }
+.ds-altar .day { padding: 11px 9px 8px; text-align: center; }
+.ds-altar .dn { flex-direction: column; align-items: center; gap: 3px; }
+.ds-altar .dn .icons { height: 13px; }   /* kept when empty, so the feasts of a week start on one line */
+.ds-altar .dn .n { font: 500 calc(22px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); }
+.ds-altar td:first-child .dn .n { color: #8e1b2c; }
+.ds-altar .ft { font-size: calc(15.5px * var(--ds, 1) * var(--fs, 1)); font-weight: 600; line-height: var(--lh, 1.16); margin-top: 2px; }
+.ds-altar .ft.k1 { font-size: calc(14px * var(--ds, 1) * var(--fs, 1)); letter-spacing: var(--ls, .03em); }
+.ds-altar .rk { font-size: calc(13.5px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-altar .cm { font-size: calc(13.5px * var(--ds, 1) * var(--cs, 1)); color: #57504a; font-weight: 500; }
+.ds-altar .day.out, .ds-altar .day.out :not(svg):not(svg *) { color: #6a625a !important; }
+.ds-altar .cnt { color: #57504a; }
+
+/* Cloister: one ink */
+.ds-cloister { --title: "Gentium Book Plus", "EB Garamond", serif; --serif: var(--title); --th: var(--title); --p-red: #1a1a18; --p-green: #1a1a18; --p-blue: #1a1a18; --p-rose: #1a1a18; --p-grey: #55534e; --fast: #ececea; background: #fff; color: #1a1a18; padding: 36px 34px 32px; }
+.ds-cloister .mtitle { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 54px; letter-spacing: -.01em; color: #1a1a18; margin: 0 5px 16px; }
+.ds-cloister .yr { font-size: 22px; letter-spacing: .02em; }
+.ds-cloister .cal th { border: 0; font: italic 400 15px/1.2 var(--th); letter-spacing: 0; text-transform: none; text-align: left; color: #55534e; padding: 0 5px 8px; }
+.ds-cloister .day { padding: 8px 3px 8px 0; margin: 0 5px; }
+.ds-cloister .day::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: #1a1a18; }
+.ds-cloister td:first-child .day::before { height: 4px; }
+.ds-cloister .day.out::before { background: #b5b3ad; }
+.ds-cloister .day.fast { padding-left: 6px; }
+.ds-cloister .dn .n { font: 400 calc(24px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); }
+.ds-cloister td:first-child .dn .n { font-weight: 700; }
+.ds-cloister .ft { font-size: calc(13.5px * var(--ds, 1) * var(--fs, 1)); line-height: var(--lh, 1.26); margin-top: 6px; }
+.ds-cloister .ft.k1 { font-size: calc(12.5px * var(--ds, 1) * var(--fs, 1)); font-weight: 700; letter-spacing: var(--ls, .02em); }
+.ds-cloister .rk { font-size: calc(11.5px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-cloister .cm { font-size: calc(11.8px * var(--ds, 1) * var(--cs, 1)); color: #55534e; }
+.ds-cloister .day.out, .ds-cloister .day.out :not(svg):not(svg *) { color: #64625d !important; }
+.ds-cloister .cnt { color: #55534e; }
+
+/* Orphrey: the week's vestments as one band */
+.ds-orphrey { --title: "Spectral", "EB Garamond", serif; --serif: var(--title); --th: var(--title); --p-red: #a3261a; --p-green: #20242c; --p-blue: #20242c; --p-rose: #a3261a; --p-grey: #50545c; --fast: #f0ebf1; background: #fff; color: #20242c; padding: 34px 34px 26px; }
+.ds-orphrey .mtitle { font-size: 46px; letter-spacing: -.01em; text-align: left; color: #20242c; margin-bottom: 12px; }
+.ds-orphrey .yr { color: #7a5c14; }
+.ds-orphrey .cal th { border: 0; font: 400 15px/1.2 var(--th); letter-spacing: 0; text-transform: none; text-align: left; color: #50545c; padding: 4px 8px 9px; }
+.ds-orphrey .cal th:first-child { color: #a3261a; }
+.ds-orphrey .day { padding: 24px 8px 8px; }
+.ds-orphrey .day::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--vc, #fffdf5); border: solid #a8822a; border-width: 1.5px 0; }
+.ds-orphrey .vc-red, .ds-orphrey .vkey .vc-red { --vc: #a3261a; } .ds-orphrey .vc-green { --vc: #2f6b3f; } .ds-orphrey .vc-purple { --vc: #5b3a86; } .ds-orphrey .vc-pink { --vc: #e3a3b5; } .ds-orphrey .vc-black { --vc: #1a1715; }
+.ds-orphrey .day.out::before { opacity: .35; }
+.ds-orphrey .dn .n { font: 400 calc(23px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); font-variant-numeric: lining-nums; }
+.ds-orphrey td:first-child .dn .n { color: #a3261a; }
+.ds-orphrey .ft { font-size: calc(13.8px * var(--ds, 1) * var(--fs, 1)); font-weight: 500; line-height: var(--lh, 1.25); margin-top: 6px; }
+.ds-orphrey .ft.k1 { font-size: calc(12.8px * var(--ds, 1) * var(--fs, 1)); }
+.ds-orphrey .rk { font-size: calc(12px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-orphrey .cm { font-size: calc(12px * var(--ds, 1) * var(--cs, 1)); color: #50545c; }
+.ds-orphrey .day.out, .ds-orphrey .day.out :not(svg):not(svg *) { color: #62656c !important; }
+.ds-orphrey .cnt { color: #50545c; }
+.ds-orphrey .vkey { justify-content: flex-start; color: #20242c; margin-left: 8px; } .ds-orphrey .vkey b { color: #50545c; }
+
 /* the picker */
 .dz { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .dz label { position: relative; display: grid; gap: 4px; cursor: pointer; font-size: 13px; }
@@ -104,7 +235,12 @@
 @media (max-width: 700px) {
   .page:not(.ds-seminary) { padding: 18px 14px; }
   .ds-wall.page { padding: 0 0 14px; } .ds-wall .mtitle { padding: 14px; font-size: 26px; }
-  .ds-almanack .mtitle, .ds-missal .mtitle, .ds-kalendarium .mtitle { font-size: 27px; }
+  /* the month scrolls sideways here, so only the top vine stays, and it does not move with the days */
+  .ds-hours.page { --vw: 30px; padding: 6px 14px 14px; } .ds-hours .mtitle { word-spacing: normal; }
+  .vine { position: sticky; left: 0; height: 30px; margin-bottom: 12px; } .vine svg:not(.vt) { display: none; } .vine .vt { left: 0; width: 100%; }
+  .ds-hours .ini { width: 60px; height: 60px; font-size: 40px; }
+  .altar-frame { display: none; } .ds-cloister .mtitle { word-spacing: normal; }
+  .ds-antiphonale .mtitle, .ds-altar .mtitle, .ds-cloister .mtitle, .ds-orphrey .mtitle, .ds-hours .mtitle, .ds-almanack .mtitle, .ds-missal .mtitle, .ds-kalendarium .mtitle { font-size: 27px; }
   .kr { grid-template-columns: 22px 42px minmax(0, 1fr); } .kr > .kw { display: none; }
   .kr .dn { width: 26px; flex-direction: column; } .kr .day { padding: 5px 4px; }
 }
@@ -114,6 +250,11 @@
   .ds-almanack.page { border: 5px solid #9a7b3c; padding: 24px 20px 20px; }
   .ds-missal.page, .ds-kalendarium.page { padding: 4px 2px 2px; }
   .ds-wall.page { padding: 0; } .ds-wall .cal { margin: 0; width: 100%; }
+  .page.ds-antiphonale, .page.ds-altar, .page.ds-cloister, .page.ds-orphrey { background: none; }
+  .ds-antiphonale, .ds-altar, .ds-cloister, .ds-orphrey { --ds: 1.12; }   /* the printed days have room for larger text */
+  .ds-antiphonale.page, .ds-cloister.page, .ds-orphrey.page { padding: 4px 2px 2px; }
+  .ds-altar.page { --in: 0px; padding: 34px 20px 14px; margin-top: 14px; min-height: calc(100vh - 18px); } .altar-frame svg { background: #fff; box-shadow: 0 0 0 7px #fff; }
+  .ds-hours.page { background: none; padding: calc(var(--vw) + 10px) calc(var(--vw) + 12px) calc(var(--vw) + 8px); }
   .ds-almanack .day.out, .ds-wall .day.out { background: none; }
   .ds-missal .ft { font-size: calc(17px * var(--ds, 1) * var(--fs, 1)); } .ds-missal .cm { font-size: calc(14px * var(--ds, 1) * var(--cs, 1)); }
   .ds-wall .ft, .ds-wall .ft.k1, .ds-wall .ft.k2, .ds-wall .ft.kdm { font-size: calc(18px * var(--ds, 1) * var(--fs, 1)); }

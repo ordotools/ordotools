@@ -34,7 +34,7 @@ dashboard's Save downloads `state.json` to commit. Opened as files (`file://`) t
 | `ide/tools/` | `sync.py`, `accuracy.py`, `changes.py`, `push.py`, `ordo_check.py`, `build_pdf.py`, `pagefiles.py` and the runbook |
 | `dashboard/index.html`, `css/`, `js/` | The Project Dashboard, split the same way (10 parts) |
 | `dashboard/data/state.json` | The plan: accuracy, to-dos, tasks, milestones and history. Saved here by the dashboard |
-| `builder/` | The Seminary Calendar Builder (`index.html`, `builder.js`, `builder.css`), its settings (`config.json`), font options (`fonts.json`, the font pairings from Tempus et Relativitas), per-day date box styles kept with the edits, the engine's days per year (`years/`, written by `build_years.py`) the calendar designs (`designs.js`, `designs.css`), and its open questions with the provisional answers in use (`DUBIA.md`) |
+| `builder/` | The Seminary Calendar Builder (`index.html`, `builder.js`, `builder.css`), its settings (`config.json`), font options (`fonts.json`, the font pairings from Tempus et Relativitas), per-day date box styles kept with the edits, the engine's days per year (`years/`, written by `build_years.py`) the calendar designs (`designs.js`, `hours-border.js`, `designs.css`), and its open questions with the provisional answers in use (`DUBIA.md`) |
 | `update_from_master.sh` | Refreshes the pages (and the builder's year files) from the checked-out code |
 | `tools/split_pages.py` | The one-off script that split the single-file pages, kept for reference |
 
