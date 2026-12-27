@@ -371,7 +371,7 @@
       + (v.stars && !H.stars ? `<span class="stars" title="${v.stars} star${v.stars > 1 ? 's' : ''} (D7)">${starStr(v.stars)}</span>` : '')
       + (v.ab === 2 ? `<span title="Abstinence">${FISH(true)}</span>` : v.ab === 1 ? `<span title="Partial abstinence (D5)">${FISH(false)}</span>` : '')
       + (v.fast ? `<span title="Day of fast">${MITRE}</span>` : ''));
-    const cls = ['day', inMonth ? '' : 'out', v.fast ? 'fast' : '', SEL.has(d) ? 'sel' : '', FOCUS === d ? 'focus' : '', v.edited ? 'edited' : '', d === TODAY ? 'today' : ''].filter(Boolean).join(' ');
+    const cls = ['day', inMonth ? '' : 'out', v.fast ? 'fast' : '', SEL.has(d) ? 'sel' : '', FOCUS === d ? 'focus' : '', v.edited ? 'edited' : '', d === TODAY ? 'today' : '', design().id === 'hours' ? vestClass(v.color) : ''].filter(Boolean).join(' ');
     const boxStyle = st({ '--ds': pct(B.size), '--fs': pct(F.size), '--cs': pct(C.size), '--rs': pct(R.size), '--ns': pct(N.size), '--os': pct(O.size),
       '--lh': B.lh, '--ls': B.ls !== undefined && B.ls !== '' ? B.ls + 'px' : undefined, '--box-font': fontCss(B.font) || undefined,
       padding: B.pad !== undefined && B.pad !== '' ? B.pad + 'px' : undefined, background: B.bg, 'min-height': B.height ? B.height + 'px' : undefined,
@@ -416,7 +416,12 @@
   /* the design the sheet is drawn in (designs.js); shared, printed and exported with the edits */
   const design = () => Designs.get(setting('design', 'seminary'));
   const WD_KAL = ['Dominica', 'Feria ij', 'Feria iij', 'Feria iv', 'Feria v', 'Feria vj', 'Sabbatum'];
-  const monthTitle = (m, y) => design().id === 'seminary'
+  /* Book of Hours: the initial stands in its painted field, and the heading says the month's days as the old kalendars do */
+  const hoursTitle = (m, y) => { const n = MONTHS_LA[m - 1], days = new Date(y, m, 0).getDate();
+    return `<div class="vine" aria-hidden="true">${window.HOURS_BORDER || ''}</div><h2 class="mtitle" aria-label="${n} ${y}"><span class="ini" aria-hidden="true">${n.charAt(0)}</span><span class="mt" aria-hidden="true">${n.slice(1).toLowerCase()} <span class="yr">${y}</span><small>habet dies ${({ 28: 'xxviij', 29: 'xxix', 30: 'xxx', 31: 'xxxj' })[days]}</small></span></h2>` };
+  const VEST_LA = [['white', 'albus'], ['red', 'ruber'], ['green', 'viridis'], ['purple', 'violaceus'], ['pink', 'rosaceus'], ['black', 'niger']];
+  const vestClass = c => 'vc-' + ({ violet: 'purple', rose: 'pink', gold: 'white' }[c] || (VEST_LA.some(x => x[0] === c) ? c : 'white'));
+  const monthTitle = (m, y) => design().id === 'hours' ? hoursTitle(m, y) : design().id === 'seminary'
     ? `<h2 class="mtitle" aria-label="${MONTHS_LA[m - 1]} ${y}"><span class="nw">${MONTHS_LA[m - 1].split('').join(' ')}</span> <span class="nw">${String(y).split('').join(' ')}</span></h2>`
     : `<h2 class="mtitle">${design().id === 'almanack' ? MONTHS_LA[m - 1] : MONTHS_LA[m - 1].charAt(0) + MONTHS_LA[m - 1].slice(1).toLowerCase()} ${y}</h2>`;
   function registerHTML(y, m, first, last) {
@@ -433,7 +438,8 @@
     return monthTitle(m, y)
       + `<table class="cal" role="grid" aria-label="${MONTHS_EN[m - 1]} ${y}"><thead><tr>${WD_LA.map((w, i) => `<th scope="col" data-wd="${i}" tabindex="0" title="Click to select every ${WD_EN[i]} of the month; right-click for more">${w}</th>`).join('')}</tr></thead><tbody>`
       + weeks.map(w => `<tr class="days">${w.map(d => `<td role="none">${cellHTML(d, d.slice(0, 7) === UI.month)}</td>`).join('')}</tr>${stripHTML(w, m)}`).join('')
-      + '</tbody></table>';
+      + '</tbody></table>'
+      + (design().id === 'hours' ? `<p class="vkey"><b>Color paramentorum</b>${VEST_LA.map(([c, la]) => `<span title="${c}"><i class="vc-${c}"></i>${la}</span>`).join('')}</p>` : '');
   }
   /* The year at a glance: twelve small months, each day tinted by its period and marked by its
      vestment colour, fast and holy day; a month title opens that month, a day opens it selected. */

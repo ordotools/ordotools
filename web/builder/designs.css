@@ -90,6 +90,50 @@
 .kr .icons { position: static; margin-left: 6px; }
 .kr .kp { flex: none; font: 13px/1.3 var(--serif); padding: 1px 8px; border-radius: 2px; }
 
+/* ---------- Book of Hours: an illuminated page ---------- */
+.ds-hours { --title: "Uncial Antiqua", "EB Garamond", serif; --serif: "Sorts Mill Goudy", "EB Garamond", Georgia, serif; --th: var(--serif); --p-red: #a3261a; --p-green: #1f3f86; --p-blue: #6d4f0f; --p-rose: #a3261a; --p-grey: #544733; --fast: #ebdfe6; background: #fbf5e6; color: #241c10; }
+.ds-hours.page { --vw: 50px; position: relative; border-radius: 0; padding: calc(var(--vw) + 12px) calc(var(--vw) + 14px) calc(var(--vw) + 10px); }
+.vine { position: absolute; inset: 0; pointer-events: none; }
+.vine svg { position: absolute; display: block; }
+.vine .vt, .vine .vb { left: var(--vw); width: calc(100% - 2 * var(--vw)); height: var(--vw); } .vine .vt { top: 0; } .vine .vb { bottom: 0; }
+.vine .vl, .vine .vr { top: var(--vw); height: calc(100% - 2 * var(--vw)); width: var(--vw); } .vine .vl { left: 0; } .vine .vr { right: 0; }
+.vine .vc { width: var(--vw); height: var(--vw); } .c1 { left: 0; top: 0; } .c2 { right: 0; top: 0; } .c3 { right: 0; bottom: 0; } .c4 { left: 0; bottom: 0; }
+.ds-hours .mtitle { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 44px; line-height: 1; letter-spacing: 0; color: #241c10; margin: 0 0 12px; }
+.ds-hours .ini { flex: none; display: grid; place-items: center; width: 92px; height: 92px; font-size: 64px; line-height: 1; color: #f3cf74; background: url(hours-initial.svg) center / 100% 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ds-hours .mt { white-space: nowrap; }
+.ds-hours .yr { color: #a3261a; font-size: .72em; margin-left: .15em; }
+.ds-hours .mtitle small { display: block; font: italic 17px/1.2 var(--serif); color: #1f3f86; margin-top: 8px; }
+.ds-hours .cal th { border: 0; border-bottom: 2px solid #c59a3a; font: 400 15px/1.2 var(--th); letter-spacing: 0; text-transform: none; color: #1f3f86; padding: 6px 4px; }
+.ds-hours .cal th:first-child { color: #a3261a; }
+.ds-hours .cal td { border: 1px solid #d8c184; }
+.ds-hours .cal tr.days td { border-top: 1px solid #c59a3a; border-bottom: 0; }
+.ds-hours .cal tr.strip td { border-top: 0; }
+.ds-hours .cal tbody tr:last-child td { border-bottom: 2px solid #c59a3a; }
+.ds-hours .day { padding: 6px; }
+.ds-hours .dn { align-items: flex-start; }
+.ds-hours .dn .n, .vkey i { --vc: #fffaf0; --vi: #241c10; background: var(--vc); color: var(--vi); border: 1.5px solid #c59a3a; outline: 1px solid #6a4f14; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ds-hours .dn .n { display: inline-grid; place-items: center; min-width: 30px; height: 29px; padding: 0 3px; box-sizing: border-box; font: 400 calc(17px * var(--ds, 1) * var(--ns, 1))/1 var(--box-font, var(--title)); font-variant-numeric: lining-nums; }
+.ds-hours .vc-red .n, .vkey .vc-red { --vc: #a3261a; --vi: #fffaf0; }
+.ds-hours .vc-green .n, .vkey .vc-green { --vc: #2f6b3f; --vi: #fffaf0; }
+.ds-hours .vc-purple .n, .vkey .vc-purple { --vc: #5b3a86; --vi: #fffaf0; }
+.ds-hours .vc-pink .n, .vkey .vc-pink { --vc: #e3a3b5; --vi: #241c10; }
+.ds-hours .vc-black .n, .vkey .vc-black { --vc: #1a1715; --vi: #fffaf0; }
+.ds-hours .day.out { background: none; }
+.ds-hours .day.out .n { background: none; border-color: #d8c184; outline: 0; }
+.ds-hours .day.out, .ds-hours .day.out :not(svg):not(svg *) { color: #6a6048 !important; }
+.ds-hours .ft { font-size: calc(14px * var(--ds, 1) * var(--fs, 1)); margin-top: 5px; }
+.ds-hours .ft.k1 { font-size: calc(13px * var(--ds, 1) * var(--fs, 1)); }
+.ds-hours .ft.rose { font-weight: 400; }
+.ds-hours .rk { font-size: calc(12px * var(--ds, 1) * var(--rs, 1)); font-style: italic; }
+.ds-hours .cm { font-size: calc(12.5px * var(--ds, 1) * var(--cs, 1)); color: #544733; }
+.ds-hours .cnt { color: #544733; }
+.vkey { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 9px 0 0; font: 13.5px/1.3 var(--serif); color: #241c10; }
+.vkey b { font-weight: 400; font-style: italic; color: #1f3f86; }
+.vkey span { display: inline-flex; align-items: center; gap: 6px; }
+.vkey i { width: 12px; height: 12px; }
+/* red here is a vestment colour, so today is ringed instead of filled */
+@media screen { .ds-hours .day.today .dn .n { background: var(--vc); color: var(--vi); border-radius: 0; margin: 0; padding: 0 3px; box-shadow: 0 0 0 3px #fbf5e6, 0 0 0 5px var(--accent); } }
+
 /* the picker */
 .dz { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .dz label { position: relative; display: grid; gap: 4px; cursor: pointer; font-size: 13px; }
@@ -104,7 +148,11 @@
 @media (max-width: 700px) {
   .page:not(.ds-seminary) { padding: 18px 14px; }
   .ds-wall.page { padding: 0 0 14px; } .ds-wall .mtitle { padding: 14px; font-size: 26px; }
-  .ds-almanack .mtitle, .ds-missal .mtitle, .ds-kalendarium .mtitle { font-size: 27px; }
+  /* the month scrolls sideways here, so only the top vine stays, and it does not move with the days */
+  .ds-hours.page { --vw: 30px; padding: 6px 14px 14px; } .ds-hours .mtitle { word-spacing: normal; }
+  .vine { position: sticky; left: 0; height: 30px; margin-bottom: 12px; } .vine svg:not(.vt) { display: none; } .vine .vt { left: 0; width: 100%; }
+  .ds-hours .ini { width: 60px; height: 60px; font-size: 40px; }
+  .ds-hours .mtitle, .ds-almanack .mtitle, .ds-missal .mtitle, .ds-kalendarium .mtitle { font-size: 27px; }
   .kr { grid-template-columns: 22px 42px minmax(0, 1fr); } .kr > .kw { display: none; }
   .kr .dn { width: 26px; flex-direction: column; } .kr .day { padding: 5px 4px; }
 }
@@ -114,6 +162,7 @@
   .ds-almanack.page { border: 5px solid #9a7b3c; padding: 24px 20px 20px; }
   .ds-missal.page, .ds-kalendarium.page { padding: 4px 2px 2px; }
   .ds-wall.page { padding: 0; } .ds-wall .cal { margin: 0; width: 100%; }
+  .ds-hours.page { background: none; padding: calc(var(--vw) + 10px) calc(var(--vw) + 12px) calc(var(--vw) + 8px); }
   .ds-almanack .day.out, .ds-wall .day.out { background: none; }
   .ds-missal .ft { font-size: calc(17px * var(--ds, 1) * var(--fs, 1)); } .ds-missal .cm { font-size: calc(14px * var(--ds, 1) * var(--cs, 1)); }
   .ds-wall .ft, .ds-wall .ft.k1, .ds-wall .ft.k2, .ds-wall .ft.kdm { font-size: calc(18px * var(--ds, 1) * var(--fs, 1)); }

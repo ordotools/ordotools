@@ -317,18 +317,20 @@ Motion follows `.agents/ui-motion.yml` (Preset A with M6, T4, L2, E3, plus D5 li
 
 ## Calendar designs (builder)
 
-The seminary's sheet is the default and keeps its own rule above. Four designs can be chosen instead (Style tab, Design; `web/builder/designs.js` and `designs.css`; added 26 December 2026). The choice is saved with the edits, so everyone sees and prints the same one, and Undo takes it back. A font chosen under Fonts, and any date box style, wins over the design.
+The seminary's sheet is the default and keeps its own rule above. Five designs can be chosen instead (Style tab, Design; `web/builder/designs.js` and `designs.css`; added 26 and 27 December 2026). The choice is saved with the edits, so everyone sees and prints the same one, and Undo takes it back. A font chosen under Fonts, and any date box style, wins over the design.
 
 | Design | Ground | Fast day | Inks | Lowest contrast |
 |---|---|---|---|---|
 | Missal | `#fffdf8` | `#f1e4e6` | `#1c1814`, `#a3172a`, `#4f463d` | 6.26 |
 | Victorian almanack | `#f3ead7` | `#e6d3d3` | `#2a1e17`, `#6e1423`, `#1e4a3a`, `#4b3a2f` | 6.98 |
 | Kalendarium | `#fffdf8` | `#f1e4e6` | `#1c1814`, `#a3172a`, `#4f463d` | 6.26 |
+| Book of Hours | `#fbf5e6` | `#ebdfe6` | `#241c10`, `#a3261a`, `#1f3f86`, `#6d4f0f`, `#544733` | 5.70 |
 | Wall | `#faf6e9` | `#e3dfeb` | `#1b2a49`, `#a3172a`, `#55561f`, `#4d5260` | 5.85 |
 
 - **Missal:** black and red only. Rank shows by capitals, small capitals and red, not by green or blue. Hairlines, no boxes.
 - **Victorian almanack:** the Victorian style's palette and type. The brass frame (`#9a7b3c`) is a fill, never text.
 - **Kalendarium:** one day to a line, with the dominical letter, the Roman date and the weekday, as in the old Missal and Breviary. In a leap year *vj Kal.* and the letter *f* serve both 24 and 25 February.
+- **Book of Hours:** an illuminated page: a painted initial, a flowering vine round the sheet, Latin month and weekday names. The number tile carries the vestment colour of the day, with a key in Latin under the month (tile contrast at least 6.12). The vine and initial are original drawings (`hours-border.js`, `hours-initial.svg`), not copied from any manuscript. The vine is inline vector, because browsers print a repeating `border-image` as a coarse bitmap. On a phone only the top vine shows.
 - **Wall:** Navy / Olive / Ivory, for reading across a room.
 - In print the paper is the ground: only fast days, period bands and the Wall heading are filled. Every design prints a month on one 11 × 17 in page and fills it to a 0.25 in margin: the weeks share the height the title leaves, whether there are four, five or six.
 
