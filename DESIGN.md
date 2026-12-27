@@ -317,16 +317,24 @@ Motion follows `.agents/ui-motion.yml` (Preset A with M6, T4, L2, E3, plus D5 li
 
 ## Calendar designs (builder)
 
-The seminary's sheet is the default and keeps its own rule above. Five designs can be chosen instead (Style tab, Design; `web/builder/designs.js` and `designs.css`; added 26 and 27 December 2026). The choice is saved with the edits, so everyone sees and prints the same one, and Undo takes it back. A font chosen under Fonts, and any date box style, wins over the design.
+The seminary's sheet is the default and keeps its own rule above. Nine designs can be chosen instead (Style tab, Design; `web/builder/designs.js` and `designs.css`; added 26 and 27 December 2026). The choice is saved with the edits, so everyone sees and prints the same one, and Undo takes it back. A font chosen under Fonts, and any date box style, wins over the design.
 
 | Design | Ground | Fast day | Inks | Lowest contrast |
 |---|---|---|---|---|
+| Antiphonale | `#fffefa` | `#f4e6e4` | `#1d1a17`, `#b01e23`, `#57504a`, `#6a625a` | 4.92 |
+| Altar card | `#fffefb` | `#f3ece0` | `#23201c`, `#8e1b2c`, `#7a5c14`, `#57504a`, `#6a625a` | 5.09 |
+| Cloister | `#ffffff` | `#ececea` | `#1a1a18`, `#55534e`, `#64625d` | 5.15 |
+| Orphrey | `#ffffff` | `#f0ebf1` | `#20242c`, `#a3261a`, `#7a5c14`, `#50545c`, `#62656c` | 4.96 |
 | Missal | `#fffdf8` | `#f1e4e6` | `#1c1814`, `#a3172a`, `#4f463d` | 6.26 |
 | Victorian almanack | `#f3ead7` | `#e6d3d3` | `#2a1e17`, `#6e1423`, `#1e4a3a`, `#4b3a2f` | 6.98 |
 | Kalendarium | `#fffdf8` | `#f1e4e6` | `#1c1814`, `#a3172a`, `#4f463d` | 6.26 |
 | Book of Hours | `#fbf5e6` | `#ebdfe6` | `#241c10`, `#a3261a`, `#1f3f86`, `#6d4f0f`, `#544733` | 5.70 |
 | Wall | `#faf6e9` | `#e3dfeb` | `#1b2a49`, `#a3172a`, `#55561f`, `#4d5260` | 5.85 |
 
+- **Antiphonale:** the weekdays under seven notes on a red four-line staff, do clef on the third line. The notes are a plain scale, one step to a day, not a melody. A quarter bar stands between days in place of a box.
+- **Altar card:** everything centred, Roman capitals, one gold hairline frame broken by a small cross. The frame is left off on phones, where the month scrolls sideways.
+- **Cloister:** one black ink, so it loses nothing on a black and white printer. Rank shows by capitals and small capitals, Sundays by a heavier rule. Period bands keep their colours.
+- **Orphrey:** a band of the day's vestment colour over each week, edged in gold, with the Latin key under the month.
 - **Missal:** black and red only. Rank shows by capitals, small capitals and red, not by green or blue. Hairlines, no boxes.
 - **Victorian almanack:** the Victorian style's palette and type. The brass frame (`#9a7b3c`) is a fill, never text.
 - **Kalendarium:** one day to a line, with the dominical letter, the Roman date and the weekday, as in the old Missal and Breviary. In a leap year *vj Kal.* and the letter *f* serve both 24 and 25 February.
